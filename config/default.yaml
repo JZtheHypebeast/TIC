@@ -1,0 +1,37 @@
+app:
+  name: TIC
+  environment: default
+  log_level: INFO
+
+results:
+  base_dir: results
+
+pipelines:
+  organizational_awareness:
+    enabled: true
+  articles:
+    enabled: true
+  geofeed:
+    enabled: true
+
+reports:
+  include_placeholder_details: true
+  llm_executive_narrative_enabled: false
+
+llm:
+  provider: ollama
+  model: llama3.1
+  enabled: true
+  host: http://localhost:11434
+  timeout_seconds: 120
+  temperature: 0.2
+
+siem:
+  enabled: false
+  dry_run: true
+  elastic_endpoint: http://localhost:9200
+  index_name: tic_intel
+  batch_size: 100
+  timeout_seconds: 15
+  max_retries: 3
+  retry_backoff_seconds: 0.5

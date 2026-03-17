@@ -1,0 +1,44 @@
+# macOS / OS artifacts
+.DS_Store
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+.python-version
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Tooling / test caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# IDE/editor
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Environment/local overrides
+.env
+.env.local
+
+# Logs and runtime output
+logs/
+results/
+data/cache/
+data/temp/
+
+# Local build/distribution
+build/
+dist/
+*.egg-info/

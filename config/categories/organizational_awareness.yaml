@@ -1,0 +1,11 @@
+organizational_awareness:
+  enabled: true
+  lookback_hours: 24
+  allow_network: true
+  nvd_api_base: https://services.nvd.nist.gov/rest/json/cves/2.0
+  cisa_kev_url: https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json
+  community_kev_url: https://kevin.gtfkd.com/kev
+  vendors_csv: Microsoft,Cisco,VMware,Fortra,Fortinet,Palo Alto Networks,Swift,equensWorldline,Giesecke+Devrient,Regnology,Dell,HP,NetApp,Toshiba,Canon,EngageProcess,AFAS,Nettime solutions,Decos,Atlassian,Mitel,Zoom,SurveyMonkey,CaribMedia,instagram,facebook,cloudflare,microsoft 365,Citrix,docker,microk8s,canonical,elastic,microsoft defender,darktrace,Fox-IT,netwrix,veeam,Setar,qnap,digicel,Olympic banking,qwihi,Forti
+  excluded_software_csv: join,grassroot
+  llm_refinement_enabled: true
+  llm_refinement_max_items: 150

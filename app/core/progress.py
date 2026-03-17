@@ -1,0 +1,219 @@
+"""Terminal progress helpers with legacy-style animated loading bars."""
+
+from __future__ import annotations
+
+import itertools
+import shutil
+import sys
+import threading
+import time
+from contextlib import contextmanager
+from typing import Iterator
+
+
+TERMINAL_WIDTH_DEFAULT = 80
+PROGRESS_MIN_LEN = 10
+PROGRESS_MAX_LEN = 60
+INLINE_CLEAR = "\x1b[K"
+DEFAULT_ANIMATE_DELAY = 0.05
+DEFAULT_LIVE_DELAY = 0.08
+
+
+def _terminal_width(default: int = TERMINAL_WIDTH_DEFAULT) -> int:
+    """Return safe terminal width with fallback."""
+    try:
+        cols = shutil.get_terminal_size().columns
+        return cols if cols and cols > 20 else default
+    except Exception:
+        return default
+
+
+def progress_bar(
+    current: int,
+    total: int,
+    *,
+    prefix: str = "",
+    length: int | None = None,
+    fill: str = "#",
+    status: str | None = None,
+) -> None:
+    """Render a single progress-bar frame in-place."""
+    width = _terminal_width(TERMINAL_WIDTH_DEFAULT)
+    if length is None:
+        length = max(PROGRESS_MIN_LEN, min(PROGRESS_MAX_LEN, width - 30))
+
+    total_val = int(total) if total and total > 0 else 0
+    if total_val <= 0:
+        ratio = 1.0
+    else:
+        ratio = max(0.0, min(1.0, float(current) / float(total_val)))
+
+    percent = ratio * 100.0
+    out_no_cr = _fit_progress_line(
+        prefix=prefix,
+        status=status,
+        width=width,
+        percent=percent,
+        ratio=ratio,
+        requested_len=length,
+        fill=fill,
+    )
+
+    stream = sys.stderr if getattr(sys, "stderr", None) else sys.stdout
+    lock = getattr(progress_bar, "_lock", None)
+    if lock is None:
+        lock = threading.Lock()
+        progress_bar._lock = lock  # type: ignore[attr-defined]
+
+    with lock:
+        last_str = getattr(progress_bar, "_last_str", None)
+        if last_str == out_no_cr:
+            return
+        stream.write("\r" + out_no_cr + INLINE_CLEAR)
+        stream.flush()
+        progress_bar._last_str = out_no_cr  # type: ignore[attr-defined]
+
+        if ratio >= 1.0:
+            stream.write("\n")
+            stream.flush()
+            progress_bar._last_str = ""  # type: ignore[attr-defined]
+
+
+def _fit_progress_line(
+    *,
+    prefix: str,
+    status: str | None,
+    width: int,
+    percent: float,
+    ratio: float,
+    requested_len: int,
+    fill: str,
+) -> str:
+    """Build a progress line that fits within terminal width."""
+    safe_width = max(20, width)
+    prefix_text = prefix
+    status_text = status or ""
+    bar_len = max(4, requested_len)
+
+    for _ in range(4):
+        bar = _build_bar(ratio, bar_len, fill)
+        base = f"{prefix_text} [{bar}] {percent:3.0f}%"
+        line = f"{base} {status_text}".rstrip() if status_text else base
+        if len(line) <= safe_width:
+            return line
+
+        # First trim status since it's the noisiest segment.
+        if status_text:
+            budget = safe_width - len(base) - 1
+            if budget <= 0:
+                status_text = ""
+            else:
+                status_text = _truncate_text(status_text, budget)
+            continue
+
+        # Then reduce bar length.
+        non_bar = len(prefix_text) + len(" [] ") + 4
+        max_bar = max(4, safe_width - non_bar)
+        if max_bar < bar_len:
+            bar_len = max_bar
+            continue
+
+        # Finally trim prefix.
+        budget = safe_width - (len(f"[{_build_bar(ratio, bar_len, fill)}] {percent:3.0f}%") + 1)
+        prefix_text = _truncate_text(prefix_text, max(3, budget))
+
+    fallback = f"{percent:3.0f}%"
+    if status_text:
+        fallback = f"{fallback} {_truncate_text(status_text, max(5, safe_width - len(fallback) - 1))}"
+    return _truncate_text(fallback, safe_width)
+
+
+def _build_bar(ratio: float, length: int, fill: str) -> str:
+    """Build bar segment for a ratio and length."""
+    filled = max(0, min(length, int(round(length * ratio))))
+    return fill * filled + "-" * (length - filled)
+
+
+def _truncate_text(text: str, max_len: int) -> str:
+    """Truncate text with ellipsis when it exceeds max_len."""
+    if max_len <= 0:
+        return ""
+    if len(text) <= max_len:
+        return text
+    if max_len <= 3:
+        return text[:max_len]
+    return text[: max_len - 3] + "..."
+
+
+def animate_progress(prefix: str, steps: int = 20, delay: float = DEFAULT_ANIMATE_DELAY) -> None:
+    """Render a short finite animated progress run."""
+    for i in range(steps + 1):
+        progress_bar(i, steps, prefix=prefix)
+        time.sleep(delay)
+
+
+def start_live_progress(prefix: str, total: int, shared: dict, delay: float = DEFAULT_LIVE_DELAY):
+    """Start background live progress updates using shared current/status values."""
+    stop_event = threading.Event()
+
+    def _runner() -> None:
+        while not stop_event.is_set():
+            current = int(shared.get("current", 0) or 0)
+            status = shared.get("status")
+            progress_bar(current, total, prefix=prefix, status=status)
+            time.sleep(delay)
+
+        final = min(int(shared.get("current", 0) or 0), total if total > 0 else 1)
+        progress_bar(final if total > 0 else 1, total if total > 0 else 1, prefix=prefix, status=shared.get("status"))
+
+    thread = threading.Thread(target=_runner, daemon=True)
+    thread.start()
+    return stop_event, thread
+
+
+def stop_live_progress(stop_event: threading.Event, thread: threading.Thread, wait: bool = True) -> None:
+    """Stop a background live progress thread."""
+    stop_event.set()
+    if wait:
+        thread.join(timeout=2.0)
+
+
+@contextmanager
+def stage(message: str) -> Iterator[None]:
+    """Display stage markers without animated bar overlap."""
+    print(f"\n[>] {message}")
+    try:
+        yield
+    except Exception:
+        print(f"[x] {message}")
+        raise
+    else:
+        print(f"[✓] {message}")
+
+
+@contextmanager
+def spinner(message: str, enabled: bool = True) -> Iterator[None]:
+    """Render lightweight spinner for longer operations."""
+    if not enabled:
+        yield
+        return
+
+    stop_event = threading.Event()
+
+    def _run() -> None:
+        for symbol in itertools.cycle("|/-\\"):
+            if stop_event.is_set():
+                break
+            sys.stdout.write(f"\r[{symbol}] {message}")
+            sys.stdout.flush()
+            time.sleep(DEFAULT_LIVE_DELAY)
+
+    thread = threading.Thread(target=_run, daemon=True)
+    thread.start()
+    try:
+        yield
+    finally:
+        stop_event.set()
+        thread.join(timeout=0.5)
+        sys.stdout.write(f"\r[✓] {message}\n")
+        sys.stdout.flush()

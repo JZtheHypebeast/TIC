@@ -1,0 +1,143 @@
+"""Terminal output helpers for the TIC CLI."""
+
+from __future__ import annotations
+
+import json
+from typing import Any
+
+from app.models.results import ReportResult
+
+
+MENU_BANNER = r"""
+>>============================================================<<
+|| ______   __  __     ______        ______   __     ______   ||
+||/\__  _\ /\ \_\ \   /\  ___\      /\__  _\ /\ \   /\  ___\  ||
+||\/_/\ \/ \ \  __ \  \ \  __\      \/_/\ \/ \ \ \  \ \ \____ ||
+||   \ \_\  \ \_\ \_\  \ \_____\       \ \_\  \ \_\  \ \_____\||
+||    \/_/   \/_/\/_/   \/_____/        \/_/   \/_/   \/_____/||
+>>============================================================<<
+"""
+MENU_WIDTH = 62
+
+
+def clear_screen() -> None:
+    """Clear terminal and move cursor to top-left."""
+    print("\033[2J\033[H", end="")
+
+
+def _show_header() -> None:
+    """Render the shared branded header for all menu views."""
+    print(MENU_BANNER)
+    print("Threat Intelligence Collector - Created by: Marc R. Kock")
+
+
+def show_main_menu() -> None:
+    """Render the main menu."""
+    _show_header()
+    print("\n" + "=" * MENU_WIDTH)
+    print("Main Menu".center(MENU_WIDTH))
+    print("=" * MENU_WIDTH)
+    _print_menu_row("1. Run Collection", "Collect intel for one/all pipelines")
+    _print_menu_row("2. Reports", "Generate category and executive reports")
+    _print_menu_row("3. Configuration", "Show loaded runtime configuration")
+    _print_menu_row("4. Results", "Show latest output folders")
+    _print_menu_row("5. System", "Test connections or exit")
+    print("=" * MENU_WIDTH)
+
+
+def show_collection_menu() -> None:
+    """Render the collection submenu."""
+    _show_header()
+    print("\n" + "=" * MENU_WIDTH)
+    print("Run Collection".center(MENU_WIDTH))
+    print("=" * MENU_WIDTH)
+    _print_menu_row("1. Organizational Awareness", "CVE/KEV/vendor matching intel")
+    _print_menu_row("2. Articles", "Fetch + enrich article feed entries")
+    _print_menu_row("3. GeoFeed", "Geopolitics feed scoring + comparison")
+    _print_menu_row("4. Run All", "Execute all three collection pipelines")
+    _print_menu_row("5. Back", "Return to main menu")
+    print("=" * MENU_WIDTH)
+
+
+def show_reports_menu() -> None:
+    """Render the reports submenu."""
+    _show_header()
+    print("\n" + "=" * MENU_WIDTH)
+    print("Reports".center(MENU_WIDTH))
+    print("=" * MENU_WIDTH)
+    _print_menu_row("1. Organizational Awareness", "Generate latest org-awareness report")
+    _print_menu_row("2. Articles", "Generate latest articles report")
+    _print_menu_row("3. GeoFeed", "Generate latest geofeed report")
+    _print_menu_row("4. Executive Summary", "Combine latest outputs into exec summary")
+    _print_menu_row("5. Back", "Return to main menu")
+    print("=" * MENU_WIDTH)
+
+
+def show_system_menu() -> None:
+    """Render the system submenu."""
+    _show_header()
+    print("\n" + "=" * MENU_WIDTH)
+    print("System".center(MENU_WIDTH))
+    print("=" * MENU_WIDTH)
+    _print_menu_row("1. Test connections", "Validate LLM and local runtime connectivity")
+    _print_menu_row("2. Exit", "Close the application")
+    _print_menu_row("3. Back", "Return to main menu")
+    print("=" * MENU_WIDTH)
+
+
+def show_loaded_config(config: dict[str, Any]) -> None:
+    """Render loaded configuration as formatted JSON."""
+    _show_header()
+    print("\n--- Configuration: Show loaded config ---")
+    print(json.dumps(config, indent=2, sort_keys=True))
+
+
+def show_latest_result_folders(latest_by_category: dict[str, str]) -> None:
+    """Render latest result folder path for each category."""
+    _show_header()
+    print("\n--- Results: Show latest result folders ---")
+    for category, folder in latest_by_category.items():
+        print(f"- {category}: {folder}")
+
+
+def show_pipeline_output(run_dir: str) -> None:
+    """Render a single pipeline run output path."""
+    print(f"Output: {run_dir}")
+
+
+def show_run_all_outputs(outputs: list[dict[str, str]]) -> None:
+    """Render run output paths for all categories."""
+    for item in outputs:
+        print(f"- {item['category']}: {item['run_dir']}")
+
+
+def show_report_output(report: ReportResult) -> None:
+    """Render report output artifact paths."""
+    print(f"Markdown: {report.artifacts['markdown']}")
+    print(f"PDF: {report.artifacts['pdf']}")
+
+
+def show_connection_results(preview: str) -> None:
+    """Render system connection test output."""
+    print("Connection test results:")
+    print("- Filesystem: OK")
+    print(f"- LLM Stub: OK ({preview})")
+    print("- Network collectors: SKIPPED (offline stub mode)")
+
+
+def show_invalid_selection() -> None:
+    """Render invalid menu selection message."""
+    print("Invalid selection.")
+
+
+def show_exit_message() -> None:
+    """Render exit message."""
+    print("Exiting.")
+
+
+def _print_menu_row(option_text: str, description: str) -> None:
+    """Render one fixed-width menu row with right-side description."""
+    left_width = 20
+    left = option_text.ljust(left_width)
+    right = description[: MENU_WIDTH - left_width - 3]
+    print(f"{left} | {right}")

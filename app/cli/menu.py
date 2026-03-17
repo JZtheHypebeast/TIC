@@ -1,0 +1,136 @@
+"""Interactive terminal menu coordinator for TIC."""
+
+from __future__ import annotations
+
+import logging
+from dataclasses import dataclass
+from typing import Any
+
+from app.cli.actions import MenuActions
+from app.cli import display, prompts
+from app.storage.repository import Repository
+
+
+@dataclass
+class MenuApp:
+    """Runs the interactive command-line menu loop."""
+
+    repository: Repository
+    logger: logging.Logger
+    config: dict[str, Any]
+
+    def __post_init__(self) -> None:
+        self.actions = MenuActions(repository=self.repository, logger=self.logger, config=self.config)
+
+    def run(self) -> None:
+        """Start the main menu loop."""
+        while True:
+            display.clear_screen()
+            display.show_main_menu()
+            choice = prompts.ask_choice()
+
+            if choice == "1":
+                self._menu_collection()
+            elif choice == "2":
+                self._menu_reports()
+            elif choice == "3":
+                display.clear_screen()
+                display.show_loaded_config(self.config)
+                prompts.wait_for_continue()
+            elif choice == "4":
+                display.clear_screen()
+                display.show_latest_result_folders(self.actions.latest_result_folders())
+                prompts.wait_for_continue()
+            elif choice == "5":
+                if self._menu_system_exit_selected():
+                    break
+            else:
+                display.show_invalid_selection()
+                prompts.wait_for_continue()
+
+    def _menu_collection(self) -> None:
+        display.clear_screen()
+        display.show_collection_menu()
+        choice = prompts.ask_choice()
+
+        if choice == "1":
+            default_hours = self._default_lookback("organizational_awareness")
+            lookback_hours = prompts.ask_lookback_hours(default_hours)
+            display.clear_screen()
+            result = self.actions.run_organizational_awareness(lookback_hours=lookback_hours)
+            display.show_pipeline_output(result["run_dir"])
+            prompts.wait_for_continue()
+        elif choice == "2":
+            default_hours = self._default_lookback("articles")
+            lookback_hours = prompts.ask_lookback_hours(default_hours)
+            display.clear_screen()
+            result = self.actions.run_articles(lookback_hours=lookback_hours)
+            display.show_pipeline_output(result["run_dir"])
+            prompts.wait_for_continue()
+        elif choice == "3":
+            default_hours = self._default_lookback("geofeed")
+            lookback_hours = prompts.ask_lookback_hours(default_hours)
+            display.clear_screen()
+            result = self.actions.run_geofeed(lookback_hours=lookback_hours)
+            display.show_pipeline_output(result["run_dir"])
+            prompts.wait_for_continue()
+        elif choice == "4":
+            default_hours = self._default_lookback("organizational_awareness")
+            lookback_hours = prompts.ask_lookback_hours(default_hours)
+            display.clear_screen()
+            outputs = self.actions.run_all_collections(lookback_hours=lookback_hours)
+            display.show_run_all_outputs(outputs)
+            prompts.wait_for_continue()
+
+    def _menu_reports(self) -> None:
+        display.clear_screen()
+        display.show_reports_menu()
+        choice = prompts.ask_choice()
+
+        if choice == "1":
+            display.clear_screen()
+            report = self.actions.generate_category_report("organizational_awareness")
+            display.show_report_output(report)
+            prompts.wait_for_continue()
+        elif choice == "2":
+            display.clear_screen()
+            report = self.actions.generate_category_report("articles")
+            display.show_report_output(report)
+            prompts.wait_for_continue()
+        elif choice == "3":
+            display.clear_screen()
+            report = self.actions.generate_category_report("geofeed")
+            display.show_report_output(report)
+            prompts.wait_for_continue()
+        elif choice == "4":
+            display.clear_screen()
+            report = self.actions.generate_executive_summary()
+            display.show_report_output(report)
+            prompts.wait_for_continue()
+
+    def _menu_system_exit_selected(self) -> bool:
+        display.clear_screen()
+        display.show_system_menu()
+        choice = prompts.ask_choice()
+        if choice == "1":
+            display.clear_screen()
+            preview = self.actions.test_connections()
+            display.show_connection_results(preview)
+            prompts.wait_for_continue()
+            return False
+        if choice == "2":
+            display.show_exit_message()
+            return True
+        return False
+
+    def _default_lookback(self, category: str) -> int:
+        """Return configured default lookback hours for a pipeline category."""
+        block = self.config.get(category, {})
+        if isinstance(block, dict):
+            try:
+                value = int(block.get("lookback_hours", 24))
+                if value > 0:
+                    return value
+            except (TypeError, ValueError):
+                pass
+        return 24

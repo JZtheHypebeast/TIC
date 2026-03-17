@@ -1,0 +1,7 @@
+articles:
+  enabled: true
+  lookback_hours: 24
+  allow_network: false
+  include_entries_without_date: true
+  min_text_words: 30
+  llm_enrichment_enabled: true

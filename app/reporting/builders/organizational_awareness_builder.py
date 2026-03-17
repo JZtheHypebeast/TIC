@@ -1,0 +1,169 @@
+"""Markdown report builder for organizational awareness outputs."""
+
+from __future__ import annotations
+
+from collections import defaultdict
+from datetime import datetime, timezone
+from typing import Any
+
+
+def build_report(data: dict[str, Any]) -> str:
+    """Build markdown report content in legacy-like structured format."""
+    summary = data.get("summary", {})
+    items = data.get("items", [])
+    window = data.get("window", {})
+
+    vendor_groups = _group_by_vendor(items)
+    top_vendor, top_count = _top_vendor(vendor_groups)
+
+    lines = [
+        "# Structured CVE Intelligence Report",
+        "",
+        f"**Generated:** {_format_generated(data.get('generated_at'))}  ",
+        f"**Window:** Last {window.get('hours', 'n/a')} hours",
+        f"**New CVEs:** {summary.get('new', 0)}",
+        f"**Top Vendor by Count:** {top_vendor} ({top_count})",
+        f"**Modified CVEs:** {summary.get('modified', 0)}",
+        "",
+        "---",
+        "",
+    ]
+
+    if not vendor_groups:
+        lines.append("_No CVEs found in the selected window._")
+        return "\n".join(lines) + "\n"
+
+    for idx, vendor in enumerate(sorted(vendor_groups.keys())):
+        group = sorted(vendor_groups[vendor], key=_sort_key, reverse=True)
+        new_count = sum(1 for item in group if not bool(item.get("modified_only")))
+        modified_count = sum(1 for item in group if bool(item.get("modified_only")))
+        unscored_count = sum(1 for item in group if _score(item) is None)
+
+        if idx > 0:
+            lines.extend(["", "[[PAGE_BREAK]]", ""])
+
+        lines.append(
+            f"## Vendor: {vendor} (Total {len(group)} | New {new_count} | Modified {modified_count} | Unscored {unscored_count})"
+        )
+        lines.append("")
+
+        for item in group:
+            vulnerability = item.get("vulnerability", {})
+            source = item.get("source", {})
+            cve_id = str(vulnerability.get("id") or "Unknown CVE")
+            cve_link = f"https://nvd.nist.gov/vuln/detail/{cve_id}" if cve_id != "Unknown CVE" else None
+            score = vulnerability.get("score", {}).get("base")
+            modified_marker = " (Modified)" if bool(item.get("modified_only")) else ""
+
+            lines.append(f"### {_link_label(cve_id, cve_link)}{modified_marker}")
+            lines.append(f"- **CVSS Base Score:** {score if score is not None else 'N/A'}")
+            lines.append(f"- **Severity:** {vulnerability.get('severity') or 'N/A'}")
+            lines.append(f"- **Published:** {vulnerability.get('published') or 'N/A'}")
+            lines.append(f"- **Last Modified:** {vulnerability.get('last_modified') or 'N/A'}")
+            lines.append(f"- **Known Exploited (KEV):** {_yes_no(vulnerability.get('known_exploited'))}")
+            lines.append(f"- **PoC Available:** {_yes_no(vulnerability.get('poc_available'))}")
+            lines.append(f"- **Source Verified:** {_yes_no(_source_verified(source))}")
+            lines.append(f"- **Primary Source:** {source.get('url') or 'N/A'}")
+            if source.get("discovery_url"):
+                lines.append(f"- **Discovery Source:** {source.get('discovery_url')}")
+            lines.append(f"- **Description:** {_description_text(vulnerability, item)}")
+
+            poc_refs = vulnerability.get("poc_references", [])
+            if isinstance(poc_refs, list) and poc_refs:
+                lines.append("- **PoC References:**")
+                for url in poc_refs[:5]:
+                    lines.append(f"  - {_link_label(str(url), str(url))}")
+
+            affected = vulnerability.get("affected_software", [])
+            if isinstance(affected, list) and affected:
+                for sw in affected:
+                    if not isinstance(sw, dict):
+                        continue
+                    product = str(sw.get("product") or "Unknown product")
+                    version = str(sw.get("version") or "").strip()
+                    suffix = f" version {version}" if version else ""
+                    lines.append(f"- **Affected:** {product}{suffix}")
+            else:
+                lines.append("- **Affected:** N/A")
+
+            lines.append("")
+
+    return "\n".join(lines) + "\n"
+
+
+def _group_by_vendor(items: Any) -> dict[str, list[dict[str, Any]]]:
+    """Group vulnerability entries by vendor name."""
+    grouped: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    if not isinstance(items, list):
+        return grouped
+    for item in items:
+        if not isinstance(item, dict):
+            continue
+        vendor = str(item.get("vendor", {}).get("name") or "Unknown Vendor")
+        grouped[vendor].append(item)
+    return grouped
+
+
+def _top_vendor(vendor_groups: dict[str, list[dict[str, Any]]]) -> tuple[str, int]:
+    """Return top vendor label and count for report header."""
+    if not vendor_groups:
+        return "None", 0
+    vendor, entries = max(vendor_groups.items(), key=lambda pair: len(pair[1]))
+    return vendor, len(entries)
+
+
+def _score(item: dict[str, Any]) -> float | None:
+    """Extract CVSS base score as float when available."""
+    raw = item.get("vulnerability", {}).get("score", {}).get("base")
+    if raw is None:
+        return None
+    try:
+        return float(raw)
+    except (TypeError, ValueError):
+        return None
+
+
+def _sort_key(item: dict[str, Any]) -> tuple[float, str]:
+    """Sort entries by score then by modification timestamp."""
+    score = _score(item)
+    last_modified = str(item.get("vulnerability", {}).get("last_modified") or "")
+    published = str(item.get("vulnerability", {}).get("published") or "")
+    return (score if score is not None else -1.0, last_modified or published)
+
+
+def _link_label(label: str, url: str | None) -> str:
+    """Render markdown hyperlink when URL is available."""
+    if url and str(url).startswith(("http://", "https://")):
+        return f"[{label}]({url})"
+    return label
+
+
+def _source_verified(source: Any) -> bool:
+    """Return source verification flag from source payload."""
+    if not isinstance(source, dict):
+        return False
+    if isinstance(source.get("verified"), bool):
+        return source["verified"]
+    url = str(source.get("url") or "")
+    return url.startswith(("http://", "https://"))
+
+
+def _description_text(vulnerability: dict[str, Any], item: dict[str, Any]) -> str:
+    """Resolve best available entry description text."""
+    return str(vulnerability.get("description_llm") or vulnerability.get("description") or item.get("notes") or "N/A")
+
+
+def _yes_no(value: Any) -> str:
+    """Convert truthy values to Yes/No labels."""
+    return "Yes" if bool(value) else "No"
+
+
+def _format_generated(value: Any) -> str:
+    """Format generated timestamp for report header."""
+    if not isinstance(value, str) or not value:
+        return "unknown"
+    try:
+        dt = datetime.fromisoformat(value.replace("Z", "+00:00")).astimezone(timezone.utc)
+    except ValueError:
+        return value
+    return dt.strftime("%Y-%m-%d %H:%M UTC")

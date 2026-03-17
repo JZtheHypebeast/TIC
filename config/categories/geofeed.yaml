@@ -1,0 +1,12 @@
+geofeed:
+  enabled: true
+  lookback_hours: 24
+  allow_network: false
+  max_items_per_feed: 30
+  llm_summary_enabled: true
+  compare_enabled: false
+  compare_mode: latest
+  compare_strict: false
+  signal_weights_csv: airstrike:4,missile:4,blockade:5,interdiction:4,incursion:4,sanctions:3,state of emergency:3
+  amplifiers_csv: port:1,pipeline:2,refinery:2,carrier:3,task force:2
+  dampeners_csv: exercise:2,drill:2,analysis:1,opinion:2
