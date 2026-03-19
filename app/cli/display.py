@@ -42,6 +42,7 @@ def show_main_menu() -> None:
     _print_menu_row("3. Configuration", "Show loaded runtime configuration")
     _print_menu_row("4. Results", "Show latest output folders")
     _print_menu_row("5. System", "Test connections or exit")
+    _print_menu_row("6. Quit Program", "Exit application immediately")
     print("=" * MENU_WIDTH)
 
 

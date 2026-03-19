@@ -44,6 +44,9 @@ class MenuApp:
             elif choice == "5":
                 if self._menu_system_exit_selected():
                     break
+            elif choice == "6":
+                display.show_exit_message()
+                break
             else:
                 display.show_invalid_selection()
                 prompts.wait_for_continue()

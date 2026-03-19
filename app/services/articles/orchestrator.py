@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import logging
 import json
+import ipaddress
+import re
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
@@ -128,7 +130,22 @@ def collect(
                 temperature=float(config.get("llm", {}).get("temperature", 0.2)),
             )
             if isinstance(payload, dict):
-                record["llm"] = normalize_article_payload(payload)
+                normalized_llm = normalize_article_payload(payload)
+                record["llm"] = normalized_llm
+                record["threat_actors"] = _extract_threat_actors(record, normalized_llm)
+                record["vulnerabilities"] = _extract_vulnerabilities(record, normalized_llm)
+                record["iocs"] = _merge_validated_llm_iocs(
+                    base_iocs=record.get("iocs", []),
+                    llm_iocs=normalized_llm.get("iocs"),
+                    raw_text=str(record.get("raw_text") or ""),
+                )
+                llm_class = _map_llm_category_to_classification(normalized_llm.get("category"))
+                if llm_class:
+                    record["classification"] = llm_class
+                llm_priority = _map_llm_priority(normalized_llm.get("priority"))
+                if llm_priority:
+                    record["priority"] = llm_priority
+                record["detection_artifacts"] = _extract_detection_artifacts(normalized_llm)
                 llm_enriched += 1
             processed_records.append(record)
             _append_partial_entry(run_dir=run_dir, record=record)
@@ -287,6 +304,7 @@ def _build_payload(
             "active_exploitation": sum(1 for r in items if r.get("classification") == "active_exploitation"),
             "malware_campaign": sum(1 for r in items if r.get("classification") == "malware_campaign"),
             "vulnerability": sum(1 for r in items if r.get("classification") == "vulnerability"),
+            "classification_counts": _classification_counts(items),
             "llm_enriched": llm_enriched,
         },
         "items": items,
@@ -294,6 +312,324 @@ def _build_payload(
     if progress is not None:
         payload["progress"] = progress
     return payload
+
+
+def _extract_threat_actors(record: dict[str, Any], llm_payload: dict[str, Any]) -> list[dict[str, str]]:
+    """Extract normalized threat actor names from LLM output with text fallback."""
+    out: list[dict[str, str]] = []
+    seen: set[str] = set()
+
+    raw_actors = llm_payload.get("threat_actors")
+    if isinstance(raw_actors, list):
+        for actor in raw_actors:
+            if isinstance(actor, dict):
+                name = str(actor.get("name") or "").strip()
+            else:
+                name = str(actor or "").strip()
+            if not name:
+                continue
+            key = name.casefold()
+            if key in seen:
+                continue
+            seen.add(key)
+            out.append({"name": name})
+
+    text = " ".join(
+        [
+            str(record.get("title") or ""),
+            str(record.get("text_preview") or ""),
+            str(record.get("raw_text") or ""),
+        ]
+    )
+    for name in _extract_actor_names_from_text(text):
+        key = name.casefold()
+        if key in seen:
+            continue
+        seen.add(key)
+        out.append({"name": name})
+
+    return out
+
+
+def _extract_vulnerabilities(record: dict[str, Any], llm_payload: dict[str, Any]) -> list[dict[str, str]]:
+    """Collect CVE vulnerabilities from LLM payload plus deterministic text fallback."""
+    out: list[dict[str, str]] = []
+    seen: set[str] = set()
+
+    raw_cves = llm_payload.get("cves")
+    if isinstance(raw_cves, list):
+        for entry in raw_cves:
+            if not isinstance(entry, dict):
+                continue
+            cve_id = _normalize_cve_id(str(entry.get("id") or ""))
+            if not cve_id:
+                continue
+            key = cve_id.casefold()
+            if key in seen:
+                continue
+            seen.add(key)
+            item: dict[str, str] = {"id": cve_id}
+            severity = str(entry.get("severity") or "").strip()
+            cvss = str(entry.get("cvss") or "").strip()
+            if severity:
+                item["severity"] = severity
+            if cvss:
+                item["cvss"] = cvss
+            out.append(item)
+
+    text = " ".join(
+        [
+            str(record.get("title") or ""),
+            str(record.get("text_preview") or ""),
+            str(record.get("raw_text") or ""),
+        ]
+    )
+    for cve_id in _extract_cves_from_text(text):
+        key = cve_id.casefold()
+        if key in seen:
+            continue
+        seen.add(key)
+        out.append({"id": cve_id})
+
+    return out
+
+
+def _extract_actor_names_from_text(text: str) -> list[str]:
+    """Find explicit actor/group names from raw text without hallucination."""
+    if not text:
+        return []
+    patterns = [
+        re.compile(r"\b(?:group|actor|campaign|gang)\s+([A-Z][A-Za-z0-9._-]{2,})"),
+        re.compile(r"\b([A-Z][A-Za-z0-9._-]{2,})\s+(?:group|campaign|botnet|ransomware)\b"),
+        re.compile(r"\b([A-Za-z][A-Za-z0-9_-]{2,})/[A-Za-z0-9._-]{2,}\b"),
+    ]
+    out: list[str] = []
+    seen: set[str] = set()
+    for pattern in patterns:
+        for match in pattern.finditer(text):
+            name = str(match.group(1) or "").strip(" .,:;()[]{}\"'")
+            if not name or len(name) < 3:
+                continue
+            if "/" in match.group(0):
+                if match.start() > 0 and text[match.start() - 1] == ".":
+                    continue
+                ctx_left = max(0, match.start() - 48)
+                ctx = text[ctx_left : min(len(text), match.end() + 48)].lower()
+                if not any(marker in ctx for marker in ("github", "gitlab", "repository", "repo")):
+                    continue
+                if name.lower() in {"raw", "blob", "tree"}:
+                    continue
+            key = name.casefold()
+            if key in seen:
+                continue
+            seen.add(key)
+            out.append(name)
+    return out
+
+
+def _extract_cves_from_text(text: str) -> list[str]:
+    """Extract explicit CVE IDs from text in normalized upper-case format."""
+    pattern = re.compile(r"\bCVE[-\s]?(\d{4})[-\s]?(\d{4,7})\b", re.IGNORECASE)
+    out: list[str] = []
+    seen: set[str] = set()
+    for match in pattern.finditer(text):
+        cve_id = f"CVE-{match.group(1)}-{match.group(2)}"
+        key = cve_id.casefold()
+        if key in seen:
+            continue
+        seen.add(key)
+        out.append(cve_id)
+    return out
+
+
+def _normalize_cve_id(value: str) -> str:
+    """Normalize various CVE formats into canonical `CVE-YYYY-NNNN` style."""
+    match = re.search(r"\bCVE[-\s]?(\d{4})[-\s]?(\d{4,7})\b", value.strip(), flags=re.IGNORECASE)
+    if not match:
+        return ""
+    return f"CVE-{match.group(1)}-{match.group(2)}"
+
+
+def _map_llm_category_to_classification(value: Any) -> str:
+    """Map legacy LLM category labels to internal article classification labels."""
+    category = str(value or "").strip().lower()
+    mapping = {
+        "active exploitation": "active_exploitation",
+        "malware/campaign": "malware_campaign",
+        "tooling/kit": "tooling_kit",
+        "vulnerability (no exploitation known)": "vulnerability",
+        "patch": "patch_advisory",
+        "product/feature update": "product_update",
+        "opinion/editorial": "opinion_editorial",
+        "research": "research",
+        "other": "other",
+    }
+    return mapping.get(category, "")
+
+
+def _map_llm_priority(value: Any) -> str:
+    """Map LLM priority output into report priority labels."""
+    if isinstance(value, dict):
+        label = str(value.get("label") or "").strip().lower()
+    else:
+        label = str(value or "").strip().lower()
+    if label in {"critical", "high", "medium", "low"}:
+        return label
+    if label == "informational":
+        return "low"
+    return ""
+
+
+def _extract_detection_artifacts(llm_payload: dict[str, Any]) -> list[dict[str, str]]:
+    """Normalize detections into compact report-ready detection artifacts."""
+    raw = llm_payload.get("detections")
+    if not isinstance(raw, list):
+        return []
+    out: list[dict[str, str]] = []
+    for item in raw:
+        if not isinstance(item, dict):
+            continue
+        name = str(item.get("name") or "").strip()
+        idea = str(item.get("idea") or "").strip()
+        detector_type = str(item.get("type") or "").strip()
+        if not name and not idea:
+            continue
+        out.append({"name": name, "type": detector_type, "idea": idea})
+    return out
+
+
+def _classification_counts(items: list[dict[str, Any]]) -> dict[str, int]:
+    """Return per-classification counts for reporting and debugging."""
+    counts: dict[str, int] = {}
+    for item in items:
+        label = str(item.get("classification") or "unknown")
+        counts[label] = counts.get(label, 0) + 1
+    return counts
+
+
+def _merge_validated_llm_iocs(
+    *,
+    base_iocs: Any,
+    llm_iocs: Any,
+    raw_text: str,
+) -> list[dict[str, Any]]:
+    """Merge LLM IOC candidates only when value exists in article raw text."""
+    merged: list[dict[str, Any]] = []
+    seen: set[tuple[str, str]] = set()
+    if isinstance(base_iocs, list):
+        for item in base_iocs:
+            if not isinstance(item, dict):
+                continue
+            ioc_type = str(item.get("type") or "").strip().lower()
+            value = str(item.get("value") or "").strip()
+            if not ioc_type or not value:
+                continue
+            key = (ioc_type, value)
+            if key in seen:
+                continue
+            seen.add(key)
+            merged.append(item)
+
+    if not isinstance(llm_iocs, list):
+        return merged
+
+    for candidate in llm_iocs:
+        if not isinstance(candidate, dict):
+            continue
+        ioc_type = str(candidate.get("type") or "").strip().lower()
+        value = str(candidate.get("value") or "").strip()
+        if not ioc_type or not value:
+            continue
+
+        normalized_type = _normalize_ioc_type(ioc_type)
+        normalized_value = _normalize_ioc_value(normalized_type, value)
+        if not normalized_value:
+            continue
+        if not _ioc_value_present_in_text(normalized_type, normalized_value, raw_text):
+            continue
+
+        key = (normalized_type, normalized_value)
+        if key in seen:
+            continue
+        seen.add(key)
+        entry: dict[str, Any] = {"type": normalized_type, "value": normalized_value}
+        if normalized_type == "ip":
+            entry["ip_scope"] = _ip_scope(normalized_value)
+            details = str(candidate.get("context") or "").strip()
+            if details:
+                entry["details"] = details[:140]
+        merged.append(entry)
+
+    return merged
+
+
+def _normalize_ioc_type(raw_type: str) -> str:
+    """Map IOC type aliases to report IOC types."""
+    alias = raw_type.strip().lower()
+    if alias in {"filename", "file", "filepath"}:
+        return "filetype"
+    if alias in {"function", "method", "symbol"}:
+        return "code_symbol"
+    if alias in {"pkg", "dependency"}:
+        return "package"
+    return alias
+
+
+def _normalize_ioc_value(ioc_type: str, value: str) -> str:
+    """Normalize IOC value shape for deterministic matching."""
+    out = value.strip().strip("[](){}<>\"'.,;:")
+    if ioc_type == "ip":
+        out = out.replace("[.]", ".")
+        if out.startswith("http://") or out.startswith("https://"):
+            out = out.split("://", 1)[1]
+        out = out.split("/", 1)[0]
+        out = out.split(":", 1)[0]
+        try:
+            ipaddress.ip_address(out)
+        except ValueError:
+            return ""
+    return out
+
+
+def _ioc_value_present_in_text(ioc_type: str, value: str, raw_text: str) -> bool:
+    """Ensure candidate IOC appears in source text to avoid hallucinated additions."""
+    if not raw_text:
+        return False
+    haystack = raw_text.casefold()
+    if ioc_type == "ip":
+        parts = value.split(".")
+        if len(parts) != 4:
+            return False
+        defanged = "[.]".join(parts).casefold()
+        return value.casefold() in haystack or defanged in haystack
+    if ioc_type == "hash":
+        compact = re.sub(r"[^a-fA-F0-9]", "", value).casefold()
+        if not compact:
+            return False
+        text_compact = re.sub(r"[^a-fA-F0-9]", "", raw_text).casefold()
+        return compact in text_compact
+    return value.casefold() in haystack
+
+
+def _ip_scope(value: str) -> str:
+    """Return normalized IP scope classification."""
+    try:
+        ip = ipaddress.ip_address(value)
+    except ValueError:
+        return "invalid"
+    if ip.is_loopback:
+        return "loopback"
+    if ip.is_link_local:
+        return "link_local"
+    if ip.is_private:
+        return "private"
+    if ip.is_multicast:
+        return "multicast"
+    if ip.is_reserved:
+        return "reserved"
+    if ip.is_unspecified:
+        return "unspecified"
+    return "public"
 
 
 def _append_partial_entry(run_dir: Path | None, record: dict[str, Any]) -> None:

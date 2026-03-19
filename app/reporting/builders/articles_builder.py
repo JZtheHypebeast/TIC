@@ -49,11 +49,17 @@ def build_report(data: dict[str, Any]) -> str:
         lines.append(f"**Classification:** {item.get('classification') or 'Not specified'}")
         lines.append(f"**Priority:** {item.get('priority') or 'Not specified'}")
         lines.append(f"**Source Verified:** {_yes_no(item.get('source_verified'))}")
+        actor_label = _format_threat_actors(item)
+        if actor_label:
+            lines.append(f"**Threat Actor:** {actor_label}")
+        vulns_label = _format_vulnerabilities(item)
+        if vulns_label:
+            lines.append(f"**Vulnerabilities:** {vulns_label}")
 
         iocs = item.get("iocs", [])
         if isinstance(iocs, list) and iocs:
             ioc_lines: list[str] = []
-            for ioc in iocs[:8]:
+            for ioc in iocs:
                 if not isinstance(ioc, dict):
                     continue
                 ioc_type = str(ioc.get("type") or "ioc")
@@ -73,6 +79,27 @@ def build_report(data: dict[str, Any]) -> str:
                 lines.append("")
                 lines.append("**IOCs:**")
                 lines.extend(ioc_lines)
+
+        detections = item.get("detection_artifacts")
+        if not isinstance(detections, list) and isinstance(llm, dict):
+            detections = llm.get("detections")
+        if isinstance(detections, list) and detections:
+            det_lines: list[str] = []
+            for det in detections:
+                if not isinstance(det, dict):
+                    continue
+                name = str(det.get("name") or "").strip()
+                idea = str(det.get("idea") or "").strip()
+                det_type = str(det.get("type") or "").strip()
+                if not name and not idea:
+                    continue
+                prefix = f"{name}: " if name else ""
+                suffix = f" [{det_type}]" if det_type else ""
+                det_lines.append(f"- {prefix}{idea}{suffix}".strip())
+            if det_lines:
+                lines.append("")
+                lines.append("**Detection Artifacts:**")
+                lines.extend(det_lines)
 
         if idx < len(items):
             lines.extend(["", "[[PAGE_BREAK]]", ""])
@@ -101,3 +128,81 @@ def _format_generated(value: Any) -> str:
     except ValueError:
         return value
     return dt.strftime("%Y-%m-%d %H:%M UTC")
+
+
+def _format_threat_actors(item: dict[str, Any]) -> str:
+    """Format first known threat actor names from normalized record fields."""
+    actors = item.get("threat_actors")
+    names: list[str] = []
+    if isinstance(actors, list):
+        for actor in actors:
+            if isinstance(actor, dict):
+                name = str(actor.get("name") or "").strip()
+            else:
+                name = str(actor or "").strip()
+            if name:
+                names.append(name)
+    if names:
+        return ", ".join(dict.fromkeys(names))
+
+    llm = item.get("llm")
+    if isinstance(llm, dict):
+        raw = llm.get("threat_actors")
+        if isinstance(raw, list):
+            for actor in raw:
+                if isinstance(actor, dict):
+                    name = str(actor.get("name") or "").strip()
+                else:
+                    name = str(actor or "").strip()
+                if name:
+                    names.append(name)
+    if names:
+        return ", ".join(dict.fromkeys(names))
+    return ""
+
+
+def _format_vulnerabilities(item: dict[str, Any]) -> str:
+    """Format CVE list for report output."""
+    values: list[str] = []
+    seen: set[str] = set()
+
+    direct = item.get("vulnerabilities")
+    if isinstance(direct, list):
+        for vuln in direct:
+            cve = _vuln_to_label(vuln)
+            if not cve:
+                continue
+            key = cve.casefold()
+            if key in seen:
+                continue
+            seen.add(key)
+            values.append(cve)
+
+    llm = item.get("llm")
+    if isinstance(llm, dict):
+        cves = llm.get("cves")
+        if isinstance(cves, list):
+            for vuln in cves:
+                cve = _vuln_to_label(vuln)
+                if not cve:
+                    continue
+                key = cve.casefold()
+                if key in seen:
+                    continue
+                seen.add(key)
+                values.append(cve)
+    return ", ".join(values)
+
+
+def _vuln_to_label(vuln: Any) -> str:
+    """Normalize vulnerability entry to CVE label string."""
+    if isinstance(vuln, dict):
+        value = str(vuln.get("id") or "").strip()
+    else:
+        value = str(vuln or "").strip()
+    if not value:
+        return ""
+    upper = value.upper()
+    if not upper.startswith("CVE-"):
+        return ""
+    return upper

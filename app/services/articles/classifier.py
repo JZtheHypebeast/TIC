@@ -70,9 +70,12 @@ def extract_iocs(text: str, source_urls: list[str] | None = None) -> list[dict[s
 
     found: list[dict[str, str]] = []
     for match in url_re.findall(text):
-        if _url_is_source(match, source_domains):
+        url_value = _normalize_url_ioc(match.rstrip(").,;:!?'\""))
+        if not url_value:
             continue
-        found.append({"type": "url", "value": match.rstrip(").,;:!?'\"")})
+        if _url_is_source(url_value, source_domains):
+            continue
+        found.append({"type": "url", "value": url_value})
     ip_occurrences: list[tuple[int, int, str]] = []
     for match in ip_re.finditer(text):
         ip_occurrences.append((match.start(), match.end(), match.group(0)))
@@ -89,6 +92,8 @@ def extract_iocs(text: str, source_urls: list[str] | None = None) -> list[dict[s
                 "details": _extract_ip_details(text, start, end, next_start),
             }
         )
+    found.extend(_extract_package_iocs(text))
+    found.extend(_extract_code_symbol_iocs(text))
     hash_matches = list(hash_re.finditer(text))
     for idx, match in enumerate(hash_matches):
         normalized = match.group(0).lower()
@@ -113,14 +118,16 @@ def extract_iocs(text: str, source_urls: list[str] | None = None) -> list[dict[s
                 "context": _extract_hash_context(text, start, end, next_start=next_start),
             }
         )
-    for match in domain_re.findall(text):
-        value = match.lower()
+    for match in domain_re.finditer(text):
+        value = match.group(1).lower().strip(").,;:!?'\"")
         if value.startswith("www."):
             value = value[4:]
         if _looks_like_filename(value):
             found.append({"type": "filetype", "value": value, "context": _extract_file_context(text, value)})
             continue
         if _looks_like_code_token(value):
+            continue
+        if _looks_like_false_domain_token(value, text, match.start(1), match.end(1)):
             continue
         if value.count(".") >= 1 and not value.replace(".", "").isdigit() and value not in source_domains:
             found.append({"type": "domain", "value": value})
@@ -210,6 +217,27 @@ def _url_is_source(url: str, source_domains: set[str]) -> bool:
     """Return True when URL points to article source host."""
     host = _normalize_domain(url)
     return bool(host and host in source_domains)
+
+
+def _normalize_url_ioc(value: str) -> str:
+    """Normalize URL IOC value and discard malformed fragments."""
+    candidate = value.strip()
+    if not candidate:
+        return ""
+    candidate = candidate.replace("[.]", ".")
+    candidate = candidate.rstrip("[")
+    if not candidate.startswith(("http://", "https://")):
+        return ""
+    try:
+        parsed = urlparse(candidate)
+    except ValueError:
+        return ""
+    if parsed.scheme not in {"http", "https"} or not parsed.netloc:
+        return ""
+    host = parsed.netloc.split(":", 1)[0].lower()
+    if "." not in host:
+        return ""
+    return candidate
 
 
 def _extract_separated_hashes(text: str) -> list[tuple[str, int, int]]:
@@ -310,6 +338,10 @@ FILE_EXTENSIONS = {
     "yaml",
     "yml",
     "json",
+    "txt",
+    "toml",
+    "lock",
+    "md",
     "dll",
     "exe",
     "bin",
@@ -334,6 +366,70 @@ FILE_EXTENSIONS = {
 }
 
 CODE_TOKEN_SUFFIXES = {"on", "off", "in", "out", "ref", "map"}
+KNOWN_FALSE_DOMAINS = {"fd.onlyonceplease"}
+COMMON_TLDS = {
+    "com",
+    "org",
+    "net",
+    "io",
+    "co",
+    "edu",
+    "gov",
+    "mil",
+    "info",
+    "biz",
+    "dev",
+    "app",
+    "ai",
+    "cloud",
+    "online",
+    "site",
+    "tech",
+    "pro",
+    "news",
+    "live",
+    "tv",
+    "cc",
+    "xyz",
+    "top",
+    "shop",
+    "monster",
+    "zip",
+    "website",
+    "onion",
+    "us",
+    "uk",
+    "de",
+    "fr",
+    "nl",
+    "be",
+    "ch",
+    "it",
+    "es",
+    "pl",
+    "se",
+    "no",
+    "fi",
+    "dk",
+    "pt",
+    "ie",
+    "ru",
+    "ua",
+    "il",
+    "ir",
+    "tr",
+    "in",
+    "jp",
+    "kr",
+    "cn",
+    "hk",
+    "sg",
+    "au",
+    "nz",
+    "ca",
+    "br",
+    "mx",
+}
 
 
 def _ip_scope(value: str) -> str:
@@ -380,9 +476,127 @@ def _looks_like_code_token(token: str) -> bool:
     suffix = token.rsplit(".", 1)[-1].lower()
     if suffix in CODE_TOKEN_SUFFIXES:
         return True
+    labels = token.split(".")
+    if len(labels) == 2 and labels[0] in {"client", "server", "process", "subprocess", "module", "window", "document"}:
+        return True
     if token.lower().startswith(("process.", "config.", "module.", "window.", "document.")):
         return True
     return False
+
+
+def _looks_like_false_domain_token(token: str, text: str, start: int, end: int) -> bool:
+    """Filter non-domain tokens that look like guard/code identifiers."""
+    if token in KNOWN_FALSE_DOMAINS:
+        return True
+    if token.startswith(("fd.", "var.", "let.", "const.", "this.")):
+        return True
+
+    labels = token.split(".")
+    if len(labels) >= 2:
+        tld = labels[-1]
+        if not tld.isalpha():
+            return True
+        if tld not in COMMON_TLDS and len(tld) != 2:
+            return True
+        if tld not in COMMON_TLDS and len(labels) == 2 and len(labels[0]) <= 3 and len(tld) >= 8:
+            return True
+
+    left = text[max(0, start - 28) : start].lower()
+    right = text[end : min(len(text), end + 28)].lower()
+    context = f"{left} {right}"
+    if any(marker in context for marker in (" guard", " if ", " return ", " function ", " const ", " let ", " var ")):
+        return True
+    return False
+
+
+def _extract_code_symbol_iocs(text: str) -> list[dict[str, str]]:
+    """Extract function/method style symbols as code IOC indicators."""
+    symbol_re = re.compile(r"\b([A-Za-z_][A-Za-z0-9_]*(?:\.[A-Za-z_][A-Za-z0-9_]*){1,4})\(\)")
+    out: list[dict[str, str]] = []
+    seen: set[str] = set()
+    for match in symbol_re.finditer(text):
+        value = match.group(1).strip()
+        key = value.lower()
+        if key in seen:
+            continue
+        seen.add(key)
+        out.append({"type": "code_symbol", "value": value})
+    dotted_re = re.compile(r"\b([A-Za-z_][A-Za-z0-9_]*\.(?:run|start|init|execute|spawn|connect|send|recv|load|import|eval|shell))\b")
+    for match in dotted_re.finditer(text):
+        value = match.group(1).strip()
+        key = value.lower()
+        if key in seen:
+            continue
+        seen.add(key)
+        out.append({"type": "code_symbol", "value": value})
+    return out
+
+
+def _extract_package_iocs(text: str) -> list[dict[str, str]]:
+    """Extract package IOC indicators from dependency statements."""
+    out: list[dict[str, str]] = []
+    seen: set[str] = set()
+
+    pinned_re = re.compile(r"\b([a-z][a-z0-9_.-]{1,63})\s*(?:==|=)\s*v?([0-9]+(?:\.[0-9A-Za-z_-]+){1,4})\b")
+    for match in pinned_re.finditer(text):
+        name = match.group(1).lower()
+        version = match.group(2)
+        if _is_package_stopword(name):
+            continue
+        value = f"{name}=={version}"
+        if value in seen:
+            continue
+        seen.add(value)
+        out.append({"type": "package", "value": value})
+
+    pip_re = re.compile(r"\bpip(?:3)?\s+install\s+([a-z][a-z0-9_.-]{1,63})(?:==([0-9][0-9A-Za-z._-]*))?\b", re.IGNORECASE)
+    for match in pip_re.finditer(text):
+        name = match.group(1).lower()
+        if _is_package_stopword(name):
+            continue
+        version = match.group(2)
+        value = f"{name}=={version}" if version else name
+        if value in seen:
+            continue
+        seen.add(value)
+        out.append({"type": "package", "value": value})
+
+    name_re = re.compile(
+        r"\b(?:python\s+package|package)\s+(?:called\s+|named\s+)?[`'\"“”]?([a-z][a-z0-9_.-]{1,63})[`'\"“”]?\b",
+        re.IGNORECASE,
+    )
+    package_names = {m.group(1).lower() for m in name_re.finditer(text) if not _is_package_stopword(m.group(1).lower())}
+    for name in package_names:
+        list_re = re.compile(
+            rf"\b{name}\b[\s\S]{{0,220}}?(?:versions?|releases?)\b[\s\S]{{0,220}}?((?:\d+\.\d+\.\d+(?:\s*(?:,|and)\s*)?)+)",
+            re.IGNORECASE,
+        )
+        for block in list_re.finditer(text):
+            versions = re.findall(r"\b\d+\.\d+\.\d+\b", block.group(1))
+            for ver in versions:
+                value = f"{name}=={ver}"
+                if value in seen:
+                    continue
+                seen.add(value)
+                out.append({"type": "package", "value": value})
+    return out
+
+
+def _is_package_stopword(name: str) -> bool:
+    """Return True when package candidate is too generic to be useful."""
+    return name in {
+        "package",
+        "library",
+        "module",
+        "python",
+        "requirements",
+        "dependency",
+        "dependencies",
+        "version",
+        "versions",
+        "was",
+        "metadata",
+    }
 
 
 def _extract_context(text: str, start: int, end: int, window: int = 48) -> str:
