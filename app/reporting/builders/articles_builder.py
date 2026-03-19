@@ -43,6 +43,9 @@ def build_report(data: dict[str, Any]) -> str:
         summary_text = str(llm.get("summary") or item.get("text_preview") or "Not specified")
 
         lines.append(f"**Summary:** {summary_text}")
+        technical = str(llm.get("technical_analysis") or llm.get("attack_summary") or "").strip()
+        if technical:
+            lines.append(f"**Technical Analysis:** {technical}")
         lines.append(f"**Classification:** {item.get('classification') or 'Not specified'}")
         lines.append(f"**Priority:** {item.get('priority') or 'Not specified'}")
         lines.append(f"**Source Verified:** {_yes_no(item.get('source_verified'))}")
@@ -56,15 +59,20 @@ def build_report(data: dict[str, Any]) -> str:
                 ioc_type = str(ioc.get("type") or "ioc")
                 ioc_value = str(ioc.get("value") or "")
                 if ioc_value:
-                    ioc_lines.append(f"- {ioc_type}: {ioc_value}")
+                    extra_parts: list[str] = []
+                    if ioc_type == "ip":
+                        scope = str(ioc.get("ip_scope") or "").strip()
+                        details = str(ioc.get("details") or "").strip()
+                        if scope:
+                            extra_parts.append(f"scope={scope}")
+                        if details:
+                            extra_parts.append(f"details={details}")
+                    suffix = f" ({'; '.join(extra_parts)})" if extra_parts else ""
+                    ioc_lines.append(f"- {ioc_type}: {ioc_value}{suffix}")
             if ioc_lines:
                 lines.append("")
                 lines.append("**IOCs:**")
                 lines.extend(ioc_lines)
-
-        if llm:
-            lines.append("")
-            lines.append(f"**Why It Matters:** {llm.get('why_it_matters') or 'Not specified'}")
 
         if idx < len(items):
             lines.extend(["", "[[PAGE_BREAK]]", ""])

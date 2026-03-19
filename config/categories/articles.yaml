@@ -1,7 +1,11 @@
 articles:
   enabled: true
   lookback_hours: 24
-  allow_network: false
+  allow_network: true
   include_entries_without_date: true
   min_text_words: 30
   llm_enrichment_enabled: true
+  classification_min_score: 1.5
+  classification_weights_csv: active_exploitation=actively exploited:6|in the wild:6|zero-day:5|proof-of-concept:3|poc:2|rce:3|remote code execution:4;malware_campaign=ransomware:5|malware:4|botnet:4|campaign:3|stealer:3|loader:2;vulnerability=cve-:4|vulnerability:3|patch:2|advisory:2|security update:2
+  priority_thresholds_csv: high:8,medium:4
+  ioc_boosts_csv: hash:0.8,ip:0.6,url:0.3,domain:0.2,email:0.2

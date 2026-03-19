@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import itertools
 import shutil
+import signal
 import sys
 import threading
 import time
@@ -36,8 +37,10 @@ def progress_bar(
     length: int | None = None,
     fill: str = "#",
     status: str | None = None,
+    force: bool = False,
 ) -> None:
     """Render a single progress-bar frame in-place."""
+    _ensure_resize_handler()
     width = _terminal_width(TERMINAL_WIDTH_DEFAULT)
     if length is None:
         length = max(PROGRESS_MIN_LEN, min(PROGRESS_MAX_LEN, width - 30))
@@ -66,8 +69,17 @@ def progress_bar(
         progress_bar._lock = lock  # type: ignore[attr-defined]
 
     with lock:
+        _set_last_progress_state(
+            current=current,
+            total=total,
+            prefix=prefix,
+            length=length,
+            fill=fill,
+            status=status,
+            complete=ratio >= 1.0,
+        )
         last_str = getattr(progress_bar, "_last_str", None)
-        if last_str == out_no_cr:
+        if (not force) and last_str == out_no_cr:
             return
         stream.write("\r" + out_no_cr + INLINE_CLEAR)
         stream.flush()
@@ -77,6 +89,7 @@ def progress_bar(
             stream.write("\n")
             stream.flush()
             progress_bar._last_str = ""  # type: ignore[attr-defined]
+            progress_bar._last_state = None  # type: ignore[attr-defined]
 
 
 def _fit_progress_line(
@@ -143,6 +156,61 @@ def _truncate_text(text: str, max_len: int) -> str:
     if max_len <= 3:
         return text[:max_len]
     return text[: max_len - 3] + "..."
+
+
+def _set_last_progress_state(
+    *,
+    current: int,
+    total: int,
+    prefix: str,
+    length: int,
+    fill: str,
+    status: str | None,
+    complete: bool,
+) -> None:
+    """Persist last rendered progress parameters for resize-triggered redraw."""
+    progress_bar._last_state = {  # type: ignore[attr-defined]
+        "current": current,
+        "total": total,
+        "prefix": prefix,
+        "length": length,
+        "fill": fill,
+        "status": status,
+        "complete": complete,
+    }
+
+
+def _ensure_resize_handler() -> None:
+    """Install SIGWINCH handler once so progress line redraws on terminal resize."""
+    if getattr(progress_bar, "_resize_handler_set", False):  # type: ignore[attr-defined]
+        return
+    if not hasattr(signal, "SIGWINCH"):
+        progress_bar._resize_handler_set = True  # type: ignore[attr-defined]
+        return
+    try:
+        signal.signal(signal.SIGWINCH, _handle_resize)
+    except (ValueError, OSError):
+        # ValueError when called outside main thread; safe to ignore.
+        pass
+    progress_bar._resize_handler_set = True  # type: ignore[attr-defined]
+
+
+def _handle_resize(_signum: int, _frame) -> None:
+    """Force redraw of active progress line after terminal width changes."""
+    state = getattr(progress_bar, "_last_state", None)
+    if not isinstance(state, dict):
+        return
+    if bool(state.get("complete")):
+        return
+    progress_bar(
+        int(state.get("current", 0)),
+        int(state.get("total", 0)),
+        prefix=str(state.get("prefix", "")),
+        length=int(state.get("length", 10)),
+        fill=str(state.get("fill", "#")),
+        status=str(state.get("status", "")) if state.get("status") is not None else None,
+        force=True,
+    )
 
 
 def animate_progress(prefix: str, steps: int = 20, delay: float = DEFAULT_ANIMATE_DELAY) -> None:

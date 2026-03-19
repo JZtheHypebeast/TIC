@@ -40,7 +40,6 @@ class OrgAwarenessConfig:
     vendors: list[str]
     excluded_software: set[str]
     rss_feeds: list[str]
-    llm_refinement_enabled: bool
     llm_refinement_max_items: int
 
     @classmethod
@@ -56,7 +55,7 @@ class OrgAwarenessConfig:
 
         return cls(
             lookback_hours=int(block.get("lookback_hours", 24)),
-            allow_network=bool(block.get("allow_network", False)),
+            allow_network=bool(block.get("allow_network", True)),
             nvd_api_base=str(
                 block.get("nvd_api_base", "https://services.nvd.nist.gov/rest/json/cves/2.0")
             ),
@@ -70,7 +69,6 @@ class OrgAwarenessConfig:
             vendors=vendors,
             excluded_software=excluded,
             rss_feeds=feeds,
-            llm_refinement_enabled=bool(block.get("llm_refinement_enabled", False)),
             llm_refinement_max_items=max(0, int(block.get("llm_refinement_max_items", 150))),
         )
 

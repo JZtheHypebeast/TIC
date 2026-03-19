@@ -4,8 +4,6 @@ from __future__ import annotations
 
 import logging
 from datetime import datetime, timedelta, timezone
-import threading
-import time
 from typing import Any
 
 from app.core.progress import progress_bar
@@ -33,20 +31,18 @@ def collect(config: dict[str, Any], logger: logging.Logger) -> dict[str, Any]:
 
     end = datetime.now(timezone.utc)
     start = end - timedelta(hours=cfg.lookback_hours)
-    progress_bar(0, 6, prefix="OrgAwareness", status="initializing")
+    progress_bar(0, 100, prefix="OrgAwareness", status="initializing")
 
     nvd_client = NVDClient(cfg.nvd_api_base, logger, cfg.allow_network)
     kev_client = KEVClient(cfg.cisa_kev_url, cfg.community_kev_url, logger, cfg.allow_network)
-    llm_client: LLMClient | None = None
-    if cfg.llm_refinement_enabled:
-        llm_client = _llm_client_from_config(config)
-        llm_client.ensure_ready()
-        logger.info("OrgAwareness: LLM preflight OK provider=%s model=%s", llm_client.provider, llm_client.model)
+    llm_client = _llm_client_from_config(config)
+    llm_client.ensure_ready()
+    logger.info("OrgAwareness: LLM preflight OK provider=%s model=%s", llm_client.provider, llm_client.model)
+    progress_bar(100, 100, prefix="OrgAwareness", status="initializing done")
 
     logger.info("OrgAwareness: fetching KEV IDs")
     kev_ids = _run_with_activity_bar("OrgAwareness", "fetching KEV IDs", kev_client.fetch_ids)
     logger.info("OrgAwareness: KEV IDs loaded=%s", len(kev_ids))
-    progress_bar(1, 6, prefix="OrgAwareness", status=f"KEV {len(kev_ids)} IDs")
     logger.info("OrgAwareness: fetching NVD published window %s -> %s", start.isoformat(), end.isoformat())
     published_data = _run_with_activity_bar(
         "OrgAwareness",
@@ -54,7 +50,6 @@ def collect(config: dict[str, Any], logger: logging.Logger) -> dict[str, Any]:
         lambda: nvd_client.fetch_window(start, end, mode="published"),
     )
     logger.info("OrgAwareness: NVD published vulnerabilities=%s", len(published_data))
-    progress_bar(2, 6, prefix="OrgAwareness", status=f"NVD published {len(published_data)}")
     logger.info("OrgAwareness: fetching NVD modified window %s -> %s", start.isoformat(), end.isoformat())
     modified_data = _run_with_activity_bar(
         "OrgAwareness",
@@ -62,7 +57,6 @@ def collect(config: dict[str, Any], logger: logging.Logger) -> dict[str, Any]:
         lambda: nvd_client.fetch_window(start, end, mode="modified"),
     )
     logger.info("OrgAwareness: NVD modified vulnerabilities=%s", len(modified_data))
-    progress_bar(3, 6, prefix="OrgAwareness", status=f"NVD modified {len(modified_data)}")
     logger.info("OrgAwareness: parsing RSS CVE discovery feeds=%s", len(cfg.rss_feeds))
     rss_hits = _run_with_activity_bar(
         "OrgAwareness",
@@ -70,7 +64,6 @@ def collect(config: dict[str, Any], logger: logging.Logger) -> dict[str, Any]:
         lambda: discover_cves_from_feeds(cfg.rss_feeds, logger, cfg.allow_network),
     )
     logger.info("OrgAwareness: RSS CVE hints discovered=%s", len(rss_hits))
-    progress_bar(4, 6, prefix="OrgAwareness", status=f"RSS hints {len(rss_hits)}")
 
     results: dict[str, dict[str, Any]] = {}
     vendor_skipped = 0
@@ -139,17 +132,18 @@ def collect(config: dict[str, Any], logger: logging.Logger) -> dict[str, Any]:
         if entry:
             results[cve_id] = entry
             rss_added += 1
-    progress_bar(5, 6, prefix="OrgAwareness", status=f"matched {len(results)} CVEs")
+    progress_bar(0, 100, prefix="OrgAwareness", status=f"matching done ({len(results)} CVEs)")
+    progress_bar(100, 100, prefix="OrgAwareness", status=f"matching done ({len(results)} CVEs)")
 
-    if cfg.llm_refinement_enabled and llm_client is not None:
-        _refine_with_llm(
-            results,
-            patterns,
-            client=llm_client,
-            logger=logger,
-            max_items=cfg.llm_refinement_max_items,
-        )
-    progress_bar(6, 6, prefix="OrgAwareness", status="done")
+    _refine_with_llm(
+        results,
+        patterns,
+        client=llm_client,
+        logger=logger,
+        max_items=cfg.llm_refinement_max_items,
+    )
+    progress_bar(0, 100, prefix="OrgAwareness", status="writing outputs")
+    progress_bar(100, 100, prefix="OrgAwareness", status="done")
 
     items = list(results.values())
     for item in items:
@@ -367,23 +361,11 @@ def _format_eta(seconds: float) -> str:
 
 
 def _run_with_activity_bar(prefix: str, status: str, fn):
-    """Run blocking call while animating a legacy-style progress bar pulse."""
-    stop = threading.Event()
-    state = {"current": 0}
-
-    def _animate() -> None:
-        while not stop.is_set():
-            progress_bar(state["current"], 100, prefix=prefix, status=status)
-            state["current"] = (state["current"] + 4) % 96
-            time.sleep(0.08)
-
-    thread = threading.Thread(target=_animate, daemon=True)
-    thread.start()
-    try:
-        return fn()
-    finally:
-        stop.set()
-        thread.join(timeout=0.5)
+    """Run a stage as a single monotonic progress bar (0% -> 100%)."""
+    progress_bar(0, 100, prefix=prefix, status=status)
+    result = fn()
+    progress_bar(100, 100, prefix=prefix, status=f"{status} done")
+    return result
 
 
 def _offline_placeholder() -> dict[str, Any]:

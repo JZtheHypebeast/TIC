@@ -2,52 +2,127 @@
 
 from __future__ import annotations
 
+import ipaddress
 import re
+from typing import Any
+from urllib.parse import urlparse
 
 
-def classify_article(text: str) -> str:
-    """Classify an article into a lightweight threat intel category."""
+def classify_article(
+    text: str,
+    weights_by_label: dict[str, dict[str, float]] | None = None,
+    *,
+    min_score: float = 1.5,
+) -> tuple[str, float, list[str]]:
+    """Classify an article using configurable weighted keyword scoring."""
     lowered = text.lower()
-    if any(term in lowered for term in ["actively exploited", "in the wild", "exploitation"]):
-        return "active_exploitation"
-    if any(term in lowered for term in ["ransomware", "malware", "botnet", "campaign"]):
-        return "malware_campaign"
-    if any(term in lowered for term in ["cve-", "vulnerability", "patch", "advisory"]):
-        return "vulnerability"
-    return "informational"
+    if not weights_by_label:
+        weights_by_label = {
+            "active_exploitation": {"actively exploited": 6.0, "in the wild": 6.0, "exploitation": 4.0},
+            "malware_campaign": {"ransomware": 5.0, "malware": 4.0, "botnet": 4.0, "campaign": 3.0},
+            "vulnerability": {"cve-": 4.0, "vulnerability": 3.0, "patch": 2.0, "advisory": 2.0},
+        }
+
+    best_label = "informational"
+    best_score = 0.0
+    best_reasons: list[str] = []
+    for label, label_weights in weights_by_label.items():
+        score = 0.0
+        reasons: list[str] = []
+        for term, weight in label_weights.items():
+            if _contains_term(lowered, term):
+                score += float(weight)
+                reasons.append(term)
+        if score > best_score:
+            best_label = label
+            best_score = score
+            best_reasons = reasons
+
+    if best_score < float(min_score):
+        return "informational", 0.0, []
+    return best_label, round(best_score, 2), best_reasons[:8]
 
 
-def compute_priority(label: str) -> str:
-    """Map classification label into a priority string."""
-    if label == "active_exploitation":
+def compute_priority(score: float, thresholds: dict[str, float] | None = None) -> str:
+    """Map numeric article score into low/medium/high priority."""
+    if not thresholds:
+        thresholds = {"high": 8.0, "medium": 4.0}
+    high = float(thresholds.get("high", 8.0))
+    medium = float(thresholds.get("medium", 4.0))
+    if score >= high:
         return "high"
-    if label in {"malware_campaign", "vulnerability"}:
+    if score >= medium:
         return "medium"
     return "low"
 
 
-def extract_iocs(text: str) -> list[dict[str, str]]:
-    """Extract basic IOCs from article text."""
+def extract_iocs(text: str, source_urls: list[str] | None = None) -> list[dict[str, str]]:
+    """Extract article IOCs while suppressing source-site self references."""
     if not text:
         return []
 
-    url_re = re.compile(r"https?://[\w\-.\/?&=%#]+", re.IGNORECASE)
+    url_re = re.compile(r"https?://[^\s<>'\"\]\)]+", re.IGNORECASE)
     ip_re = re.compile(r"\b(?:\d{1,3}\.){3}\d{1,3}\b")
+    defanged_ip_re = re.compile(r"\b\d{1,3}(?:\[\.\]|\.)\d{1,3}(?:\[\.\]|\.)\d{1,3}(?:\[\.\]|\.)\d{1,3}\b")
     domain_re = re.compile(r"\b([A-Za-z0-9.-]+\.[A-Za-z]{2,})\b")
-    hash_re = re.compile(r"\b[a-fA-F0-9]{32,64}\b")
+    hash_re = re.compile(r"\b[a-fA-F0-9]{32,128}\b")
+    source_domains = _collect_source_domains(source_urls or [])
 
     found: list[dict[str, str]] = []
     for match in url_re.findall(text):
-        found.append({"type": "url", "value": match})
-    for match in ip_re.findall(text):
-        found.append({"type": "ip", "value": match})
-    for match in hash_re.findall(text):
-        found.append({"type": "hash", "value": match.lower()})
+        if _url_is_source(match, source_domains):
+            continue
+        found.append({"type": "url", "value": match.rstrip(").,;:!?'\"")})
+    ip_occurrences: list[tuple[int, int, str]] = []
+    for match in ip_re.finditer(text):
+        ip_occurrences.append((match.start(), match.end(), match.group(0)))
+    for match in defanged_ip_re.finditer(text):
+        ip_occurrences.append((match.start(), match.end(), match.group(0).replace("[.]", ".")))
+    ip_occurrences.sort(key=lambda item: item[0])
+    for idx, (start, end, value) in enumerate(ip_occurrences):
+        next_start = ip_occurrences[idx + 1][0] if idx + 1 < len(ip_occurrences) else None
+        found.append(
+            {
+                "type": "ip",
+                "value": value,
+                "ip_scope": _ip_scope(value),
+                "details": _extract_ip_details(text, start, end, next_start),
+            }
+        )
+    hash_matches = list(hash_re.finditer(text))
+    for idx, match in enumerate(hash_matches):
+        normalized = match.group(0).lower()
+        if len(normalized) in {32, 40, 56, 64, 96, 128}:
+            if _is_wrapped_hash_fragment(text, match.start(), match.end()):
+                continue
+            next_start = hash_matches[idx + 1].start() if idx + 1 < len(hash_matches) else None
+            found.append(
+                {
+                    "type": "hash",
+                    "value": normalized,
+                    "context": _extract_hash_context(text, match.start(), match.end(), next_start=next_start),
+                }
+            )
+    separated_hashes = _extract_separated_hashes(text)
+    for idx, (value, start, end) in enumerate(separated_hashes):
+        next_start = separated_hashes[idx + 1][1] if idx + 1 < len(separated_hashes) else None
+        found.append(
+            {
+                "type": "hash",
+                "value": value,
+                "context": _extract_hash_context(text, start, end, next_start=next_start),
+            }
+        )
     for match in domain_re.findall(text):
         value = match.lower()
         if value.startswith("www."):
             value = value[4:]
-        if value.count(".") >= 1 and not value.replace(".", "").isdigit():
+        if _looks_like_filename(value):
+            found.append({"type": "filetype", "value": value, "context": _extract_file_context(text, value)})
+            continue
+        if _looks_like_code_token(value):
+            continue
+        if value.count(".") >= 1 and not value.replace(".", "").isdigit() and value not in source_domains:
             found.append({"type": "domain", "value": value})
 
     deduped: list[dict[str, str]] = []
@@ -55,7 +130,369 @@ def extract_iocs(text: str) -> list[dict[str, str]]:
     for item in found:
         key = (item["type"], item["value"])
         if key in seen:
+            # Keep first seen record, unless new one has richer deterministic context.
+            if item["type"] == "hash":
+                for existing in deduped:
+                    if existing.get("type") == item["type"] and existing.get("value") == item["value"]:
+                        if len(str(item.get("context") or "")) > len(str(existing.get("context") or "")):
+                            existing["context"] = str(item.get("context") or "")
+                        break
+            elif item["type"] == "ip":
+                for existing in deduped:
+                    if existing.get("type") == item["type"] and existing.get("value") == item["value"]:
+                        if len(str(item.get("details") or "")) > len(str(existing.get("details") or "")):
+                            existing["details"] = str(item.get("details") or "")
+                        break
             continue
         seen.add(key)
         deduped.append(item)
     return deduped
+
+
+def ioc_boost_score(iocs: list[dict[str, Any]], boosts: dict[str, float] | None = None) -> float:
+    """Compute configurable score boost from extracted IOC types."""
+    if not iocs:
+        return 0.0
+    if not boosts:
+        boosts = {"hash": 0.8, "ip": 0.6, "url": 0.3, "domain": 0.2, "email": 0.2}
+    total = 0.0
+    for item in iocs:
+        if not isinstance(item, dict):
+            continue
+        ioc_type = str(item.get("type") or "").lower()
+        if ioc_type in boosts:
+            total += float(boosts[ioc_type])
+    return round(total, 2)
+
+
+def _contains_term(lowered_text: str, term: str) -> bool:
+    """Check term match with lightweight word boundary handling."""
+    normalized = term.strip().lower()
+    if not normalized:
+        return False
+    if re.search(r"[A-Za-z0-9]", normalized):
+        pattern = r"(?<![a-z0-9])" + re.escape(normalized) + r"(?![a-z0-9])"
+        return re.search(pattern, lowered_text) is not None
+    return normalized in lowered_text
+
+
+def _collect_source_domains(source_urls: list[str]) -> set[str]:
+    """Collect normalized source domains used for IOC suppression."""
+    out: set[str] = set()
+    for raw in source_urls:
+        if not raw:
+            continue
+        domain = _normalize_domain(raw)
+        if domain:
+            out.add(domain)
+    return out
+
+
+def _normalize_domain(value: str) -> str:
+    """Normalize raw URL/domain string into bare lowercased host."""
+    text = value.strip()
+    if not text:
+        return ""
+    if "://" not in text:
+        text = f"https://{text}"
+    try:
+        host = (urlparse(text).netloc or "").lower().strip()
+    except ValueError:
+        return ""
+    if ":" in host:
+        host = host.split(":", 1)[0]
+    if host.startswith("www."):
+        host = host[4:]
+    return host
+
+
+def _url_is_source(url: str, source_domains: set[str]) -> bool:
+    """Return True when URL points to article source host."""
+    host = _normalize_domain(url)
+    return bool(host and host in source_domains)
+
+
+def _extract_separated_hashes(text: str) -> list[tuple[str, int, int]]:
+    """Extract hashes split by whitespace/colons/hyphens, preserving offsets."""
+    pattern = re.compile(r"\b(?:[A-Fa-f0-9]{2}[\s:\-]?){16,64}\b")
+    out: list[tuple[str, int, int]] = []
+    seen: set[tuple[str, int]] = set()
+    for match in pattern.finditer(text):
+        raw = match.group(0)
+        compact = re.sub(r"[^A-Fa-f0-9]", "", raw).lower()
+        if len(compact) in {32, 40, 56, 64, 96, 128}:
+            key = (compact, match.start())
+            if key not in seen:
+                out.append((compact, match.start(), match.end()))
+                seen.add(key)
+
+    # Fallback for table rows where one hash is split across two wrapped lines.
+    lines = text.splitlines(keepends=True)
+    offsets: list[int] = []
+    cursor = 0
+    for line in lines:
+        offsets.append(cursor)
+        cursor += len(line)
+
+    chunk_re = re.compile(r"[A-Fa-f0-9]{16,128}")
+    for idx, line in enumerate(lines):
+        for match in chunk_re.finditer(line):
+            part1 = match.group(0)
+            if len(part1) >= 64:
+                continue
+            # First half must consume rest of line (except whitespace).
+            if line[match.end() :].strip():
+                continue
+            # If previous line already ended with hex and this line starts with hex,
+            # this line is likely a continuation half, not a new first half.
+            if idx > 0 and match.start() == 0:
+                prev_tail = re.search(r"([A-Fa-f0-9]{8,})\s*$", lines[idx - 1])
+                if prev_tail:
+                    continue
+            if idx + 1 >= len(lines):
+                continue
+            next_line = lines[idx + 1]
+            next_match = re.match(r"\s*([A-Fa-f0-9]{8,128})", next_line)
+            if not next_match:
+                continue
+            part2 = next_match.group(1)
+            combined = (part1 + part2).lower()
+            if len(combined) not in {32, 40, 56, 64, 96, 128}:
+                continue
+            start = offsets[idx] + match.start()
+            end = offsets[idx + 1] + next_match.end(1)
+            key = (combined, start)
+            if key in seen:
+                continue
+            out.append((combined, start, end))
+            seen.add(key)
+    return out
+
+
+def _is_wrapped_hash_fragment(text: str, start: int, end: int) -> bool:
+    """Detect partial hash chunks split across line-wrap in IOC tables."""
+    value = text[start:end]
+    if not value or not re.fullmatch(r"[A-Fa-f0-9]+", value):
+        return False
+    if len(value) >= 64:
+        return False
+    if end >= len(text):
+        return False
+    if text[end] not in {"\n", "\r"}:
+        return False
+    tail = text[end + 1 : end + 80]
+    m = re.match(r"[A-Fa-f0-9]{8,}", tail)
+    if not m:
+        return False
+    combined_len = len(value) + len(m.group(0))
+    return combined_len in {32, 40, 56, 64, 96, 128}
+
+
+FILE_EXTENSIONS = {
+    "c",
+    "h",
+    "cpp",
+    "hpp",
+    "go",
+    "rs",
+    "java",
+    "class",
+    "cs",
+    "php",
+    "asp",
+    "aspx",
+    "jsp",
+    "jspx",
+    "cfm",
+    "py",
+    "js",
+    "ts",
+    "yaml",
+    "yml",
+    "json",
+    "dll",
+    "exe",
+    "bin",
+    "sh",
+    "ps1",
+    "bat",
+    "vbs",
+    "jar",
+    "apk",
+    "ipa",
+    "zip",
+    "rar",
+    "7z",
+    "tar",
+    "gz",
+    "bz2",
+    "xz",
+    "cfg",
+    "conf",
+    "ini",
+    "log",
+}
+
+CODE_TOKEN_SUFFIXES = {"on", "off", "in", "out", "ref", "map"}
+
+
+def _ip_scope(value: str) -> str:
+    """Classify IPv4 value into operational scope."""
+    try:
+        ip = ipaddress.ip_address(value)
+    except ValueError:
+        return "invalid"
+    if ip.is_loopback:
+        return "loopback"
+    if ip.is_link_local:
+        return "link_local"
+    if ip.is_private:
+        return "private"
+    if ip.is_multicast:
+        return "multicast"
+    if ip.is_reserved:
+        return "reserved"
+    if ip.is_unspecified:
+        return "unspecified"
+    return "public"
+
+
+def _looks_like_filename(token: str) -> bool:
+    """Return True for file-like tokens where suffix is a known file extension."""
+    if "." not in token:
+        return False
+    ext = token.rsplit(".", 1)[-1].lower()
+    if ext in FILE_EXTENSIONS:
+        return True
+    # Handle obfuscated extensions like file[.]py
+    normalized = token.replace("[.]", ".")
+    if "." in normalized:
+        ext2 = normalized.rsplit(".", 1)[-1].lower()
+        if ext2 in FILE_EXTENSIONS:
+            return True
+    return False
+
+
+def _looks_like_code_token(token: str) -> bool:
+    """Filter obvious code/runtime tokens that are not real domains."""
+    if "." not in token:
+        return False
+    suffix = token.rsplit(".", 1)[-1].lower()
+    if suffix in CODE_TOKEN_SUFFIXES:
+        return True
+    if token.lower().startswith(("process.", "config.", "module.", "window.", "document.")):
+        return True
+    return False
+
+
+def _extract_context(text: str, start: int, end: int, window: int = 48) -> str:
+    """Extract compact nearby context around IOC position."""
+    left = max(0, start - window)
+    right = min(len(text), end + window)
+    snippet = text[left:right].replace("\n", " ").strip()
+    snippet = re.sub(r"\s+", " ", snippet)
+    if left > 0:
+        snippet = "..." + snippet
+    if right < len(text):
+        snippet = snippet + "..."
+    return snippet
+
+
+def _extract_file_context(text: str, token: str) -> str:
+    """Extract deterministic nearby context for file IOC tokens."""
+    index = text.lower().find(token.lower())
+    if index < 0:
+        return ""
+    return _extract_context(text, index, index + len(token), window=56)
+
+
+def _extract_ip_details(text: str, start: int, end: int, next_start: int | None) -> str:
+    """Extract deterministic per-IP details from nearby text/table segment."""
+    seg_end = next_start if next_start is not None else min(len(text), end + 180)
+    if seg_end <= end:
+        return ""
+    segment = _clean_context_line(text[end:seg_end]).strip(" -:\t|,")
+    if not segment:
+        return ""
+    lowered = segment.lower()
+    if "shared tls certificate" in lowered:
+        return "Shared TLS certificate"
+    if "open directory" in lowered and "attackcapture" in lowered:
+        return "Open directory in AttackCapture"
+    if "open directory" in lowered:
+        return "Open directory"
+    # Fallback: first compact phrase only.
+    phrase = re.split(r"[.;\n]", segment, maxsplit=1)[0].strip()
+    phrase = re.sub(r"\s+", " ", phrase)
+    words = phrase.split()
+    if len(words) > 10:
+        phrase = " ".join(words[:10])
+    return phrase[:120]
+
+
+def _extract_hash_context(text: str, start: int, end: int, *, next_start: int | None = None) -> str:
+    """Extract deterministic hash context from same/adjacent lines."""
+    # First prefer table-like contiguous segment directly after the hash,
+    # stopping before the next hash token if one exists.
+    seg_end = next_start if next_start is not None else min(len(text), end + 220)
+    if seg_end > end:
+        segment = _clean_context_line(text[end:seg_end]).strip(" -:\t|")
+        if segment and not _looks_like_header(segment):
+            # Remove generic table header fragments if present in collapsed text.
+            segment = re.sub(r"\bsha(?:1|256|512)?\b", "", segment, flags=re.IGNORECASE)
+            segment = re.sub(r"\bdescription\b", "", segment, flags=re.IGNORECASE)
+            segment = re.sub(r"\s+", " ", segment).strip(" -:\t|")
+            if segment:
+                # If many words remain, keep a short deterministic tail.
+                words = segment.split()
+                if len(words) > 12:
+                    segment = " ".join(words[:12])
+                return segment[:180]
+
+    line_start = text.rfind("\n", 0, start) + 1
+    line_end = text.find("\n", end)
+    if line_end < 0:
+        line_end = len(text)
+    same_line = _clean_context_line(text[line_start:line_end])
+    if same_line:
+        same_line_wo_hash = re.sub(r"\b[a-fA-F0-9]{32,128}\b", "", same_line).strip(" -:\t")
+        if same_line_wo_hash and not _looks_like_header(same_line_wo_hash):
+            return same_line_wo_hash[:180]
+
+    lines = text.splitlines()
+    char_cursor = 0
+    line_index = 0
+    for idx, line in enumerate(lines):
+        next_cursor = char_cursor + len(line) + 1
+        if start < next_cursor:
+            line_index = idx
+            break
+        char_cursor = next_cursor
+
+    candidates: list[str] = []
+    for idx in (line_index + 1, line_index - 1):
+        if idx < 0 or idx >= len(lines):
+            continue
+        line = _clean_context_line(lines[idx])
+        if not line or _looks_like_header(line):
+            continue
+        line_wo_hash = re.sub(r"\b[a-fA-F0-9]{32,128}\b", "", line).strip(" -:\t")
+        if line_wo_hash:
+            candidates.append(line_wo_hash)
+
+    if candidates:
+        return candidates[0][:180]
+    return _extract_context(text, start, end, window=64)
+
+
+def _clean_context_line(line: str) -> str:
+    """Normalize one raw line for deterministic IOC context output."""
+    cleaned = re.sub(r"\s+", " ", line).strip()
+    cleaned = cleaned.strip("|").strip()
+    return cleaned
+
+
+def _looks_like_header(text: str) -> bool:
+    """Detect table/header-like lines that are not IOC descriptors."""
+    lowered = text.lower().strip()
+    return lowered in {"sha256", "md5", "sha1", "sha512", "description", "sha256 description"}

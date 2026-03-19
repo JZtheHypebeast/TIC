@@ -9,11 +9,12 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import urlparse
 
+from app.core.progress import progress_bar
 from app.services.llm.client import LLMClient
 from app.services.llm.normalizers import normalize_article_payload
 from app.services.llm.prompts import articles as article_prompts
 from app.services.articles.article_fetcher import fetch_page
-from app.services.articles.classifier import classify_article, compute_priority, extract_iocs
+from app.services.articles.classifier import classify_article, compute_priority, extract_iocs, ioc_boost_score
 from app.services.articles.cleaner import clean_article_text
 from app.services.articles.config import ArticlesConfig
 from app.services.articles.dedupe import dedupe_records
@@ -34,18 +35,46 @@ def collect(
     cfg = ArticlesConfig.from_app_config(config)
     end = datetime.now(timezone.utc)
     start = end - timedelta(hours=cfg.lookback_hours)
+    progress_bar(0, 100, prefix="Articles", status="initializing")
+    progress_bar(100, 100, prefix="Articles", status="initializing done")
 
-    feed_entries = fetch_entries(cfg.rss_feeds, logger, cfg.allow_network)
+    logger.info("Articles: fetching RSS feeds=%s", len(cfg.rss_feeds))
+    total_feeds = max(len(cfg.rss_feeds), 1)
+    progress_bar(0, total_feeds, prefix="Articles", status=f"fetching RSS feeds 0/{len(cfg.rss_feeds)}")
+    feed_entries = fetch_entries(
+        cfg.rss_feeds,
+        logger,
+        cfg.allow_network,
+        on_feed_progress=lambda current, total, _feed: progress_bar(
+            current,
+            total if total > 0 else 1,
+            prefix="Articles",
+            status=f"fetching RSS feeds {current}/{total}",
+        ),
+    )
+    logger.info("Articles: fetched feed entries=%s", len(feed_entries))
+
+    progress_bar(0, 100, prefix="Articles", status="filtering by lookback window")
     filtered = _filter_entries(feed_entries, start, cfg.include_entries_without_date)
+    logger.info("Articles: filtered entries in window=%s", len(filtered))
+    progress_bar(100, 100, prefix="Articles", status=f"filtering done ({len(filtered)} kept)")
 
+    progress_bar(0, max(len(filtered), 1), prefix="Articles", status=f"building records 0/{len(filtered)}")
     candidate_records: list[dict[str, Any]] = []
-    for entry in filtered:
+    fetch_start = datetime.now(timezone.utc)
+    for index, entry in enumerate(filtered, start=1):
         raw_body = fetch_page(entry.url, logger) if cfg.allow_network else ""
         text = clean_article_text(raw_body or entry.summary, min_words=cfg.min_text_words)
         if not text:
             text = clean_article_text(entry.summary, min_words=5)
 
-        classification = classify_article(text)
+        iocs = extract_iocs(text, source_urls=[entry.url, entry.feed])
+        classification, class_score, class_reasons = classify_article(
+            text,
+            cfg.classification_weights,
+            min_score=cfg.classification_min_score,
+        )
+        score = class_score + ioc_boost_score(iocs, cfg.ioc_boosts)
         candidate_records.append(
             {
                 "title": entry.title or "Untitled",
@@ -55,13 +84,20 @@ def collect(
                 "url": entry.url,
                 "published": entry.published.isoformat() if entry.published else None,
                 "classification": classification,
-                "priority": compute_priority(classification),
-                "iocs": extract_iocs(text),
-                "text_preview": text[:400] if text else "",
+                "classification_score": round(score, 2),
+                "classification_signals": class_reasons,
+                "priority": compute_priority(score, cfg.priority_thresholds),
+                "iocs": iocs,
+                "text_preview": text[:1200] if text else "",
+                "raw_text": text[:8000] if text else "",
             }
         )
+        _render_entry_progress(index, len(filtered), fetch_start, entry.title or "Untitled", stage="fetch")
 
+    progress_bar(0, 100, prefix="Articles", status="deduplicating records")
     deduped = dedupe_records(candidate_records)
+    logger.info("Articles: deduped entries=%s", len(deduped))
+    progress_bar(100, 100, prefix="Articles", status=f"dedupe done ({len(deduped)} records)")
     processed_records: list[dict[str, Any]] = []
     _write_partial_snapshot(
         run_dir=run_dir,
@@ -79,6 +115,10 @@ def collect(
     llm_enriched = 0
     if bool(config.get("articles", {}).get("llm_enrichment_enabled", False)) and deduped:
         llm_client = _llm_client_from_config(config)
+        llm_client.ensure_ready()
+        logger.info("Articles: LLM preflight OK")
+        progress_bar(0, max(len(deduped), 1), prefix="Articles", status=f"LLM enrichment 0/{len(deduped)}")
+        llm_start = datetime.now(timezone.utc)
         for index, record in enumerate(deduped, start=1):
             prompt = article_prompts.build_prompt_from_raw(record)
             payload = llm_client.generate_json(
@@ -106,8 +146,18 @@ def collect(
                     progress={"processed": index, "total": len(deduped)},
                 ),
             )
+            _render_entry_progress(
+                index,
+                len(deduped),
+                llm_start,
+                str(record.get("title") or "Untitled"),
+                stage="llm",
+            )
+        progress_bar(100, 100, prefix="Articles", status=f"LLM enrichment done ({llm_enriched})")
     else:
         processed_records = list(deduped)
+        progress_bar(0, max(len(processed_records), 1), prefix="Articles", status=f"processing records 0/{len(processed_records)}")
+        proc_start = datetime.now(timezone.utc)
         for index, record in enumerate(processed_records, start=1):
             _append_partial_entry(run_dir=run_dir, record=record)
             _write_partial_snapshot(
@@ -124,8 +174,16 @@ def collect(
                     progress={"processed": index, "total": len(processed_records)},
                 ),
             )
+            _render_entry_progress(
+                index,
+                len(processed_records),
+                proc_start,
+                str(record.get("title") or "Untitled"),
+                stage="process",
+            )
+        progress_bar(100, 100, prefix="Articles", status=f"processing done ({len(processed_records)})")
 
-    if not processed_records:
+    if not processed_records and not cfg.allow_network:
         processed_records = [_offline_placeholder(end)]
         _append_partial_entry(run_dir=run_dir, record=processed_records[0])
 
@@ -139,7 +197,9 @@ def collect(
         llm_enriched=llm_enriched,
         progress={"processed": len(processed_records), "total": len(processed_records)},
     )
+    progress_bar(0, 100, prefix="Articles", status="writing outputs")
     _write_partial_snapshot(run_dir=run_dir, repository=repository, payload=final_payload)
+    progress_bar(100, 100, prefix="Articles", status="done")
     return final_payload
 
 
@@ -261,3 +321,46 @@ def _write_partial_snapshot(
         return
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(payload, indent=2, sort_keys=True), encoding="utf-8")
+
+
+def _render_entry_progress(current: int, total: int, start_ts: datetime, title: str, *, stage: str) -> None:
+    """Render per-entry progress with ETA and current title."""
+    now = datetime.now(timezone.utc)
+    elapsed = max((now - start_ts).total_seconds(), 0.001)
+    remaining = 0.0
+    if current > 0 and total > 0:
+        remaining = (total - current) * (elapsed / current)
+    label = _shorten_label(title, 48)
+    if stage == "llm":
+        prefix = "Articles"
+        status = f"total articles: {current}/{total} | time left: {_format_eta(remaining)} | item: {label}"
+    elif stage == "fetch":
+        prefix = "Articles"
+        status = f"total articles: {current}/{total} | time left: {_format_eta(remaining)} | item: {label}"
+    else:
+        prefix = "Articles"
+        status = f"total articles: {current}/{total} | time left: {_format_eta(remaining)} | item: {label}"
+    progress_bar(current, total if total > 0 else 1, prefix=prefix, status=status)
+
+
+def _format_eta(seconds: float) -> str:
+    """Format ETA as compact legacy-style string."""
+    if seconds <= 0:
+        return "ETA 00s"
+    mins, secs = divmod(int(seconds), 60)
+    hours, mins = divmod(mins, 60)
+    if hours:
+        return f"ETA {hours}h{mins:02d}m"
+    if mins:
+        return f"ETA {mins:02d}m{secs:02d}s"
+    return f"ETA {secs:02d}s"
+
+
+def _shorten_label(value: str, limit: int) -> str:
+    """Shorten long item labels for terminal progress rendering."""
+    text = " ".join(value.split())
+    if len(text) <= limit:
+        return text
+    if limit <= 3:
+        return text[:limit]
+    return text[: limit - 3] + "..."

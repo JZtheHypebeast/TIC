@@ -6,6 +6,7 @@ import logging
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
+from typing import Callable
 from xml.etree import ElementTree
 
 from app.services.organizational_awareness.http_client import get_text
@@ -22,18 +23,29 @@ class GeoFeedEntry:
     feed: str
 
 
-def fetch_entries(feeds: list[str], logger: logging.Logger, allow_network: bool, max_items_per_feed: int) -> list[GeoFeedEntry]:
+def fetch_entries(
+    feeds: list[str],
+    logger: logging.Logger,
+    allow_network: bool,
+    max_items_per_feed: int,
+    on_feed_progress: Callable[[int, int, str], None] | None = None,
+) -> list[GeoFeedEntry]:
     """Fetch geofeed entries from configured feeds."""
     if not allow_network:
         return []
 
     entries: list[GeoFeedEntry] = []
-    for feed_url in feeds:
+    total = len(feeds)
+    for index, feed_url in enumerate(feeds, start=1):
         xml_text = get_text(feed_url, logger)
         if not xml_text:
+            if on_feed_progress is not None:
+                on_feed_progress(index, total, feed_url)
             continue
         parsed = _parse_feed(xml_text, feed_url)
         entries.extend(parsed[:max_items_per_feed])
+        if on_feed_progress is not None:
+            on_feed_progress(index, total, feed_url)
     return entries
 
 

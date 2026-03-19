@@ -14,7 +14,7 @@ SYSTEM_INSTRUCTION = (
 def build_prompt_from_raw(record: dict[str, Any]) -> str:
     """Build the exact legacy article extraction prompt."""
     title = record.get("title") or "(no title)"
-    source = record.get("source") or ""
+    source = record.get("url") or record.get("source") or ""
     ts = record.get("@timestamp") or record.get("timestamp") or ""
     raw_text = record.get("raw_text") or record.get("text") or record.get("full_text") or ""
     snippet = str(raw_text)
@@ -23,8 +23,8 @@ def build_prompt_from_raw(record: dict[str, Any]) -> str:
         "You will receive the full raw text of a cyber security article plus metadata.\n"
         "From this raw text alone, extract structured, actionable threat intelligence.\n\n"
         "Return a STRICT JSON object with these fields, in this order:\n\n"
-        '- "summary": string (1–3 sentences, plain language, high-level summary of the entire article: who/what/impact)\n'
-        '- "attack_summary": string (2–4 sentences, plain language description of the attacker’s flow/sequence; if no concrete attack flow is described, give a concise explanation or set to an empty string)\n'
+        '- "summary": string (1–3 sentences, plain language, high-level summary of what is happening in the article: who/what/impact)\n'
+        '- "technical_analysis": string (2–6 sentences, technical explanation of how the vulnerability/attack/abuse works based only on the article; if no concrete mechanism is described, return an empty string)\n'
         '- "category": string, one of ["Active Exploitation","Malware/Campaign","Tooling/Kit","Vulnerability (no exploitation known)","Patch","Product/Feature Update","Opinion/Editorial","Research","Other"]\n'
         '- "priority": object, representing overall threat relevance:\n'
         '    - "score": integer 0–100 (0 = informational only, 100 = critical/urgent)\n'
@@ -87,7 +87,7 @@ def build_prompt_from_raw(record: dict[str, Any]) -> str:
         "- Priority should reflect overall threat relevance and urgency based on impact, signs of active exploitation, availability of PoC/exploit, and breadth of exposure.\n"
         '- If the article is mainly a product feature update, minor bugfix, marketing, or high-level advice, set category accordingly (e.g. "Product/Feature Update" or "Opinion/Editorial") and keep priority.score low (e.g. <= 20).\n'
         "- Financial relevance is about banks, PSPs, card data, securities, trading platforms, insurance, and related financial infrastructure. Explain your reasoning.\n"
-        "- The attack_summary should clearly describe any concrete attack steps at a conceptual level without reproducing raw commands or very low-level syntax.\n"
+        "- technical_analysis should clearly describe concrete attack/vulnerability mechanics at a conceptual technical level without reproducing raw commands or low-level exploit syntax.\n"
         "- Detections and recommendations should be concise but concrete enough to guide SOC and incident response teams.\n"
         "- Do NOT include any markdown, bullet points, or commentary outside the JSON object.\n\n"
         "Return ONLY the JSON object, no extra commentary.\n\n"

@@ -9,6 +9,7 @@ from datetime import datetime, timedelta, timezone
 from typing import Any
 from urllib.parse import urlparse
 
+from app.core.progress import progress_bar
 from app.services.llm.client import LLMClient
 from app.services.llm.prompts import geofeed as geofeed_prompts
 from app.services.geofeed.classifier import (
@@ -38,19 +39,39 @@ def collect(
     cfg = GeoFeedConfig.from_app_config(config)
     end = datetime.now(timezone.utc)
     start = end - timedelta(hours=cfg.lookback_hours)
+    progress_bar(0, 100, prefix="GeoFeed", status="initializing")
+    progress_bar(100, 100, prefix="GeoFeed", status="initializing done")
 
+    logger.info("GeoFeed: fetching RSS feeds=%s", len(cfg.rss_feeds))
+    total_feeds = max(len(cfg.rss_feeds), 1)
+    progress_bar(0, total_feeds, prefix="GeoFeed", status=f"fetching RSS feeds 0/{len(cfg.rss_feeds)}")
     feed_entries = fetch_entries(
         cfg.rss_feeds,
         logger,
         cfg.allow_network,
         cfg.max_items_per_feed,
+        on_feed_progress=lambda current, total, _feed: progress_bar(
+            current,
+            total if total > 0 else 1,
+            prefix="GeoFeed",
+            status=f"fetching RSS feeds {current}/{total}",
+        ),
     )
+    logger.info("GeoFeed: fetched feed entries=%s", len(feed_entries))
+    progress_bar(100, 100, prefix="GeoFeed", status=f"RSS fetch done ({len(feed_entries)} entries)")
+    progress_bar(0, 100, prefix="GeoFeed", status="filtering by lookback window")
     filtered = _filter_by_window(feed_entries, start)
+    logger.info("GeoFeed: filtered entries in window=%s", len(filtered))
+    progress_bar(100, 100, prefix="GeoFeed", status=f"filtering done ({len(filtered)} kept)")
 
     enriched: list[dict[str, Any]] = []
     llm_enriched = 0
-    llm_enabled = bool(config.get("geofeed", {}).get("llm_summary_enabled", False))
-    llm_client = _llm_client_from_config(config) if llm_enabled else None
+    llm_failures = 0
+    llm_client = _llm_client_from_config(config)
+    progress_bar(0, 100, prefix="GeoFeed", status="running LLM preflight")
+    llm_client.ensure_ready()
+    logger.info("GeoFeed: LLM preflight OK provider=%s model=%s", llm_client.provider, llm_client.model)
+    progress_bar(100, 100, prefix="GeoFeed", status="LLM preflight done")
     _write_partial_snapshot(
         run_dir=run_dir,
         repository=repository,
@@ -67,17 +88,35 @@ def collect(
         ),
     )
 
+    progress_bar(0, max(len(filtered), 1), prefix="GeoFeed", status=f"LLM enrichment 0/{len(filtered)}")
+    llm_start = datetime.now(timezone.utc)
     for index, entry in enumerate(filtered, start=1):
         text = f"{entry.title}\n{entry.summary}".strip()
         score, reasons = escalation_score(text, cfg.signal_weights, cfg.amplifiers, cfg.dampeners)
-        risk = risk_level(score)
+        risk = risk_level(score, cfg.risk_thresholds)
+        prompt = geofeed_prompts.build_situation_summary_prompt(entry.title, text)
         llm_summary: dict[str, Any] | None = None
-        if llm_client is not None:
-            prompt = geofeed_prompts.build_situation_summary_prompt(entry.title, text)
+        try:
             llm_summary = llm_client.generate_json(prompt=prompt, schema="json", temperature=0.0)
             if isinstance(llm_summary, dict):
                 llm_enriched += 1
                 risk = str(llm_summary.get("risk_level") or risk)
+        except Exception as exc:
+            llm_failures += 1
+            logger.warning(
+                "GeoFeed: LLM enrichment failed for entry %s/%s (%s): %s",
+                index,
+                len(filtered),
+                (entry.title or "untitled")[:120],
+                exc,
+            )
+            _append_llm_failure(
+                run_dir=run_dir,
+                entry=entry,
+                error=str(exc),
+                index=index,
+                total=len(filtered),
+            )
 
         record = {
             "title": entry.title,
@@ -90,7 +129,13 @@ def collect(
             "event_type": infer_event_type(text),
             "score": round(score, 2),
             "risk_level": risk,
-            "decision": decision_label(risk, score),
+            "decision": decision_label(
+                risk,
+                score,
+                cfg.decision_thresholds,
+                prepare_risks=cfg.decision_prepare_risks,
+                action_required_risks=cfg.decision_action_required_risks,
+            ),
             "signals": reasons,
             "summary": entry.summary,
             "llm": llm_summary,
@@ -112,6 +157,13 @@ def collect(
                 progress={"processed": index, "total": len(filtered)},
             ),
         )
+        _render_entry_progress(index, len(filtered), llm_start, entry.title or "Untitled")
+    progress_bar(
+        100,
+        100,
+        prefix="GeoFeed",
+        status=f"LLM enrichment done ({llm_enriched} ok, {llm_failures} failed)",
+    )
 
     compared = attach_comparison_flags(enriched)
     if not compared:
@@ -121,6 +173,7 @@ def collect(
     comparison_markdown = None
     comparison_error = None
     if cfg.compare_enabled:
+        progress_bar(0, 100, prefix="GeoFeed", status="running comparison")
         baseline_entries, label = _load_baseline_entries(
             config,
             mode=cfg.compare_mode,
@@ -141,6 +194,10 @@ def collect(
             )
         else:
             comparison_error = "no_baseline_entries"
+        progress_bar(100, 100, prefix="GeoFeed", status="comparison done")
+    else:
+        progress_bar(0, 100, prefix="GeoFeed", status="comparison skipped")
+        progress_bar(100, 100, prefix="GeoFeed", status="comparison skipped")
 
     payload = _build_payload(
         generated_at=end,
@@ -153,7 +210,9 @@ def collect(
         comparison_error=comparison_error,
         progress={"processed": len(compared), "total": len(compared)},
     )
+    progress_bar(0, 100, prefix="GeoFeed", status="writing outputs")
     _write_partial_snapshot(run_dir=run_dir, repository=repository, payload=payload)
+    progress_bar(100, 100, prefix="GeoFeed", status="done")
     return payload
 
 
@@ -266,6 +325,32 @@ def _append_partial_entry(run_dir: Path | None, record: dict[str, Any]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("a", encoding="utf-8") as handle:
         handle.write(json.dumps(record, ensure_ascii=True) + "\n")
+
+
+def _append_llm_failure(
+    *,
+    run_dir: Path | None,
+    entry: GeoFeedEntry,
+    error: str,
+    index: int,
+    total: int,
+) -> None:
+    """Append one LLM failure row for operational troubleshooting."""
+    if run_dir is None:
+        return
+    path = run_dir / "llm_failures.jsonl"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    row = {
+        "timestamp": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "index": index,
+        "total": total,
+        "feed": entry.feed,
+        "title": entry.title,
+        "url": entry.url,
+        "error": error,
+    }
+    with path.open("a", encoding="utf-8") as handle:
+        handle.write(json.dumps(row, ensure_ascii=True) + "\n")
 
 
 def _write_partial_snapshot(
@@ -489,3 +574,38 @@ def _build_comparison_fallback(current_entries: list[dict[str, Any]], baseline_e
         "From an Aruba/Caribbean perspective, continue monitoring shipping, sanctions, and military-signal shifts because those categories dominate regional risk interpretation in this pipeline.",
     ]
     return "\n\n".join(paragraphs) + "\n"
+
+
+def _render_entry_progress(current: int, total: int, start_ts: datetime, title: str) -> None:
+    """Render per-entry geofeed progress with ETA and current title."""
+    now = datetime.now(timezone.utc)
+    elapsed = max((now - start_ts).total_seconds(), 0.001)
+    remaining = 0.0
+    if current > 0 and total > 0:
+        remaining = (total - current) * (elapsed / current)
+    label = _shorten_label(title, 48)
+    status = f"total entries: {current}/{total} | time left: {_format_eta(remaining)} | item: {label}"
+    progress_bar(current, total if total > 0 else 1, prefix="GeoFeed", status=status)
+
+
+def _format_eta(seconds: float) -> str:
+    """Format ETA as compact legacy-style string."""
+    if seconds <= 0:
+        return "ETA 00s"
+    mins, secs = divmod(int(seconds), 60)
+    hours, mins = divmod(mins, 60)
+    if hours:
+        return f"ETA {hours}h{mins:02d}m"
+    if mins:
+        return f"ETA {mins:02d}m{secs:02d}s"
+    return f"ETA {secs:02d}s"
+
+
+def _shorten_label(value: str, limit: int) -> str:
+    """Shorten long item labels for terminal progress rendering."""
+    text = " ".join(value.split())
+    if len(text) <= limit:
+        return text
+    if limit <= 3:
+        return text[:limit]
+    return text[: limit - 3] + "..."

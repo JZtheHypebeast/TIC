@@ -37,6 +37,11 @@ DEFAULT_DAMPENERS = {
     "opinion": 2.0,
 }
 
+DEFAULT_RISK_THRESHOLDS = {"high": 9.0, "elevated": 6.0, "moderate": 3.0}
+DEFAULT_DECISION_THRESHOLDS = {"prepare_score": 6.0, "action_required_score": 8.0}
+DEFAULT_DECISION_PREPARE_RISKS = ["Elevated", "High"]
+DEFAULT_DECISION_ACTION_REQUIRED_RISKS = ["High"]
+
 
 @dataclass(frozen=True)
 class GeoFeedConfig:
@@ -52,6 +57,10 @@ class GeoFeedConfig:
     signal_weights: dict[str, float]
     amplifiers: dict[str, float]
     dampeners: dict[str, float]
+    risk_thresholds: dict[str, float]
+    decision_thresholds: dict[str, float]
+    decision_prepare_risks: set[str]
+    decision_action_required_risks: set[str]
 
     @classmethod
     def from_app_config(cls, app_config: dict[str, Any]) -> "GeoFeedConfig":
@@ -59,7 +68,7 @@ class GeoFeedConfig:
         block = app_config.get("geofeed", {})
         return cls(
             lookback_hours=int(block.get("lookback_hours", 24)),
-            allow_network=bool(block.get("allow_network", False)),
+            allow_network=bool(block.get("allow_network", True)),
             rss_feeds=_parse_csv(block.get("rss_feeds_csv"), DEFAULT_GEOFEED_FEEDS),
             max_items_per_feed=int(block.get("max_items_per_feed", 30)),
             compare_enabled=bool(block.get("compare_enabled", False)),
@@ -68,6 +77,12 @@ class GeoFeedConfig:
             signal_weights=_parse_weights(block.get("signal_weights_csv"), DEFAULT_SIGNAL_WEIGHTS),
             amplifiers=_parse_weights(block.get("amplifiers_csv"), DEFAULT_AMPLIFIERS),
             dampeners=_parse_weights(block.get("dampeners_csv"), DEFAULT_DAMPENERS),
+            risk_thresholds=_parse_weights(block.get("risk_thresholds_csv"), DEFAULT_RISK_THRESHOLDS),
+            decision_thresholds=_parse_weights(block.get("decision_thresholds_csv"), DEFAULT_DECISION_THRESHOLDS),
+            decision_prepare_risks={x.title() for x in _parse_csv(block.get("decision_prepare_risk_csv"), DEFAULT_DECISION_PREPARE_RISKS)},
+            decision_action_required_risks={
+                x.title() for x in _parse_csv(block.get("decision_action_required_risk_csv"), DEFAULT_DECISION_ACTION_REQUIRED_RISKS)
+            },
         )
 
 

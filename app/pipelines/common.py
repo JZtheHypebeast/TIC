@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import logging
 import inspect
+from contextlib import contextmanager
+from pathlib import Path
 from typing import Any
 
 from app.models.results import PipelineResult
@@ -23,52 +25,57 @@ def run_pipeline(
     config: dict[str, Any],
 ) -> PipelineResult:
     """Execute a category pipeline with shared persistence/export behavior."""
-    logger.info("Running pipeline for category=%s", category)
-
     run_info = repository.create_run_dir(category)
-    payload = _invoke_collector(
-        collector=collector,
-        config=config,
-        logger=logger,
-        run_dir=run_info.run_dir,
-        repository=repository,
-    )
-    markdown = markdown_builder(payload)
+    logs_root = repository.results_root.parent / "logs"
+    run_log_path = logs_root / run_info.date_key / f"{category}_{run_info.time_key}.log"
+    with run_log_context(logger, run_log_path):
+        logger.info("Running pipeline for category=%s", category)
+        logger.debug("Pipeline run directory=%s", run_info.run_dir)
 
-    json_path = export_json(repository, run_info.run_dir / f"{category}.json", payload)
-    md_path = export_markdown(repository, run_info.run_dir / f"{category}.md", markdown)
-
-    artifacts = {
-        "json": json_path,
-        "markdown": md_path,
-    }
-
-    siem_cfg = config.get("siem", {}) if isinstance(config, dict) else {}
-    if isinstance(siem_cfg, dict):
-        export_result = export_to_elastic(
-            payload=payload,
-            endpoint=str(siem_cfg.get("elastic_endpoint", "http://localhost:9200")),
-            index_name=str(siem_cfg.get("index_name", f"tic_{category}")),
-            enabled=bool(siem_cfg.get("enabled", False)),
-            api_key=siem_cfg.get("api_key"),
-            username=siem_cfg.get("username"),
-            password=siem_cfg.get("password"),
-            dry_run=bool(siem_cfg.get("dry_run", True)),
-            timeout_seconds=int(siem_cfg.get("timeout_seconds", 15)),
-            max_retries=int(siem_cfg.get("max_retries", 3)),
-            retry_backoff_seconds=float(siem_cfg.get("retry_backoff_seconds", 0.5)),
-            batch_size=int(siem_cfg.get("batch_size", 100)),
+        payload = _invoke_collector(
+            collector=collector,
+            config=config,
+            logger=logger,
+            run_dir=run_info.run_dir,
+            repository=repository,
         )
-        artifacts["elastic_result"] = repository.write_json(json_path.parent / "elastic_export.json", export_result)
+        markdown = markdown_builder(payload)
 
-    logger.info("Completed pipeline category=%s run_dir=%s", category, run_info.run_dir)
-    return PipelineResult(
-        category=category,
-        run_info=run_info,
-        payload=payload,
-        markdown=markdown,
-        artifacts=artifacts,
-    )
+        json_path = export_json(repository, run_info.run_dir / f"{category}.json", payload)
+        md_path = export_markdown(repository, run_info.run_dir / f"{category}.md", markdown)
+
+        artifacts = {
+            "json": json_path,
+            "markdown": md_path,
+            "log": run_log_path,
+        }
+
+        siem_cfg = config.get("siem", {}) if isinstance(config, dict) else {}
+        if isinstance(siem_cfg, dict):
+            export_result = export_to_elastic(
+                payload=payload,
+                endpoint=str(siem_cfg.get("elastic_endpoint", "http://localhost:9200")),
+                index_name=str(siem_cfg.get("index_name", f"tic_{category}")),
+                enabled=bool(siem_cfg.get("enabled", False)),
+                api_key=siem_cfg.get("api_key"),
+                username=siem_cfg.get("username"),
+                password=siem_cfg.get("password"),
+                dry_run=bool(siem_cfg.get("dry_run", True)),
+                timeout_seconds=int(siem_cfg.get("timeout_seconds", 15)),
+                max_retries=int(siem_cfg.get("max_retries", 3)),
+                retry_backoff_seconds=float(siem_cfg.get("retry_backoff_seconds", 0.5)),
+                batch_size=int(siem_cfg.get("batch_size", 100)),
+            )
+            artifacts["elastic_result"] = repository.write_json(json_path.parent / "elastic_export.json", export_result)
+
+        logger.info("Completed pipeline category=%s run_dir=%s", category, run_info.run_dir)
+        return PipelineResult(
+            category=category,
+            run_info=run_info,
+            payload=payload,
+            markdown=markdown,
+            artifacts=artifacts,
+        )
 
 
 def _invoke_collector(
@@ -89,3 +96,23 @@ def _invoke_collector(
     if "repository" in params:
         kwargs["repository"] = repository
     return collector(config, **kwargs)
+
+
+@contextmanager
+def run_log_context(logger: logging.Logger, log_path: Path):
+    """Attach a per-run file handler for detailed pipeline diagnostics."""
+    log_path.parent.mkdir(parents=True, exist_ok=True)
+    handler = logging.FileHandler(log_path, encoding="utf-8")
+    handler.setLevel(logging.DEBUG)
+    handler.setFormatter(
+        logging.Formatter(
+            fmt="%(asctime)s | %(levelname)s | %(name)s | %(message)s",
+            datefmt="%Y-%m-%d %H:%M:%S",
+        )
+    )
+    logger.addHandler(handler)
+    try:
+        yield
+    finally:
+        logger.removeHandler(handler)
+        handler.close()
