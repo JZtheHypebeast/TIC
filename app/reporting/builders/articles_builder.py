@@ -47,8 +47,6 @@ def build_report(data: dict[str, Any]) -> str:
         if technical:
             lines.append(f"**Technical Analysis:** {technical}")
         lines.append(f"**Classification:** {item.get('classification') or 'Not specified'}")
-        lines.append(f"**Priority:** {item.get('priority') or 'Not specified'}")
-        lines.append(f"**Source Verified:** {_yes_no(item.get('source_verified'))}")
         actor_label = _format_threat_actors(item)
         if actor_label:
             lines.append(f"**Threat Actor:** {actor_label}")
@@ -112,11 +110,6 @@ def _link_label(label: str, url: str) -> str:
     if url.startswith(("http://", "https://")):
         return f"[{label}]({url})"
     return label
-
-
-def _yes_no(value: Any) -> str:
-    """Convert truthy values to Yes/No labels."""
-    return "Yes" if bool(value) else "No"
 
 
 def _format_generated(value: Any) -> str:

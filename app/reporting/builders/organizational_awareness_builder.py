@@ -63,9 +63,6 @@ def build_report(data: dict[str, Any]) -> str:
             lines.append(f"- **Known Exploited (KEV):** {_yes_no(vulnerability.get('known_exploited'))}")
             lines.append(f"- **PoC Available:** {_yes_no(vulnerability.get('poc_available'))}")
             lines.append(f"- **Source Verified:** {_yes_no(_source_verified(source))}")
-            lines.append(f"- **Primary Source:** {source.get('url') or 'N/A'}")
-            if source.get("discovery_url"):
-                lines.append(f"- **Discovery Source:** {source.get('discovery_url')}")
             lines.append(f"- **Description:** {_description_text(vulnerability, item)}")
 
             poc_refs = vulnerability.get("poc_references", [])

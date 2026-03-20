@@ -142,9 +142,11 @@ def collect(
                 llm_class = _map_llm_category_to_classification(normalized_llm.get("category"))
                 if llm_class:
                     record["classification"] = llm_class
+                record["classification"] = _refine_classification(record)
                 llm_priority = _map_llm_priority(normalized_llm.get("priority"))
                 if llm_priority:
                     record["priority"] = llm_priority
+                record["priority"] = _refine_priority(record)
                 record["detection_artifacts"] = _extract_detection_artifacts(normalized_llm)
                 llm_enriched += 1
             processed_records.append(record)
@@ -323,16 +325,15 @@ def _extract_threat_actors(record: dict[str, Any], llm_payload: dict[str, Any]) 
     if isinstance(raw_actors, list):
         for actor in raw_actors:
             if isinstance(actor, dict):
-                name = str(actor.get("name") or "").strip()
+                raw_name = str(actor.get("name") or "").strip()
             else:
-                name = str(actor or "").strip()
-            if not name:
-                continue
-            key = name.casefold()
-            if key in seen:
-                continue
-            seen.add(key)
-            out.append({"name": name})
+                raw_name = str(actor or "").strip()
+            for name in _normalize_actor_candidates(raw_name):
+                key = name.casefold()
+                if key in seen:
+                    continue
+                seen.add(key)
+                out.append({"name": name})
 
     text = " ".join(
         [
@@ -419,12 +420,111 @@ def _extract_actor_names_from_text(text: str) -> list[str]:
                     continue
                 if name.lower() in {"raw", "blob", "tree"}:
                     continue
-            key = name.casefold()
-            if key in seen:
-                continue
-            seen.add(key)
-            out.append(name)
+            for candidate in _normalize_actor_candidates(name):
+                key = candidate.casefold()
+                if key in seen:
+                    continue
+                seen.add(key)
+                out.append(candidate)
+
+    # Explicitly parse botnet lists like "AISURU, Kimwolf, JackSkid, and Mossad".
+    list_patterns = [
+        re.compile(r"\bbotnets?\s+(?:like|including|such as)\s+([^\n.]{0,240})", re.IGNORECASE),
+        re.compile(r"\bvariants?\s+(?:like|including|such as)\s+([^\n.]{0,240})", re.IGNORECASE),
+    ]
+    for pattern in list_patterns:
+        for match in pattern.finditer(text):
+            chunk = str(match.group(1) or "")
+            chunk = re.split(r"\bas part of\b|\bpart of\b|\bused by\b", chunk, maxsplit=1, flags=re.IGNORECASE)[0]
+            for candidate in re.split(r"[,]|(?:\band\b)", chunk, flags=re.IGNORECASE):
+                for normalized in _normalize_actor_candidates(candidate):
+                    key = normalized.casefold()
+                    if key in seen:
+                        continue
+                    seen.add(key)
+                    out.append(normalized)
+
+    # Parse alias constructs like "APT28 (aka Fancy Bear, Strontium)".
+    alias_pattern = re.compile(r"\b([A-Za-z][A-Za-z0-9_-]{2,})\s*\(\s*aka\s+([^)]+)\)", re.IGNORECASE)
+    for match in alias_pattern.finditer(text):
+        primary = str(match.group(1) or "")
+        aliases = str(match.group(2) or "")
+        for candidate in [primary] + re.split(r"[,/]|(?:\band\b)", aliases, flags=re.IGNORECASE):
+            for normalized in _normalize_actor_candidates(candidate):
+                key = normalized.casefold()
+                if key in seen:
+                    continue
+                seen.add(key)
+                out.append(normalized)
     return out
+
+
+def _normalize_actor_candidates(raw_name: str) -> list[str]:
+    """Split and sanitize actor candidate strings into unique display names."""
+    if not raw_name:
+        return []
+    normalized_input = raw_name.replace("(", ",").replace(")", ",")
+    pieces = re.split(r"[,/]|(?:\band\b)|(?:\bor\b)|(?:\baka\b)", normalized_input, flags=re.IGNORECASE)
+    out: list[str] = []
+    seen: set[str] = set()
+    for piece in pieces:
+        name = piece.strip(" .,:;()[]{}\"'")
+        if not name:
+            continue
+        name = re.sub(r"^(?:north\s+korean|russian|chinese|iranian|state[- ]backed|the)\s+", "", name, flags=re.IGNORECASE)
+        name = re.sub(r"\s+(?:threat\s+)?group$", "", name, flags=re.IGNORECASE)
+        name = name.strip(" .,:;()[]{}\"'")
+        if not name:
+            continue
+        if not _is_valid_actor_name(name):
+            continue
+        key = name.casefold()
+        if key in seen:
+            continue
+        seen.add(key)
+        out.append(name)
+    return out
+
+
+def _is_valid_actor_name(name: str) -> bool:
+    """Apply guardrails to drop generic words and non-actor fragments."""
+    lowered = name.casefold()
+    if lowered in {
+        "the",
+        "unknown",
+        "none",
+        "n/a",
+        "closed",
+        "open",
+        "authorities",
+        "department",
+        "justice",
+        "internet",
+        "things",
+        "botnet",
+        "botnets",
+        "group",
+        "groups",
+        "ransomware",
+        "raas",
+        "variant",
+        "variants",
+        "mirai",
+        "us",
+        "u.s",
+    }:
+        return False
+    if lowered.endswith("-style") or lowered.endswith(" style"):
+        return False
+    if "clickfix-style" in lowered:
+        return False
+    if len(name) < 3:
+        return False
+    if not re.search(r"[A-Za-z]", name):
+        return False
+    if len(name.split()) > 4:
+        return False
+    return True
 
 
 def _extract_cves_from_text(text: str) -> list[str]:
@@ -507,6 +607,44 @@ def _classification_counts(items: list[dict[str, Any]]) -> dict[str, int]:
     return counts
 
 
+def _refine_classification(record: dict[str, Any]) -> str:
+    """Refine classification using deterministic article context heuristics."""
+    current = str(record.get("classification") or "").strip().lower()
+    text = " ".join(
+        [
+            str(record.get("title") or ""),
+            str(record.get("text_preview") or ""),
+            str(record.get("raw_text") or ""),
+            str((record.get("llm") or {}).get("summary") if isinstance(record.get("llm"), dict) else ""),
+        ]
+    ).lower()
+
+    if ("edr killer" in text or "byovd" in text) and any(token in text for token in ("analysis", "report", "researcher", "study")):
+        return "tooling_kit"
+
+    incident_terms = ("breach", "cyberattack", "intrusion", "compromised", "draining", "stole", "stolen")
+    actor_terms = ("apt", "group", "lazarus", "bluenoroff", "ransomware", "botnet")
+    if current in {"research", "other", "informational"}:
+        if any(term in text for term in incident_terms) and any(term in text for term in actor_terms):
+            return "malware_campaign"
+
+    if current == "active_exploitation":
+        has_incident_signals = any(term in text for term in incident_terms)
+        if any(token in text for token in ("analysis", "report", "research")) and "cve-" not in text and not has_incident_signals:
+            return "research"
+    return current or "informational"
+
+
+def _refine_priority(record: dict[str, Any]) -> str:
+    """Refine priority when classification is analytical/tooling-centric."""
+    current = str(record.get("priority") or "").strip().lower()
+    classification = str(record.get("classification") or "").strip().lower()
+    if classification in {"research", "tooling_kit", "product_update", "opinion_editorial"}:
+        if current in {"critical", "high"}:
+            return "high"
+    return current or "low"
+
+
 def _merge_validated_llm_iocs(
     *,
     base_iocs: Any,
@@ -578,6 +716,32 @@ def _normalize_ioc_type(raw_type: str) -> str:
 def _normalize_ioc_value(ioc_type: str, value: str) -> str:
     """Normalize IOC value shape for deterministic matching."""
     out = value.strip().strip("[](){}<>\"'.,;:")
+    if ioc_type == "url":
+        out = out.replace("[.]", ".")
+        out = out.split()[0]
+        try:
+            parsed = urlparse(out)
+        except ValueError:
+            return ""
+        if parsed.scheme not in {"http", "https"}:
+            return ""
+        if not parsed.netloc or "." not in parsed.netloc:
+            return ""
+        return out
+    if ioc_type == "domain":
+        out = out.replace("[.]", ".").lower()
+        out = out.split("/", 1)[0].split(":", 1)[0].strip()
+        if out.startswith("www."):
+            out = out[4:]
+        if "." not in out:
+            return ""
+        labels = out.split(".")
+        if any(not label for label in labels):
+            return ""
+        tld = labels[-1]
+        if not tld.isalpha() or len(tld) < 2:
+            return ""
+        return out
     if ioc_type == "ip":
         out = out.replace("[.]", ".")
         if out.startswith("http://") or out.startswith("https://"):

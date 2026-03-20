@@ -64,6 +64,7 @@ def extract_iocs(text: str, source_urls: list[str] | None = None) -> list[dict[s
     url_re = re.compile(r"https?://[^\s<>'\"\]\)]+", re.IGNORECASE)
     ip_re = re.compile(r"\b(?:\d{1,3}\.){3}\d{1,3}\b")
     defanged_ip_re = re.compile(r"\b\d{1,3}(?:\[\.\]|\.)\d{1,3}(?:\[\.\]|\.)\d{1,3}(?:\[\.\]|\.)\d{1,3}\b")
+    defanged_domain_re = re.compile(r"\b([A-Za-z0-9-]+(?:\[\.\]|\.)[A-Za-z0-9-]+(?:\[\.\][A-Za-z0-9-]+)+)\b")
     domain_re = re.compile(r"\b([A-Za-z0-9.-]+\.[A-Za-z]{2,})\b")
     hash_re = re.compile(r"\b[a-fA-F0-9]{32,128}\b")
     source_domains = _collect_source_domains(source_urls or [])
@@ -94,6 +95,19 @@ def extract_iocs(text: str, source_urls: list[str] | None = None) -> list[dict[s
         )
     found.extend(_extract_package_iocs(text))
     found.extend(_extract_code_symbol_iocs(text))
+    for match in defanged_domain_re.finditer(text):
+        value = _normalize_domain_ioc(match.group(1))
+        if not value:
+            continue
+        if _looks_like_filename(value):
+            found.append({"type": "filetype", "value": value, "context": _extract_file_context(text, value)})
+            continue
+        if _looks_like_code_token(value):
+            continue
+        if _looks_like_false_domain_token(value, text, match.start(1), match.end(1)):
+            continue
+        if value not in source_domains:
+            found.append({"type": "domain", "value": value})
     hash_matches = list(hash_re.finditer(text))
     for idx, match in enumerate(hash_matches):
         normalized = match.group(0).lower()
@@ -119,7 +133,9 @@ def extract_iocs(text: str, source_urls: list[str] | None = None) -> list[dict[s
             }
         )
     for match in domain_re.finditer(text):
-        value = match.group(1).lower().strip(").,;:!?'\"")
+        value = _normalize_domain_ioc(match.group(1))
+        if not value:
+            continue
         if value.startswith("www."):
             value = value[4:]
         if _looks_like_filename(value):
@@ -236,6 +252,25 @@ def _normalize_url_ioc(value: str) -> str:
         return ""
     host = parsed.netloc.split(":", 1)[0].lower()
     if "." not in host:
+        return ""
+    return candidate
+
+
+def _normalize_domain_ioc(value: str) -> str:
+    """Normalize domain-like IOC values including defanged notation."""
+    candidate = value.strip().lower().replace("[.]", ".")
+    candidate = candidate.strip(").,;:!?'\"[]{}<>")
+    if candidate.startswith("www."):
+        candidate = candidate[4:]
+    if "://" in candidate:
+        candidate = _normalize_domain(candidate)
+    if not candidate or "." not in candidate:
+        return ""
+    labels = candidate.split(".")
+    if any(not label for label in labels):
+        return ""
+    tld = labels[-1]
+    if not tld.isalpha() or len(tld) < 2:
         return ""
     return candidate
 
