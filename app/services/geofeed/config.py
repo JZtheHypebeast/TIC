@@ -41,6 +41,38 @@ DEFAULT_RISK_THRESHOLDS = {"high": 9.0, "elevated": 6.0, "moderate": 3.0}
 DEFAULT_DECISION_THRESHOLDS = {"prepare_score": 6.0, "action_required_score": 8.0}
 DEFAULT_DECISION_PREPARE_RISKS = ["Elevated", "High"]
 DEFAULT_DECISION_ACTION_REQUIRED_RISKS = ["High"]
+DEFAULT_RELEVANCE_EXCLUDE_TERMS = [
+    "movie",
+    "film",
+    "box office",
+    "trailer",
+    "tv series",
+    "tv show",
+    "episode",
+    "season finale",
+    "netflix",
+    "hbo",
+    "disney+",
+    "prime video",
+    "celebrity",
+    "red carpet",
+    "oscars",
+    "grammys",
+    "billboard",
+    "concert tour",
+    "premiere",
+    "sitcom",
+    "reality show",
+    "yankees",
+    "nba",
+    "nfl",
+    "mlb",
+    "uefa",
+    "fifa",
+    "premier league",
+    "world cup qualifier",
+    "matchday",
+]
 
 
 @dataclass(frozen=True)
@@ -61,6 +93,8 @@ class GeoFeedConfig:
     decision_thresholds: dict[str, float]
     decision_prepare_risks: set[str]
     decision_action_required_risks: set[str]
+    relevance_filter_enabled: bool
+    relevance_exclude_terms: list[str]
 
     @classmethod
     def from_app_config(cls, app_config: dict[str, Any]) -> "GeoFeedConfig":
@@ -83,6 +117,11 @@ class GeoFeedConfig:
             decision_action_required_risks={
                 x.title() for x in _parse_csv(block.get("decision_action_required_risk_csv"), DEFAULT_DECISION_ACTION_REQUIRED_RISKS)
             },
+            relevance_filter_enabled=bool(block.get("relevance_filter_enabled", True)),
+            relevance_exclude_terms=_parse_csv(
+                block.get("relevance_exclude_terms_csv"),
+                DEFAULT_RELEVANCE_EXCLUDE_TERMS,
+            ),
         )
 
 

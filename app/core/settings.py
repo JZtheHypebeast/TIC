@@ -124,6 +124,7 @@ def load_settings(config_dir: Path) -> Settings:
     combined = _deep_merge(default_config, development_config)
     combined = _deep_merge(combined, _load_fragment_configs(config_dir / "categories"))
     combined = _deep_merge(combined, _load_fragment_configs(config_dir / "feeds"))
+    combined = _deep_merge(combined, _load_fragment_configs(config_dir / "actors"))
     return Settings(data=combined)
 
 

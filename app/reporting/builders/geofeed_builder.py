@@ -38,8 +38,8 @@ def build_report(data: dict[str, Any]) -> str:
         risk = str(llm.get("risk_level") or item.get("risk_level") or "Not specified")
         trend = str(llm.get("trend") or _trend_from_status(item.get("status")))
         decision = str(llm.get("decision") or item.get("decision") or "Monitor")
-        actors = str(llm.get("primary_actors") or "Not specified")
-        countries = str(llm.get("countries_involved") or "Not specified")
+        actors = str(llm.get("primary_actors") or item.get("primary_actors") or "Not specified")
+        countries = str(llm.get("countries_involved") or item.get("countries_involved") or "Not specified")
         summary_text = str(llm.get("summary") or item.get("summary") or "Not specified")
         impact = str(llm.get("situation", {}).get("impact") or "Not specified") if isinstance(llm.get("situation"), dict) else "Not specified"
         key_signals = str(llm.get("situation", {}).get("key_indicators") or "Not specified") if isinstance(llm.get("situation"), dict) else "Not specified"
@@ -56,10 +56,6 @@ def build_report(data: dict[str, Any]) -> str:
         lines.append("")
         lines.append("**Why It Matters**")
         lines.append(impact)
-        lines.append("")
-        lines.append("**Source Verification**")
-        lines.append(f"Verified: {'Yes' if bool(item.get('source_verified')) else 'No'}")
-        lines.append(f"Feed: {item.get('source_feed') or item.get('source') or 'Not specified'}")
         lines.append("")
         lines.append("**Key Signals**")
         lines.append(f"Key Indicators: {key_signals}")

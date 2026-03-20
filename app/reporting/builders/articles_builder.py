@@ -53,6 +53,9 @@ def build_report(data: dict[str, Any]) -> str:
         vulns_label = _format_vulnerabilities(item)
         if vulns_label:
             lines.append(f"**Vulnerabilities:** {vulns_label}")
+        mitre_label = _format_mitre_techniques(item)
+        if mitre_label:
+            lines.append(f"**MITRE Techniques:** {mitre_label}")
 
         iocs = item.get("iocs", [])
         if isinstance(iocs, list) and iocs:
@@ -199,3 +202,35 @@ def _vuln_to_label(vuln: Any) -> str:
     if not upper.startswith("CVE-"):
         return ""
     return upper
+
+
+def _format_mitre_techniques(item: dict[str, Any]) -> str:
+    """Format validated MITRE ATT&CK techniques for report output."""
+    values: list[str] = []
+    seen: set[str] = set()
+
+    direct = item.get("mitre_techniques")
+    if isinstance(direct, list):
+        for technique in direct:
+            label = _mitre_to_label(technique)
+            if not label:
+                continue
+            key = label.casefold()
+            if key in seen:
+                continue
+            seen.add(key)
+            values.append(label)
+    return ", ".join(values)
+
+
+def _mitre_to_label(technique: Any) -> str:
+    """Normalize MITRE technique entry to compact display label."""
+    if not isinstance(technique, dict):
+        return ""
+    technique_id = str(technique.get("id") or "").strip().upper()
+    if not technique_id.startswith("T") or len(technique_id) < 5:
+        return ""
+    name = str(technique.get("name") or "").strip()
+    if name:
+        return f"{technique_id} ({name})"
+    return technique_id

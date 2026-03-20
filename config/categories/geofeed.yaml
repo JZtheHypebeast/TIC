@@ -13,3 +13,5 @@ geofeed:
   decision_thresholds_csv: prepare_score:6,action_required_score:8
   decision_prepare_risk_csv: Elevated,High
   decision_action_required_risk_csv: High
+  relevance_filter_enabled: true
+  relevance_exclude_terms_csv: movie,film,box office,trailer,tv series,tv show,episode,season finale,netflix,hbo,disney+,prime video,celebrity,red carpet,oscars,grammys,billboard,concert tour,premiere,sitcom,reality show,yankees,nba,nfl,mlb,uefa,fifa,premier league,world cup qualifier,matchday

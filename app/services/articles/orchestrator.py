@@ -6,6 +6,7 @@ import logging
 import json
 import ipaddress
 import re
+from functools import lru_cache
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
@@ -25,6 +26,22 @@ from app.storage.repository import Repository
 
 
 CATEGORY = "articles"
+_MITRE_STOPWORDS = {
+    "attack",
+    "technique",
+    "tactic",
+    "malware",
+    "actor",
+    "group",
+    "against",
+    "using",
+    "used",
+    "from",
+    "with",
+    "that",
+    "this",
+    "their",
+}
 
 
 def collect(
@@ -35,6 +52,8 @@ def collect(
 ) -> dict[str, Any]:
     """Run articles collection and enrichment using article-only source feeds."""
     cfg = ArticlesConfig.from_app_config(config)
+    actor_catalog = _build_actor_alias_catalog(config)
+    mitre_catalog = _load_mitre_catalog()
     end = datetime.now(timezone.utc)
     start = end - timedelta(hours=cfg.lookback_hours)
     progress_bar(0, 100, prefix="Articles", status="initializing")
@@ -132,8 +151,9 @@ def collect(
             if isinstance(payload, dict):
                 normalized_llm = normalize_article_payload(payload)
                 record["llm"] = normalized_llm
-                record["threat_actors"] = _extract_threat_actors(record, normalized_llm)
+                record["threat_actors"] = _extract_threat_actors(record, normalized_llm, actor_catalog)
                 record["vulnerabilities"] = _extract_vulnerabilities(record, normalized_llm)
+                record["mitre_techniques"] = _extract_mitre_techniques(record, normalized_llm, mitre_catalog)
                 record["iocs"] = _merge_validated_llm_iocs(
                     base_iocs=record.get("iocs", []),
                     llm_iocs=normalized_llm.get("iocs"),
@@ -147,7 +167,7 @@ def collect(
                 if llm_priority:
                     record["priority"] = llm_priority
                 record["priority"] = _refine_priority(record)
-                record["detection_artifacts"] = _extract_detection_artifacts(normalized_llm)
+                record["detection_artifacts"] = _extract_detection_artifacts(normalized_llm, record)
                 llm_enriched += 1
             processed_records.append(record)
             _append_partial_entry(run_dir=run_dir, record=record)
@@ -316,7 +336,11 @@ def _build_payload(
     return payload
 
 
-def _extract_threat_actors(record: dict[str, Any], llm_payload: dict[str, Any]) -> list[dict[str, str]]:
+def _extract_threat_actors(
+    record: dict[str, Any],
+    llm_payload: dict[str, Any],
+    actor_catalog: dict[str, str],
+) -> list[dict[str, str]]:
     """Extract normalized threat actor names from LLM output with text fallback."""
     out: list[dict[str, str]] = []
     seen: set[str] = set()
@@ -328,7 +352,7 @@ def _extract_threat_actors(record: dict[str, Any], llm_payload: dict[str, Any]) 
                 raw_name = str(actor.get("name") or "").strip()
             else:
                 raw_name = str(actor or "").strip()
-            for name in _normalize_actor_candidates(raw_name):
+            for name in _normalize_actor_candidates(raw_name, actor_catalog):
                 key = name.casefold()
                 if key in seen:
                     continue
@@ -342,7 +366,7 @@ def _extract_threat_actors(record: dict[str, Any], llm_payload: dict[str, Any]) 
             str(record.get("raw_text") or ""),
         ]
     )
-    for name in _extract_actor_names_from_text(text):
+    for name in _extract_actor_names_from_text(text, actor_catalog):
         key = name.casefold()
         if key in seen:
             continue
@@ -395,7 +419,90 @@ def _extract_vulnerabilities(record: dict[str, Any], llm_payload: dict[str, Any]
     return out
 
 
-def _extract_actor_names_from_text(text: str) -> list[str]:
+def _extract_mitre_techniques(
+    record: dict[str, Any],
+    llm_payload: dict[str, Any],
+    mitre_catalog: dict[str, str],
+) -> list[dict[str, str]]:
+    """Collect MITRE ATT&CK techniques with strict anti-hallucination validation."""
+    raw = llm_payload.get("mitre_techniques")
+    if not isinstance(raw, list):
+        return []
+
+    text = " ".join(
+        [
+            str(record.get("title") or ""),
+            str(record.get("text_preview") or ""),
+            str(record.get("raw_text") or ""),
+        ]
+    ).lower()
+    out: list[dict[str, str]] = []
+    seen: set[str] = set()
+    for item in raw:
+        if not isinstance(item, dict):
+            continue
+        technique_id = _normalize_mitre_id(str(item.get("id") or ""))
+        name = str(item.get("name") or "").strip()
+        tactic = str(item.get("tactic") or "").strip()
+        reason = str(item.get("reason") or "").strip()
+        confidence = _to_float(item.get("confidence"))
+
+        # Reliability guardrails:
+        # 1) Require valid ATT&CK technique/sub-technique ID.
+        # 2) Require minimum confidence.
+        # 3) Require contextual evidence in article text.
+        if not technique_id:
+            continue
+        if technique_id not in mitre_catalog:
+            continue
+        if confidence is not None and confidence < 0.70:
+            continue
+        if not _mitre_has_evidence(text=text, technique_id=technique_id, name=name, reason=reason):
+            continue
+
+        key = technique_id.casefold()
+        if key in seen:
+            continue
+        seen.add(key)
+        entry: dict[str, str] = {"id": technique_id}
+        catalog_name = mitre_catalog.get(technique_id, "")
+        if catalog_name:
+            entry["name"] = catalog_name
+        elif name:
+            entry["name"] = name
+        if tactic:
+            entry["tactic"] = tactic
+        out.append(entry)
+    return out
+
+
+@lru_cache(maxsize=1)
+def _load_mitre_catalog() -> dict[str, str]:
+    """Load MITRE ATT&CK Enterprise technique catalog as id->name map."""
+    root = Path(__file__).resolve().parents[3]
+    path = root / "config" / "mitre" / "enterprise_attack_techniques.json"
+    if not path.exists():
+        return {}
+    try:
+        payload = json.loads(path.read_text(encoding="utf-8"))
+    except (json.JSONDecodeError, OSError):
+        return {}
+    raw = payload.get("techniques")
+    if not isinstance(raw, list):
+        return {}
+    out: dict[str, str] = {}
+    for item in raw:
+        if not isinstance(item, dict):
+            continue
+        technique_id = _normalize_mitre_id(str(item.get("id") or ""))
+        name = str(item.get("name") or "").strip()
+        if not technique_id:
+            continue
+        out[technique_id] = name
+    return out
+
+
+def _extract_actor_names_from_text(text: str, actor_catalog: dict[str, str]) -> list[str]:
     """Find explicit actor/group names from raw text without hallucination."""
     if not text:
         return []
@@ -420,7 +527,7 @@ def _extract_actor_names_from_text(text: str) -> list[str]:
                     continue
                 if name.lower() in {"raw", "blob", "tree"}:
                     continue
-            for candidate in _normalize_actor_candidates(name):
+            for candidate in _normalize_actor_candidates(name, actor_catalog):
                 key = candidate.casefold()
                 if key in seen:
                     continue
@@ -437,7 +544,7 @@ def _extract_actor_names_from_text(text: str) -> list[str]:
             chunk = str(match.group(1) or "")
             chunk = re.split(r"\bas part of\b|\bpart of\b|\bused by\b", chunk, maxsplit=1, flags=re.IGNORECASE)[0]
             for candidate in re.split(r"[,]|(?:\band\b)", chunk, flags=re.IGNORECASE):
-                for normalized in _normalize_actor_candidates(candidate):
+                for normalized in _normalize_actor_candidates(candidate, actor_catalog):
                     key = normalized.casefold()
                     if key in seen:
                         continue
@@ -450,7 +557,7 @@ def _extract_actor_names_from_text(text: str) -> list[str]:
         primary = str(match.group(1) or "")
         aliases = str(match.group(2) or "")
         for candidate in [primary] + re.split(r"[,/]|(?:\band\b)", aliases, flags=re.IGNORECASE):
-            for normalized in _normalize_actor_candidates(candidate):
+            for normalized in _normalize_actor_candidates(candidate, actor_catalog):
                 key = normalized.casefold()
                 if key in seen:
                     continue
@@ -459,7 +566,39 @@ def _extract_actor_names_from_text(text: str) -> list[str]:
     return out
 
 
-def _normalize_actor_candidates(raw_name: str) -> list[str]:
+def _build_actor_alias_catalog(config: dict[str, Any]) -> dict[str, str]:
+    """Build casefold alias->canonical actor lookup from config."""
+    block = config.get("threat_actors", {})
+    aliases_block = block.get("aliases", {}) if isinstance(block, dict) else {}
+    catalog: dict[str, str] = {}
+    if not isinstance(aliases_block, dict):
+        return catalog
+
+    for canonical_raw, aliases_raw in aliases_block.items():
+        canonical = str(canonical_raw or "").strip().strip("\"'")
+        if not canonical:
+            continue
+        canonical_key = canonical.casefold()
+        if canonical_key not in catalog:
+            catalog[canonical_key] = canonical
+        if isinstance(aliases_raw, list):
+            aliases = [str(alias).strip().strip("\"'") for alias in aliases_raw if str(alias).strip()]
+        else:
+            aliases = [part.strip().strip("\"'") for part in str(aliases_raw or "").split(",") if part.strip()]
+        for alias in aliases:
+            alias_key = alias.casefold()
+            if alias_key not in catalog:
+                catalog[alias_key] = canonical
+    return catalog
+
+
+def _canonicalize_actor_name(name: str, actor_catalog: dict[str, str]) -> str:
+    """Map actor alias to configured canonical name when available."""
+    key = name.casefold()
+    return actor_catalog.get(key, name)
+
+
+def _normalize_actor_candidates(raw_name: str, actor_catalog: dict[str, str]) -> list[str]:
     """Split and sanitize actor candidate strings into unique display names."""
     if not raw_name:
         return []
@@ -474,6 +613,9 @@ def _normalize_actor_candidates(raw_name: str) -> list[str]:
         name = re.sub(r"^(?:north\s+korean|russian|chinese|iranian|state[- ]backed|the)\s+", "", name, flags=re.IGNORECASE)
         name = re.sub(r"\s+(?:threat\s+)?group$", "", name, flags=re.IGNORECASE)
         name = name.strip(" .,:;()[]{}\"'")
+        if not name:
+            continue
+        name = _canonicalize_actor_name(name, actor_catalog)
         if not name:
             continue
         if not _is_valid_actor_name(name):
@@ -550,6 +692,34 @@ def _normalize_cve_id(value: str) -> str:
     return f"CVE-{match.group(1)}-{match.group(2)}"
 
 
+def _normalize_mitre_id(value: str) -> str:
+    """Normalize MITRE ATT&CK ID to `T####` or `T####.###`."""
+    match = re.search(r"\b(T\d{4}(?:\.\d{3})?)\b", value.strip(), flags=re.IGNORECASE)
+    if not match:
+        return ""
+    return match.group(1).upper()
+
+
+def _to_float(value: Any) -> float | None:
+    """Best-effort float parsing helper."""
+    try:
+        return float(value)
+    except (TypeError, ValueError):
+        return None
+
+
+def _mitre_has_evidence(*, text: str, technique_id: str, name: str, reason: str) -> bool:
+    """Return True when technique claim is supported by article wording."""
+    if technique_id.lower() in text:
+        return True
+    evidence_text = f"{name} {reason}".lower()
+    tokens = [tok for tok in re.findall(r"[a-z0-9]{4,}", evidence_text) if tok not in _MITRE_STOPWORDS]
+    if not tokens:
+        return False
+    matches = sum(1 for tok in set(tokens) if tok in text)
+    return matches >= 2
+
+
 def _map_llm_category_to_classification(value: Any) -> str:
     """Map legacy LLM category labels to internal article classification labels."""
     category = str(value or "").strip().lower()
@@ -580,11 +750,18 @@ def _map_llm_priority(value: Any) -> str:
     return ""
 
 
-def _extract_detection_artifacts(llm_payload: dict[str, Any]) -> list[dict[str, str]]:
+def _extract_detection_artifacts(llm_payload: dict[str, Any], record: dict[str, Any]) -> list[dict[str, str]]:
     """Normalize detections into compact report-ready detection artifacts."""
     raw = llm_payload.get("detections")
     if not isinstance(raw, list):
         return []
+    text = " ".join(
+        [
+            str(record.get("title") or ""),
+            str(record.get("text_preview") or ""),
+            str(record.get("raw_text") or ""),
+        ]
+    ).lower()
     out: list[dict[str, str]] = []
     for item in raw:
         if not isinstance(item, dict):
@@ -594,8 +771,31 @@ def _extract_detection_artifacts(llm_payload: dict[str, Any]) -> list[dict[str, 
         detector_type = str(item.get("type") or "").strip()
         if not name and not idea:
             continue
+        if name and not _is_relevant_detection_name(name, text):
+            name = _derive_detection_name(idea)
         out.append({"name": name, "type": detector_type, "idea": idea})
     return out
+
+
+def _is_relevant_detection_name(name: str, text: str) -> bool:
+    """Return True when detection label tokens are present in article text."""
+    candidate = name.strip().lower()
+    if not candidate:
+        return False
+    if candidate.startswith("amos "):
+        return False
+    tokens = [t for t in re.findall(r"[a-z0-9]{4,}", candidate) if t not in {"detect", "detection", "monitor"}]
+    if not tokens:
+        return False
+    return any(token in text for token in tokens)
+
+
+def _derive_detection_name(idea: str) -> str:
+    """Generate a concise deterministic detection name from idea text."""
+    words = [w for w in re.findall(r"[A-Za-z0-9]+", idea) if w]
+    if not words:
+        return "Detection"
+    return " ".join(words[:6]).capitalize()
 
 
 def _classification_counts(items: list[dict[str, Any]]) -> dict[str, int]:
@@ -624,6 +824,13 @@ def _refine_classification(record: dict[str, Any]) -> str:
 
     incident_terms = ("breach", "cyberattack", "intrusion", "compromised", "draining", "stole", "stolen")
     actor_terms = ("apt", "group", "lazarus", "bluenoroff", "ransomware", "botnet")
+    vulnerability_terms = ("vulnerability", "flaw", "xss", "rce", "auth bypass")
+    if current == "active_exploitation":
+        has_incident_signals = any(term in text for term in incident_terms)
+        has_vuln_signals = any(term in text for term in vulnerability_terms)
+        if "patched" in text and has_vuln_signals and not has_incident_signals:
+            return "vulnerability"
+
     if current in {"research", "other", "informational"}:
         if any(term in text for term in incident_terms) and any(term in text for term in actor_terms):
             return "malware_campaign"
@@ -639,8 +846,18 @@ def _refine_priority(record: dict[str, Any]) -> str:
     """Refine priority when classification is analytical/tooling-centric."""
     current = str(record.get("priority") or "").strip().lower()
     classification = str(record.get("classification") or "").strip().lower()
+    text = " ".join(
+        [
+            str(record.get("title") or ""),
+            str(record.get("text_preview") or ""),
+            str(record.get("raw_text") or ""),
+        ]
+    ).lower()
     if classification in {"research", "tooling_kit", "product_update", "opinion_editorial"}:
         if current in {"critical", "high"}:
+            return "high"
+    if classification == "vulnerability" and current == "critical":
+        if "cve-" not in text and "actively exploited" not in text and "in the wild" not in text:
             return "high"
     return current or "low"
 

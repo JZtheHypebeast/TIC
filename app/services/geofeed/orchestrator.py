@@ -6,6 +6,7 @@ import logging
 from pathlib import Path
 import json
 from datetime import datetime, timedelta, timezone
+import re
 from typing import Any
 from urllib.parse import urlparse
 
@@ -15,6 +16,8 @@ from app.services.llm.prompts import geofeed as geofeed_prompts
 from app.services.geofeed.classifier import (
     classify_domain,
     decision_label,
+    extract_countries,
+    extract_primary_actors,
     escalation_score,
     infer_event_type,
     risk_level,
@@ -63,6 +66,18 @@ def collect(
     filtered = _filter_by_window(feed_entries, start)
     logger.info("GeoFeed: filtered entries in window=%s", len(filtered))
     progress_bar(100, 100, prefix="GeoFeed", status=f"filtering done ({len(filtered)} kept)")
+    progress_bar(0, 100, prefix="GeoFeed", status="relevance filtering")
+    relevant, excluded = _filter_non_intel_entries(
+        entries=filtered,
+        exclude_terms=cfg.relevance_exclude_terms,
+        enabled=cfg.relevance_filter_enabled,
+    )
+    logger.info("GeoFeed: relevance filter kept=%s excluded=%s", len(relevant), len(excluded))
+    if excluded:
+        for term, title in excluded[:15]:
+            logger.info("GeoFeed: excluded non-intel entry term=%s title=%s", term, title[:160])
+    filtered = relevant
+    progress_bar(100, 100, prefix="GeoFeed", status=f"relevance filter done ({len(filtered)} kept)")
 
     enriched: list[dict[str, Any]] = []
     llm_enriched = 0
@@ -91,7 +106,7 @@ def collect(
     progress_bar(0, max(len(filtered), 1), prefix="GeoFeed", status=f"LLM enrichment 0/{len(filtered)}")
     llm_start = datetime.now(timezone.utc)
     for index, entry in enumerate(filtered, start=1):
-        text = f"{entry.title}\n{entry.summary}".strip()
+        text = _entry_text(entry)
         score, reasons = escalation_score(text, cfg.signal_weights, cfg.amplifiers, cfg.dampeners)
         risk = risk_level(score, cfg.risk_thresholds)
         prompt = geofeed_prompts.build_situation_summary_prompt(entry.title, text)
@@ -118,6 +133,10 @@ def collect(
                 total=len(filtered),
             )
 
+        fallback_actors = ", ".join(extract_primary_actors(text)) or "Not specified"
+        fallback_countries = ", ".join(extract_countries(text)) or "Not specified"
+        fallback_summary = entry.summary.strip() or entry.title.strip() or "Not specified"
+
         record = {
             "title": entry.title,
             "url": entry.url,
@@ -137,7 +156,9 @@ def collect(
                 action_required_risks=cfg.decision_action_required_risks,
             ),
             "signals": reasons,
-            "summary": entry.summary,
+            "summary": fallback_summary,
+            "primary_actors": fallback_actors,
+            "countries_involved": fallback_countries,
             "llm": llm_summary,
         }
         enriched.append(record)
@@ -216,6 +237,12 @@ def collect(
     return payload
 
 
+def _entry_text(entry: GeoFeedEntry) -> str:
+    """Build model/classifier text from normalized title and summary."""
+    parts = [entry.title.strip(), entry.summary.strip()]
+    return "\n".join(part for part in parts if part).strip()
+
+
 def _filter_by_window(entries: list[GeoFeedEntry], cutoff: datetime) -> list[GeoFeedEntry]:
     """Keep geofeed entries that fall inside time window."""
     output: list[GeoFeedEntry] = []
@@ -223,6 +250,39 @@ def _filter_by_window(entries: list[GeoFeedEntry], cutoff: datetime) -> list[Geo
         if entry.published is None or entry.published >= cutoff:
             output.append(entry)
     return output
+
+
+def _filter_non_intel_entries(
+    entries: list[GeoFeedEntry],
+    exclude_terms: list[str],
+    enabled: bool,
+) -> tuple[list[GeoFeedEntry], list[tuple[str, str]]]:
+    """Remove obvious non-intelligence content (entertainment/sports/etc.)."""
+    if not enabled:
+        return entries, []
+
+    keep: list[GeoFeedEntry] = []
+    excluded: list[tuple[str, str]] = []
+    for entry in entries:
+        text = _entry_text(entry).lower()
+        matched = _match_exclusion_term(text, exclude_terms)
+        if matched:
+            excluded.append((matched, entry.title or "Untitled"))
+            continue
+        keep.append(entry)
+    return keep, excluded
+
+
+def _match_exclusion_term(text: str, terms: list[str]) -> str | None:
+    """Return first matched exclusion term, using boundary-aware matching."""
+    for term in terms:
+        normalized = term.strip().lower()
+        if not normalized:
+            continue
+        pattern = r"(?<![a-z0-9])" + re.escape(normalized) + r"(?![a-z0-9])"
+        if re.search(pattern, text):
+            return normalized
+    return None
 
 
 def _offline_placeholder(now: datetime) -> dict[str, Any]:

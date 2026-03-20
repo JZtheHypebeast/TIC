@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from typing import Any
 
 
@@ -118,8 +119,63 @@ def _contains_term(lowered_text: str, term: str) -> bool:
     if not normalized:
         return False
     if any(ch.isalnum() for ch in normalized):
-        import re
-
         pattern = r"(?<![a-z0-9])" + re.escape(normalized) + r"(?![a-z0-9])"
         return re.search(pattern, lowered_text) is not None
     return normalized in lowered_text
+
+
+COUNTRY_ALIASES: dict[str, tuple[str, ...]] = {
+    "United States": ("u.s.", "us", "u.s", "united states", "america"),
+    "Iran": ("iran",),
+    "Israel": ("israel",),
+    "Russia": ("russia",),
+    "Ukraine": ("ukraine",),
+    "China": ("china",),
+    "Venezuela": ("venezuela",),
+    "Guyana": ("guyana",),
+    "Suriname": ("suriname",),
+    "Colombia": ("colombia",),
+    "Aruba": ("aruba",),
+    "Japan": ("japan",),
+    "Germany": ("germany",),
+    "United Kingdom": ("u.k.", "uk", "united kingdom", "britain"),
+}
+
+ACTOR_PATTERNS: list[tuple[str, str]] = [
+    (r"\b11th\s+MEU\b", "11th MEU"),
+    (r"\bmarine expeditionary unit\b", "Marine Expeditionary Unit"),
+    (r"\bmarines?\b", "U.S. Marines"),
+    (r"\bu\.?s\.?\s+navy\b", "U.S. Navy"),
+    (r"\bnavy\b", "Navy"),
+    (r"\bu\.?s\.?\s+air\s+force\b", "U.S. Air Force"),
+    (r"\bair force\b", "Air Force"),
+    (r"\buss\s+[a-z0-9\-]+\b", "U.S. Navy"),
+    (r"\biran(?:ian)?\b", "Iran"),
+    (r"\bisrael(?:i)?\b", "Israel"),
+    (r"\brussia(?:n)?\b", "Russia"),
+    (r"\bukraine(?:ian)?\b", "Ukraine"),
+]
+
+
+def extract_countries(text: str) -> list[str]:
+    """Extract explicitly named countries from text without LLM inference."""
+    lowered = f" {text.lower()} "
+    found: list[str] = []
+    for country, aliases in COUNTRY_ALIASES.items():
+        for alias in aliases:
+            if re.search(rf"(?<![a-z0-9]){re.escape(alias)}(?![a-z0-9])", lowered):
+                found.append(country)
+                break
+    return list(dict.fromkeys(found))
+
+
+def extract_primary_actors(text: str) -> list[str]:
+    """Extract explicit geopolitical actors/orgs from text as fallback."""
+    lowered = text.lower()
+    actors: list[str] = []
+    for pattern, label in ACTOR_PATTERNS:
+        if re.search(pattern, lowered):
+            actors.append(label)
+    actors.extend(extract_countries(text))
+    deduped = list(dict.fromkeys(actors))
+    return deduped[:4]

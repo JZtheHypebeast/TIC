@@ -6,6 +6,8 @@ import logging
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
+import html
+import re
 from typing import Callable
 from xml.etree import ElementTree
 
@@ -60,11 +62,12 @@ def _parse_feed(xml_text: str, feed_url: str) -> list[GeoFeedEntry]:
     if channel is not None:
         out: list[GeoFeedEntry] = []
         for item in channel.findall("item"):
+            raw_summary = (item.findtext("description") or "").strip()
             out.append(
                 GeoFeedEntry(
                     title=(item.findtext("title") or "").strip(),
                     url=(item.findtext("link") or "").strip(),
-                    summary=(item.findtext("description") or "").strip(),
+                    summary=_clean_summary_text(raw_summary),
                     published=_parse_datetime((item.findtext("pubDate") or "").strip()),
                     feed=feed_url,
                 )
@@ -84,11 +87,12 @@ def _parse_feed(xml_text: str, feed_url: str) -> list[GeoFeedEntry]:
             if href:
                 link = href.strip()
                 break
+        raw_summary = (entry.findtext(f"{ns}summary") or entry.findtext(f"{ns}content") or "").strip()
         out.append(
             GeoFeedEntry(
                 title=(entry.findtext(f"{ns}title") or "").strip(),
                 url=link,
-                summary=(entry.findtext(f"{ns}summary") or entry.findtext(f"{ns}content") or "").strip(),
+                summary=_clean_summary_text(raw_summary),
                 published=_parse_datetime(
                     (entry.findtext(f"{ns}updated") or entry.findtext(f"{ns}published") or "").strip()
                 ),
@@ -117,3 +121,18 @@ def _parse_datetime(value: str) -> datetime | None:
         return parsed.astimezone(timezone.utc)
     except ValueError:
         return None
+
+
+def _clean_summary_text(raw_html_or_text: str) -> str:
+    """Normalize feed summary into plain text for downstream LLM/classifier use."""
+    if not raw_html_or_text:
+        return ""
+    text = raw_html_or_text
+    text = re.sub(r"(?i)</(p|div|li|br|h[1-6]|td|th|tr|table)\s*>", "\n", text)
+    text = re.sub(r"<script[\s\S]*?</script>", " ", text, flags=re.IGNORECASE)
+    text = re.sub(r"<style[\s\S]*?</style>", " ", text, flags=re.IGNORECASE)
+    text = re.sub(r"<[^>]+>", " ", text)
+    text = html.unescape(text)
+    text = text.replace("\r\n", "\n").replace("\r", "\n")
+    text = re.sub(r"\s+", " ", text).strip()
+    return text
