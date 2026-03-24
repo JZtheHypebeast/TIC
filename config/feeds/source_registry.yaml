@@ -1,0 +1,290 @@
+source_registry:
+  sources:
+    general_gbhackers:
+      id: general_gbhackers
+      name: GBHackers
+      enabled: true
+      category_targets: articles,organizational_awareness
+      source_type: alerts_news
+      classification: operational_alert_sources
+      priority: high
+      region: international
+      sector: cross-sector
+      language: en
+      collection_mode: rss
+      format: rss/html
+      url: https://gbhackers.com
+      rss_url: https://gbhackers.com/feed/
+      notes: General cybersecurity news source included across all profiles.
+
+    general_thehackernews:
+      id: general_thehackernews
+      name: The Hacker News
+      enabled: true
+      category_targets: articles,organizational_awareness
+      source_type: alerts_news
+      classification: operational_alert_sources
+      priority: high
+      region: international
+      sector: cross-sector
+      language: en
+      collection_mode: rss
+      format: rss/html
+      url: https://thehackernews.com
+      rss_url: https://thehackernews.com/feeds/posts/default
+      notes: General cybersecurity news source included across all profiles.
+
+    legacy_fin_org_nvd:
+      id: legacy_fin_org_nvd
+      name: Legacy Financial Org Awareness - NVD CVE Feed
+      enabled: true
+      category_targets: organizational_awareness
+      source_type: advisory
+      classification: operational_alert_sources
+      priority: critical
+      region: international
+      sector: financial
+      language: en
+      collection_mode: structured
+      format: json/api
+      url: https://services.nvd.nist.gov/rest/json/cves/2.0
+      rss_url: ""
+      notes: Pre-healthcare baseline source for CVE exposure tracking.
+
+    legacy_fin_org_kev:
+      id: legacy_fin_org_kev
+      name: Legacy Financial Org Awareness - CISA KEV
+      enabled: true
+      category_targets: organizational_awareness
+      source_type: advisory
+      classification: operational_alert_sources
+      priority: critical
+      region: international
+      sector: financial
+      language: en
+      collection_mode: structured
+      format: json/feed
+      url: https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json
+      rss_url: ""
+      notes: Pre-healthcare baseline source for exploited vulnerability awareness.
+
+    legacy_fin_org_cve_rss:
+      id: legacy_fin_org_cve_rss
+      name: Legacy Financial Org Awareness - CVE Discovery RSS Set
+      enabled: true
+      category_targets: organizational_awareness
+      source_type: advisory
+      classification: operational_alert_sources
+      priority: high
+      region: international
+      sector: financial
+      language: en
+      collection_mode: rss
+      format: rss/html
+      url: ""
+      rss_url: https://gbhackers.com/feed/,https://www.bleepingcomputer.com/feed/,https://thehackernews.com/feeds/posts/default,https://www.securityweek.com/feed,https://advisories.ncsc.nl/rss/advisories,https://filestore.fortinet.com/fortiguard/rss/ir.xml,https://www.exploit-db.com/rss.xml,https://www.zerodayinitiative.com/rss/upcoming/,https://www.zerodayinitiative.com/rss/published/
+      notes: Legacy CVE discovery RSS mix used before healthcare profile rollout.
+
+    legacy_fin_articles_security_news:
+      id: legacy_fin_articles_security_news
+      name: Legacy Financial Articles - Security News RSS Set
+      enabled: true
+      category_targets: articles
+      source_type: alerts_news
+      classification: operational_alert_sources
+      priority: high
+      region: international
+      sector: financial
+      language: en
+      collection_mode: rss
+      format: rss/html
+      url: ""
+      rss_url: https://gbhackers.com/feed/,https://www.bleepingcomputer.com/feed/,https://thehackernews.com/feeds/posts/default,https://www.securityweek.com/feed,https://advisories.ncsc.nl/rss/advisories,https://filestore.fortinet.com/fortiguard/rss/ir.xml,https://www.exploit-db.com/rss.xml,https://www.zerodayinitiative.com/rss/upcoming/,https://www.zerodayinitiative.com/rss/published/
+      notes: Legacy article intelligence source mix used in pre-healthcare version.
+
+    legacy_fin_geofeed_regional:
+      id: legacy_fin_geofeed_regional
+      name: Legacy Financial GeoFeed - Regional Geopolitical Cyber Context
+      enabled: true
+      category_targets: geofeed
+      source_type: strategic_context
+      classification: strategic_context_sources
+      priority: high
+      region: americas
+      sector: financial
+      language: en
+      collection_mode: rss
+      format: rss/query
+      url: ""
+      rss_url: https://news.google.com/rss/search?q=(Venezuela+OR+Guyana+OR+Suriname+OR+Aruba+OR+Caribbean)+(sanctions+OR+OFAC+OR+airspace+OR+NOTAM+OR+closure+OR+deployment+OR+ultimatum+OR+retaliation)+when:7d&hl=en-US&gl=US&ceid=US:en,https://news.google.com/rss/search?q=(Venezuela+OR+Guyana+OR+Suriname+OR+Colombia+OR+Aruba+OR+%22United+States%22)+(war+OR+military+OR+escalation+OR+ultimatum+OR+retaliation)+when:7d&hl=en-US&gl=US&ceid=US:en,https://news.google.com/rss/search?q=(Venezuela+OR+Guyana+OR+Suriname+OR+Colombia+OR+Aruba+OR+%22United+States%22)+(sanctions+OR+embargo+OR+asset+freeze+OR+designation+OR+secondary+sanctions)+when:14d&hl=en-US&gl=US&ceid=US:en
+      notes: Legacy regional sanctions/escalation geofeed query set.
+
+    legacy_fin_geofeed_osint:
+      id: legacy_fin_geofeed_osint
+      name: Legacy Financial GeoFeed - Maritime/Air/Military OSINT Feeds
+      enabled: true
+      category_targets: geofeed
+      source_type: strategic_context
+      classification: strategic_context_sources
+      priority: medium
+      region: international
+      sector: financial
+      language: en
+      collection_mode: rss
+      format: rss
+      url: ""
+      rss_url: https://theaviationist.com/feed/,https://news.usni.org/feed,https://www.maritime-executive.com/rss,https://gcaptain.com/feed/,https://www.understandingwar.org/rss.xml,https://liveuamap.com/rss,https://www.bellingcat.com/feed/
+      notes: Legacy OSINT feeds for regional military/maritime context.
+
+    ncsc_advisories_nl:
+      id: ncsc_advisories_nl
+      name: NCSC Netherlands Advisories
+      enabled: true
+      category_targets: organizational_awareness
+      source_type: advisory
+      classification: operational_alert_sources
+      priority: critical
+      region: nl
+      sector: cross-sector
+      language: nl
+      collection_mode: structured
+      format: rss/csaf
+      url: https://www.ncsc.nl
+      rss_url: https://advisories.ncsc.nl/rss/advisories
+      notes: Official NCSC NL advisories feed for vulnerability and incident guidance.
+
+    ncsc_alerts_nl:
+      id: ncsc_alerts_nl
+      name: NCSC Netherlands Alerts / Actueel
+      enabled: true
+      category_targets: articles,organizational_awareness
+      source_type: alerts_news
+      classification: operational_alert_sources
+      priority: critical
+      region: nl
+      sector: cross-sector
+      language: nl
+      collection_mode: rss
+      format: rss/html
+      url: https://www.ncsc.nl/actueel
+      rss_url: ""
+      notes: NCSC NL actueel/alerts pages. RSS endpoint pending adapter implementation.
+
+    nctv_vitale_infra_nl:
+      id: nctv_vitale_infra_nl
+      name: NCTV Vitale Infrastructuur / Threat Landscape
+      enabled: true
+      category_targets: organizational_awareness,geofeed
+      source_type: strategic_context
+      classification: strategic_context_sources
+      priority: high
+      region: nl
+      sector: critical_infrastructure
+      language: nl
+      collection_mode: web/publication
+      format: html/pdf
+      url: https://www.nctv.nl/onderwerpen/vitale-infrastructuur
+      rss_url: ""
+      notes: Strategic Dutch critical infrastructure context publications.
+
+    enisa_eu:
+      id: enisa_eu
+      name: ENISA
+      enabled: true
+      category_targets: organizational_awareness,articles,geofeed
+      source_type: strategic_context
+      classification: strategic_context_sources
+      priority: high
+      region: eu
+      sector: critical_infrastructure
+      language: en
+      collection_mode: publication/news
+      format: html/pdf
+      url: https://www.enisa.europa.eu
+      rss_url: ""
+      notes: EU strategic cybersecurity guidance and publications.
+
+    cisa_ics:
+      id: cisa_ics
+      name: CISA ICS Advisories
+      enabled: true
+      category_targets: organizational_awareness
+      source_type: advisory
+      classification: operational_alert_sources
+      priority: high
+      region: international
+      sector: ot_ics
+      language: en
+      collection_mode: rss/web
+      format: html/rss
+      url: https://www.cisa.gov/ics-advisories
+      rss_url: ""
+      notes: Industrial control systems advisories relevant for healthcare OT dependencies.
+
+    csbn_nl:
+      id: csbn_nl
+      name: Cybersecuritybeeld Nederland
+      enabled: true
+      category_targets: organizational_awareness
+      source_type: strategic_report
+      classification: strategic_context_sources
+      priority: high
+      region: nl
+      sector: cross-sector
+      language: nl
+      collection_mode: publication
+      format: pdf/html
+      url: https://www.ncsc.nl/onderwerpen/cybersecuritybeeld-nederland-csbn
+      rss_url: ""
+      notes: National annual strategic cybersecurity report.
+
+    cert_eu:
+      id: cert_eu
+      name: CERT-EU
+      enabled: true
+      category_targets: organizational_awareness
+      source_type: advisory
+      classification: operational_alert_sources
+      priority: medium
+      region: eu
+      sector: cross-sector
+      language: en
+      collection_mode: advisory/web
+      format: html
+      url: https://cert.europa.eu
+      rss_url: ""
+      notes: EU institutions CERT advisories and alerts.
+
+    z_cert_nl:
+      id: z_cert_nl
+      name: Z-CERT
+      enabled: true
+      category_targets: organizational_awareness,articles
+      source_type: sector_specific
+      classification: sector_specific_sources
+      priority: high
+      region: nl
+      sector: healthcare
+      language: nl
+      collection_mode: web/news
+      format: html
+      url: https://z-cert.nl
+      rss_url: ""
+      notes: Dutch healthcare cybersecurity sector source.
+
+    europol_ec3:
+      id: europol_ec3
+      name: Europol EC3
+      enabled: true
+      category_targets: articles,geofeed
+      source_type: strategic_context
+      classification: strategic_context_sources
+      priority: medium
+      region: eu
+      sector: cross-sector
+      language: en
+      collection_mode: news/publication
+      format: html
+      url: https://www.europol.europa.eu/crime-areas-and-statistics/crime-areas/cybercrime
+      rss_url: ""
+      notes: EU law-enforcement cybercrime strategic context and trends.

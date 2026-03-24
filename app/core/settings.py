@@ -3,8 +3,11 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+import os
 from pathlib import Path
 from typing import Any
+
+from app.core.source_registry import build_sources_runtime
 
 try:
     import yaml  # type: ignore[import-not-found]
@@ -125,6 +128,29 @@ def load_settings(config_dir: Path) -> Settings:
     combined = _deep_merge(combined, _load_fragment_configs(config_dir / "categories"))
     combined = _deep_merge(combined, _load_fragment_configs(config_dir / "feeds"))
     combined = _deep_merge(combined, _load_fragment_configs(config_dir / "actors"))
+    available_profiles = _list_profile_names(config_dir / "profiles")
+    profile_name = _resolve_profile_name(combined, available_profiles)
+    profile_path = config_dir / "profiles" / f"{profile_name}.yaml"
+    combined = _deep_merge(combined, _load_yaml(profile_path))
+    combined["source_profile"] = _deep_merge(
+        {
+            "name": profile_name,
+            "description": "",
+        },
+        combined.get("source_profile", {}) if isinstance(combined.get("source_profile"), dict) else {},
+    )
+    combined["runtime"] = _deep_merge(
+        combined.get("runtime", {}) if isinstance(combined.get("runtime"), dict) else {},
+        {
+            "active_profile": profile_name,
+            "available_profiles": available_profiles,
+        },
+    )
+    combined["sources_runtime"] = build_sources_runtime(
+        config=combined,
+        active_profile_name=profile_name,
+        available_profiles=available_profiles,
+    )
     return Settings(data=combined)
 
 
@@ -137,3 +163,22 @@ def _load_fragment_configs(folder: Path) -> ConfigDict:
     for path in sorted(folder.glob("*.yaml")):
         merged = _deep_merge(merged, _load_yaml(path))
     return merged
+
+
+def _list_profile_names(profiles_dir: Path) -> list[str]:
+    """Return sorted source profile names found under config/profiles."""
+    if not profiles_dir.exists() or not profiles_dir.is_dir():
+        return []
+    return sorted(path.stem for path in profiles_dir.glob("*.yaml"))
+
+
+def _resolve_profile_name(config: ConfigDict, available_profiles: list[str]) -> str:
+    """Resolve active profile name from environment and config defaults."""
+    env_value = os.getenv("TIC_PROFILE", "").strip()
+    if env_value and (not available_profiles or env_value in available_profiles):
+        return env_value
+
+    default_profile = str(config.get("profiles", {}).get("default", "standard"))
+    if available_profiles and default_profile not in available_profiles:
+        return available_profiles[0]
+    return default_profile

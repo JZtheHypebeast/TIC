@@ -3,6 +3,9 @@ app:
   environment: default
   log_level: INFO
 
+profiles:
+  default: financial_institution
+
 results:
   base_dir: results
 

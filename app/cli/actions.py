@@ -94,6 +94,28 @@ class MenuActions:
         except RuntimeError as exc:
             return f"Connection failed: {exc}"
 
+    def active_source_profile(self) -> dict[str, Any]:
+        """Return active source profile runtime metadata."""
+        runtime = self.config.get("sources_runtime", {})
+        return runtime if isinstance(runtime, dict) else {}
+
+    def available_profiles(self) -> list[str]:
+        """Return list of profile names detected by settings loader."""
+        runtime = self.config.get("runtime", {})
+        if not isinstance(runtime, dict):
+            return []
+        profiles = runtime.get("available_profiles", [])
+        if not isinstance(profiles, list):
+            return []
+        return [str(name) for name in profiles]
+
+    def active_profile_name(self) -> str:
+        """Return active profile name shown in CLI configuration views."""
+        runtime = self.config.get("runtime", {})
+        if not isinstance(runtime, dict):
+            return "standard"
+        return str(runtime.get("active_profile", "standard"))
+
     def _config_with_lookback(self, category: str, lookback_hours: int | None) -> dict[str, Any]:
         """Return per-run config with optional lookback override for one category."""
         if lookback_hours is None:

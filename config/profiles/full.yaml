@@ -1,0 +1,4 @@
+source_profile:
+  name: full
+  description: Broader profile enabling all currently configured official strategic and operational sources
+  enabled_source_ids_csv: ncsc_advisories_nl,ncsc_alerts_nl,nctv_vitale_infra_nl,enisa_eu,cisa_ics,csbn_nl,cert_eu,z_cert_nl,europol_ec3,legacy_fin_org_nvd,legacy_fin_org_kev,legacy_fin_org_cve_rss,legacy_fin_articles_security_news,legacy_fin_geofeed_regional,legacy_fin_geofeed_osint,general_gbhackers,general_thehackernews

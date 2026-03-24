@@ -1,0 +1,4 @@
+source_profile:
+  name: standard
+  description: Balanced cross-sector profile with operational and strategic EU/NL coverage
+  enabled_source_ids_csv: ncsc_advisories_nl,ncsc_alerts_nl,enisa_eu,cert_eu,europol_ec3,general_gbhackers,general_thehackernews

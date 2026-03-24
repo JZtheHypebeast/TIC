@@ -95,6 +95,12 @@ def extract_iocs(text: str, source_urls: list[str] | None = None) -> list[dict[s
         )
     found.extend(_extract_package_iocs(text))
     found.extend(_extract_code_symbol_iocs(text))
+    found.extend(_extract_registry_iocs(text))
+    found.extend(_extract_mutex_iocs(text))
+    found.extend(_extract_campaign_id_iocs(text))
+    found.extend(_extract_k8s_artifacts(text))
+    found.extend(_extract_path_iocs(text))
+    found.extend(_extract_command_iocs(text))
     for match in defanged_domain_re.finditer(text):
         value = _normalize_domain_ioc(match.group(1))
         if not value:
@@ -398,6 +404,8 @@ FILE_EXTENSIONS = {
     "conf",
     "ini",
     "log",
+    "pdf",
+    "mp3",
 }
 
 CODE_TOKEN_SUFFIXES = {"on", "off", "in", "out", "ref", "map"}
@@ -567,6 +575,133 @@ def _extract_code_symbol_iocs(text: str) -> list[dict[str, str]]:
     return out
 
 
+def _extract_registry_iocs(text: str) -> list[dict[str, str]]:
+    """Extract Windows registry key artifacts as IOC entries."""
+    out: list[dict[str, str]] = []
+    seen: set[str] = set()
+    patterns = [
+        re.compile(r"\b(?:HKEY_[A-Z_]+|HKLM|HKCU|HKCR|HKU|HKCC)\\[A-Za-z0-9_\\/\- .]{5,220}"),
+        re.compile(r"\bCurrentVersion\\(?:Run|RunOnce|RunServices|Policies\\Explorer\\Run)\\[A-Za-z0-9_\\/\- .]{2,120}", re.IGNORECASE),
+    ]
+    for pattern in patterns:
+        for match in pattern.finditer(text):
+            value = match.group(0).strip(" .,:;()[]{}\"'")
+            key = value.casefold()
+            if key in seen:
+                continue
+            seen.add(key)
+            out.append({"type": "registry_key", "value": value})
+    return out
+
+
+def _extract_mutex_iocs(text: str) -> list[dict[str, str]]:
+    """Extract explicit mutex names from malware analysis text."""
+    out: list[dict[str, str]] = []
+    seen: set[str] = set()
+    patterns = [
+        re.compile(r"\bmutex(?:\s+name)?\s*[:=]?\s*[\"'`]?([A-Za-z0-9_.:\-]{3,64})[\"'`]?", re.IGNORECASE),
+        re.compile(r"\bmutex\s+[\"'`]?([A-Za-z0-9_.:\-]{3,64})[\"'`]?", re.IGNORECASE),
+    ]
+    for pattern in patterns:
+        for match in pattern.finditer(text):
+            value = str(match.group(1) or "").strip()
+            if not value:
+                continue
+            low = value.casefold()
+            if low in {"name", "value", "default", "unknown"}:
+                continue
+            if low in seen:
+                continue
+            seen.add(low)
+            out.append({"type": "mutex", "value": value})
+    return out
+
+
+def _extract_campaign_id_iocs(text: str) -> list[dict[str, str]]:
+    """Extract explicit campaign identifiers from malware analysis text."""
+    out: list[dict[str, str]] = []
+    seen: set[str] = set()
+    pattern = re.compile(
+        r"\bcampaign\s*(?:id|identifier|name)\s*[:=]?\s*[\"'`]?([A-Za-z0-9_.:\-]{2,64})[\"'`]?",
+        re.IGNORECASE,
+    )
+    for match in pattern.finditer(text):
+        value = str(match.group(1) or "").strip()
+        if not value:
+            continue
+        low = value.casefold()
+        if low in {"id", "identifier", "unknown"}:
+            continue
+        if low in seen:
+            continue
+        seen.add(low)
+        out.append({"type": "campaign_id", "value": value})
+    return out
+
+
+def _extract_k8s_artifacts(text: str) -> list[dict[str, str]]:
+    """Extract Kubernetes malware operation artifacts (DaemonSets/containers/namespaces)."""
+    out: list[dict[str, str]] = []
+    seen: set[tuple[str, str]] = set()
+    patterns: list[tuple[str, re.Pattern[str]]] = [
+        ("k8s_daemonset", re.compile(r"\b(?:DaemonSet\s+named|named)\s+[\"'`]?([A-Za-z0-9_.:-]{3,80})[\"'`]?", re.IGNORECASE)),
+        ("k8s_namespace", re.compile(r"\b(?:in|namespace)\s+[\"'`]?([a-z0-9-]{3,63})[\"'`]?\b", re.IGNORECASE)),
+        ("container_name", re.compile(r"\bcontainer\s+named\s+[\"'`]?([A-Za-z0-9_.:-]{3,80})[\"'`]?", re.IGNORECASE)),
+    ]
+    for ioc_type, pattern in patterns:
+        for match in pattern.finditer(text):
+            value = str(match.group(1) or "").strip(" .,:;()[]{}\"'")
+            if not value:
+                continue
+            # Keep namespace extraction tight to common malicious context.
+            if ioc_type == "k8s_namespace" and value not in {"kube-system"}:
+                continue
+            key = (ioc_type, value.casefold())
+            if key in seen:
+                continue
+            seen.add(key)
+            out.append({"type": ioc_type, "value": value})
+    return out
+
+
+def _extract_path_iocs(text: str) -> list[dict[str, str]]:
+    """Extract suspicious filesystem path artifacts."""
+    out: list[dict[str, str]] = []
+    seen: set[str] = set()
+    path_re = re.compile(r"\b(/[A-Za-z0-9._-]+(?:/[A-Za-z0-9._-]+){0,6})\b")
+    for match in path_re.finditer(text):
+        value = str(match.group(1) or "").strip()
+        if value in {"/", "/tmp", "/mnt"}:
+            continue
+        if not any(marker in value for marker in ("/tmp/pglog", "/mnt/host", "/kube-system")):
+            continue
+        key = value.casefold()
+        if key in seen:
+            continue
+        seen.add(key)
+        out.append({"type": "path", "value": value})
+    return out
+
+
+def _extract_command_iocs(text: str) -> list[dict[str, str]]:
+    """Extract explicit malicious command snippets as IOC-style artifacts."""
+    out: list[dict[str, str]] = []
+    seen: set[str] = set()
+    patterns = [
+        re.compile(r"\brm\s+-rf\s*/\s*(?:--no-preserve-root)?", re.IGNORECASE),
+        re.compile(r"\bStrictHostKeyChecking\+no\b", re.IGNORECASE),
+    ]
+    for pattern in patterns:
+        for match in pattern.finditer(text):
+            value = str(match.group(0) or "").strip()
+            key = value.casefold()
+            if key in seen:
+                continue
+            seen.add(key)
+            out.append({"type": "command", "value": value})
+    return out
+
+
 def _extract_package_iocs(text: str) -> list[dict[str, str]]:
     """Extract package IOC indicators from dependency statements."""
     out: list[dict[str, str]] = []
@@ -657,26 +792,37 @@ def _extract_file_context(text: str, token: str) -> str:
 
 def _extract_ip_details(text: str, start: int, end: int, next_start: int | None) -> str:
     """Extract deterministic per-IP details from nearby text/table segment."""
+    after = text[end : min(len(text), end + 48)]
+    port_match = re.match(r"^\s*[:]\s*(\d{2,5})\b", after)
+    port_label = f"port {port_match.group(1)}" if port_match else ""
+
     seg_end = next_start if next_start is not None else min(len(text), end + 180)
     if seg_end <= end:
-        return ""
+        return port_label
     segment = _clean_context_line(text[end:seg_end]).strip(" -:\t|,")
     if not segment:
-        return ""
+        return port_label
     lowered = segment.lower()
-    if "shared tls certificate" in lowered:
-        return "Shared TLS certificate"
     if "open directory" in lowered and "attackcapture" in lowered:
+        if port_label:
+            return f"Open directory in AttackCapture ({port_label})"
         return "Open directory in AttackCapture"
     if "open directory" in lowered:
+        if port_label:
+            return f"Open directory ({port_label})"
         return "Open directory"
+    if "shared tls certificate" in lowered:
+        return "Shared TLS certificate"
     # Fallback: first compact phrase only.
     phrase = re.split(r"[.;\n]", segment, maxsplit=1)[0].strip()
     phrase = re.sub(r"\s+", " ", phrase)
     words = phrase.split()
     if len(words) > 10:
         phrase = " ".join(words[:10])
-    return phrase[:120]
+    phrase = phrase[:120]
+    if port_label and port_label not in phrase.lower():
+        return f"{port_label}; {phrase}" if phrase else port_label
+    return phrase
 
 
 def _extract_hash_context(text: str, start: int, end: int, *, next_start: int | None = None) -> str:

@@ -39,7 +39,7 @@ def show_main_menu() -> None:
     print("=" * MENU_WIDTH)
     _print_menu_row("1. Run Collection", "Collect intel for one/all pipelines")
     _print_menu_row("2. Reports", "Generate category and executive reports")
-    _print_menu_row("3. Configuration", "Show loaded runtime configuration")
+    _print_menu_row("3. Configuration", "Show config, profile, and source groups")
     _print_menu_row("4. Results", "Show latest output folders")
     _print_menu_row("5. System", "Test connections or exit")
     _print_menu_row("6. Quit Program", "Exit application immediately")
@@ -86,11 +86,80 @@ def show_system_menu() -> None:
     print("=" * MENU_WIDTH)
 
 
+def show_configuration_menu() -> None:
+    """Render the configuration submenu."""
+    _show_header()
+    print("\n" + "=" * MENU_WIDTH)
+    print("Configuration".center(MENU_WIDTH))
+    print("=" * MENU_WIDTH)
+    _print_menu_row("1. Show loaded config", "Dump full runtime config JSON")
+    _print_menu_row("2. Show active source profile", "Show profile and enabled source details")
+    _print_menu_row("3. List available profiles", "Show selectable profile names")
+    _print_menu_row("4. Back", "Return to main menu")
+    print("=" * MENU_WIDTH)
+
+
 def show_loaded_config(config: dict[str, Any]) -> None:
     """Render loaded configuration as formatted JSON."""
     _show_header()
     print("\n--- Configuration: Show loaded config ---")
+    runtime = config.get("runtime", {}) if isinstance(config.get("runtime"), dict) else {}
+    sources_runtime = config.get("sources_runtime", {}) if isinstance(config.get("sources_runtime"), dict) else {}
+    print(f"Active profile: {runtime.get('active_profile', 'standard')}")
+    print(f"Enabled sources: {sources_runtime.get('enabled_sources_count', 0)}")
+    groups = sources_runtime.get("source_groups", {})
+    if isinstance(groups, dict) and groups:
+        print("Source groups:")
+        for group, ids in groups.items():
+            if isinstance(ids, list):
+                print(f"- {group}: {len(ids)}")
+    print("")
     print(json.dumps(config, indent=2, sort_keys=True))
+
+
+def show_active_source_profile(runtime: dict[str, Any]) -> None:
+    """Render active source profile details and enabled source overview."""
+    _show_header()
+    print("\n--- Configuration: Active source profile ---")
+    print(f"Active profile: {runtime.get('active_profile', 'unknown')}")
+    print(f"Description: {runtime.get('profile_description', '')}")
+    print(f"Enabled sources: {runtime.get('enabled_sources_count', 0)}")
+    grouped = runtime.get("source_groups", {})
+    if isinstance(grouped, dict) and grouped:
+        print("Groupings:")
+        for group, ids in grouped.items():
+            count = len(ids) if isinstance(ids, list) else 0
+            print(f"- {group}: {count}")
+
+    by_category = runtime.get("category_sources", {})
+    if isinstance(by_category, dict):
+        print("Category mapping:")
+        for category, ids in by_category.items():
+            count = len(ids) if isinstance(ids, list) else 0
+            print(f"- {category}: {count}")
+
+    enabled_sources = runtime.get("enabled_sources", [])
+    if isinstance(enabled_sources, list) and enabled_sources:
+        print("Enabled source IDs:")
+        for source in enabled_sources:
+            if not isinstance(source, dict):
+                continue
+            source_id = str(source.get("id", ""))
+            stubbed = bool(source.get("stubbed", False))
+            suffix = " (stub)" if stubbed else ""
+            print(f"- {source_id}{suffix}")
+
+
+def show_available_profiles(profiles: list[str], active_profile: str) -> None:
+    """Render available source profile names."""
+    _show_header()
+    print("\n--- Configuration: Available profiles ---")
+    if not profiles:
+        print("No profiles found under config/profiles.")
+        return
+    for name in profiles:
+        suffix = " (active)" if name == active_profile else ""
+        print(f"- {name}{suffix}")
 
 
 def show_latest_result_folders(latest_by_category: dict[str, str]) -> None:

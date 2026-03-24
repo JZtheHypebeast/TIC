@@ -34,9 +34,7 @@ class MenuApp:
             elif choice == "2":
                 self._menu_reports()
             elif choice == "3":
-                display.clear_screen()
-                display.show_loaded_config(self.config)
-                prompts.wait_for_continue()
+                self._menu_configuration()
             elif choice == "4":
                 display.clear_screen()
                 display.show_latest_result_folders(self.actions.latest_result_folders())
@@ -109,6 +107,26 @@ class MenuApp:
             display.clear_screen()
             report = self.actions.generate_executive_summary()
             display.show_report_output(report)
+            prompts.wait_for_continue()
+
+    def _menu_configuration(self) -> None:
+        """Render and handle configuration submenu actions."""
+        display.clear_screen()
+        display.show_configuration_menu()
+        choice = prompts.ask_choice()
+        if choice == "1":
+            display.clear_screen()
+            display.show_loaded_config(self.config)
+            prompts.wait_for_continue()
+        elif choice == "2":
+            display.clear_screen()
+            display.show_active_source_profile(self.actions.active_source_profile())
+            prompts.wait_for_continue()
+        elif choice == "3":
+            display.clear_screen()
+            profiles = self.actions.available_profiles()
+            active = self.actions.active_profile_name()
+            display.show_available_profiles(profiles, active)
             prompts.wait_for_continue()
 
     def _menu_system_exit_selected(self) -> bool:

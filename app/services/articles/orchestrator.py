@@ -42,6 +42,21 @@ _MITRE_STOPWORDS = {
     "this",
     "their",
 }
+_MITRE_KEYWORD_HINTS: dict[str, tuple[str, ...]] = {
+    "T1204": ("user execution", "trick victims", "social engineering", "job lure", "project proposal"),
+    "T1574.001": ("dll hijacking", "dll search order hijacking", "msimg32.dll"),
+    "T1547.001": ("currentversion\\run", "run\\", "registry key"),
+    "T1053.005": ("scheduled task", "schtasks"),
+    "T1055": ("injecting", "process injection", "injected into"),
+    "T1059.001": ("powershell", "base64-encoded powershell"),
+    "T1059.006": ("pythonw.exe", "python-based", "obfuscated script"),
+    "T1622": ("isdebuggerpresent", "anti-analysis checks", "debugging is detected"),
+    "T1027": ("xor key", "base64", "gzip", "obfuscated"),
+    "T1485": ("wipes all", "deletes all top-level directories", "rm -rf /", "--no-preserve-root", "destructive payload"),
+    "T1543.002": ("systemd service", "installs it as a systemd service"),
+    "T1609": ("daemonset", "kubernetes-native lateral movement"),
+    "T1021.004": ("ssh propagation", "stricthostkeychecking+no", "outbound ssh connections"),
+}
 
 
 def collect(
@@ -109,8 +124,9 @@ def collect(
                 "classification_signals": class_reasons,
                 "priority": compute_priority(score, cfg.priority_thresholds),
                 "iocs": iocs,
-                "text_preview": text[:1200] if text else "",
-                "raw_text": text[:8000] if text else "",
+                "text_preview": text[:2200] if text else "",
+                "raw_text": text[:30000] if text else "",
+                "llm_text": _build_llm_input_text(entry.title or "Untitled", text),
             }
         )
         _render_entry_progress(index, len(filtered), fetch_start, entry.title or "Untitled", stage="fetch")
@@ -342,6 +358,13 @@ def _extract_threat_actors(
     actor_catalog: dict[str, str],
 ) -> list[dict[str, str]]:
     """Extract normalized threat actor names from LLM output with text fallback."""
+    text = " ".join(
+        [
+            str(record.get("title") or ""),
+            str(record.get("text_preview") or ""),
+            str(record.get("raw_text") or ""),
+        ]
+    )
     out: list[dict[str, str]] = []
     seen: set[str] = set()
 
@@ -353,19 +376,13 @@ def _extract_threat_actors(
             else:
                 raw_name = str(actor or "").strip()
             for name in _normalize_actor_candidates(raw_name, actor_catalog):
+                if not _actor_has_text_evidence(name, text):
+                    continue
                 key = name.casefold()
                 if key in seen:
                     continue
                 seen.add(key)
                 out.append({"name": name})
-
-    text = " ".join(
-        [
-            str(record.get("title") or ""),
-            str(record.get("text_preview") or ""),
-            str(record.get("raw_text") or ""),
-        ]
-    )
     for name in _extract_actor_names_from_text(text, actor_catalog):
         key = name.casefold()
         if key in seen:
@@ -373,7 +390,17 @@ def _extract_threat_actors(
         seen.add(key)
         out.append({"name": name})
 
-    return out
+    if not out:
+        return out
+    filtered: list[dict[str, str]] = []
+    for item in out:
+        name = str(item.get("name") or "").strip()
+        if not name:
+            continue
+        if _actor_is_historical_or_unconfirmed(name, text):
+            continue
+        filtered.append(item)
+    return filtered
 
 
 def _extract_vulnerabilities(record: dict[str, Any], llm_payload: dict[str, Any]) -> list[dict[str, str]]:
@@ -426,8 +453,7 @@ def _extract_mitre_techniques(
 ) -> list[dict[str, str]]:
     """Collect MITRE ATT&CK techniques with strict anti-hallucination validation."""
     raw = llm_payload.get("mitre_techniques")
-    if not isinstance(raw, list):
-        return []
+    llm_items = raw if isinstance(raw, list) else []
 
     text = " ".join(
         [
@@ -438,7 +464,7 @@ def _extract_mitre_techniques(
     ).lower()
     out: list[dict[str, str]] = []
     seen: set[str] = set()
-    for item in raw:
+    for item in llm_items:
         if not isinstance(item, dict):
             continue
         technique_id = _normalize_mitre_id(str(item.get("id") or ""))
@@ -472,6 +498,18 @@ def _extract_mitre_techniques(
             entry["name"] = name
         if tactic:
             entry["tactic"] = tactic
+        out.append(entry)
+
+    # Deterministic MITRE fallback from explicit behavior phrases in source text.
+    for technique_id in _derive_mitre_techniques_from_text(text, mitre_catalog):
+        key = technique_id.casefold()
+        if key in seen:
+            continue
+        seen.add(key)
+        entry: dict[str, str] = {"id": technique_id}
+        catalog_name = mitre_catalog.get(technique_id, "")
+        if catalog_name:
+            entry["name"] = catalog_name
         out.append(entry)
     return out
 
@@ -558,6 +596,23 @@ def _extract_actor_names_from_text(text: str, actor_catalog: dict[str, str]) -> 
         aliases = str(match.group(2) or "")
         for candidate in [primary] + re.split(r"[,/]|(?:\band\b)", aliases, flags=re.IGNORECASE):
             for normalized in _normalize_actor_candidates(candidate, actor_catalog):
+                key = normalized.casefold()
+                if key in seen:
+                    continue
+                    seen.add(key)
+                    out.append(normalized)
+
+    # Capture explicit actor/campaign tokens common in roundup posts.
+    token_patterns = [
+        re.compile(r"\b(APT\d{1,3})\b", re.IGNORECASE),
+        re.compile(r"\b(UNK_[A-Za-z0-9_-]{3,40})\b"),
+        re.compile(r"\b(UNC[0-9]{4,6})\b"),
+        re.compile(r"\b([A-Z][a-z]+(?:[A-Z][A-Za-z0-9]+){1,3})\b"),  # e.g. DarkSword, CanisterWorm, VoidStealer
+    ]
+    for pattern in token_patterns:
+        for match in pattern.finditer(text):
+            token = str(match.group(1) or "").strip()
+            for normalized in _normalize_actor_candidates(token, actor_catalog):
                 key = normalized.casefold()
                 if key in seen:
                     continue
@@ -654,9 +709,29 @@ def _is_valid_actor_name(name: str) -> bool:
         "mirai",
         "us",
         "u.s",
+        "this",
+        "that",
+        "these",
+        "those",
+        "news",
+        "report",
+        "reports",
+        "campaign",
+        "threat actor",
+        "researchers",
+        "security researchers",
+        "cybersecurity company",
+        "weekly recap",
+        "top news",
+        "threat of the week",
+        "conclusion",
     }:
         return False
+    if lowered.startswith("threat actor"):
+        return False
     if lowered.endswith("-style") or lowered.endswith(" style"):
+        return False
+    if lowered.endswith("-based") or lowered.endswith(" based"):
         return False
     if "clickfix-style" in lowered:
         return False
@@ -720,6 +795,41 @@ def _mitre_has_evidence(*, text: str, technique_id: str, name: str, reason: str)
     return matches >= 2
 
 
+def _derive_mitre_techniques_from_text(text: str, mitre_catalog: dict[str, str]) -> list[str]:
+    """Infer MITRE techniques from explicit behavior terms in article text."""
+    out: list[str] = []
+    lowered = text.lower()
+    for technique_id, hints in _MITRE_KEYWORD_HINTS.items():
+        if technique_id not in mitre_catalog:
+            continue
+        if any(hint in lowered for hint in hints):
+            out.append(technique_id)
+    return out
+
+
+def _build_llm_input_text(title: str, text: str) -> str:
+    """Build compact LLM input while keeping full raw text for deterministic extraction."""
+    if not text:
+        return ""
+    lowered = f"{title}\n{text}".lower()
+    if not any(marker in lowered for marker in ("weekly recap", "threat of the week", "top news", "trending cves")):
+        return text[:12000]
+
+    sections = ["Threat of the Week", "Top News", "Trending CVEs", "Around the Cyber World"]
+    picked: list[str] = []
+    for section in sections:
+        idx = text.lower().find(section.lower())
+        if idx >= 0:
+            picked.append(text[idx : idx + 2800])
+    if not picked:
+        return text[:14000]
+
+    merged = "\n\n".join(picked)
+    if len(merged) < 7000:
+        merged = merged + "\n\n" + text[:4000]
+    return merged[:16000]
+
+
 def _map_llm_category_to_classification(value: Any) -> str:
     """Map legacy LLM category labels to internal article classification labels."""
     category = str(value or "").strip().lower()
@@ -771,6 +881,8 @@ def _extract_detection_artifacts(llm_payload: dict[str, Any], record: dict[str, 
         detector_type = str(item.get("type") or "").strip()
         if not name and not idea:
             continue
+        if not _detection_has_evidence(name=name, idea=idea, text=text):
+            continue
         if name and not _is_relevant_detection_name(name, text):
             name = _derive_detection_name(idea)
         out.append({"name": name, "type": detector_type, "idea": idea})
@@ -796,6 +908,93 @@ def _derive_detection_name(idea: str) -> str:
     if not words:
         return "Detection"
     return " ".join(words[:6]).capitalize()
+
+
+def _actor_has_text_evidence(name: str, text: str) -> bool:
+    """Return True when actor candidate is explicitly present in source text."""
+    candidate = name.strip()
+    if not candidate or not text:
+        return False
+    lowered = text.lower()
+    # direct full-name match
+    if candidate.lower() in lowered:
+        return True
+    # token overlap fallback for aliases/canonicalization
+    tokens = [t for t in re.findall(r"[a-z0-9]{3,}", candidate.lower()) if t not in {"group", "team", "apt"}]
+    if not tokens:
+        return False
+    return all(token in lowered for token in tokens[:2])
+
+
+def _actor_is_historical_or_unconfirmed(name: str, text: str) -> bool:
+    """Drop actor labels only referenced as unconfirmed/historical claims."""
+    lowered = text.lower()
+    name_low = name.lower()
+    hit_positions = [m.start() for m in re.finditer(re.escape(name_low), lowered)]
+    if not hit_positions:
+        return False
+
+    uncertain_markers = {
+        "claimed",
+        "claiming",
+        "alleged",
+        "reportedly",
+        "suspected",
+        "unconfirmed",
+    }
+    negation_markers = {
+        "not related to ransomware",
+        "isn't related to ransomware",
+        "no ransomware",
+        "no malware infections",
+        "no contact from attackers",
+        "not confirmed",
+    }
+    total = len(hit_positions)
+    uncertain_hits = 0
+    for pos in hit_positions:
+        left = max(0, pos - 220)
+        right = min(len(lowered), pos + 220)
+        window = lowered[left:right]
+        if any(marker in window for marker in uncertain_markers):
+            uncertain_hits += 1
+            continue
+        # broader document-level negation fallback, used sparingly.
+        if any(marker in lowered for marker in negation_markers):
+            uncertain_hits += 1
+    return uncertain_hits >= total and total > 0
+
+
+def _detection_has_evidence(*, name: str, idea: str, text: str) -> bool:
+    """Keep detections only when at least minimal evidence exists in article text."""
+    if not text:
+        return False
+    lowered = text.lower()
+    evidence = f"{name} {idea}".lower()
+    tokens = [
+        tok
+        for tok in re.findall(r"[a-z0-9]{4,}", evidence)
+        if tok
+        not in {
+            "monitor",
+            "detect",
+            "detection",
+            "suspicious",
+            "activity",
+            "endpoint",
+            "network",
+            "email",
+            "cloud",
+            "generic",
+        }
+    ]
+    if not tokens:
+        return False
+    # Require at least one strong token match for short ideas, two for longer.
+    unique = list(dict.fromkeys(tokens))
+    matches = sum(1 for tok in unique if tok in lowered)
+    threshold = 1 if len(unique) <= 3 else 2
+    return matches >= threshold
 
 
 def _classification_counts(items: list[dict[str, Any]]) -> dict[str, int]:

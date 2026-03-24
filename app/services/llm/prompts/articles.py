@@ -16,7 +16,13 @@ def build_prompt_from_raw(record: dict[str, Any]) -> str:
     title = record.get("title") or "(no title)"
     source = record.get("url") or record.get("source") or ""
     ts = record.get("@timestamp") or record.get("timestamp") or ""
-    raw_text = record.get("raw_text") or record.get("text") or record.get("full_text") or ""
+    raw_text = (
+        record.get("llm_text")
+        or record.get("raw_text")
+        or record.get("text")
+        or record.get("full_text")
+        or ""
+    )
     snippet = str(raw_text)
 
     prompt = (
