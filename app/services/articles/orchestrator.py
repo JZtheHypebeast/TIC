@@ -69,6 +69,7 @@ def collect(
     cfg = ArticlesConfig.from_app_config(config)
     actor_catalog = _build_actor_alias_catalog(config)
     mitre_catalog = _load_mitre_catalog()
+    active_profile = _active_profile_name(config)
     end = datetime.now(timezone.utc)
     start = end - timedelta(hours=cfg.lookback_hours)
     progress_bar(0, 100, prefix="Articles", status="initializing")
@@ -100,9 +101,22 @@ def collect(
     fetch_start = datetime.now(timezone.utc)
     for index, entry in enumerate(filtered, start=1):
         raw_body = fetch_page(entry.url, logger) if cfg.allow_network else ""
-        text = clean_article_text(raw_body or entry.summary, min_words=cfg.min_text_words)
+        fetched_text = clean_article_text(raw_body, min_words=cfg.min_text_words) if raw_body else ""
+        if fetched_text and _looks_like_navigation_noise(fetched_text):
+            logger.info(
+                "Articles: fetched body detected as navigation-noise, fallback enabled for %s",
+                (entry.title or "untitled")[:120],
+            )
+            fetched_text = ""
+
+        summary_text = clean_article_text(entry.summary, min_words=5)
+        text = _select_best_article_text(
+            fetched_text=fetched_text,
+            summary_text=summary_text,
+            title=entry.title or "",
+        )
         if not text:
-            text = clean_article_text(entry.summary, min_words=5)
+            text = summary_text or fetched_text
 
         iocs = extract_iocs(text, source_urls=[entry.url, entry.feed])
         classification, class_score, class_reasons = classify_article(
@@ -127,6 +141,7 @@ def collect(
                 "text_preview": text[:2200] if text else "",
                 "raw_text": text[:30000] if text else "",
                 "llm_text": _build_llm_input_text(entry.title or "Untitled", text),
+                "profile_context": active_profile,
             }
         )
         _render_entry_progress(index, len(filtered), fetch_start, entry.title or "Untitled", stage="fetch")
@@ -166,10 +181,20 @@ def collect(
             )
             if isinstance(payload, dict):
                 normalized_llm = normalize_article_payload(payload)
+                if isinstance(normalized_llm, dict):
+                    normalized_llm["summary"] = _sanitize_llm_summary(normalized_llm.get("summary"))
+                    normalized_llm["technical_analysis"] = _sanitize_llm_technical_analysis(
+                        normalized_llm.get("technical_analysis"),
+                        raw_text=str(record.get("raw_text") or ""),
+                    )
                 record["llm"] = normalized_llm
                 record["threat_actors"] = _extract_threat_actors(record, normalized_llm, actor_catalog)
                 record["vulnerabilities"] = _extract_vulnerabilities(record, normalized_llm)
                 record["mitre_techniques"] = _extract_mitre_techniques(record, normalized_llm, mitre_catalog)
+                record["nl_healthcare_relevance"] = _extract_nl_healthcare_relevance(
+                    llm_payload=normalized_llm,
+                    profile_name=active_profile,
+                )
                 record["iocs"] = _merge_validated_llm_iocs(
                     base_iocs=record.get("iocs", []),
                     llm_iocs=normalized_llm.get("iocs"),
@@ -256,6 +281,31 @@ def collect(
     _write_partial_snapshot(run_dir=run_dir, repository=repository, payload=final_payload)
     progress_bar(100, 100, prefix="Articles", status="done")
     return final_payload
+
+
+def _active_profile_name(config: dict[str, Any]) -> str:
+    """Resolve active profile name from runtime/source_profile config blocks."""
+    runtime = config.get("runtime", {})
+    if isinstance(runtime, dict):
+        value = str(runtime.get("active_profile") or "").strip()
+        if value:
+            return value
+    source_profile = config.get("source_profile", {})
+    if isinstance(source_profile, dict):
+        value = str(source_profile.get("name") or "").strip()
+        if value:
+            return value
+    return "standard"
+
+
+def _extract_nl_healthcare_relevance(*, llm_payload: dict[str, Any], profile_name: str) -> str:
+    """Return profile-specific Dutch healthcare relevance output when applicable."""
+    if profile_name != "healthcare":
+        return ""
+    value = str(llm_payload.get("nl_healthcare_relevance") or "").strip()
+    if value:
+        return value
+    return "Not applicable"
 
 
 def _filter_entries(entries: list[FeedEntry], cutoff: datetime, include_without_date: bool) -> list[FeedEntry]:
@@ -358,13 +408,7 @@ def _extract_threat_actors(
     actor_catalog: dict[str, str],
 ) -> list[dict[str, str]]:
     """Extract normalized threat actor names from LLM output with text fallback."""
-    text = " ".join(
-        [
-            str(record.get("title") or ""),
-            str(record.get("text_preview") or ""),
-            str(record.get("raw_text") or ""),
-        ]
-    )
+    text = _actor_evidence_text(record, llm_payload)
     out: list[dict[str, str]] = []
     seen: set[str] = set()
 
@@ -377,6 +421,8 @@ def _extract_threat_actors(
                 raw_name = str(actor or "").strip()
             for name in _normalize_actor_candidates(raw_name, actor_catalog):
                 if not _actor_has_text_evidence(name, text):
+                    continue
+                if not _actor_has_context_evidence(name, text, actor_catalog):
                     continue
                 key = name.casefold()
                 if key in seen:
@@ -444,6 +490,151 @@ def _extract_vulnerabilities(record: dict[str, Any], llm_payload: dict[str, Any]
         out.append({"id": cve_id})
 
     return out
+
+
+def _sanitize_llm_summary(value: Any) -> str:
+    """Drop low-quality page-chrome summaries and keep concise analyst output."""
+    text = str(value or "").strip()
+    if not text:
+        return ""
+    lowered = text.casefold()
+    nav_markers = (
+        "follow us on linkedin",
+        "facebook",
+        "twitter",
+        "pinterest",
+        "home",
+        "search",
+        "top 10",
+        "rss",
+        "min.  read",
+    )
+    marker_hits = sum(1 for marker in nav_markers if marker in lowered)
+    if marker_hits >= 3:
+        return ""
+    if text.count("\n") >= 8 and marker_hits >= 2:
+        return ""
+    if len(text.split()) > 140 and marker_hits >= 1:
+        return ""
+    return " ".join(text.split())
+
+
+def _sanitize_llm_technical_analysis(value: Any, *, raw_text: str) -> str:
+    """Normalize technical analysis and enrich key mechanism details when evidenced."""
+    text = " ".join(str(value or "").split()).strip()
+    lowered_raw = raw_text.casefold()
+    if not text:
+        return text
+
+    # For AitM/reverse-proxy phishing coverage, add missing but evidenced mechanism details.
+    if "reverse proxy" in lowered_raw and "reverse proxy" not in text.casefold():
+        text = (
+            text
+            + " The phishing flow uses a reverse-proxy intermediary to capture credentials and active session artifacts."
+        )
+    if "session cookies" in lowered_raw and "session cookie" not in text.casefold():
+        text = text + " Captured session cookies can enable account hijack even when MFA is enabled."
+    return text[:1400]
+
+
+def _looks_like_navigation_noise(text: str) -> bool:
+    """Detect feed/webpage chrome dumps that are not real article body content."""
+    lowered = text.casefold()
+    markers = (
+        "featured",
+        "latest",
+        "popular",
+        "tutorials",
+        "webinars",
+        "downloads",
+        "most downloaded",
+        "deals",
+        "categories",
+        "how to",
+        "follow us",
+        "top 10",
+    )
+    hits = sum(1 for marker in markers if marker in lowered)
+    if hits >= 5:
+        return True
+    if hits >= 3 and "news\nfeatured\nlatest\npopular" in lowered:
+        return True
+    return False
+
+
+def _select_best_article_text(*, fetched_text: str, summary_text: str, title: str) -> str:
+    """Pick highest-signal text and preserve IOC-rich fallback content when needed."""
+    fetched = fetched_text.strip()
+    summary = summary_text.strip()
+    if not fetched and not summary:
+        return ""
+    if fetched and not summary:
+        return fetched
+    if summary and not fetched:
+        return summary
+
+    fetched_score = _article_text_signal_score(fetched, title)
+    summary_score = _article_text_signal_score(summary, title)
+    primary = fetched if fetched_score >= summary_score else summary
+    secondary = summary if primary == fetched else fetched
+
+    if _has_ioc_signal(secondary) and not _has_ioc_signal(primary):
+        return f"{primary}\n{secondary}".strip()
+    return primary
+
+
+def _article_text_signal_score(text: str, title: str) -> int:
+    """Heuristic quality score for selecting article content source."""
+    lowered = text.casefold()
+    score = 0
+    if title and title.casefold() in lowered:
+        score += 2
+    indicators = (
+        "cve-",
+        "phishing",
+        "ransomware",
+        "malware",
+        "vulnerability",
+        "exploit",
+        "campaign",
+        "reverse proxy",
+        "session cookies",
+        "cloudflare turnstile",
+        "google storage",
+    )
+    score += sum(1 for token in indicators if token in lowered)
+    penalties = ("featured", "popular", "tutorials", "downloads", "most downloaded", "how to")
+    score -= sum(1 for token in penalties if token in lowered)
+    score += min(len(text.split()) // 80, 4)
+    return score
+
+
+def _has_ioc_signal(text: str) -> bool:
+    """Return True when text contains explicit IOC-like patterns."""
+    if not text:
+        return False
+    lowered = text.casefold()
+    if "[.]" in text:
+        return True
+    if "http://" in lowered or "https://" in lowered:
+        return True
+    if re.search(r"\b(?:\d{1,3}\.){3}\d{1,3}\b", text):
+        return True
+    if re.search(r"\b[a-fA-F0-9]{32,128}\b", text):
+        return True
+    return False
+
+
+def _actor_evidence_text(record: dict[str, Any], llm_payload: dict[str, Any]) -> str:
+    """Build narrower actor evidence text to avoid contamination from noisy page sections."""
+    parts = [
+        str(record.get("title") or ""),
+        str(record.get("text_preview") or ""),
+        str(record.get("llm_text") or ""),
+        str(llm_payload.get("summary") or ""),
+        str(llm_payload.get("technical_analysis") or ""),
+    ]
+    return "\n".join(part for part in parts if part).strip()
 
 
 def _extract_mitre_techniques(
@@ -725,6 +916,29 @@ def _is_valid_actor_name(name: str) -> bool:
         "top news",
         "threat of the week",
         "conclusion",
+        "whatsapp",
+        "linkedin",
+        "facebook",
+        "twitter",
+        "x",
+        "pinterest",
+        "google",
+        "github",
+        "gitlab",
+        "microsoft",
+        "reversinglabs",
+        "bleepingcomputer",
+        "the hacker news",
+        "gbhackers",
+        "securityweek",
+        "tiktok",
+        "google",
+        "cloudflare",
+        "nicenic",
+        "schedule a call",
+        "careers",
+        "business",
+        "threat",
     }:
         return False
     if lowered.startswith("threat actor"):
@@ -742,6 +956,59 @@ def _is_valid_actor_name(name: str) -> bool:
     if len(name.split()) > 4:
         return False
     return True
+
+
+def _actor_has_context_evidence(name: str, text: str, actor_catalog: dict[str, str]) -> bool:
+    """Require actor-like context unless the name is from known alias catalog."""
+    if not text:
+        return False
+    lowered = text.lower()
+    name_low = name.lower()
+
+    # Catalog-backed aliases are already curated; presence in text is enough.
+    catalog_keys = {k.casefold() for k in actor_catalog.keys()}
+    if name_low in catalog_keys:
+        return True
+
+    markers = (
+        "apt",
+        "threat actor",
+        "threat group",
+        "group",
+        "ransomware",
+        "botnet",
+        "campaign",
+        "cluster",
+        "operator",
+        "affiliates",
+        "attributed",
+        "linked to",
+        "aka",
+        "also known as",
+        "tracked as",
+        "behind",
+        "responsible for",
+        "operator",
+    )
+    victim_markers = (
+        "targeting",
+        "targeted",
+        "impersonates",
+        "impersonating",
+        "business accounts",
+        "login page",
+        "schedule a call",
+        "for business",
+    )
+    for match in re.finditer(re.escape(name_low), lowered):
+        left = max(0, match.start() - 80)
+        right = min(len(lowered), match.end() + 80)
+        window = lowered[left:right]
+        if any(marker in window for marker in victim_markers):
+            continue
+        if any(marker in window for marker in markers):
+            return True
+    return False
 
 
 def _extract_cves_from_text(text: str) -> list[str]:

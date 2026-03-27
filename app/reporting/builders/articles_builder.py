@@ -40,12 +40,15 @@ def build_report(data: dict[str, Any]) -> str:
         lines.append("")
 
         llm = item.get("llm", {}) if isinstance(item.get("llm"), dict) else {}
-        summary_text = str(llm.get("summary") or item.get("text_preview") or "Not specified")
+        summary_text = _render_article_summary(item, llm)
 
         lines.append(f"**Summary:** {summary_text}")
         technical = str(llm.get("technical_analysis") or llm.get("attack_summary") or "").strip()
         if technical:
             lines.append(f"**Technical Analysis:** {technical}")
+        nl_healthcare_relevance = str(item.get("nl_healthcare_relevance") or "").strip()
+        if nl_healthcare_relevance and nl_healthcare_relevance.casefold() != "not applicable":
+            lines.append(f"**Dutch Healthcare Relevance:** {nl_healthcare_relevance}")
         lines.append(f"**Classification:** {item.get('classification') or 'Not specified'}")
         actor_label = _format_threat_actors(item)
         if actor_label:
@@ -106,6 +109,39 @@ def build_report(data: dict[str, Any]) -> str:
             lines.extend(["", "[[PAGE_BREAK]]", ""])
 
     return "\n".join(lines) + "\n"
+
+
+def _render_article_summary(item: dict[str, Any], llm: dict[str, Any]) -> str:
+    """Render clean summary with deterministic fallback when LLM summary is poor/missing."""
+    llm_summary = str(llm.get("summary") or "").strip()
+    if llm_summary:
+        return llm_summary
+    preview = str(item.get("text_preview") or "").strip()
+    if not preview:
+        return "Not specified"
+    lines = [line.strip() for line in preview.splitlines() if line.strip()]
+    noise_markers = (
+        "follow us",
+        "facebook",
+        "twitter",
+        "linkedin",
+        "pinterest",
+        "home",
+        "search",
+        "rss",
+    )
+    cleaned_lines = [line for line in lines if not any(marker in line.casefold() for marker in noise_markers)]
+    text = " ".join(cleaned_lines) if cleaned_lines else " ".join(lines)
+    text = " ".join(text.split())
+    if not text:
+        return "Not specified"
+    if len(text) <= 380:
+        return text
+    # Prefer first 2 sentence-like chunks for readability.
+    chunks = [part.strip() for part in text.split(".") if part.strip()]
+    if chunks:
+        return ". ".join(chunks[:2])[:380].rstrip(".") + "."
+    return text[:380].rstrip() + "..."
 
 
 def _link_label(label: str, url: str) -> str:

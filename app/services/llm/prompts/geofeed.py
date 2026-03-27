@@ -6,8 +6,23 @@ import json
 from typing import Any
 
 
-def build_situation_summary_prompt(title: str, text: str) -> str:
+def build_situation_summary_prompt(title: str, text: str, profile_context: str = "") -> str:
     """Build the exact legacy geofeed situation summary prompt."""
+    profile = str(profile_context or "").strip().lower()
+    healthcare_profile = profile == "healthcare"
+    profile_field_block = ""
+    profile_guidance_block = ""
+    if healthcare_profile:
+        profile_field_block = (
+            "  \"nl_healthcare_relevance\": \"<1-3 factual sentences on Dutch hospital relevance, or Not applicable>\",\n"
+        )
+        profile_guidance_block = (
+            "12) nl_healthcare_relevance (healthcare profile only):\n"
+            "- Assess whether this event could plausibly affect Dutch hospitals/healthcare providers.\n"
+            "- Use ONLY evidence explicitly present in TEXT; do NOT speculate.\n"
+            "- Mention concrete pathways only when supported by TEXT (e.g., ransomware affecting healthcare software, medical device/OT disruption, supply-chain exposure, credential theft, service disruption).\n"
+            "- If no clear link exists, output exactly: Not applicable.\n\n"
+        )
     return (
         "You are a geopolitical risk analyst generating an executive-friendly structured summary.\n"
         "You MUST follow these rules:\n"
@@ -33,6 +48,7 @@ def build_situation_summary_prompt(title: str, text: str) -> str:
         "    \"domain\": \"air|maritime|land|multi|unknown\",\n"
         "    \"event_type\": \"<short label or Not specified>\",\n"
         "  }\n"
+        f"{profile_field_block}"
         "}\n\n"
         "INSTRUCTIONS (follow in order):\n"
         "1) risk_level:\n"
@@ -107,6 +123,7 @@ def build_situation_summary_prompt(title: str, text: str) -> str:
         "13) event_type:\n"
         "- Short concrete label based ONLY on TEXT (e.g., sanctions, blockade, naval interdiction, border clash).\n"
         "- If unclear, Not specified.\n\n"
+        f"{profile_guidance_block}"
         "FINAL REMINDER:\n"
         "- Return JSON only.\n\n"
         f"TITLE: {title}\n\n"

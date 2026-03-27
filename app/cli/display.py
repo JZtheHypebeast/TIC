@@ -95,7 +95,8 @@ def show_configuration_menu() -> None:
     _print_menu_row("1. Show loaded config", "Dump full runtime config JSON")
     _print_menu_row("2. Show active source profile", "Show profile and enabled source details")
     _print_menu_row("3. List available profiles", "Show selectable profile names")
-    _print_menu_row("4. Back", "Return to main menu")
+    _print_menu_row("4. Switch active profile", "Change active source profile now")
+    _print_menu_row("5. Back", "Return to main menu")
     print("=" * MENU_WIDTH)
 
 
@@ -160,6 +161,19 @@ def show_available_profiles(profiles: list[str], active_profile: str) -> None:
     for name in profiles:
         suffix = " (active)" if name == active_profile else ""
         print(f"- {name}{suffix}")
+
+
+def show_profile_selection_menu(profiles: list[str], active_profile: str) -> None:
+    """Render numbered profile selection menu."""
+    _show_header()
+    print("\n--- Configuration: Switch active profile ---")
+    if not profiles:
+        print("No profiles available.")
+        return
+    for index, name in enumerate(profiles, start=1):
+        suffix = " (active)" if name == active_profile else ""
+        print(f"{index}. {name}{suffix}")
+    print(f"{len(profiles) + 1}. Back")
 
 
 def show_latest_result_folders(latest_by_category: dict[str, str]) -> None:

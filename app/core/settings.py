@@ -144,6 +144,7 @@ def load_settings(config_dir: Path) -> Settings:
         {
             "active_profile": profile_name,
             "available_profiles": available_profiles,
+            "config_dir": str(config_dir),
         },
     )
     combined["sources_runtime"] = build_sources_runtime(

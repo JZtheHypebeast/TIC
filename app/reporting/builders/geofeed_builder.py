@@ -44,6 +44,11 @@ def build_report(data: dict[str, Any]) -> str:
         impact = str(llm.get("situation", {}).get("impact") or "Not specified") if isinstance(llm.get("situation"), dict) else "Not specified"
         key_signals = str(llm.get("situation", {}).get("key_indicators") or "Not specified") if isinstance(llm.get("situation"), dict) else "Not specified"
         osint = str(llm.get("situation", {}).get("osint_indicators") or "Not specified") if isinstance(llm.get("situation"), dict) else "Not specified"
+        nl_healthcare_relevance = str(
+            item.get("nl_healthcare_relevance")
+            or llm.get("nl_healthcare_relevance")
+            or ""
+        ).strip()
 
         lines.append(f"### {idx}. {_link_label(title, url)}")
         lines.append(f"**Risk:** {risk} | **Trend:** {trend} | **Date:** {published}")
@@ -56,6 +61,10 @@ def build_report(data: dict[str, Any]) -> str:
         lines.append("")
         lines.append("**Why It Matters**")
         lines.append(impact)
+        if nl_healthcare_relevance and nl_healthcare_relevance.casefold() != "not applicable":
+            lines.append("")
+            lines.append("**Dutch Healthcare Relevance**")
+            lines.append(nl_healthcare_relevance)
         lines.append("")
         lines.append("**Key Signals**")
         lines.append(f"Key Indicators: {key_signals}")

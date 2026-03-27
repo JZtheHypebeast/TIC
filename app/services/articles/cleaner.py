@@ -40,7 +40,8 @@ def dehyphenate(text: str) -> str:
 
 def clean_article_text(raw_html_or_text: str, min_words: int = 30) -> str:
     """Clean and normalize article text for lightweight downstream analysis."""
-    text = strip_html(raw_html_or_text)
+    primary = _extract_primary_html_segment(raw_html_or_text)
+    text = strip_html(primary)
     text = dehyphenate(text)
 
     lines: list[str] = []
@@ -59,6 +60,24 @@ def clean_article_text(raw_html_or_text: str, min_words: int = 30) -> str:
     if word_count < min_words:
         return ""
     return cleaned
+
+
+def _extract_primary_html_segment(raw_html_or_text: str) -> str:
+    """Best-effort extraction of the main article block from full HTML pages."""
+    text = raw_html_or_text or ""
+    lowered = text.lower()
+    if "<html" not in lowered and "<body" not in lowered:
+        return text
+
+    article_match = re.search(r"(?is)<article\b[^>]*>(.*?)</article>", text)
+    if article_match:
+        return article_match.group(1)
+
+    main_match = re.search(r"(?is)<main\b[^>]*>(.*?)</main>", text)
+    if main_match:
+        return main_match.group(1)
+
+    return text
 
 
 def _truncate_trailing_sections(text: str) -> str:

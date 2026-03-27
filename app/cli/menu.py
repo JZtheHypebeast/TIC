@@ -128,6 +128,42 @@ class MenuApp:
             active = self.actions.active_profile_name()
             display.show_available_profiles(profiles, active)
             prompts.wait_for_continue()
+        elif choice == "4":
+            self._menu_switch_profile()
+
+    def _menu_switch_profile(self) -> None:
+        """Show profile switch menu and apply selected profile immediately."""
+        display.clear_screen()
+        profiles = self.actions.available_profiles()
+        active = self.actions.active_profile_name()
+        display.show_profile_selection_menu(profiles, active)
+        if not profiles:
+            prompts.wait_for_continue()
+            return
+
+        choice = prompts.ask_choice()
+        try:
+            idx = int(choice)
+        except ValueError:
+            display.show_invalid_selection()
+            prompts.wait_for_continue()
+            return
+
+        back_option = len(profiles) + 1
+        if idx == back_option:
+            return
+        if idx < 1 or idx > len(profiles):
+            display.show_invalid_selection()
+            prompts.wait_for_continue()
+            return
+
+        selected = profiles[idx - 1]
+        ok, message = self.actions.switch_profile(selected)
+        display.clear_screen()
+        print(message)
+        if ok:
+            self.config = self.actions.config
+        prompts.wait_for_continue()
 
     def _menu_system_exit_selected(self) -> bool:
         display.clear_screen()

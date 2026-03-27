@@ -40,6 +40,7 @@ def collect(
 ) -> dict[str, Any]:
     """Run geofeed collection and scoring using geofeed-only sources."""
     cfg = GeoFeedConfig.from_app_config(config)
+    active_profile = _active_profile_name(config)
     end = datetime.now(timezone.utc)
     start = end - timedelta(hours=cfg.lookback_hours)
     progress_bar(0, 100, prefix="GeoFeed", status="initializing")
@@ -109,7 +110,11 @@ def collect(
         text = _entry_text(entry)
         score, reasons = escalation_score(text, cfg.signal_weights, cfg.amplifiers, cfg.dampeners)
         risk = risk_level(score, cfg.risk_thresholds)
-        prompt = geofeed_prompts.build_situation_summary_prompt(entry.title, text)
+        prompt = geofeed_prompts.build_situation_summary_prompt(
+            entry.title,
+            text,
+            profile_context=active_profile,
+        )
         llm_summary: dict[str, Any] | None = None
         try:
             llm_summary = llm_client.generate_json(prompt=prompt, schema="json", temperature=0.0)
@@ -159,6 +164,10 @@ def collect(
             "summary": fallback_summary,
             "primary_actors": fallback_actors,
             "countries_involved": fallback_countries,
+            "nl_healthcare_relevance": _extract_nl_healthcare_relevance(
+                llm_payload=llm_summary,
+                profile_name=active_profile,
+            ),
             "llm": llm_summary,
         }
         enriched.append(record)
@@ -318,6 +327,26 @@ def _llm_client_from_config(config: dict[str, Any]) -> LLMClient:
         timeout_seconds=int(llm_cfg.get("timeout_seconds", 120)),
         temperature=float(llm_cfg.get("temperature", 0.2)),
     )
+
+
+def _active_profile_name(config: dict[str, Any]) -> str:
+    """Read active source profile name from runtime config metadata."""
+    runtime = config.get("runtime")
+    if isinstance(runtime, dict):
+        value = str(runtime.get("active_profile") or "").strip()
+        if value:
+            return value
+    return "standard"
+
+
+def _extract_nl_healthcare_relevance(*, llm_payload: dict[str, Any] | None, profile_name: str) -> str:
+    """Extract Dutch healthcare relevance only for healthcare profile runs."""
+    if str(profile_name).strip().lower() != "healthcare":
+        return ""
+    if not isinstance(llm_payload, dict):
+        return "Not applicable"
+    value = str(llm_payload.get("nl_healthcare_relevance") or "").strip()
+    return value or "Not applicable"
 
 
 def _is_verified_source(url: str, feed: str, configured_feeds: list[str]) -> bool:

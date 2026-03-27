@@ -34,7 +34,7 @@ def build_report(data: dict[str, Any]) -> str:
         return "\n".join(lines) + "\n"
 
     for idx, vendor in enumerate(sorted(vendor_groups.keys())):
-        group = sorted(vendor_groups[vendor], key=_sort_key, reverse=True)
+        group = sorted(vendor_groups[vendor], key=_sort_key)
         new_count = sum(1 for item in group if not bool(item.get("modified_only")))
         modified_count = sum(1 for item in group if bool(item.get("modified_only")))
         unscored_count = sum(1 for item in group if _score(item) is None)
@@ -120,12 +120,36 @@ def _score(item: dict[str, Any]) -> float | None:
         return None
 
 
-def _sort_key(item: dict[str, Any]) -> tuple[float, str]:
-    """Sort entries by score then by modification timestamp."""
+def _sort_key(item: dict[str, Any]) -> tuple[int, int, float, float]:
+    """Sort entries by status and score: new first, modified last, highest CVSS on top."""
+    # New CVEs first; modified-only entries always sink to bottom of vendor group.
+    status_rank = 1 if bool(item.get("modified_only")) else 0
     score = _score(item)
-    last_modified = str(item.get("vulnerability", {}).get("last_modified") or "")
-    published = str(item.get("vulnerability", {}).get("published") or "")
-    return (score if score is not None else -1.0, last_modified or published)
+    # Within each status bucket: scored entries before unscored, then score descending.
+    score_missing_rank = 1 if score is None else 0
+    score_rank = -(score if score is not None else 0.0)
+    # Tie-breaker: newest vulnerability metadata first.
+    newest_rank = -_newest_epoch(item)
+    return (status_rank, score_missing_rank, score_rank, newest_rank)
+
+
+def _newest_epoch(item: dict[str, Any]) -> float:
+    """Return epoch seconds for newest available vulnerability timestamp."""
+    vulnerability = item.get("vulnerability", {})
+    if not isinstance(vulnerability, dict):
+        return 0.0
+    candidates = [
+        str(vulnerability.get("last_modified") or "").strip(),
+        str(vulnerability.get("published") or "").strip(),
+    ]
+    for value in candidates:
+        if not value:
+            continue
+        try:
+            return datetime.fromisoformat(value.replace("Z", "+00:00")).timestamp()
+        except ValueError:
+            continue
+    return 0.0
 
 
 def _link_label(label: str, url: str | None) -> str:

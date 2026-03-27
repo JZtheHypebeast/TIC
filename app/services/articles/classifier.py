@@ -473,6 +473,19 @@ COMMON_TLDS = {
     "br",
     "mx",
 }
+CONTEXT_NOISE_MARKERS = (
+    "follow us",
+    "linkedin",
+    "facebook",
+    "twitter",
+    "pinterest",
+    "home",
+    "top 10",
+    "search",
+    "share",
+    "rss",
+    "read",
+)
 
 
 def _ip_scope(value: str) -> str:
@@ -802,6 +815,8 @@ def _extract_ip_details(text: str, start: int, end: int, next_start: int | None)
     segment = _clean_context_line(text[end:seg_end]).strip(" -:\t|,")
     if not segment:
         return port_label
+    if _is_noise_context_text(segment):
+        return port_label
     lowered = segment.lower()
     if "open directory" in lowered and "attackcapture" in lowered:
         if port_label:
@@ -832,7 +847,7 @@ def _extract_hash_context(text: str, start: int, end: int, *, next_start: int | 
     seg_end = next_start if next_start is not None else min(len(text), end + 220)
     if seg_end > end:
         segment = _clean_context_line(text[end:seg_end]).strip(" -:\t|")
-        if segment and not _looks_like_header(segment):
+        if segment and not _looks_like_header(segment) and not _is_noise_context_text(segment):
             # Remove generic table header fragments if present in collapsed text.
             segment = re.sub(r"\bsha(?:1|256|512)?\b", "", segment, flags=re.IGNORECASE)
             segment = re.sub(r"\bdescription\b", "", segment, flags=re.IGNORECASE)
@@ -869,7 +884,7 @@ def _extract_hash_context(text: str, start: int, end: int, *, next_start: int | 
         if idx < 0 or idx >= len(lines):
             continue
         line = _clean_context_line(lines[idx])
-        if not line or _looks_like_header(line):
+        if not line or _looks_like_header(line) or _is_noise_context_text(line):
             continue
         line_wo_hash = re.sub(r"\b[a-fA-F0-9]{32,128}\b", "", line).strip(" -:\t")
         if line_wo_hash:
@@ -891,3 +906,14 @@ def _looks_like_header(text: str) -> bool:
     """Detect table/header-like lines that are not IOC descriptors."""
     lowered = text.lower().strip()
     return lowered in {"sha256", "md5", "sha1", "sha512", "description", "sha256 description"}
+
+
+def _is_noise_context_text(value: str) -> bool:
+    """Return True for site-navigation/boilerplate context snippets."""
+    lowered = value.casefold()
+    hits = sum(1 for marker in CONTEXT_NOISE_MARKERS if marker in lowered)
+    if hits >= 2:
+        return True
+    if len(value.split()) > 18 and hits >= 1:
+        return True
+    return False

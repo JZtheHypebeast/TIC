@@ -23,7 +23,19 @@ def build_prompt_from_raw(record: dict[str, Any]) -> str:
         or record.get("full_text")
         or ""
     )
+    profile_context = str(record.get("profile_context") or "").strip().lower()
+    healthcare_profile = profile_context == "healthcare"
     snippet = str(raw_text)
+
+    profile_field_block = ""
+    profile_guidance_block = ""
+    if healthcare_profile:
+        profile_field_block = (
+            '- "nl_healthcare_relevance": string (1–3 sentences, assess whether/how the described threat could affect Dutch hospitals or healthcare providers; if not applicable, return exactly "Not applicable")\n'
+        )
+        profile_guidance_block = (
+            "- For nl_healthcare_relevance: only use evidence in the article; do not speculate. Mention Dutch hospital impact only when a plausible path is explicitly supported by the text (e.g., ransomware, medical device/OT exposure, supply-chain software used by healthcare, credential theft, service disruption). If no clear link exists, return exactly \"Not applicable\".\n"
+        )
 
     prompt = (
         "You will receive the full raw text of a cyber security article plus metadata.\n"
@@ -83,6 +95,7 @@ def build_prompt_from_raw(record: dict[str, Any]) -> str:
         '    - "source_url": the URL you see below\n'
         '    - "trust_level": one of ["Low","Medium","High"] based on how reliable the source appears\n'
         '    - "reason": why this source is low/medium/high confidence\n'
+        f"{profile_field_block}"
         "Guidelines:\n"
         "- Base everything only on the article text and general MITRE ATT&CK knowledge.\n"
         "- If the article does not clearly state an actor/country/vendor/IOC/CVE, omit it or set low confidence and explain; do NOT invent names, values, or vendors.\n"
@@ -93,6 +106,7 @@ def build_prompt_from_raw(record: dict[str, Any]) -> str:
         "- Priority should reflect overall threat relevance and urgency based on impact, signs of active exploitation, availability of PoC/exploit, and breadth of exposure.\n"
         '- If the article is mainly a product feature update, minor bugfix, marketing, or high-level advice, set category accordingly (e.g. "Product/Feature Update" or "Opinion/Editorial") and keep priority.score low (e.g. <= 20).\n'
         "- Financial relevance is about banks, PSPs, card data, securities, trading platforms, insurance, and related financial infrastructure. Explain your reasoning.\n"
+        f"{profile_guidance_block}"
         "- technical_analysis should clearly describe concrete attack/vulnerability mechanics at a conceptual technical level without reproducing raw commands or low-level exploit syntax.\n"
         "- Detections and recommendations should be concise but concrete enough to guide SOC and incident response teams.\n"
         "- Do NOT include any markdown, bullet points, or commentary outside the JSON object.\n\n"
