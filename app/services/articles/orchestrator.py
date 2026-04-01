@@ -939,6 +939,9 @@ def _is_valid_actor_name(name: str) -> bool:
         "careers",
         "business",
         "threat",
+        "trueconf",
+        "checkpoint",
+        "programdata",
     }:
         return False
     if lowered.startswith("threat actor"):

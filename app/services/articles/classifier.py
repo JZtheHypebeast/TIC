@@ -657,7 +657,7 @@ def _extract_k8s_artifacts(text: str) -> list[dict[str, str]]:
     out: list[dict[str, str]] = []
     seen: set[tuple[str, str]] = set()
     patterns: list[tuple[str, re.Pattern[str]]] = [
-        ("k8s_daemonset", re.compile(r"\b(?:DaemonSet\s+named|named)\s+[\"'`]?([A-Za-z0-9_.:-]{3,80})[\"'`]?", re.IGNORECASE)),
+        ("k8s_daemonset", re.compile(r"\bDaemonSet\s+named\s+[\"'`]?([A-Za-z0-9_.:-]{3,80})[\"'`]?", re.IGNORECASE)),
         ("k8s_namespace", re.compile(r"\b(?:in|namespace)\s+[\"'`]?([a-z0-9-]{3,63})[\"'`]?\b", re.IGNORECASE)),
         ("container_name", re.compile(r"\bcontainer\s+named\s+[\"'`]?([A-Za-z0-9_.:-]{3,80})[\"'`]?", re.IGNORECASE)),
     ]
@@ -880,15 +880,33 @@ def _extract_hash_context(text: str, start: int, end: int, *, next_start: int | 
         char_cursor = next_cursor
 
     candidates: list[str] = []
-    for idx in (line_index + 1, line_index - 1):
+
+    # Prefer nearest meaningful lines above the hash (common IOC list/table pattern).
+    for idx in range(line_index - 1, max(-1, line_index - 5), -1):
         if idx < 0 or idx >= len(lines):
             continue
         line = _clean_context_line(lines[idx])
         if not line or _looks_like_header(line) or _is_noise_context_text(line):
             continue
+        if re.fullmatch(r"[A-Fa-f0-9]{32,128}", line):
+            continue
         line_wo_hash = re.sub(r"\b[a-fA-F0-9]{32,128}\b", "", line).strip(" -:\t")
         if line_wo_hash:
             candidates.append(line_wo_hash)
+            break
+
+    # Fallback to nearest meaningful line below.
+    if not candidates:
+        for idx in range(line_index + 1, min(len(lines), line_index + 5)):
+            line = _clean_context_line(lines[idx])
+            if not line or _looks_like_header(line) or _is_noise_context_text(line):
+                continue
+            if re.fullmatch(r"[A-Fa-f0-9]{32,128}", line):
+                continue
+            line_wo_hash = re.sub(r"\b[a-fA-F0-9]{32,128}\b", "", line).strip(" -:\t")
+            if line_wo_hash:
+                candidates.append(line_wo_hash)
+                break
 
     if candidates:
         return candidates[0][:180]
