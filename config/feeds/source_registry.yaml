@@ -288,3 +288,88 @@ source_registry:
       url: https://www.europol.europa.eu/crime-areas-and-statistics/crime-areas/cybercrime
       rss_url: ""
       notes: EU law-enforcement cybercrime strategic context and trends.
+
+    google_healthcare_cyber_incidents_global:
+      id: google_healthcare_cyber_incidents_global
+      name: Google News - Healthcare Cyber Incidents (Europe)
+      enabled: true
+      category_targets: articles,geofeed
+      source_type: alerts_news
+      classification: operational_alert_sources
+      priority: high
+      region: eu
+      sector: healthcare
+      language: en
+      collection_mode: rss/query
+      format: rss
+      url: https://news.google.com
+      rss_url: https://news.google.com/rss/search?q=(Europe+OR+EU+OR+European)+(healthcare+OR+hospital+OR+clinic)+(cyber+incident+OR+ransomware+OR+data+breach+OR+cyberattack)&hl=en-GB&gl=GB&ceid=GB:en
+      notes: Europe-focused Google News query for healthcare-related cyber incidents.
+
+    google_healthcare_ransomware_global:
+      id: google_healthcare_ransomware_global
+      name: Google News - Healthcare Ransomware (Europe)
+      enabled: true
+      category_targets: articles,organizational_awareness
+      source_type: alerts_news
+      classification: operational_alert_sources
+      priority: high
+      region: eu
+      sector: healthcare
+      language: en
+      collection_mode: rss/query
+      format: rss
+      url: https://news.google.com
+      rss_url: https://news.google.com/rss/search?q=(Europe+OR+EU+OR+European)+(hospital+OR+healthcare)+(ransomware+OR+extortion+OR+outage)&hl=en-GB&gl=GB&ceid=GB:en
+      notes: Europe-focused query on ransomware/extortion events impacting healthcare providers.
+
+    google_nl_healthcare_cyber_incidents:
+      id: google_nl_healthcare_cyber_incidents
+      name: Google News - Dutch Healthcare Cyber Incidents
+      enabled: true
+      category_targets: articles,organizational_awareness,geofeed
+      source_type: alerts_news
+      classification: operational_alert_sources
+      priority: critical
+      region: nl
+      sector: healthcare
+      language: nl
+      collection_mode: rss/query
+      format: rss
+      url: https://news.google.com
+      rss_url: https://news.google.com/rss/search?q=(Nederland+OR+Dutch)+(zorg+OR+ziekenhuis+OR+healthcare)+(cyberaanval+OR+datalek+OR+ransomware+OR+incident)&hl=nl&gl=NL&ceid=NL:nl
+      notes: Dutch-language query for cyber incidents affecting hospitals and healthcare in the Netherlands.
+
+    google_healthcare_medical_devices_ics:
+      id: google_healthcare_medical_devices_ics
+      name: Google News - Healthcare OT/Medical Device Security (Europe)
+      enabled: true
+      category_targets: organizational_awareness,articles
+      source_type: advisory
+      classification: operational_alert_sources
+      priority: high
+      region: eu
+      sector: healthcare
+      language: en
+      collection_mode: rss/query
+      format: rss
+      url: https://news.google.com
+      rss_url: https://news.google.com/rss/search?q=(Europe+OR+EU+OR+European)+(medical+device+OR+hospital+OT+OR+clinical+systems)+(vulnerability+OR+ICS+advisory+OR+exploit)&hl=en-GB&gl=GB&ceid=GB:en
+      notes: Europe-focused query for medical-device and healthcare OT security advisories/incidents.
+
+    google_healthcare_supply_chain_third_party:
+      id: google_healthcare_supply_chain_third_party
+      name: Google News - Healthcare Third-Party/Supply Chain Incidents (Europe)
+      enabled: true
+      category_targets: articles,organizational_awareness
+      source_type: strategic_context
+      classification: strategic_context_sources
+      priority: medium
+      region: eu
+      sector: healthcare
+      language: en
+      collection_mode: rss/query
+      format: rss
+      url: https://news.google.com
+      rss_url: https://news.google.com/rss/search?q=(Europe+OR+EU+OR+European)+(healthcare+OR+hospital)+(third-party+OR+supply+chain+OR+vendor)+(breach+OR+cyber+incident)&hl=en-GB&gl=GB&ceid=GB:en
+      notes: Europe-focused query aimed at upstream vendor and supply-chain incidents impacting healthcare operations.

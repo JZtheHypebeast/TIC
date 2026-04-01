@@ -49,6 +49,9 @@ def build_report(data: dict[str, Any]) -> str:
         nl_healthcare_relevance = str(item.get("nl_healthcare_relevance") or "").strip()
         if nl_healthcare_relevance and nl_healthcare_relevance.casefold() != "not applicable":
             lines.append(f"**Dutch Healthcare Relevance:** {nl_healthcare_relevance}")
+        healthcare_label = _format_healthcare_relevance(item)
+        if healthcare_label:
+            lines.append(healthcare_label)
         lines.append(f"**Classification:** {item.get('classification') or 'Not specified'}")
         actor_label = _format_threat_actors(item)
         if actor_label:
@@ -257,6 +260,27 @@ def _format_mitre_techniques(item: dict[str, Any]) -> str:
             seen.add(key)
             values.append(label)
     return ", ".join(values)
+
+
+def _format_healthcare_relevance(item: dict[str, Any]) -> str:
+    """Render healthcare relevance score/meter for healthcare-profile entries."""
+    relevance = item.get("healthcare_relevance")
+    if not isinstance(relevance, dict):
+        return ""
+    score = relevance.get("score")
+    level = str(relevance.get("level") or "").strip()
+    meter = str(relevance.get("meter") or "").strip()
+    confidence = str(relevance.get("confidence") or "").strip()
+    if not isinstance(score, int):
+        return ""
+    label = f"**Healthcare Relevance:** {score}/100"
+    if level:
+        label += f" ({level})"
+    if meter:
+        label += f" {meter}"
+    if confidence:
+        label += f" | confidence={confidence}"
+    return label
 
 
 def _mitre_to_label(technique: Any) -> str:

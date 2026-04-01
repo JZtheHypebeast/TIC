@@ -1,4 +1,4 @@
 source_profile:
   name: healthcare
   description: Dutch healthcare-focused critical infrastructure intelligence profile
-  enabled_source_ids_csv: ncsc_advisories_nl,ncsc_alerts_nl,nctv_vitale_infra_nl,enisa_eu,cisa_ics,csbn_nl,cert_eu,z_cert_nl,europol_ec3,general_gbhackers,general_thehackernews
+  enabled_source_ids_csv: ncsc_advisories_nl,ncsc_alerts_nl,nctv_vitale_infra_nl,enisa_eu,cisa_ics,csbn_nl,cert_eu,z_cert_nl,europol_ec3,general_gbhackers,general_thehackernews,google_healthcare_cyber_incidents_global,google_healthcare_ransomware_global,google_nl_healthcare_cyber_incidents,google_healthcare_medical_devices_ics,google_healthcare_supply_chain_third_party

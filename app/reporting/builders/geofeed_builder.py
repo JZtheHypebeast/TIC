@@ -65,6 +65,10 @@ def build_report(data: dict[str, Any]) -> str:
             lines.append("")
             lines.append("**Dutch Healthcare Relevance**")
             lines.append(nl_healthcare_relevance)
+        healthcare_label = _format_healthcare_relevance(item)
+        if healthcare_label:
+            lines.append("")
+            lines.append(healthcare_label)
         lines.append("")
         lines.append("**Key Signals**")
         lines.append(f"Key Indicators: {key_signals}")
@@ -109,3 +113,24 @@ def _date_label(value: Any) -> str:
     except ValueError:
         return value
     return dt.strftime("%d %b %Y")
+
+
+def _format_healthcare_relevance(item: dict[str, Any]) -> str:
+    """Render healthcare relevance score/meter for healthcare-profile entries."""
+    relevance = item.get("healthcare_relevance")
+    if not isinstance(relevance, dict):
+        return ""
+    score = relevance.get("score")
+    level = str(relevance.get("level") or "").strip()
+    meter = str(relevance.get("meter") or "").strip()
+    confidence = str(relevance.get("confidence") or "").strip()
+    if not isinstance(score, int):
+        return ""
+    label = f"**Healthcare Relevance:** {score}/100"
+    if level:
+        label += f" ({level})"
+    if meter:
+        label += f" {meter}"
+    if confidence:
+        label += f" | confidence={confidence}"
+    return label

@@ -101,6 +101,7 @@ def build_prompt_from_raw(record: dict[str, Any]) -> str:
         "- If the article does not clearly state an actor/country/vendor/IOC/CVE, omit it or set low confidence and explain; do NOT invent names, values, or vendors.\n"
         '- For MITRE, only provide an ID if the technique is clearly inferable from the described behavior. If unsure, set "id" to null or omit the technique.\n'
         "- For IOCs, ONLY extract values explicitly present in the text (domains, IPs, URLs, hashes, emails, filenames, registry keys, etc.). Do NOT fabricate or normalize beyond what is visible.\n"
+        "- IOC extraction must include indicators listed in dedicated IOC/Indicators sections and tables when present. Preserve one-to-one mappings from indicator to its described role/details when the article provides them.\n"
         '- Do NOT treat generic service/platform domains (e.g. "docker.com","hub.docker.com","chatgpt.com") as IOCs unless the article explicitly states they are used as malicious infrastructure.\n'
         "- Empty lists for mitre_techniques, iocs, cves, detections, or recommendations are acceptable if the article does not provide that information. Do NOT guess just to fill fields.\n"
         "- Priority should reflect overall threat relevance and urgency based on impact, signs of active exploitation, availability of PoC/exploit, and breadth of exposure.\n"
@@ -108,6 +109,7 @@ def build_prompt_from_raw(record: dict[str, Any]) -> str:
         "- Financial relevance is about banks, PSPs, card data, securities, trading platforms, insurance, and related financial infrastructure. Explain your reasoning.\n"
         f"{profile_guidance_block}"
         "- technical_analysis should clearly describe concrete attack/vulnerability mechanics at a conceptual technical level without reproducing raw commands or low-level exploit syntax.\n"
+        "- Detections must be generalized and reusable across incidents: avoid article-specific names (company, campaign, product, actor, CVE ID, domain, hash, file name) in detection titles. Focus on behavioral patterns, telemetry, and log conditions.\n"
         "- Detections and recommendations should be concise but concrete enough to guide SOC and incident response teams.\n"
         "- Do NOT include any markdown, bullet points, or commentary outside the JSON object.\n\n"
         "Return ONLY the JSON object, no extra commentary.\n\n"

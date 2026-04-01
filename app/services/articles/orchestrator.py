@@ -23,6 +23,7 @@ from app.services.articles.config import ArticlesConfig
 from app.services.articles.dedupe import dedupe_records
 from app.services.articles.rss_client import FeedEntry, fetch_entries
 from app.storage.repository import Repository
+from app.utils.healthcare_relevance import compute_healthcare_relevance
 
 
 CATEGORY = "articles"
@@ -209,6 +210,18 @@ def collect(
                     record["priority"] = llm_priority
                 record["priority"] = _refine_priority(record)
                 record["detection_artifacts"] = _extract_detection_artifacts(normalized_llm, record)
+                healthcare_relevance = compute_healthcare_relevance(
+                    profile_name=active_profile,
+                    title=str(record.get("title") or ""),
+                    text=str(record.get("raw_text") or record.get("text_preview") or ""),
+                    nl_healthcare_relevance=str(record.get("nl_healthcare_relevance") or ""),
+                    iocs=record.get("iocs") if isinstance(record.get("iocs"), list) else [],
+                    vulnerabilities=record.get("vulnerabilities") if isinstance(record.get("vulnerabilities"), list) else [],
+                    threat_actors=record.get("threat_actors") if isinstance(record.get("threat_actors"), list) else [],
+                    llm_payload=normalized_llm if isinstance(normalized_llm, dict) else {},
+                )
+                if isinstance(healthcare_relevance, dict):
+                    record["healthcare_relevance"] = healthcare_relevance
                 llm_enriched += 1
             processed_records.append(record)
             _append_partial_entry(run_dir=run_dir, record=record)
@@ -239,6 +252,18 @@ def collect(
         progress_bar(0, max(len(processed_records), 1), prefix="Articles", status=f"processing records 0/{len(processed_records)}")
         proc_start = datetime.now(timezone.utc)
         for index, record in enumerate(processed_records, start=1):
+            healthcare_relevance = compute_healthcare_relevance(
+                profile_name=active_profile,
+                title=str(record.get("title") or ""),
+                text=str(record.get("raw_text") or record.get("text_preview") or ""),
+                nl_healthcare_relevance=str(record.get("nl_healthcare_relevance") or ""),
+                iocs=record.get("iocs") if isinstance(record.get("iocs"), list) else [],
+                vulnerabilities=record.get("vulnerabilities") if isinstance(record.get("vulnerabilities"), list) else [],
+                threat_actors=record.get("threat_actors") if isinstance(record.get("threat_actors"), list) else [],
+                llm_payload=record.get("llm") if isinstance(record.get("llm"), dict) else {},
+            )
+            if isinstance(healthcare_relevance, dict):
+                record["healthcare_relevance"] = healthcare_relevance
             _append_partial_entry(run_dir=run_dir, record=record)
             _write_partial_snapshot(
                 run_dir=run_dir,
@@ -1146,14 +1171,16 @@ def _extract_detection_artifacts(llm_payload: dict[str, Any], record: dict[str, 
     for item in raw:
         if not isinstance(item, dict):
             continue
-        name = str(item.get("name") or "").strip()
-        idea = str(item.get("idea") or "").strip()
+        raw_name = str(item.get("name") or "").strip()
+        raw_idea = str(item.get("idea") or "").strip()
         detector_type = str(item.get("type") or "").strip()
-        if not name and not idea:
+        if not raw_name and not raw_idea:
             continue
-        if not _detection_has_evidence(name=name, idea=idea, text=text):
+        if not _detection_has_evidence(name=raw_name, idea=raw_idea, text=text):
             continue
-        if name and not _is_relevant_detection_name(name, text):
+        name = _generalize_detection_name(raw_name, raw_idea)
+        idea = _generalize_detection_idea(raw_idea)
+        if not _is_relevant_detection_name(name, text):
             name = _derive_detection_name(idea)
         out.append({"name": name, "type": detector_type, "idea": idea})
     return out
@@ -1174,10 +1201,86 @@ def _is_relevant_detection_name(name: str, text: str) -> bool:
 
 def _derive_detection_name(idea: str) -> str:
     """Generate a concise deterministic detection name from idea text."""
-    words = [w for w in re.findall(r"[A-Za-z0-9]+", idea) if w]
-    if not words:
-        return "Detection"
-    return " ".join(words[:6]).capitalize()
+    lowered = idea.lower()
+    if any(token in lowered for token in ("phishing", "credential", "login", "session cookie")):
+        return "Phishing and credential abuse detection"
+    if any(token in lowered for token in ("postinstall", "dependency", "npm", "pypi", "package")):
+        return "Supply chain execution anomaly detection"
+    if any(token in lowered for token in ("powershell", "wscript", "cmd.exe", "shell", "script")):
+        return "Suspicious script execution detection"
+    if any(token in lowered for token in ("c2", "beacon", "outbound", "dns", "http post")):
+        return "Command-and-control communication detection"
+    if any(token in lowered for token in ("registry", "run key", "scheduled task", "startup")):
+        return "Persistence mechanism detection"
+    if any(token in lowered for token in ("dll", "injection", "side-loading", "process injection")):
+        return "Process and DLL abuse detection"
+    if any(token in lowered for token in ("file write", "download", "dropper", "payload")):
+        return "Malicious file delivery detection"
+    return "General threat activity detection"
+
+
+def _generalize_detection_name(name: str, idea: str) -> str:
+    """Force generalized detection naming and remove article-specific labels."""
+    candidate = " ".join(str(name or "").split()).strip()
+    if not candidate:
+        return _derive_detection_name(idea)
+    lowered = candidate.lower()
+    if any(token in lowered for token in ("cve-", "apt", "unc", "team", "campaign", "ransomware")):
+        return _derive_detection_name(idea)
+    if any(token in lowered for token in ("axios", "trueconf", "tiktok", "langflow", "nginx", "chrome", "cisco")):
+        return _derive_detection_name(idea)
+    if re.search(r"\b[a-f0-9]{16,}\b", lowered):
+        return _derive_detection_name(idea)
+    return candidate
+
+
+def _generalize_detection_idea(idea: str) -> str:
+    """Remove article-specific identifiers from detection ideas while keeping behavior."""
+    text = " ".join(str(idea or "").split()).strip()
+    if not text:
+        return text
+    text = re.sub(r"\bCVE-\d{4}-\d{4,7}\b", "relevant CVE", text, flags=re.IGNORECASE)
+    text = re.sub(r"\b[a-fA-F0-9]{32,128}\b", "known malicious hash", text)
+    text = re.sub(r"\b(?:\d{1,3}\.){3}\d{1,3}\b", "known malicious IP", text)
+    text = re.sub(r"\b[a-z0-9][a-z0-9.-]+\[\.\][a-z]{2,}\b", "known malicious domain", text, flags=re.IGNORECASE)
+    text = re.sub(r"\b[a-z0-9][a-z0-9.-]+\.[a-z]{2,}\b", _replace_domain_token, text, flags=re.IGNORECASE)
+    text = re.sub(r"\b(?:APT|UNC)\d{2,6}\b", "tracked threat cluster", text, flags=re.IGNORECASE)
+    text = re.sub(
+        r"\b(?:axios|trueconf|tiktok|langflow|nginx-ui|chrome|cisco|crewai|trivy|litellm)\b",
+        "affected platform",
+        text,
+        flags=re.IGNORECASE,
+    )
+    text = re.sub(r"\s+", " ", text).strip()
+    return text
+
+
+def _replace_domain_token(match: re.Match[str]) -> str:
+    """Replace real domains, but keep common file names/extensions unchanged."""
+    token = match.group(0)
+    file_suffixes = {
+        "exe",
+        "dll",
+        "js",
+        "py",
+        "bat",
+        "sh",
+        "ps1",
+        "json",
+        "yaml",
+        "yml",
+        "zip",
+        "tar",
+        "gz",
+        "md",
+        "txt",
+        "log",
+        "bin",
+    }
+    suffix = token.rsplit(".", 1)[-1].lower()
+    if suffix in file_suffixes:
+        return token
+    return "known malicious domain"
 
 
 def _actor_has_text_evidence(name: str, text: str) -> bool:
