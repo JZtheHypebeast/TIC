@@ -50,7 +50,7 @@ _MITRE_KEYWORD_HINTS: dict[str, tuple[str, ...]] = {
     "T1053.005": ("scheduled task", "schtasks"),
     "T1055": ("injecting", "process injection", "injected into"),
     "T1059.001": ("powershell", "base64-encoded powershell"),
-    "T1059.006": ("pythonw.exe", "python-based", "obfuscated script"),
+    "T1059.006": ("pythonw.exe", "python-based", "python script", "python backdoor"),
     "T1622": ("isdebuggerpresent", "anti-analysis checks", "debugging is detected"),
     "T1027": ("xor key", "base64", "gzip", "obfuscated"),
     "T1485": ("wipes all", "deletes all top-level directories", "rm -rf /", "--no-preserve-root", "destructive payload"),
@@ -454,7 +454,7 @@ def _extract_threat_actors(
     llm_payload: dict[str, Any],
     actor_catalog: dict[str, str],
 ) -> list[dict[str, str]]:
-    """Extract normalized threat actor names from LLM output with text fallback."""
+    """Extract normalized threat actor names from LLM output, validated by actor catalog."""
     text = _actor_evidence_text(record, llm_payload)
     out: list[dict[str, str]] = []
     seen: set[str] = set()
@@ -467,6 +467,8 @@ def _extract_threat_actors(
             else:
                 raw_name = str(actor or "").strip()
             for name in _normalize_actor_candidates(raw_name, actor_catalog):
+                if not _actor_in_catalog(name, actor_catalog):
+                    continue
                 if not _actor_has_text_evidence(name, text):
                     continue
                 if not _actor_has_context_evidence(name, text, actor_catalog):
@@ -476,12 +478,6 @@ def _extract_threat_actors(
                     continue
                 seen.add(key)
                 out.append({"name": name})
-    for name in _extract_actor_names_from_text(text, actor_catalog):
-        key = name.casefold()
-        if key in seen:
-            continue
-        seen.add(key)
-        out.append({"name": name})
 
     if not out:
         return out
@@ -490,10 +486,22 @@ def _extract_threat_actors(
         name = str(item.get("name") or "").strip()
         if not name:
             continue
+        if not _actor_is_curated_or_identifier(name, actor_catalog):
+            if not _actor_has_context_evidence(name, text, actor_catalog):
+                continue
         if _actor_is_historical_or_unconfirmed(name, text):
             continue
         filtered.append(item)
     return filtered
+
+
+def _actor_in_catalog(name: str, actor_catalog: dict[str, str]) -> bool:
+    """Return True when actor matches configured alias/canonical actor catalog."""
+    key = name.casefold()
+    if key in actor_catalog:
+        return True
+    canonical_values = {value.casefold() for value in actor_catalog.values()}
+    return key in canonical_values
 
 
 def _extract_vulnerabilities(record: dict[str, Any], llm_payload: dict[str, Any]) -> list[dict[str, str]]:
@@ -719,6 +727,10 @@ def _extract_mitre_techniques(
             continue
         if technique_id not in mitre_catalog:
             continue
+        # High-precision mode: accept only IDs with explicit behavior hints
+        # (or explicit ID mention in text) to suppress weak/hallucinated mappings.
+        if technique_id.lower() not in text and technique_id not in _MITRE_KEYWORD_HINTS:
+            continue
         if confidence is not None and confidence < 0.70:
             continue
         if not _mitre_has_evidence(text=text, technique_id=technique_id, name=name, reason=reason):
@@ -837,15 +849,17 @@ def _extract_actor_names_from_text(text: str, actor_catalog: dict[str, str]) -> 
                 key = normalized.casefold()
                 if key in seen:
                     continue
-                    seen.add(key)
-                    out.append(normalized)
+                seen.add(key)
+                out.append(normalized)
 
     # Capture explicit actor/campaign tokens common in roundup posts.
     token_patterns = [
         re.compile(r"\b(APT\d{1,3})\b", re.IGNORECASE),
         re.compile(r"\b(UNK_[A-Za-z0-9_-]{3,40})\b"),
         re.compile(r"\b(UNC[0-9]{4,6})\b"),
-        re.compile(r"\b([A-Z][a-z]+(?:[A-Z][A-Za-z0-9]+){1,3})\b"),  # e.g. DarkSword, CanisterWorm, VoidStealer
+        re.compile(r"\b(UAC-\d{3,5})\b", re.IGNORECASE),
+        re.compile(r"\b(TA\d{3,4})\b", re.IGNORECASE),
+        re.compile(r"\b(FIN\d{1,3})\b", re.IGNORECASE),
     ]
     for pattern in token_patterns:
         for match in pattern.finditer(text):
@@ -857,6 +871,16 @@ def _extract_actor_names_from_text(text: str, actor_catalog: dict[str, str]) -> 
                 seen.add(key)
                 out.append(normalized)
     return out
+
+
+def _actor_is_curated_or_identifier(name: str, actor_catalog: dict[str, str]) -> bool:
+    """Return True when actor is in curated aliases or matches stable actor IDs."""
+    key = name.casefold()
+    if key in actor_catalog:
+        return True
+    if re.fullmatch(r"(?:APT\d{1,3}|UNC\d{4,6}|UAC-\d{3,5}|TA\d{3,4}|FIN\d{1,3}|UNK_[A-Za-z0-9_-]{3,40})", name, flags=re.IGNORECASE):
+        return True
+    return False
 
 
 def _build_actor_alias_catalog(config: dict[str, Any]) -> dict[str, str]:
@@ -989,6 +1013,30 @@ def _is_valid_actor_name(name: str) -> bool:
         "trueconf",
         "checkpoint",
         "programdata",
+        "javascript",
+        "js",
+        "powershell",
+        "wscript",
+        "msxml2.xmlhttp",
+        "xmlhttp",
+        "filesystemobject",
+        "frombase64s",
+        "frombase64string",
+        "scriptblock",
+        "invoke-expression",
+        "base64",
+        "xor",
+        "utf-8",
+        "endpoint",
+        "network",
+        "windows",
+        "linux",
+        "macos",
+        "dll",
+        "exe",
+        "python",
+        "node.js",
+        "ultraav",
     }:
         return False
     if lowered.startswith("threat actor"):
@@ -1004,6 +1052,8 @@ def _is_valid_actor_name(name: str) -> bool:
     if not re.search(r"[A-Za-z]", name):
         return False
     if len(name.split()) > 4:
+        return False
+    if re.search(r"(?:object|string|script|shell|module|function|api|http|dll|exe)$", lowered):
         return False
     return True
 
@@ -1050,11 +1100,27 @@ def _actor_has_context_evidence(name: str, text: str, actor_catalog: dict[str, s
         "schedule a call",
         "for business",
     )
+    non_actor_markers = (
+        "activex",
+        "object",
+        "function",
+        "script",
+        "powershell",
+        "javascript",
+        "module",
+        "api",
+        "dll",
+        "exe",
+        "binary",
+        "process",
+    )
     for match in re.finditer(re.escape(name_low), lowered):
         left = max(0, match.start() - 80)
         right = min(len(lowered), match.end() + 80)
         window = lowered[left:right]
         if any(marker in window for marker in victim_markers):
+            continue
+        if any(marker in window for marker in non_actor_markers):
             continue
         if any(marker in window for marker in markers):
             return True
@@ -1104,12 +1170,10 @@ def _mitre_has_evidence(*, text: str, technique_id: str, name: str, reason: str)
     """Return True when technique claim is supported by article wording."""
     if technique_id.lower() in text:
         return True
-    evidence_text = f"{name} {reason}".lower()
-    tokens = [tok for tok in re.findall(r"[a-z0-9]{4,}", evidence_text) if tok not in _MITRE_STOPWORDS]
-    if not tokens:
+    hints = _MITRE_KEYWORD_HINTS.get(technique_id, ())
+    if not hints:
         return False
-    matches = sum(1 for tok in set(tokens) if tok in text)
-    return matches >= 2
+    return any(hint in text for hint in hints)
 
 
 def _derive_mitre_techniques_from_text(text: str, mitre_catalog: dict[str, str]) -> list[str]:

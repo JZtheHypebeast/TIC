@@ -189,3 +189,37 @@ Factors:
 - `AC`: Asset criticality
 - `CR`: Cascade risk
 - `M`: Strength of existing mitigations (subtracted)
+
+Calculation details:
+- Each factor is scored on a bounded scale `0..4`.
+- Raw score:
+
+```text
+raw = (L + FO + CA + AC + CR) - M
+```
+
+- Raw is clamped to `0..20`.
+- Normalized score:
+
+```text
+score = round((clamp(raw, 0, 20) / 20) * 100)
+```
+
+- If LLM `financial_relevance.score` is available, the final score is blended:
+
+```text
+final_score = round((heuristic_score * 0.7) + (llm_score * 0.3))
+```
+
+- If no LLM financial score is present, `final_score = heuristic_score`.
+- If LLM financial label/reason says the item is not financially relevant (for example label `None`), financial-impact factors are capped low to reduce false-high ratings.
+
+Level mapping:
+- `0-24`: `low`
+- `25-49`: `moderate`
+- `50-74`: `high`
+- `75-100`: `critical`
+
+Confidence:
+- Derived from financial-evidence term density in text.
+- Reported as `low`, `medium`, or `high`.
