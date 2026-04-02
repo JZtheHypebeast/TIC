@@ -52,6 +52,9 @@ def build_report(data: dict[str, Any]) -> str:
         healthcare_label = _format_healthcare_relevance(item)
         if healthcare_label:
             lines.append(healthcare_label)
+        financial_label = _format_financial_relevance(item)
+        if financial_label:
+            lines.append(financial_label)
         lines.append(f"**Classification:** {item.get('classification') or 'Not specified'}")
         actor_label = _format_threat_actors(item)
         if actor_label:
@@ -274,6 +277,27 @@ def _format_healthcare_relevance(item: dict[str, Any]) -> str:
     if not isinstance(score, int):
         return ""
     label = f"**Healthcare Relevance:** {score}/100"
+    if level:
+        label += f" ({level})"
+    if meter:
+        label += f" {meter}"
+    if confidence:
+        label += f" | confidence={confidence}"
+    return label
+
+
+def _format_financial_relevance(item: dict[str, Any]) -> str:
+    """Render financial relevance score/meter for financial profile entries."""
+    relevance = item.get("financial_relevance")
+    if not isinstance(relevance, dict):
+        return ""
+    score = relevance.get("score")
+    level = str(relevance.get("level") or "").strip()
+    meter = str(relevance.get("meter") or "").strip()
+    confidence = str(relevance.get("confidence") or "").strip()
+    if not isinstance(score, int):
+        return ""
+    label = f"**Financial Relevance:** {score}/100"
     if level:
         label += f" ({level})"
     if meter:

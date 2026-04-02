@@ -77,6 +77,83 @@ def compute_healthcare_relevance(
     }
 
 
+def compute_financial_relevance(
+    *,
+    profile_name: str,
+    title: str,
+    text: str,
+    iocs: list[dict[str, Any]] | None = None,
+    vulnerabilities: list[dict[str, Any]] | None = None,
+    threat_actors: list[dict[str, Any]] | None = None,
+    llm_payload: dict[str, Any] | None = None,
+) -> dict[str, Any] | None:
+    """Compute financial profile relevance score using the same 0-4 factor model."""
+    if str(profile_name).strip().lower() != "financial_institution":
+        return None
+
+    llm = llm_payload if isinstance(llm_payload, dict) else {}
+    financial_block = llm.get("financial_relevance")
+    financial = financial_block if isinstance(financial_block, dict) else {}
+
+    merged_text = "\n".join(
+        [
+            str(title or ""),
+            str(text or ""),
+            str(llm.get("summary") or ""),
+            str(llm.get("technical_analysis") or ""),
+            str(financial.get("reason") or ""),
+        ]
+    ).lower()
+
+    label = str(financial.get("label") or "").strip().lower()
+    reason = str(financial.get("reason") or "").strip().lower()
+    explicitly_not_relevant = label == "none" or "not important to financial" in reason or "not relevant" in reason
+
+    likelihood = _factor_likelihood(merged_text, iocs=iocs, vulnerabilities=vulnerabilities, threat_actors=threat_actors)
+    financial_operations = _factor_financial_operations_impact(merged_text)
+    customer_assets_data = _factor_customer_assets_data_impact(merged_text)
+    asset_criticality = _factor_financial_asset_criticality(merged_text)
+    cascade = _factor_financial_cascade_risk(merged_text)
+    mitigation = _factor_mitigation_strength(merged_text)
+
+    if explicitly_not_relevant:
+        financial_operations = min(financial_operations, 1)
+        customer_assets_data = min(customer_assets_data, 1)
+        asset_criticality = min(asset_criticality, 1)
+
+    raw_total = (likelihood + financial_operations + customer_assets_data + asset_criticality + cascade) - mitigation
+    bounded_total = max(0, min(20, raw_total))
+    heuristic_score = int(round((bounded_total / 20.0) * 100))
+
+    llm_score = _to_int_0_100(financial.get("score"))
+    score = heuristic_score if llm_score is None else int(round((heuristic_score * 0.7) + (llm_score * 0.3)))
+
+    evidence_hits = _financial_evidence_hits(merged_text)
+    confidence = "low"
+    if evidence_hits >= 8:
+        confidence = "high"
+    elif evidence_hits >= 4:
+        confidence = "medium"
+    if explicitly_not_relevant and confidence == "high":
+        confidence = "medium"
+
+    return {
+        "score": score,
+        "level": _level_from_score(score),
+        "confidence": confidence,
+        "meter": _meter(score),
+        "formula": "((L + FO + CA + AC + CR) - M) / 20 * 100",
+        "factors": {
+            "likelihood": likelihood,
+            "financial_operations": financial_operations,
+            "customer_assets_data": customer_assets_data,
+            "asset_criticality": asset_criticality,
+            "cascade_risk": cascade,
+            "mitigation_strength": mitigation,
+        },
+    }
+
+
 def _contains_any(text: str, terms: tuple[str, ...]) -> bool:
     """Return True when text contains at least one term."""
     return any(term in text for term in terms)
@@ -287,6 +364,125 @@ def _factor_mitigation_strength(text: str) -> int:
     return 1
 
 
+def _factor_financial_operations_impact(text: str) -> int:
+    """Score impact on financial service operations (0-4)."""
+    strong_terms = (
+        "core banking",
+        "payment outage",
+        "trading halt",
+        "settlement failure",
+        "swift disruption",
+        "sepa disruption",
+    )
+    medium_terms = (
+        "payment processing",
+        "banking operations",
+        "atm",
+        "cards processing",
+        "online banking unavailable",
+        "service disruption",
+    )
+    if _contains_any(text, strong_terms):
+        return 4
+    hits = _count_hits(text, medium_terms)
+    if hits >= 2:
+        return 3
+    if hits == 1:
+        return 2
+    if _contains_any(text, ("bank", "payment", "finance", "psp", "fintech")):
+        return 1
+    return 0
+
+
+def _factor_customer_assets_data_impact(text: str) -> int:
+    """Score customer asset/data impact (0-4)."""
+    strong_terms = (
+        "account takeover",
+        "fund transfer",
+        "wire fraud",
+        "card theft",
+        "wallet drain",
+        "transaction manipulation",
+    )
+    medium_terms = (
+        "credential theft",
+        "payment card",
+        "iban",
+        "pii exposure",
+        "financial data",
+        "fraud campaign",
+    )
+    if _contains_any(text, strong_terms):
+        return 4
+    if _count_hits(text, medium_terms) >= 2:
+        return 3
+    if _contains_any(text, medium_terms):
+        return 2
+    if _contains_any(text, ("customer data", "accounts", "payment details")):
+        return 1
+    return 0
+
+
+def _factor_financial_asset_criticality(text: str) -> int:
+    """Score asset criticality for financial institutions (0-4)."""
+    strong_terms = (
+        "core banking platform",
+        "payment gateway",
+        "swift",
+        "sepa",
+        "card processor",
+        "trading platform",
+        "risk engine",
+        "fraud engine",
+    )
+    medium_terms = (
+        "identity provider",
+        "active directory",
+        "database",
+        "vpn",
+        "email server",
+    )
+    if _count_hits(text, strong_terms) >= 2:
+        return 4
+    if _contains_any(text, strong_terms):
+        return 3
+    if _contains_any(text, medium_terms):
+        return 2
+    if _contains_any(text, ("it system", "application", "workstation")):
+        return 1
+    return 0
+
+
+def _factor_financial_cascade_risk(text: str) -> int:
+    """Score cascade risk for financial ecosystem propagation (0-4)."""
+    strong_terms = (
+        "supply chain",
+        "third-party",
+        "vendor",
+        "managed service provider",
+        "interbank",
+        "clearing house",
+        "multiple banks",
+        "nationwide",
+    )
+    medium_terms = (
+        "lateral movement",
+        "worm",
+        "propagation",
+        "shared platform",
+        "cloud provider",
+    )
+    if _count_hits(text, strong_terms) >= 2:
+        return 4
+    if _contains_any(text, strong_terms):
+        return 3
+    if _contains_any(text, medium_terms):
+        return 2
+    if _contains_any(text, ("single environment", "isolated", "localized")):
+        return 1
+    return 1
+
+
 def _evidence_hits(text: str) -> int:
     """Estimate evidence richness from incident-specific language."""
     terms = (
@@ -301,6 +497,26 @@ def _evidence_hits(text: str) -> int:
         "supply chain",
         "medical device",
         "hospital",
+    )
+    return _count_hits(text, terms)
+
+
+def _financial_evidence_hits(text: str) -> int:
+    """Estimate evidence richness from financial incident language."""
+    terms = (
+        "bank",
+        "payment",
+        "psp",
+        "fintech",
+        "swift",
+        "sepa",
+        "card",
+        "fraud",
+        "account takeover",
+        "credential theft",
+        "cve-",
+        "ransomware",
+        "supply chain",
     )
     return _count_hits(text, terms)
 
@@ -321,3 +537,12 @@ def _meter(score: int) -> str:
     width = 20
     filled = int(round((max(0, min(100, score)) / 100.0) * width))
     return "[" + ("#" * filled) + ("-" * (width - filled)) + "]"
+
+
+def _to_int_0_100(value: Any) -> int | None:
+    """Convert value to bounded int score when possible."""
+    try:
+        parsed = int(float(value))
+    except (TypeError, ValueError):
+        return None
+    return max(0, min(100, parsed))

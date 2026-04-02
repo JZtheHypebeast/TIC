@@ -23,7 +23,7 @@ from app.services.articles.config import ArticlesConfig
 from app.services.articles.dedupe import dedupe_records
 from app.services.articles.rss_client import FeedEntry, fetch_entries
 from app.storage.repository import Repository
-from app.utils.healthcare_relevance import compute_healthcare_relevance
+from app.utils.healthcare_relevance import compute_financial_relevance, compute_healthcare_relevance
 
 
 CATEGORY = "articles"
@@ -222,6 +222,17 @@ def collect(
                 )
                 if isinstance(healthcare_relevance, dict):
                     record["healthcare_relevance"] = healthcare_relevance
+                financial_relevance = compute_financial_relevance(
+                    profile_name=active_profile,
+                    title=str(record.get("title") or ""),
+                    text=str(record.get("raw_text") or record.get("text_preview") or ""),
+                    iocs=record.get("iocs") if isinstance(record.get("iocs"), list) else [],
+                    vulnerabilities=record.get("vulnerabilities") if isinstance(record.get("vulnerabilities"), list) else [],
+                    threat_actors=record.get("threat_actors") if isinstance(record.get("threat_actors"), list) else [],
+                    llm_payload=normalized_llm if isinstance(normalized_llm, dict) else {},
+                )
+                if isinstance(financial_relevance, dict):
+                    record["financial_relevance"] = financial_relevance
                 llm_enriched += 1
             processed_records.append(record)
             _append_partial_entry(run_dir=run_dir, record=record)
@@ -264,6 +275,17 @@ def collect(
             )
             if isinstance(healthcare_relevance, dict):
                 record["healthcare_relevance"] = healthcare_relevance
+            financial_relevance = compute_financial_relevance(
+                profile_name=active_profile,
+                title=str(record.get("title") or ""),
+                text=str(record.get("raw_text") or record.get("text_preview") or ""),
+                iocs=record.get("iocs") if isinstance(record.get("iocs"), list) else [],
+                vulnerabilities=record.get("vulnerabilities") if isinstance(record.get("vulnerabilities"), list) else [],
+                threat_actors=record.get("threat_actors") if isinstance(record.get("threat_actors"), list) else [],
+                llm_payload=record.get("llm") if isinstance(record.get("llm"), dict) else {},
+            )
+            if isinstance(financial_relevance, dict):
+                record["financial_relevance"] = financial_relevance
             _append_partial_entry(run_dir=run_dir, record=record)
             _write_partial_snapshot(
                 run_dir=run_dir,

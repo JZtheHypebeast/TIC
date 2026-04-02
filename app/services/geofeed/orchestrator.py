@@ -27,7 +27,7 @@ from app.services.geofeed.comparator import attach_comparison_flags, changed_cou
 from app.services.geofeed.config import GeoFeedConfig
 from app.services.geofeed.rss_client import GeoFeedEntry, fetch_entries
 from app.storage.repository import Repository
-from app.utils.healthcare_relevance import compute_healthcare_relevance
+from app.utils.healthcare_relevance import compute_financial_relevance, compute_healthcare_relevance
 
 
 CATEGORY = "geofeed"
@@ -183,6 +183,17 @@ def collect(
         )
         if isinstance(healthcare_relevance, dict):
             record["healthcare_relevance"] = healthcare_relevance
+        financial_relevance = compute_financial_relevance(
+            profile_name=active_profile,
+            title=str(record.get("title") or ""),
+            text=text,
+            iocs=[],
+            vulnerabilities=[],
+            threat_actors=[],
+            llm_payload=llm_summary if isinstance(llm_summary, dict) else {},
+        )
+        if isinstance(financial_relevance, dict):
+            record["financial_relevance"] = financial_relevance
         enriched.append(record)
         _append_partial_entry(run_dir=run_dir, record=record)
         _write_partial_snapshot(

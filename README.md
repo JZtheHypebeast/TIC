@@ -166,3 +166,26 @@ Notes:
 - Unknowns are treated conservatively (not assumed safe).
 - If `nl_healthcare_relevance` is `Not applicable`, patient-centric factors are capped to avoid false-high ratings.
 - Scoring is deterministic and evidence-driven from extracted text/signals.
+
+## Financial Relevance Scoring (Financial Institution Profile Only)
+Applied only when active profile is `financial_institution`.
+Added per entry in `articles` and `geofeed` as:
+- `financial_relevance.score` (0-100)
+- `financial_relevance.level` (`low`, `moderate`, `high`, `critical`)
+- `financial_relevance.meter` (ASCII progress bar)
+- `financial_relevance.confidence` (`low`, `medium`, `high`)
+- `financial_relevance.factors` (0-4 factor values)
+
+Formula:
+
+```text
+Financial Relevance Score (0-100) = max(0, ((L + FO + CA + AC + CR) - M) / 20 * 100)
+```
+
+Factors:
+- `L`: Likelihood
+- `FO`: Impact on financial operations
+- `CA`: Impact on customer assets/data
+- `AC`: Asset criticality
+- `CR`: Cascade risk
+- `M`: Strength of existing mitigations (subtracted)
