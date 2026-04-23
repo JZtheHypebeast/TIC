@@ -5,11 +5,10 @@ from __future__ import annotations
 import logging
 import tempfile
 import unittest
+from datetime import datetime, timedelta
 from pathlib import Path
 
 from app.pipelines.articles import run as run_articles
-from app.pipelines.geofeed import run as run_geofeed
-from app.pipelines.organizational_awareness import run as run_org
 from app.reporting.service import ReportingService
 from app.storage.repository import Repository
 
@@ -33,16 +32,144 @@ class ReportingServiceTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             repository = Repository(results_root=Path(tmp))
             logger = logging.getLogger("test")
-            run_org(repository, logger, {})
-            run_articles(repository, logger, {})
-            run_geofeed(repository, logger, {})
+            org_run = repository.create_run_dir("organizational_awareness").run_dir
+            art_run = repository.create_run_dir("articles").run_dir
+            geo_run = repository.create_run_dir("geofeed").run_dir
+            repository.write_json(
+                org_run / "organizational_awareness.json",
+                {
+                    "category": "organizational_awareness",
+                    "generated_at": "n/a",
+                    "summary": {},
+                    "items": [
+                        {"vulnerability": {"known_exploited": True}},
+                        {"vulnerability": {"known_exploited": False}},
+                    ],
+                },
+            )
+            repository.write_json(
+                art_run / "articles.json",
+                {
+                    "category": "articles",
+                    "generated_at": "n/a",
+                    "summary": {},
+                    "items": [
+                        {"priority": "high", "iocs": [{"value": "1.1.1.1"}]},
+                        {"priority": "low", "iocs": []},
+                    ],
+                },
+            )
+            repository.write_json(
+                geo_run / "geofeed.json",
+                {
+                    "category": "geofeed",
+                    "generated_at": "n/a",
+                    "summary": {},
+                    "items": [{"risk_level": "high", "decision": "action required"}],
+                },
+            )
 
-            reporting = ReportingService(repository=repository, logger=logger, config={})
+            reporting = ReportingService(
+                repository=repository,
+                logger=logger,
+                config={"reports": {"llm_executive_narrative_enabled": False}},
+            )
             report = reporting.generate_executive_summary()
             markdown = report.artifacts["markdown"].read_text(encoding="utf-8")
 
             self.assertIn("## Aggregate Metrics", markdown)
             self.assertIn("Total items:", markdown)
+
+    def test_generate_executive_summary_filters_by_lookback_days(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            repository = Repository(results_root=Path(tmp))
+            logger = logging.getLogger("test")
+
+            now = datetime.now()
+            recent_date = now.strftime("%Y%m%d")
+            recent_time = "120000"
+            old_date = (now - timedelta(days=10)).strftime("%Y%m%d")
+            old_time = "120000"
+
+            recent_dir = repository.results_root / "articles" / recent_date / recent_time
+            old_dir = repository.results_root / "articles" / old_date / old_time
+            recent_dir.mkdir(parents=True, exist_ok=True)
+            old_dir.mkdir(parents=True, exist_ok=True)
+
+            repository.write_json(
+                recent_dir / "articles.json",
+                {
+                    "category": "articles",
+                    "generated_at": "recent",
+                    "summary": {},
+                    "items": [{"title": "recent entry"}],
+                },
+            )
+            repository.write_json(
+                old_dir / "articles.json",
+                {
+                    "category": "articles",
+                    "generated_at": "old",
+                    "summary": {},
+                    "items": [{"title": "old entry"}],
+                },
+            )
+
+            reporting = ReportingService(
+                repository=repository,
+                logger=logger,
+                config={"reports": {"llm_executive_narrative_enabled": False}},
+            )
+
+            report_2d = reporting.generate_executive_summary(lookback_days=2)
+            markdown_2d = report_2d.artifacts["markdown"].read_text(encoding="utf-8")
+            self.assertIn("Window: last 2 day(s)", markdown_2d)
+            self.assertIn("Total items: 1", markdown_2d)
+
+            report_30d = reporting.generate_executive_summary(lookback_days=30)
+            markdown_30d = report_30d.artifacts["markdown"].read_text(encoding="utf-8")
+            self.assertIn("Window: last 30 day(s)", markdown_30d)
+            self.assertIn("Total items: 2", markdown_30d)
+
+    def test_executive_summary_category_overview_is_management_friendly(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            repository = Repository(results_root=Path(tmp))
+            logger = logging.getLogger("test")
+            run_dir = repository.create_run_dir("articles").run_dir
+            repository.write_json(
+                run_dir / "articles.json",
+                {
+                    "category": "articles",
+                    "generated_at": "n/a",
+                    "summary": {},
+                    "items": [{"title": "entry"}],
+                },
+            )
+
+            reporting = ReportingService(
+                repository=repository,
+                logger=logger,
+                config={"reports": {"llm_executive_narrative_enabled": False}},
+            )
+            report = reporting.generate_executive_summary(lookback_days=7)
+            markdown = report.artifacts["markdown"].read_text(encoding="utf-8")
+
+            self.assertNotIn("summary={", markdown)
+            self.assertIn("Articles:", markdown)
+
+    def test_sanitize_exec_brief_removes_unsupported_claims(self) -> None:
+        raw = {
+            "executive_summary": "We observed an increase of 30% in our environment.",
+            "risk_posture": "Risk increased significantly.",
+            "key_highlights": ["122 unique IOC mentions were observed."],
+            "recommended_actions": ["Increase monitoring immediately."],
+        }
+        cleaned = ReportingService._sanitize_exec_brief(raw)
+        self.assertIsNotNone(cleaned)
+        assert cleaned is not None
+        self.assertNotIn("increase", str(cleaned).lower())
+        self.assertNotIn("our environment", str(cleaned).lower())
+        self.assertNotIn("unique ioc", str(cleaned).lower())
 
 
 if __name__ == "__main__":

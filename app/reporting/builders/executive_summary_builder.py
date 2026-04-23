@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from datetime import datetime
 from typing import Any
 
 
@@ -12,20 +13,51 @@ def build_report(
     category_payloads: dict[str, dict[str, Any] | None],
     *,
     metrics: dict[str, Any] | None = None,
-    llm_narrative: str | None = None,
+    llm_brief: dict[str, Any] | None = None,
+    lookback_days: int | None = None,
 ) -> str:
-    """Build executive summary markdown from latest category payloads."""
-    lines = ["# Executive Summary", "", "## Category Overview"]
+    """Build executive summary markdown from aggregated category payloads."""
+    generated_at = datetime.now().strftime("%Y-%m-%d %H:%M")
+    lines = ["# Executive Summary", "", f"Generated: {generated_at}"]
+    if lookback_days is not None:
+        lines.extend(["", f"Window: last {lookback_days} day(s)"])
+    lines.extend(["", "## Executive Snapshot"])
+
+    snapshot = _snapshot_lines(metrics or {})
+    if snapshot:
+        lines.extend(snapshot)
+    else:
+        lines.append("- No aggregate metrics available.")
+
+    lines.extend(["", "## Executive Narrative"])
+    narrative = _llm_text(llm_brief, "executive_summary")
+    lines.append(narrative if narrative else "_LLM executive narrative unavailable for this run._")
+
+    lines.extend(["", "## Risk Posture"])
+    posture = _llm_text(llm_brief, "risk_posture")
+    lines.append(f"- {posture}" if posture else "- _LLM risk posture assessment unavailable for this run._")
+
+    lines.extend(["", "## Category Overview"])
 
     for category in CATEGORIES:
         payload = category_payloads.get(category)
         if not payload:
-            lines.append(f"- {category}: no data available")
+            lines.append(f"- {_label(category)}: no data available")
             continue
 
         summary = payload.get("summary", {})
         item_count = len(payload.get("items", []))
-        lines.append(f"- {category}: {item_count} item(s), summary={summary}")
+        runs = summary.get("runs_considered", "n/a") if isinstance(summary, dict) else "n/a"
+        lines.append(f"- {_label(category)}: {item_count} items reviewed across {runs} run(s)")
+
+    lines.extend(["", "## Data Coverage"])
+    lines.extend(_coverage_lines(category_payloads))
+    lines.extend(["", "## Key Highlights"])
+    highlights = _llm_list(llm_brief, "key_highlights")
+    if highlights:
+        lines.extend([f"- {item}" for item in highlights])
+    else:
+        lines.append("- _LLM highlights unavailable for this run._")
 
     if metrics:
         lines.extend(
@@ -40,7 +72,85 @@ def build_report(
             ]
         )
 
-    if llm_narrative:
-        lines.extend(["", "## Executive Narrative", llm_narrative.strip()])
+    lines.extend(["", "## Recommended Management Actions"])
+    actions = _llm_list(llm_brief, "recommended_actions")
+    if actions:
+        lines.extend([f"- {item}" for item in actions])
+    else:
+        lines.append("- _LLM recommendations unavailable for this run._")
 
     return "\n".join(lines) + "\n"
+
+
+def _snapshot_lines(metrics: dict[str, Any]) -> list[str]:
+    total_items = int(metrics.get("total_items", 0) or 0)
+    high = int(metrics.get("high_priority_or_risk", 0) or 0)
+    kev = int(metrics.get("known_exploited_cves", 0) or 0)
+    iocs = int(metrics.get("article_ioc_count", 0) or 0)
+    action_required = int(metrics.get("geofeed_action_required", 0) or 0)
+
+    return [
+        f"- Total intelligence items reviewed: **{total_items}**",
+        f"- High-priority/risk indicators: **{high}**",
+        f"- Known exploited vulnerabilities (KEV-linked): **{kev}**",
+        f"- Action-required geopolitical developments: **{action_required}**",
+        f"- IOC volume for detection/hunting: **{iocs}**",
+    ]
+
+
+def _coverage_lines(category_payloads: dict[str, dict[str, Any] | None]) -> list[str]:
+    """Render concise data coverage statements by category."""
+    lines: list[str] = []
+    missing = 0
+    for category in CATEGORIES:
+        payload = category_payloads.get(category)
+        if not isinstance(payload, dict):
+            lines.append(f"- {_label(category)}: unavailable in selected window")
+            missing += 1
+            continue
+        summary = payload.get("summary", {})
+        runs = summary.get("runs_considered", 0) if isinstance(summary, dict) else 0
+        items = payload.get("items", [])
+        item_count = len(items) if isinstance(items, list) else 0
+        lines.append(f"- {_label(category)}: available ({runs} run(s), {item_count} items)")
+    if missing > 0:
+        lines.append(f"- Coverage note: {missing} category(ies) missing; confidence should be treated as reduced.")
+    return lines
+
+
+def _label(category: str) -> str:
+    """Return human-friendly category label."""
+    mapping = {
+        "organizational_awareness": "Organizational Awareness",
+        "articles": "Articles",
+        "geofeed": "GeoFeed",
+    }
+    return mapping.get(category, category)
+
+
+def _llm_text(llm_brief: dict[str, Any] | None, key: str) -> str | None:
+    """Return trimmed LLM text field when available."""
+    if not isinstance(llm_brief, dict):
+        return None
+    raw = llm_brief.get(key)
+    if not isinstance(raw, str):
+        return None
+    value = raw.strip()
+    return value if value else None
+
+
+def _llm_list(llm_brief: dict[str, Any] | None, key: str) -> list[str]:
+    """Return cleaned non-empty string list from LLM brief payload."""
+    if not isinstance(llm_brief, dict):
+        return []
+    raw = llm_brief.get(key)
+    if not isinstance(raw, list):
+        return []
+    items: list[str] = []
+    for entry in raw:
+        if not isinstance(entry, str):
+            continue
+        value = entry.strip()
+        if value:
+            items.append(value)
+    return items

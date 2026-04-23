@@ -105,7 +105,11 @@ class MenuApp:
             prompts.wait_for_continue()
         elif choice == "4":
             display.clear_screen()
-            report = self.actions.generate_executive_summary()
+            default_days = self._default_exec_summary_days()
+            allowed_days = self._allowed_exec_summary_days()
+            lookback_days = prompts.ask_executive_summary_days(default_days, allowed_days)
+            display.clear_screen()
+            report = self.actions.generate_executive_summary(lookback_days=lookback_days)
             display.show_report_output(report)
             prompts.wait_for_continue()
 
@@ -191,3 +195,34 @@ class MenuApp:
             except (TypeError, ValueError):
                 pass
         return 24
+
+    def _default_exec_summary_days(self) -> int:
+        """Return configured default lookback days for executive summaries."""
+        reports_cfg = self.config.get("reports", {})
+        if isinstance(reports_cfg, dict):
+            try:
+                value = int(reports_cfg.get("executive_summary_default_days", 7))
+                if value > 0:
+                    return value
+            except (TypeError, ValueError):
+                pass
+        return 7
+
+    def _allowed_exec_summary_days(self) -> tuple[int, ...]:
+        """Return allowed lookback day options for executive summaries."""
+        reports_cfg = self.config.get("reports", {})
+        if isinstance(reports_cfg, dict):
+            raw = reports_cfg.get("executive_summary_allowed_days", [2, 7, 30])
+            if isinstance(raw, list):
+                values: list[int] = []
+                for item in raw:
+                    try:
+                        value = int(item)
+                    except (TypeError, ValueError):
+                        continue
+                    if value > 0:
+                        values.append(value)
+                unique = tuple(sorted(set(values)))
+                if unique:
+                    return unique
+        return (2, 7, 30)

@@ -1,4 +1,4 @@
-"""Unit tests for PDF exporter placeholder behavior."""
+"""Unit tests for PDF exporter behavior."""
 
 from __future__ import annotations
 
@@ -11,16 +11,18 @@ from app.storage.repository import Repository
 
 
 class PdfExportTest(unittest.TestCase):
-    """Validates placeholder PDF file generation."""
+    """Validates PDF file generation."""
 
-    def test_pdf_placeholder_file_contains_marker(self) -> None:
+    def test_pdf_export_writes_pdf_signature(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             repository = Repository(results_root=Path(tmp))
             output_path = Path(tmp) / "placeholder.pdf"
             pdf_path = export_pdf_placeholder(repository, output_path, "Example", "# Test")
 
             self.assertTrue(pdf_path.exists())
-            self.assertIn("%PDF-PLACEHOLDER", pdf_path.read_text(encoding="utf-8"))
+            blob = pdf_path.read_bytes()
+            self.assertTrue(blob.startswith(b"%PDF-1.4"))
+            self.assertIn(b"%%EOF", blob)
 
 
 if __name__ == "__main__":

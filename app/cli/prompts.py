@@ -28,3 +28,29 @@ def ask_lookback_hours(default_hours: int) -> int:
             print("Hours must be greater than 0.")
             continue
         return value
+
+
+def ask_executive_summary_days(default_days: int = 7, allowed_days: tuple[int, ...] = (2, 7, 30)) -> int:
+    """Prompt for executive summary lookback days with fixed, validated options."""
+    allowed = tuple(sorted({int(day) for day in allowed_days if int(day) > 0}))
+    if not allowed:
+        allowed = (2, 7, 30)
+    if default_days not in allowed:
+        default_days = allowed[0]
+
+    options = "/".join(str(day) for day in allowed)
+    while True:
+        raw = input(
+            f"Select executive summary window in days ({options}), press enter for default {default_days}: "
+        ).strip()
+        if not raw:
+            return default_days
+        try:
+            value = int(raw)
+        except ValueError:
+            print(f"Invalid input. Choose one of: {options}.")
+            continue
+        if value not in allowed:
+            print(f"Invalid option. Choose one of: {options}.")
+            continue
+        return value

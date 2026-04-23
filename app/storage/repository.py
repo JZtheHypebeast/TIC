@@ -45,25 +45,34 @@ class Repository:
         path.write_text(content, encoding="utf-8")
         return path
 
+    def write_bytes(self, path: Path, content: bytes) -> Path:
+        """Write binary content to disk."""
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(content)
+        return path
+
     def read_json(self, path: Path) -> dict[str, Any]:
         """Read a JSON file from disk."""
         return json.loads(path.read_text(encoding="utf-8"))
 
     def latest_run_dir(self, category: str) -> Path | None:
         """Return the newest run directory for a category if present."""
-        category_dir = self.results_root / category
-        if not category_dir.exists():
+        run_dirs = self.list_run_dirs(category)
+        if not run_dirs:
             return None
 
-        run_dirs = [
+        return sorted(run_dirs)[-1]
+
+    def list_run_dirs(self, category: str) -> list[Path]:
+        """Return all run directories for a category."""
+        category_dir = self.results_root / category
+        if not category_dir.exists():
+            return []
+
+        return [
             path
             for date_dir in category_dir.iterdir()
             if date_dir.is_dir()
             for path in date_dir.iterdir()
             if path.is_dir()
         ]
-
-        if not run_dirs:
-            return None
-
-        return sorted(run_dirs)[-1]

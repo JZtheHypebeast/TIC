@@ -69,10 +69,10 @@ class MenuActions:
         with stage(f"Generating {category} report"):
             return self.reporting.generate_category_report(category)
 
-    def generate_executive_summary(self):
+    def generate_executive_summary(self, lookback_days: int | None = None):
         """Generate the executive summary report."""
         with stage("Generating executive summary"):
-            return self.reporting.generate_executive_summary()
+            return self.reporting.generate_executive_summary(lookback_days=lookback_days)
 
     def latest_result_folders(self) -> dict[str, str]:
         """Return the latest result directory path for each display category."""

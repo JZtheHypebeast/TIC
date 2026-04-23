@@ -69,7 +69,7 @@ def show_reports_menu() -> None:
     _print_menu_row("1. Organizational Awareness", "Generate latest org-awareness report")
     _print_menu_row("2. Articles", "Generate latest articles report")
     _print_menu_row("3. GeoFeed", "Generate latest geofeed report")
-    _print_menu_row("4. Executive Summary", "Combine latest outputs into exec summary")
+    _print_menu_row("4. Executive Summary", "Summarize results over 2/7/30 day window")
     _print_menu_row("5. Back", "Return to main menu")
     print("=" * MENU_WIDTH)
 
