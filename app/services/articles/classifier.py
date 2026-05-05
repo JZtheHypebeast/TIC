@@ -720,6 +720,36 @@ def _extract_package_iocs(text: str) -> list[dict[str, str]]:
     out: list[dict[str, str]] = []
     seen: set[str] = set()
 
+    scoped_at_re = re.compile(
+        r"\B(@[a-z0-9][a-z0-9_.-]*/[a-z0-9][a-z0-9_.-]{1,63})@([0-9]+(?:\.[0-9A-Za-z_-]+){1,4})\b",
+        re.IGNORECASE,
+    )
+    for match in scoped_at_re.finditer(text):
+        name = match.group(1).lower()
+        version = match.group(2)
+        if _is_package_stopword(name):
+            continue
+        value = f"{name}=={version}"
+        if value in seen:
+            continue
+        seen.add(value)
+        out.append({"type": "package", "value": value})
+
+    scoped_pinned_re = re.compile(
+        r"\B(@[a-z0-9][a-z0-9_.-]*/[a-z0-9][a-z0-9_.-]{1,63})\s*(?:==|=)\s*v?([0-9]+(?:\.[0-9A-Za-z_-]+){1,4})\b",
+        re.IGNORECASE,
+    )
+    for match in scoped_pinned_re.finditer(text):
+        name = match.group(1).lower()
+        version = match.group(2)
+        if _is_package_stopword(name):
+            continue
+        value = f"{name}=={version}"
+        if value in seen:
+            continue
+        seen.add(value)
+        out.append({"type": "package", "value": value})
+
     pinned_re = re.compile(r"\b([a-z][a-z0-9_.-]{1,63})\s*(?:==|=)\s*v?([0-9]+(?:\.[0-9A-Za-z_-]+){1,4})\b")
     for match in pinned_re.finditer(text):
         name = match.group(1).lower()
@@ -734,6 +764,21 @@ def _extract_package_iocs(text: str) -> list[dict[str, str]]:
 
     pip_re = re.compile(r"\bpip(?:3)?\s+install\s+([a-z][a-z0-9_.-]{1,63})(?:==([0-9][0-9A-Za-z._-]*))?\b", re.IGNORECASE)
     for match in pip_re.finditer(text):
+        name = match.group(1).lower()
+        if _is_package_stopword(name):
+            continue
+        version = match.group(2)
+        value = f"{name}=={version}" if version else name
+        if value in seen:
+            continue
+        seen.add(value)
+        out.append({"type": "package", "value": value})
+
+    npm_re = re.compile(
+        r"\bnpm\s+(?:install|i)\s+((?:@[a-z0-9][a-z0-9_.-]*/)?[a-z0-9][a-z0-9_.-]{1,63})(?:@([0-9][0-9A-Za-z._-]*))?\b",
+        re.IGNORECASE,
+    )
+    for match in npm_re.finditer(text):
         name = match.group(1).lower()
         if _is_package_stopword(name):
             continue
@@ -779,6 +824,15 @@ def _is_package_stopword(name: str) -> bool:
         "versions",
         "was",
         "metadata",
+        "and",
+        "to",
+        "from",
+        "with",
+        "for",
+        "the",
+        "a",
+        "an",
+        "of",
     }
 
 
@@ -805,6 +859,10 @@ def _extract_file_context(text: str, token: str) -> str:
 
 def _extract_ip_details(text: str, start: int, end: int, next_start: int | None) -> str:
     """Extract deterministic per-IP details from nearby text/table segment."""
+    mapped_domain = _extract_mapped_domain_for_ip(text, start, end)
+    if mapped_domain:
+        return f"mapped domain {mapped_domain}"
+
     after = text[end : min(len(text), end + 48)]
     port_match = re.match(r"^\s*[:]\s*(\d{2,5})\b", after)
     port_label = f"port {port_match.group(1)}" if port_match else ""
@@ -830,14 +888,43 @@ def _extract_ip_details(text: str, start: int, end: int, next_start: int | None)
         return "Shared TLS certificate"
     # Fallback: first compact phrase only.
     phrase = re.split(r"[.;\n]", segment, maxsplit=1)[0].strip()
+    phrase = phrase.strip("'\"`")
     phrase = re.sub(r"\s+", " ", phrase)
     words = phrase.split()
+    if phrase.casefold() in {"and", "or", "to"}:
+        phrase = ""
     if len(words) > 10:
         phrase = " ".join(words[:10])
     phrase = phrase[:120]
     if port_label and port_label not in phrase.lower():
         return f"{port_label}; {phrase}" if phrase else port_label
     return phrase
+
+
+def _extract_mapped_domain_for_ip(text: str, start: int, end: int) -> str:
+    """Return mapped domain when text contains '<domain> => <ip>' pattern."""
+    ip_value = text[start:end].replace("[.]", ".")
+    ip_octets = ip_value.split(".")
+    if len(ip_octets) != 4:
+        return ""
+    ip_pat = r"(?:\[\.\]|\.)".join(re.escape(part) for part in ip_octets)
+    line_start = text.rfind("\n", 0, start) + 1
+    line_end = text.find("\n", end)
+    if line_end < 0:
+        line_end = len(text)
+    line = text[line_start:line_end]
+    if not line:
+        return ""
+    mapping_re = re.compile(
+        rf"([A-Za-z0-9.-]+\.[A-Za-z]{{2,}})\s*(?:=>|->)\s*({ip_pat})",
+        re.IGNORECASE,
+    )
+    for match in mapping_re.finditer(line):
+        domain = _normalize_domain_ioc(match.group(1))
+        mapped_ip = match.group(2).replace("[.]", ".")
+        if mapped_ip == ip_value and domain:
+            return domain
+    return ""
 
 
 def _extract_hash_context(text: str, start: int, end: int, *, next_start: int | None = None) -> str:

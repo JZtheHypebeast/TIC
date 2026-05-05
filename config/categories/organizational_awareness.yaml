@@ -8,3 +8,5 @@ organizational_awareness:
   vendors_csv: Microsoft,Cisco,VMware,Fortra,Fortinet,Palo Alto Networks,Swift,equensWorldline,Giesecke+Devrient,Regnology,Dell,HP,NetApp,Toshiba,Canon,EngageProcess,AFAS,Nettime solutions,Decos,Atlassian,Mitel,Zoom,SurveyMonkey,CaribMedia,instagram,facebook,cloudflare,microsoft 365,Citrix,docker,microk8s,canonical,elastic,microsoft defender,darktrace,Fox-IT,netwrix,veeam,Setar,qnap,digicel,Olympic banking,qwihi,Forti
   excluded_software_csv: join,grassroot
   llm_refinement_max_items: 150
+  rss_nvd_fetch_max: 120
+  rss_nvd_consecutive_fail_break: 25

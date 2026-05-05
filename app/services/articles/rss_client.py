@@ -118,7 +118,8 @@ def _parse_datetime(value: str) -> datetime | None:
         if parsed.tzinfo is None:
             parsed = parsed.replace(tzinfo=timezone.utc)
         return parsed.astimezone(timezone.utc)
-    except Exception:
+    except (TypeError, ValueError, IndexError):
+        # Fall through to ISO8601 parsing path below.
         pass
 
     try:

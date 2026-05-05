@@ -167,9 +167,56 @@ class ReportingServiceTest(unittest.TestCase):
         cleaned = ReportingService._sanitize_exec_brief(raw)
         self.assertIsNotNone(cleaned)
         assert cleaned is not None
-        self.assertNotIn("increase", str(cleaned).lower())
         self.assertNotIn("our environment", str(cleaned).lower())
         self.assertNotIn("unique ioc", str(cleaned).lower())
+        self.assertNotIn("increase", str(cleaned.get("executive_summary", "")).lower())
+
+    def test_top_threat_actors_are_rendered_in_executive_report(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            repository = Repository(results_root=Path(tmp))
+            logger = logging.getLogger("test")
+            run_dir = repository.create_run_dir("articles").run_dir
+            repository.write_json(
+                run_dir / "articles.json",
+                {
+                    "category": "articles",
+                    "generated_at": "n/a",
+                    "summary": {},
+                    "items": [
+                        {"title": "a", "threat_actors": [{"name": "Lazarus"}]},
+                        {"title": "b", "threat_actors": [{"name": "Lazarus"}, {"name": "APT28"}]},
+                        {"title": "c", "threat_actors": [{"name": "APT28"}]},
+                    ],
+                },
+            )
+            reporting = ReportingService(
+                repository=repository,
+                logger=logger,
+                config={"reports": {"llm_executive_narrative_enabled": False}},
+            )
+            report = reporting.generate_executive_summary(lookback_days=7)
+            markdown = report.artifacts["markdown"].read_text(encoding="utf-8")
+            self.assertIn("## Top Threat Actors (Recent)", markdown)
+            self.assertIn("Lazarus", markdown)
+            self.assertIn("APT28", markdown)
+
+    def test_generic_recommendations_are_replaced_with_actionable_fallback(self) -> None:
+        metrics = {
+            "known_exploited_cves": 8,
+            "article_ioc_count": 122,
+            "high_priority_or_risk": 84,
+            "geofeed_action_required": 0,
+            "top_threat_actors": [{"name": "Lazarus", "count": 5}],
+        }
+        brief = {"recommended_actions": ["Review security controls", "Consider improvements"]}
+        out = ReportingService._ensure_actionable_recommendations(brief, metrics)
+        self.assertIsNotNone(out)
+        assert out is not None
+        actions = out.get("recommended_actions", [])
+        self.assertTrue(isinstance(actions, list) and len(actions) >= 3)
+        joined = " ".join(actions).lower()
+        self.assertIn("owner", joined)
+        self.assertTrue(any(token in joined for token in ("within 24h", "within 48h", "within 7 days")))
 
 
 if __name__ == "__main__":

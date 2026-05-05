@@ -5,6 +5,8 @@ from __future__ import annotations
 from datetime import datetime, timezone
 from typing import Any
 
+from app.reporting.builders.common import link_label
+
 
 def build_report(data: dict[str, Any]) -> str:
     """Build markdown geofeed report using legacy visual structure."""
@@ -50,7 +52,7 @@ def build_report(data: dict[str, Any]) -> str:
             or ""
         ).strip()
 
-        lines.append(f"### {idx}. {_link_label(title, url)}")
+        lines.append(f"### {idx}. {link_label(title, url)}")
         lines.append(f"**Risk:** {risk} | **Trend:** {trend} | **Date:** {published}")
         lines.append(f"**Decision:** {decision}")
         lines.append(f"**Primary Actors:** {actors}  ")
@@ -89,13 +91,6 @@ def build_report(data: dict[str, Any]) -> str:
         lines.extend(["", "## Comparison", f"Status: unavailable ({comparison_error})"])
 
     return "\n".join(lines) + "\n"
-
-
-def _link_label(label: str, url: str) -> str:
-    """Render markdown hyperlink when URL is available."""
-    if url.startswith(("http://", "https://")):
-        return f"[{label}]({url})"
-    return label
 
 
 def _trend_from_status(status: Any) -> str:

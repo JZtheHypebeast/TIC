@@ -57,11 +57,11 @@ def _coerce_scalar(value: str) -> Any:
         return False
     if value.isdigit():
         return int(value)
-    try:
-        if "." in value:
+    if "." in value:
+        try:
             return float(value)
-    except ValueError:
-        pass
+        except ValueError:
+            return value
     return value
 
 

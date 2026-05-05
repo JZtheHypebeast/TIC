@@ -109,6 +109,7 @@ def build_prompt_from_raw(record: dict[str, Any]) -> str:
         "- Financial relevance is about banks, PSPs, card data, securities, trading platforms, insurance, and related financial infrastructure. Explain your reasoning.\n"
         f"{profile_guidance_block}"
         "- technical_analysis should clearly describe concrete attack/vulnerability mechanics at a conceptual technical level without reproducing raw commands or low-level exploit syntax.\n"
+        "- When the source text names specific attacker utilities/tooling used in the intrusion chain (for example data exfiltration clients, anti-security tools, remote access tools, credential theft tools), include those exact tool names in technical_analysis.\n"
         "- Detections must be generalized and reusable across incidents: avoid article-specific names (company, campaign, product, actor, CVE ID, domain, hash, file name) in detection titles. Focus on behavioral patterns, telemetry, and log conditions.\n"
         "- Detections and recommendations should be concise but concrete enough to guide SOC and incident response teams.\n"
         "- Do NOT include any markdown, bullet points, or commentary outside the JSON object.\n\n"

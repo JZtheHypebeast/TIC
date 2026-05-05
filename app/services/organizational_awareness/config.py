@@ -41,6 +41,8 @@ class OrgAwarenessConfig:
     excluded_software: set[str]
     rss_feeds: list[str]
     llm_refinement_max_items: int
+    rss_nvd_fetch_max: int
+    rss_nvd_consecutive_fail_break: int
 
     @classmethod
     def from_app_config(cls, app_config: dict[str, Any]) -> "OrgAwarenessConfig":
@@ -70,6 +72,8 @@ class OrgAwarenessConfig:
             excluded_software=excluded,
             rss_feeds=feeds,
             llm_refinement_max_items=max(0, int(block.get("llm_refinement_max_items", 150))),
+            rss_nvd_fetch_max=max(1, int(block.get("rss_nvd_fetch_max", 120))),
+            rss_nvd_consecutive_fail_break=max(1, int(block.get("rss_nvd_consecutive_fail_break", 25))),
         )
 
 

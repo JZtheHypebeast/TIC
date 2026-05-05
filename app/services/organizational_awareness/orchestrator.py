@@ -64,6 +64,13 @@ def collect(config: dict[str, Any], logger: logging.Logger) -> dict[str, Any]:
         lambda: discover_cves_from_feeds(cfg.rss_feeds, logger, cfg.allow_network),
     )
     logger.info("OrgAwareness: RSS CVE hints discovered=%s", len(rss_hits))
+    if len(rss_hits) > cfg.rss_nvd_fetch_max:
+        logger.info(
+            "OrgAwareness: limiting RSS CVE lookups to first %s of %s hints",
+            cfg.rss_nvd_fetch_max,
+            len(rss_hits),
+        )
+        rss_hits = rss_hits[: cfg.rss_nvd_fetch_max]
 
     results: dict[str, dict[str, Any]] = {}
     vendor_skipped = 0
@@ -106,14 +113,25 @@ def collect(config: dict[str, Any], logger: logging.Logger) -> dict[str, Any]:
                 results[cve_id] = entry
 
     rss_added = 0
-    for hit in rss_hits:
+    consecutive_single_fetch_failures = 0
+    total_rss_hits = len(rss_hits)
+    for idx, hit in enumerate(rss_hits, start=1):
+        progress_bar(idx, max(total_rss_hits, 1), prefix="OrgAwareness", status=f"resolving RSS CVEs {idx}/{total_rss_hits}")
         cve_id = str(hit.get("cve", "")).upper()
         if not cve_id or cve_id in results:
             continue
 
         cve = nvd_client.fetch_single(cve_id)
         if not cve:
+            consecutive_single_fetch_failures += 1
+            if consecutive_single_fetch_failures >= cfg.rss_nvd_consecutive_fail_break:
+                logger.warning(
+                    "OrgAwareness: stopping RSS CVE resolution after %s consecutive NVD fetch failures (likely rate limit)",
+                    consecutive_single_fetch_failures,
+                )
+                break
             continue
+        consecutive_single_fetch_failures = 0
 
         entry, status = _process_cve(
             cve,
@@ -132,6 +150,7 @@ def collect(config: dict[str, Any], logger: logging.Logger) -> dict[str, Any]:
         if entry:
             results[cve_id] = entry
             rss_added += 1
+    progress_bar(max(total_rss_hits, 1), max(total_rss_hits, 1), prefix="OrgAwareness", status=f"RSS CVE resolution done ({rss_added} added)")
     progress_bar(0, 100, prefix="OrgAwareness", status=f"matching done ({len(results)} CVEs)")
     progress_bar(100, 100, prefix="OrgAwareness", status=f"matching done ({len(results)} CVEs)")
 

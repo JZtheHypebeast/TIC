@@ -3,8 +3,10 @@
 from __future__ import annotations
 
 from collections import defaultdict
-from datetime import datetime, timezone
+from datetime import datetime
 from typing import Any
+
+from app.reporting.builders.common import format_generated_utc, link_label
 
 
 def build_report(data: dict[str, Any]) -> str:
@@ -19,7 +21,7 @@ def build_report(data: dict[str, Any]) -> str:
     lines = [
         "# Structured CVE Intelligence Report",
         "",
-        f"**Generated:** {_format_generated(data.get('generated_at'))}  ",
+        f"**Generated:** {format_generated_utc(data.get('generated_at'))}  ",
         f"**Window:** Last {window.get('hours', 'n/a')} hours",
         f"**New CVEs:** {summary.get('new', 0)}",
         f"**Top Vendor by Count:** {top_vendor} ({top_count})",
@@ -55,7 +57,7 @@ def build_report(data: dict[str, Any]) -> str:
             score = vulnerability.get("score", {}).get("base")
             modified_marker = " (Modified)" if bool(item.get("modified_only")) else ""
 
-            lines.append(f"### {_link_label(cve_id, cve_link)}{modified_marker}")
+            lines.append(f"### {link_label(cve_id, cve_link)}{modified_marker}")
             lines.append(f"- **CVSS Base Score:** {score if score is not None else 'N/A'}")
             lines.append(f"- **Severity:** {vulnerability.get('severity') or 'N/A'}")
             lines.append(f"- **Published:** {vulnerability.get('published') or 'N/A'}")
@@ -69,7 +71,7 @@ def build_report(data: dict[str, Any]) -> str:
             if isinstance(poc_refs, list) and poc_refs:
                 lines.append("- **PoC References:**")
                 for url in poc_refs[:5]:
-                    lines.append(f"  - {_link_label(str(url), str(url))}")
+                    lines.append(f"  - {link_label(str(url), str(url))}")
 
             affected = vulnerability.get("affected_software", [])
             if isinstance(affected, list) and affected:
@@ -152,13 +154,6 @@ def _newest_epoch(item: dict[str, Any]) -> float:
     return 0.0
 
 
-def _link_label(label: str, url: str | None) -> str:
-    """Render markdown hyperlink when URL is available."""
-    if url and str(url).startswith(("http://", "https://")):
-        return f"[{label}]({url})"
-    return label
-
-
 def _source_verified(source: Any) -> bool:
     """Return source verification flag from source payload."""
     if not isinstance(source, dict):
@@ -177,14 +172,3 @@ def _description_text(vulnerability: dict[str, Any], item: dict[str, Any]) -> st
 def _yes_no(value: Any) -> str:
     """Convert truthy values to Yes/No labels."""
     return "Yes" if bool(value) else "No"
-
-
-def _format_generated(value: Any) -> str:
-    """Format generated timestamp for report header."""
-    if not isinstance(value, str) or not value:
-        return "unknown"
-    try:
-        dt = datetime.fromisoformat(value.replace("Z", "+00:00")).astimezone(timezone.utc)
-    except ValueError:
-        return value
-    return dt.strftime("%Y-%m-%d %H:%M UTC")

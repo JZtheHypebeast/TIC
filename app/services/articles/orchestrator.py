@@ -579,7 +579,7 @@ def _sanitize_llm_technical_analysis(value: Any, *, raw_text: str) -> str:
     text = " ".join(str(value or "").split()).strip()
     lowered_raw = raw_text.casefold()
     if not text:
-        return text
+        return _build_toolchain_analysis(raw_text)
 
     # For AitM/reverse-proxy phishing coverage, add missing but evidenced mechanism details.
     if "reverse proxy" in lowered_raw and "reverse proxy" not in text.casefold():
@@ -589,7 +589,42 @@ def _sanitize_llm_technical_analysis(value: Any, *, raw_text: str) -> str:
         )
     if "session cookies" in lowered_raw and "session cookie" not in text.casefold():
         text = text + " Captured session cookies can enable account hijack even when MFA is enabled."
+
+    toolchain_tail = _build_toolchain_analysis(raw_text)
+    if toolchain_tail:
+        lowered_text = text.casefold()
+        if "toolchain includes" not in lowered_text and toolchain_tail.casefold() not in lowered_text:
+            text = f"{text} {toolchain_tail}".strip()
     return text[:1400]
+
+
+def _build_toolchain_analysis(raw_text: str) -> str:
+    """Build deterministic one-line toolchain summary from explicit source text markers."""
+    if not raw_text:
+        return ""
+    lowered = raw_text.casefold()
+    known_tools = (
+        "uploader_client.exe",
+        "hrsword",
+        "pchunter",
+        "gmer",
+        "ydark",
+        "wktools",
+        "dumpguard",
+        "stpprocessmonitorbyovd",
+        "powerrun",
+        "anydesk",
+        "mimikatz",
+        "nirsoft",
+    )
+    observed: list[str] = []
+    for tool in known_tools:
+        if tool in lowered:
+            observed.append(tool)
+    if not observed:
+        return ""
+    display = ", ".join(dict.fromkeys(observed))
+    return f"Observed supporting toolchain includes: {display}."
 
 
 def _looks_like_navigation_noise(text: str) -> bool:
@@ -1602,6 +1637,13 @@ def _normalize_ioc_value(ioc_type: str, value: str) -> str:
             return ""
         if not parsed.netloc or "." not in parsed.netloc:
             return ""
+        host = parsed.netloc.split(":", 1)[0].lower()
+        labels = host.split(".")
+        if any(not label for label in labels):
+            return ""
+        tld = labels[-1]
+        if not tld.isalpha() or len(tld) < 2:
+            return ""
         return out
     if ioc_type == "domain":
         out = out.replace("[.]", ".").lower()
@@ -1627,6 +1669,28 @@ def _normalize_ioc_value(ioc_type: str, value: str) -> str:
             ipaddress.ip_address(out)
         except ValueError:
             return ""
+    if ioc_type == "package":
+        pkg = out.strip()
+        pkg = pkg.rstrip(".,;:)]}\"'")
+        if not pkg:
+            return ""
+        if "==" in pkg:
+            name, version = pkg.split("==", 1)
+            name = name.strip().lower()
+            version = version.strip()
+            if name in {"and", "to", "the", "a", "an", "of", "in", "on", "for", "with", "from", "by"}:
+                return ""
+            if not re.fullmatch(r"(?:@[a-z0-9][a-z0-9_.-]*/)?[a-z0-9][a-z0-9_.-]{1,63}", name):
+                return ""
+            if not re.fullmatch(r"[0-9][0-9A-Za-z._-]{0,30}", version):
+                return ""
+            return f"{name}=={version}"
+        name_only = pkg.lower()
+        if name_only in {"and", "to", "the", "a", "an", "of", "in", "on", "for", "with", "from", "by"}:
+            return ""
+        if not re.fullmatch(r"(?:@[a-z0-9][a-z0-9_.-]*/)?[a-z0-9][a-z0-9_.-]{1,63}", name_only):
+            return ""
+        return name_only
     return out
 
 
@@ -1647,6 +1711,21 @@ def _ioc_value_present_in_text(ioc_type: str, value: str, raw_text: str) -> bool
             return False
         text_compact = re.sub(r"[^a-fA-F0-9]", "", raw_text).casefold()
         return compact in text_compact
+    if ioc_type == "url":
+        try:
+            parsed = urlparse(value)
+        except ValueError:
+            return False
+        host = (parsed.netloc or "").split(":", 1)[0].casefold()
+        if not host:
+            return False
+        labels = [label for label in host.split(".") if label]
+        if len(labels) < 2:
+            return False
+        sep = r"(?:\.|\[\.\])"
+        host_pattern = sep.join(re.escape(label) for label in labels)
+        pattern = re.compile(rf"(?<![a-z0-9-]){host_pattern}(?![a-z0-9-]|\[\.\]|\.)", re.IGNORECASE)
+        return pattern.search(raw_text) is not None
     return value.casefold() in haystack
 
 
@@ -1706,15 +1785,10 @@ def _render_entry_progress(current: int, total: int, start_ts: datetime, title: 
     if current > 0 and total > 0:
         remaining = (total - current) * (elapsed / current)
     label = _shorten_label(title, 48)
-    if stage == "llm":
-        prefix = "Articles"
-        status = f"total articles: {current}/{total} | time left: {_format_eta(remaining)} | item: {label}"
-    elif stage == "fetch":
-        prefix = "Articles"
-        status = f"total articles: {current}/{total} | time left: {_format_eta(remaining)} | item: {label}"
-    else:
-        prefix = "Articles"
-        status = f"total articles: {current}/{total} | time left: {_format_eta(remaining)} | item: {label}"
+    # Stage is retained for call-site clarity/future formatting differences.
+    _ = stage
+    prefix = "Articles"
+    status = f"total articles: {current}/{total} | time left: {_format_eta(remaining)} | item: {label}"
     progress_bar(current, total if total > 0 else 1, prefix=prefix, status=status)
 
 

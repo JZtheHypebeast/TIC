@@ -25,7 +25,7 @@ def _terminal_width(default: int = TERMINAL_WIDTH_DEFAULT) -> int:
     try:
         cols = shutil.get_terminal_size().columns
         return cols if cols and cols > 20 else default
-    except Exception:
+    except (AttributeError, OSError, ValueError):
         return default
 
 

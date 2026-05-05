@@ -35,7 +35,10 @@ def build_report(
 
     lines.extend(["", "## Risk Posture"])
     posture = _llm_text(llm_brief, "risk_posture")
-    lines.append(f"- {posture}" if posture else "- _LLM risk posture assessment unavailable for this run._")
+    if posture:
+        lines.append(f"- {_augment_posture_with_coverage(posture, category_payloads)}")
+    else:
+        lines.append(f"- {_deterministic_risk_posture(metrics or {}, category_payloads)}")
 
     lines.extend(["", "## Category Overview"])
 
@@ -52,6 +55,9 @@ def build_report(
 
     lines.extend(["", "## Data Coverage"])
     lines.extend(_coverage_lines(category_payloads))
+
+    lines.extend(["", "## Top Threat Actors (Recent)"])
+    lines.extend(_top_actor_lines(metrics or {}))
     lines.extend(["", "## Key Highlights"])
     highlights = _llm_list(llm_brief, "key_highlights")
     if highlights:
@@ -98,6 +104,30 @@ def _snapshot_lines(metrics: dict[str, Any]) -> list[str]:
     ]
 
 
+def _top_actor_lines(metrics: dict[str, Any]) -> list[str]:
+    """Render top threat actor leaderboard from deterministic metrics."""
+    actors = metrics.get("top_threat_actors", [])
+    if not isinstance(actors, list) or not actors:
+        return ["- No actor concentration identified in selected window."]
+    lines: list[str] = []
+    top_count = 0
+    for idx, actor in enumerate(actors[:3], start=1):
+        if not isinstance(actor, dict):
+            continue
+        name = str(actor.get("name", "")).strip() or "Unknown"
+        count = int(actor.get("count", 0) or 0)
+        top_count = max(top_count, count)
+        lines.append(f"- {idx}. {name} ({count} mention(s))")
+    if top_count <= 2:
+        lines.append("- Concentration: low (actor mentions are sparse in this window).")
+    elif top_count <= 5:
+        lines.append("- Concentration: moderate (repeat actor presence observed).")
+    else:
+        lines.append("- Concentration: high (strong repeated actor presence observed).")
+    lines.append("- Note: actor prominence is based on mention frequency in ingested intelligence, not confirmed direct targeting.")
+    return lines or ["- No actor concentration identified in selected window."]
+
+
 def _coverage_lines(category_payloads: dict[str, dict[str, Any] | None]) -> list[str]:
     """Render concise data coverage statements by category."""
     lines: list[str] = []
@@ -126,6 +156,63 @@ def _label(category: str) -> str:
         "geofeed": "GeoFeed",
     }
     return mapping.get(category, category)
+
+
+def _deterministic_risk_posture(
+    metrics: dict[str, Any],
+    category_payloads: dict[str, dict[str, Any] | None],
+) -> str:
+    """Return deterministic risk posture fallback when LLM posture is unavailable."""
+    total = int(metrics.get("total_items", 0) or 0)
+    high = int(metrics.get("high_priority_or_risk", 0) or 0)
+    kev = int(metrics.get("known_exploited_cves", 0) or 0)
+
+    missing_categories = sum(
+        1
+        for category in CATEGORIES
+        if not isinstance(category_payloads.get(category), dict)
+    )
+
+    if total <= 0:
+        return "No significant signal observed in selected window; confidence limited by low input volume."
+
+    pressure = (high / max(total, 1)) + (kev / max(total, 1))
+    if pressure >= 0.75:
+        label = "Critical"
+    elif pressure >= 0.45:
+        label = "High"
+    elif pressure >= 0.2:
+        label = "Moderate"
+    else:
+        label = "Low"
+
+    if missing_categories > 0:
+        return (
+            f"Overall posture is {label}; interpret with reduced confidence because "
+            f"{missing_categories} category(ies) have no data in this window."
+        )
+    return f"Overall posture is {label} based on current hard metrics for this reporting window."
+
+
+def _augment_posture_with_coverage(
+    posture: str,
+    category_payloads: dict[str, dict[str, Any] | None],
+) -> str:
+    """Append coverage-confidence caveat to LLM posture when categories are missing."""
+    missing_categories = sum(
+        1
+        for category in CATEGORIES
+        if not isinstance(category_payloads.get(category), dict)
+    )
+    if missing_categories <= 0:
+        return posture
+    lowered = posture.lower()
+    if "reduced confidence" in lowered or "coverage gap" in lowered:
+        return posture
+    return (
+        f"{posture} Confidence is reduced because {missing_categories} category(ies) "
+        "have no data in this window."
+    )
 
 
 def _llm_text(llm_brief: dict[str, Any] | None, key: str) -> str | None:

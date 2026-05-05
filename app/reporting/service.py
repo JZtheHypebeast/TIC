@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+from collections import Counter
 from datetime import datetime, timedelta
 from typing import Callable
 
@@ -156,7 +157,7 @@ class ReportingService:
         return builders[category]
 
     @staticmethod
-    def _compute_exec_metrics(category_payloads: dict[str, dict | None]) -> dict[str, int]:
+    def _compute_exec_metrics(category_payloads: dict[str, dict | None]) -> dict[str, object]:
         """Compute aggregate executive summary metrics across categories."""
         org_payload = category_payloads.get("organizational_awareness") or {}
         art_payload = category_payloads.get("articles") or {}
@@ -203,12 +204,13 @@ class ReportingService:
             "known_exploited_cves": known_exploited,
             "article_ioc_count": article_iocs,
             "geofeed_action_required": geofeed_action_required,
+            "top_threat_actors": ReportingService._top_threat_actors(category_payloads, limit=3),
         }
 
     def _generate_exec_brief(
         self,
         category_payloads: dict[str, dict | None],
-        metrics: dict[str, int],
+        metrics: dict[str, object],
         lookback_days: int,
     ) -> dict[str, object] | None:
         """Generate structured LLM executive text blocks from hard metrics and signals."""
@@ -243,6 +245,7 @@ class ReportingService:
         if normalized is None and required:
             raise RuntimeError("Executive summary LLM content required but returned invalid/empty JSON.")
         sanitized = self._sanitize_exec_brief(normalized)
+        sanitized = self._ensure_actionable_recommendations(sanitized, metrics)
         if sanitized is not None and normalized != sanitized:
             self.logger.warning("Reporting: executive summary LLM brief sanitized due to unsupported claims.")
         return sanitized
@@ -364,33 +367,49 @@ class ReportingService:
         if not isinstance(brief, dict):
             return None
 
-        banned_fragments = (
+        trend_fragments = (
             "increase",
             "increased",
             "decrease",
             "decreased",
             "up by",
             "down by",
-            "our environment",
-            "unique mention",
-            "unique ioc",
         )
+        attribution_fragments = ("our environment",)
+        uniqueness_fragments = ("unique mention", "unique ioc")
 
-        def clean_text(text: str) -> str:
+        def clean_text(text: str, *, allow_trend_words: bool) -> str:
             value = text.strip()
             lowered = value.lower()
-            if any(fragment in lowered for fragment in banned_fragments):
+            blocked = any(fragment in lowered for fragment in attribution_fragments) or any(
+                fragment in lowered for fragment in uniqueness_fragments
+            )
+            if not allow_trend_words:
+                blocked = blocked or any(fragment in lowered for fragment in trend_fragments)
+            if blocked:
                 return (
                     "Statement adjusted due to unsupported trend/attribution wording; "
                     "refer to aggregate metrics and data coverage for validated facts."
                 )
-            return value
+            # Normalize wording to avoid implying internal compromise certainty.
+            normalized = value
+            replacements = {
+                "CVEs have been exploited": "KEV-linked CVEs were observed in the reporting window",
+                "cves have been exploited": "KEV-linked CVEs were observed in the reporting window",
+                "known exploited CVEs": "KEV-linked CVEs",
+                "known exploited cves": "KEV-linked CVEs",
+                "top threat actors identified": "most frequently referenced threat actors in this reporting window",
+                "our threat intelligence analysis has identified": "Threat intelligence monitoring indicates",
+            }
+            for source, target in replacements.items():
+                normalized = normalized.replace(source, target)
+            return normalized
 
         out: dict[str, object] = {}
         for key in ("executive_summary", "risk_posture"):
             value = brief.get(key)
             if isinstance(value, str) and value.strip():
-                out[key] = clean_text(value)
+                out[key] = clean_text(value, allow_trend_words=False)
 
         for key in ("key_highlights", "recommended_actions"):
             value = brief.get(key)
@@ -403,11 +422,124 @@ class ReportingService:
                 text = item.strip()
                 if not text:
                     continue
-                cleaned_list.append(clean_text(text))
+                cleaned_list.append(clean_text(text, allow_trend_words=(key == "recommended_actions")))
             if cleaned_list:
                 out[key] = cleaned_list[:6]
 
         return out or None
+
+    @staticmethod
+    def _ensure_actionable_recommendations(
+        brief: dict[str, object] | None,
+        metrics: dict[str, object],
+    ) -> dict[str, object] | None:
+        """Ensure recommendations are concrete; replace generic output with deterministic actions."""
+        if not isinstance(brief, dict):
+            return brief
+
+        raw = brief.get("recommended_actions")
+        if not isinstance(raw, list):
+            brief["recommended_actions"] = ReportingService._deterministic_recommendations(metrics)
+            return brief
+
+        recommendations = [str(item).strip() for item in raw if isinstance(item, str) and item.strip()]
+        if not recommendations:
+            brief["recommended_actions"] = ReportingService._deterministic_recommendations(metrics)
+            return brief
+
+        generic_markers = (
+            "review",
+            "consider",
+            "improve",
+            "enhance",
+            "awareness",
+            "best practices",
+            "plan to",
+        )
+        actionable = []
+        for item in recommendations:
+            lowered = item.lower()
+            has_time = any(token in lowered for token in ("within", "by ", "24h", "48h", "7 day", "30 day", "weekly"))
+            has_owner = any(token in lowered for token in ("owner:", "team", "soc", "vulnerability", "risk", "ir", "secops"))
+            too_generic = any(marker in lowered for marker in generic_markers)
+            if has_time and has_owner and not too_generic:
+                actionable.append(item)
+
+        if len(actionable) >= 3:
+            brief["recommended_actions"] = actionable[:6]
+            return brief
+
+        brief["recommended_actions"] = ReportingService._deterministic_recommendations(metrics)
+        return brief
+
+    @staticmethod
+    def _deterministic_recommendations(metrics: dict[str, object]) -> list[str]:
+        """Build concrete fallback recommendations from hard metrics."""
+        kev = int(metrics.get("known_exploited_cves", 0) or 0)
+        iocs = int(metrics.get("article_ioc_count", 0) or 0)
+        high = int(metrics.get("high_priority_or_risk", 0) or 0)
+        geofeed_action = int(metrics.get("geofeed_action_required", 0) or 0)
+        actors = metrics.get("top_threat_actors", [])
+        actor_names = []
+        if isinstance(actors, list):
+            for actor in actors:
+                if isinstance(actor, dict):
+                    name = str(actor.get("name", "")).strip()
+                    if name:
+                        actor_names.append(name)
+        actor_text = ", ".join(actor_names[:3]) if actor_names else "recent top actors"
+
+        out = [
+            f"Within 48h, Owner: Vulnerability Management Team -> patch/mitigate all {kev} KEV-linked CVEs and report closure status in the next risk review.",
+            f"Within 24h, Owner: SOC Team -> deploy and validate detections for {iocs} recent IOCs and run focused hunts for {actor_text}.",
+            f"By next weekly governance meeting, Owner: SecOps Lead -> triage all {high} high-priority indicators with documented risk decisions.",
+        ]
+        if geofeed_action == 0:
+            out.append(
+                "Within 7 days, Owner: Intelligence Lead -> remediate GeoFeed coverage gap and confirm minimum daily ingestion to reduce blind spots."
+            )
+        else:
+            out.append(
+                f"Within 24h, Owner: Risk Team -> action {geofeed_action} GeoFeed action-required item(s) and track completion in incident governance."
+            )
+        return out
+
+    @staticmethod
+    def _top_threat_actors(category_payloads: dict[str, dict | None], limit: int = 3) -> list[dict[str, object]]:
+        """Return top threat actors by mention count across aggregated category items."""
+        counts: Counter[str] = Counter()
+        canonical: dict[str, str] = {}
+
+        for category in ("articles", "geofeed", "organizational_awareness"):
+            payload = category_payloads.get(category)
+            if not isinstance(payload, dict):
+                continue
+            items = payload.get("items")
+            if not isinstance(items, list):
+                continue
+            for item in items:
+                if not isinstance(item, dict):
+                    continue
+                names: set[str] = set()
+                direct = item.get("threat_actor")
+                if isinstance(direct, str) and direct.strip():
+                    names.add(direct.strip())
+                actors = item.get("threat_actors")
+                if isinstance(actors, list):
+                    for actor in actors:
+                        if isinstance(actor, str) and actor.strip():
+                            names.add(actor.strip())
+                        elif isinstance(actor, dict):
+                            name = actor.get("name")
+                            if isinstance(name, str) and name.strip():
+                                names.add(name.strip())
+                for name in names:
+                    key = name.lower()
+                    canonical.setdefault(key, name)
+                    counts[key] += 1
+
+        ranked = counts.most_common(limit)
+        return [{"name": canonical.get(key, key), "count": count} for key, count in ranked]
 
     def _log_exec_input_health(self, category_payloads: dict[str, dict | None], lookback_days: int) -> None:
         """Log health indicators for executive-summary input coverage."""
@@ -443,5 +575,5 @@ class ReportingService:
             date_key = str(parts[-2])
             time_key = str(parts[-1])
             return datetime.strptime(f"{date_key}{time_key}", "%Y%m%d%H%M%S")
-        except Exception:
+        except (AttributeError, IndexError, TypeError, ValueError):
             return datetime.min

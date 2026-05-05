@@ -2,8 +2,9 @@
 
 from __future__ import annotations
 
-from datetime import datetime, timezone
 from typing import Any
+
+from app.reporting.builders.common import format_generated_utc, link_label
 
 
 def build_report(data: dict[str, Any]) -> str:
@@ -15,7 +16,7 @@ def build_report(data: dict[str, Any]) -> str:
     lines = [
         "# LLM Unstructured Threat Intelligence Report",
         "",
-        f"**Generated:** {_format_generated(data.get('generated_at'))}",
+        f"**Generated:** {format_generated_utc(data.get('generated_at'))}",
         f"**Window:** Last {window.get('hours', 'n/a')} hours",
         f"**Collected:** {summary.get('deduped', len(items) if isinstance(items, list) else 0)} items",
         "",
@@ -35,7 +36,7 @@ def build_report(data: dict[str, Any]) -> str:
         source_feed = str(item.get("source_feed") or source)
         published = str(item.get("published") or "Not specified")
 
-        lines.append(f"## {idx}. {_link_label(title, url)}")
+        lines.append(f"## {idx}. {link_label(title, url)}")
         lines.append(f"_Source: {source_feed} | Timestamp: {published}_")
         lines.append("")
 
@@ -148,24 +149,6 @@ def _render_article_summary(item: dict[str, Any], llm: dict[str, Any]) -> str:
     if chunks:
         return ". ".join(chunks[:2])[:380].rstrip(".") + "."
     return text[:380].rstrip() + "..."
-
-
-def _link_label(label: str, url: str) -> str:
-    """Render markdown hyperlink when URL is available."""
-    if url.startswith(("http://", "https://")):
-        return f"[{label}]({url})"
-    return label
-
-
-def _format_generated(value: Any) -> str:
-    """Format generated timestamp for report header."""
-    if not isinstance(value, str) or not value:
-        return "unknown"
-    try:
-        dt = datetime.fromisoformat(value.replace("Z", "+00:00")).astimezone(timezone.utc)
-    except ValueError:
-        return value
-    return dt.strftime("%Y-%m-%d %H:%M UTC")
 
 
 def _format_threat_actors(item: dict[str, Any]) -> str:

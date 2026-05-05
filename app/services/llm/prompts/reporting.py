@@ -38,6 +38,8 @@ def build_executive_summary_prompt(
         "- Do NOT use wording that implies internal telemetry proof such as 'in our environment' unless explicitly provided as internal evidence.\n"
         "- Do NOT claim IOC uniqueness unless an explicit unique metric is provided.\n"
         "- Recommendations must be concrete and realistic.\n"
+        "- Every recommendation must contain: timeframe (e.g. within 24h/48h/7 days), owner/team, and a measurable objective tied to provided metrics/signals.\n"
+        "- Prefer recommendations that mention the most prominent threat actors when relevant.\n"
         "- If any category has no data, explicitly mention reduced confidence and coverage gaps.\n\n"
         f"INPUT_DATA={json.dumps(payload, ensure_ascii=True)}"
     )
