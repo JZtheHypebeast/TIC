@@ -176,7 +176,7 @@ class LLMClient:
                     raise RuntimeError("Unexpected /v1/models response format.")
                 discovered_models = _extract_openai_models(parsed)
             except (OSError, URLError, HTTPError, json.JSONDecodeError) as exc:
-                raise RuntimeError(f"Ollama is required but not reachable at {self.host}: {exc}") from exc
+                raise RuntimeError(_ollama_connection_error(self.host, exc)) from exc
 
         resolved_model = _resolve_model(self.model, discovered_models)
         if resolved_model is not None and resolved_model != self.model:
@@ -192,6 +192,8 @@ class LLMClient:
             if discovered_models:
                 preview = ", ".join(discovered_models[:8])
                 model_hint = f" Available models: {preview}"
+            else:
+                model_hint = f" No models were discovered. Pull the configured model with `ollama pull {self.model}`."
             raise RuntimeError(
                 f"Ollama is reachable at {self.host} but no generation endpoint worked "
                 f"for model '{self.model}'. Check host path and pull model.{model_hint}"
@@ -244,6 +246,24 @@ class LLMClient:
             return isinstance(message, dict) and isinstance(message.get("content"), str)
         except (OSError, URLError, HTTPError, json.JSONDecodeError):
             return False
+
+
+def _ollama_connection_error(host: str, error: Exception) -> str:
+    """Make a refused local connection actionable while retaining other errors."""
+    reason = getattr(error, "reason", error)
+    error_number = getattr(reason, "winerror", None) or getattr(reason, "errno", None)
+    connection_refused = isinstance(reason, ConnectionRefusedError) or error_number in {10061, 111}
+    message = f"Ollama is required but not reachable at {host}: {error}"
+    if not connection_refused:
+        return message
+
+    return (
+        f"{message}\n"
+        "The connection was refused, so Ollama is not running or is not listening on this address. "
+        "Start the Ollama app, or run `ollama serve` in a terminal, then verify it with `ollama list`. "
+        "If no model is listed, pull the configured model (for example, `ollama pull llama3.1:8b`) "
+        "and run the TIC system check again."
+    )
 
 
 def _extract_ollama_models(payload: dict[str, Any]) -> list[str]:

@@ -40,14 +40,62 @@ class MenuApp:
                 display.show_latest_result_folders(self.actions.latest_result_folders())
                 prompts.wait_for_continue()
             elif choice == "5":
+                self._menu_ip_reputation()
+            elif choice == "6":
                 if self._menu_system_exit_selected():
                     break
-            elif choice == "6":
+            elif choice == "7":
+                self.actions.open_web_ui()
+            elif choice == "8":
                 display.show_exit_message()
                 break
             else:
                 display.show_invalid_selection()
                 prompts.wait_for_continue()
+
+    def _menu_ip_reputation(self) -> None:
+        """Handle manual lookup and explicit inbox scan actions."""
+        display.clear_screen()
+        display.show_ip_reputation_menu()
+        choice = prompts.ask_choice()
+        if choice == "1":
+            display.clear_screen()
+            try:
+                outcome = self.actions.lookup_ip_reputation(prompts.ask_ip_address())
+            except ValueError as exc:
+                print(f"Lookup not started: {exc}")
+            except OSError as exc:
+                print(f"Could not save the lookup report: {exc}")
+            else:
+                display.show_ip_reputation_outcome(outcome)
+            prompts.wait_for_continue()
+        elif choice == "2":
+            display.clear_screen()
+            files = self.actions.ip_reputation_inbox_files()
+            if not files:
+                print("No .txt or .md files found in data/ip_reputation/inbox.")
+                prompts.wait_for_continue()
+                return
+            display.show_ip_reputation_inbox(files)
+            print("Each valid public IP will be sent to providers with configured API keys.")
+            selection = input("Enter a file number, A to scan all, or press Enter to cancel: ").strip()
+            if not selection:
+                print("Scan cancelled.")
+            elif selection.casefold() == "a":
+                if not prompts.ask_confirmation("Scan all listed files now? [y/N]: "):
+                    print("Scan cancelled.")
+                else:
+                    for outcome in self.actions.scan_ip_reputation_inbox():
+                        print("\n" + "-" * 62)
+                        display.show_ip_reputation_outcome(outcome)
+            elif selection.isdecimal() and 1 <= int(selection) <= len(files):
+                path = files[int(selection) - 1]
+                for outcome in self.actions.scan_ip_reputation_inbox({path.name}):
+                    print("\n" + "-" * 62)
+                    display.show_ip_reputation_outcome(outcome)
+            else:
+                print("Invalid file selection.")
+            prompts.wait_for_continue()
 
     def _menu_collection(self) -> None:
         display.clear_screen()

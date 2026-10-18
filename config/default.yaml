@@ -26,7 +26,7 @@ reports:
 
 llm:
   provider: ollama
-  model: llama3.1
+  model: llama3.1:8b
   enabled: true
   host: http://localhost:11434
   timeout_seconds: 120

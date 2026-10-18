@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+import json
 import os
 from pathlib import Path
 from typing import Any
@@ -28,6 +29,21 @@ def _deep_merge(base: ConfigDict, override: ConfigDict) -> ConfigDict:
         else:
             merged[key] = value
     return merged
+
+
+def save_user_overrides(config_dir: Path, overrides: ConfigDict) -> None:
+    """Persist local, non-secret user overrides without replacing other settings."""
+    path = config_dir / "user.json"
+    current: ConfigDict = {}
+    if path.exists():
+        parsed = json.loads(path.read_text(encoding="utf-8"))
+        if not isinstance(parsed, dict):
+            raise ValueError("Local user configuration must be a JSON object")
+        current = parsed
+    updated = _deep_merge(current, overrides)
+    temporary = path.with_suffix(".json.tmp")
+    temporary.write_text(json.dumps(updated, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    temporary.replace(path)
 
 
 def _load_yaml(path: Path) -> ConfigDict:
@@ -128,10 +144,13 @@ def load_settings(config_dir: Path) -> Settings:
     combined = _deep_merge(combined, _load_fragment_configs(config_dir / "categories"))
     combined = _deep_merge(combined, _load_fragment_configs(config_dir / "feeds"))
     combined = _deep_merge(combined, _load_fragment_configs(config_dir / "actors"))
+    user_overrides = _load_user_overrides(config_dir / "user.json")
+    combined = _deep_merge(combined, user_overrides)
     available_profiles = _list_profile_names(config_dir / "profiles")
     profile_name = _resolve_profile_name(combined, available_profiles)
     profile_path = config_dir / "profiles" / f"{profile_name}.yaml"
     combined = _deep_merge(combined, _load_yaml(profile_path))
+    combined = _deep_merge(combined, user_overrides)
     combined["source_profile"] = _deep_merge(
         {
             "name": profile_name,
@@ -153,6 +172,17 @@ def load_settings(config_dir: Path) -> Settings:
         available_profiles=available_profiles,
     )
     return Settings(data=combined)
+
+
+def _load_user_overrides(path: Path) -> ConfigDict:
+    """Load optional per-install overrides stored locally in JSON."""
+    if not path.exists():
+        return {}
+    with path.open("r", encoding="utf-8") as file:
+        data = json.load(file)
+    if not isinstance(data, dict):
+        raise ValueError(f"User config must contain a dictionary at top level: {path}")
+    return data
 
 
 def _load_fragment_configs(folder: Path) -> ConfigDict:

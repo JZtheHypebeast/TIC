@@ -10,16 +10,18 @@ from pathlib import Path
 from typing import Any
 
 from app.core.progress import spinner, stage
-from app.core.settings import load_settings
+from app.core.settings import load_settings, save_user_overrides
 from app.pipelines import articles as articles_pipeline
 from app.pipelines import geofeed as geofeed_pipeline
 from app.pipelines import organizational_awareness as org_pipeline
 from app.reporting.service import ReportingService
 from app.services.llm.client import LLMClient
+from app.services.ip_reputation import IPReputationService
 from app.storage.repository import Repository
+from app.web.server import serve as serve_web_ui
 
 
-DISPLAY_CATEGORIES = ["organizational_awareness", "articles", "geofeed", "reporting"]
+DISPLAY_CATEGORIES = ["organizational_awareness", "articles", "geofeed", "reporting", "ip_reputation"]
 
 
 @dataclass
@@ -32,6 +34,27 @@ class MenuActions:
 
     def __post_init__(self) -> None:
         self.reporting = ReportingService(repository=self.repository, logger=self.logger, config=self.config)
+        project_root = self.repository.results_root.parent
+        reputation_root = project_root / "data" / "ip_reputation"
+        self.ip_reputation = IPReputationService(
+            repository=self.repository,
+            inbox_dir=reputation_root / "inbox",
+            processed_dir=reputation_root / "processed",
+        )
+
+    def lookup_ip_reputation(self, address: str) -> dict[str, Any]:
+        """Look up one user-entered IP using configured provider environment keys."""
+        with stage("Looking up IP reputation"):
+            return self.ip_reputation.lookup_manual(address)
+
+    def ip_reputation_inbox_files(self) -> list[Path]:
+        """List supported files waiting in the IP reputation inbox."""
+        return self.ip_reputation.list_inbox_files()
+
+    def scan_ip_reputation_inbox(self, file_names: set[str] | None = None) -> list[dict[str, Any]]:
+        """Analyze selected supported inbox files and persist reports."""
+        with stage("Scanning IP reputation inbox"):
+            return self.ip_reputation.scan_inbox(file_names=file_names)
 
     def run_organizational_awareness(self, lookback_hours: int | None = None) -> dict[str, Any]:
         """Run the organizational awareness collection pipeline."""
@@ -63,6 +86,33 @@ class MenuActions:
                     articles_pipeline.run(self.repository, self.logger, art_config),
                     geofeed_pipeline.run(self.repository, self.logger, geo_config),
                 ]
+
+    def run_collection_job(self, category: str, lookback_hours: int, report_progress) -> list[dict[str, Any]]:
+        """Run browser-triggered collections and publish only completed, real results."""
+        methods = {
+            "organizational_awareness": org_pipeline.run,
+            "articles": articles_pipeline.run,
+            "geofeed": geofeed_pipeline.run,
+        }
+        selected = list(methods) if category == "all" else [category]
+        if not selected or any(name not in methods for name in selected):
+            raise ValueError("Choose a supported collection")
+        outputs: list[dict[str, Any]] = []
+        total = len(selected)
+        records = 0
+        job_config = deepcopy(self.config)
+        for index, name in enumerate(selected, start=1):
+            report_progress(completed=index - 1, total=total, label=f"Running {name.replace('_', ' ')}", records=records)
+            run_config = deepcopy(job_config)
+            block = run_config.setdefault(name, {})
+            if isinstance(block, dict):
+                block["lookback_hours"] = int(lookback_hours)
+            with stage(f"Running {name.replace('_', ' ')} collection"):
+                output = methods[name](self.repository, self.logger, run_config)
+            records += _count_run_records(Path(output["run_dir"]), name)
+            outputs.append(output)
+            report_progress(completed=index, total=total, label=f"Completed {name.replace('_', ' ')}", records=records)
+        return outputs
 
     def generate_category_report(self, category: str):
         """Generate a report for a single category."""
@@ -96,6 +146,10 @@ class MenuActions:
             return client.summarize("test connectivity")
         except RuntimeError as exc:
             return f"Connection failed: {exc}"
+
+    def open_web_ui(self) -> None:
+        """Start the local TIC browser interface until the user stops it."""
+        serve_web_ui(self, self.repository.results_root, self.config)
 
     def active_source_profile(self) -> dict[str, Any]:
         """Return active source profile runtime metadata."""
@@ -138,6 +192,10 @@ class MenuActions:
         if not config_dir.exists():
             return False, f"Cannot switch profile: config directory not found ({config_dir})."
 
+        try:
+            save_user_overrides(config_dir, {"profiles": {"default": selected}})
+        except (OSError, ValueError) as exc:
+            return False, f"Could not persist profile selection: {exc}"
         os.environ["TIC_PROFILE"] = selected
         loaded = load_settings(config_dir).data
         self.config.clear()
@@ -154,3 +212,27 @@ class MenuActions:
         if isinstance(block, dict):
             block["lookback_hours"] = int(lookback_hours)
         return run_config
+
+
+def _count_run_records(run_dir: Path, category: str) -> int:
+    """Count actual list records in the pipeline's persisted JSON result."""
+    import json
+
+    path = run_dir / f"{category}.json"
+    try:
+        payload = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return 0
+
+    def count(value: Any) -> int:
+        if isinstance(value, dict):
+            for key in ("items", "articles", "matches", "vulnerabilities", "records", "results", "indicators"):
+                records = value.get(key)
+                if isinstance(records, list):
+                    return len(records)
+            return sum(count(item) for item in value.values())
+        if isinstance(value, list):
+            return len(value)
+        return 0
+
+    return count(payload)

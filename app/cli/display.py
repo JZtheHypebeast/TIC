@@ -41,9 +41,67 @@ def show_main_menu() -> None:
     _print_menu_row("2. Reports", "Generate category and executive reports")
     _print_menu_row("3. Configuration", "Show config, profile, and source groups")
     _print_menu_row("4. Results", "Show latest output folders")
-    _print_menu_row("5. System", "Test connections or exit")
-    _print_menu_row("6. Quit Program", "Exit application immediately")
+    _print_menu_row("5. IP Reputation", "Check one IP or scan inbox files")
+    _print_menu_row("6. System", "Test connections or exit")
+    _print_menu_row("7. Web UI", "Open the local browser interface")
+    _print_menu_row("8. Quit Program", "Exit application immediately")
     print("=" * MENU_WIDTH)
+
+
+def show_ip_reputation_menu() -> None:
+    """Render the IP reputation actions."""
+    _show_header()
+    print("\n" + "=" * MENU_WIDTH)
+    print("IP Reputation".center(MENU_WIDTH))
+    print("=" * MENU_WIDTH)
+    _print_menu_row("1. Check one IP", "Look up one public IPv4 or IPv6 address")
+    _print_menu_row("2. Scan inbox files", "Send public IPs to configured providers")
+    _print_menu_row("3. Back", "Return to main menu")
+    print("Lookups send public IPs only to providers configured with API keys.")
+    print("=" * MENU_WIDTH)
+
+
+def show_ip_reputation_inbox(files: list[Any]) -> None:
+    """Show supported input files available for scanning."""
+    print("IP reputation inbox (data/ip_reputation/inbox):")
+    for index, path in enumerate(files, start=1):
+        print(f"{index}. {path.name}")
+
+
+def show_ip_reputation_outcome(outcome: dict[str, Any]) -> None:
+    """Render one saved IP lookup report in a terminal-friendly format."""
+    payload = outcome.get("payload", {})
+    print(f"Input file: {payload.get('input_file') or 'Manual lookup'}")
+    print(f"JSON report: {outcome.get('json_path', 'Unavailable')}")
+    print(f"Markdown report: {outcome.get('markdown_path', 'Unavailable')}")
+    if outcome.get("error"):
+        print(f"Error: {outcome['error']}")
+    for item in payload.get("addresses", []):
+        print(f"\nIP: {item.get('ip', 'Unknown')}")
+        print(f"Risk: {item.get('risk_level', 'Unknown')} - {item.get('risk_explanation', '')}")
+        for label, key in (
+            ("Country", "country"),
+            ("ISP", "isp"),
+            ("Network/ASN owner", "network_owner"),
+            ("ASN", "network_asn"),
+            ("AbuseIPDB score", "abuse_score"),
+            ("AbuseIPDB total reports (30d)", "abuse_total_reports"),
+            ("Proxy/Tor", "proxy_signal"),
+            ("Hosting/cloud", "hosting_origin"),
+            ("Relay/bounced", "relay_signal"),
+            ("Kubernetes", "kubernetes_signal"),
+        ):
+            print(f"  {label}: {item.get(key) if item.get(key) is not None else 'Unknown'}")
+        for provider in item.get("providers", []):
+            detail = provider.get("error") or provider.get("data", {})
+            print(f"  {provider.get('provider')}: {provider.get('status')} ({detail})")
+    for error in payload.get("input_errors", []):
+        location = f"Line {error['line_number']}: " if error.get("line_number") else ""
+        print(f"Input issue: {location}{error.get('message', 'Invalid input')}")
+    if outcome.get("archived_to"):
+        print(f"Input archived: {outcome['archived_to']}")
+    if outcome.get("archive_error"):
+        print(f"Input retained: {outcome['archive_error']}")
 
 
 def show_collection_menu() -> None:

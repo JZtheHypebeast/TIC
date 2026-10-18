@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102b52">
+  <title>TIC | Threat Intelligence Collector</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">T</span><div><strong>TIC</strong><small>Threat Intelligence</small></div></div>
+    <nav aria-label="Main navigation">
+      <button class="nav active" data-view="dashboard" aria-label="Dashboard"><span class="nav-icon" aria-hidden="true">◫</span><span>Dashboard</span></button>
+      <button class="nav" data-view="collections" aria-label="Collections"><span class="nav-icon" aria-hidden="true">▤</span><span>Collections</span></button>
+      <button class="nav" data-view="reports" aria-label="Reports"><span class="nav-icon" aria-hidden="true">▧</span><span>Reports</span></button>
+      <button class="nav" data-view="results" aria-label="Results"><span class="nav-icon" aria-hidden="true">▣</span><span>Results</span></button>
+      <button class="nav" data-view="ip" aria-label="IP Reputation"><span class="nav-icon" aria-hidden="true">⌕</span><span>IP Reputation</span></button>
+      <button class="nav" data-view="configuration" aria-label="Configuration"><span class="nav-icon" aria-hidden="true">⚙</span><span>Configuration</span></button>
+      <button class="nav" data-view="system" aria-label="System"><span class="nav-icon" aria-hidden="true">⌁</span><span>System</span></button>
+    </nav>
+    <div class="side-foot"><span class="online"></span> Local instance <small>127.0.0.1</small></div>
+  </aside>
+  <main>
+    <header><div><p class="eyebrow">THREAT INTELLIGENCE COLLECTOR</p><h1 id="title">Dashboard</h1></div><div class="profile-chip" id="profile">Loading profile…</div></header>
+    <section id="content" aria-live="polite"></section>
+  </main>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="/app.js" defer></script>
+</body>
+</html>

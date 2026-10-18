@@ -1,4 +1,17 @@
 # TIC
+
+## IP reputation lookups
+
+Use **IP Reputation** in the CLI to look up one public IPv4/IPv6 address or scan `.txt` and `.md` files from `data/ip_reputation/inbox/`. Choose one listed file or enter `A` to scan all files (with confirmation). After a report is saved and at least one provider returns a result for each valid IP, the source file is moved to `data/ip_reputation/processed/`; otherwise it stays available for correction or retry. Reports are written under `results/ip_reputation/` in JSON and Markdown; runtime input and results are ignored by Git.
+
+Lookups are sent to AbuseIPDB and/or VirusTotal only when the corresponding key is present in the environment. In PowerShell, set the keys for the current session before launching TIC:
+
+```powershell
+$env:ABUSEIPDB_API_KEY = "your-abuseipdb-key"
+$env:VIRUSTOTAL_API_KEY = "your-virustotal-key"
+```
+
+If a key is absent, that provider is skipped. The CLI validates that an address is globally routable before sending it. A risk tier is a transparent triage summary; provider facts are shown separately. Tor, hosting, relay, and Kubernetes signals are shown only when supported by provider data, otherwise they are `Unknown`.
 Threat Intelligence Collector (modular rebuild).
 
 This project collects, enriches, and reports intelligence for exactly these categories:
@@ -13,27 +26,26 @@ This project collects, enriches, and reports intelligence for exactly these cate
 - Local Ollama runtime (LLM is required for enrichment workflows)
 
 ## Installation
-From project root:
+From the project root, install TIC into the system Python environment (no virtual environment):
 
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -U pip
-pip install -e .
+```powershell
+python -m pip install -e .
 ```
 
 ## Ollama Setup
 Default LLM settings are in `config/default.yaml`:
 - provider: `ollama`
 - host: `http://localhost:11434`
-- model: `llama3.1`
+- model: `llama3.1:8b`
 
 Start Ollama and make sure a compatible model is available:
 
 ```bash
 ollama serve
-ollama pull llama3.1:latest
+ollama pull llama3.1:8b
 ```
+
+If TIC reports that the connection to `localhost:11434` was refused, Ollama is installed but its local server is not listening. Start the Ollama desktop app or run `ollama serve`, then use `ollama list` to confirm the server responds and that `llama3.1:8b` is available. Pull the configured model if the list is empty, then rerun TIC's system check.
 
 ## Run TIC
 Interactive CLI:
@@ -48,14 +60,23 @@ After editable install, script entrypoint also works:
 tic
 ```
 
+## Local Web UI
+
+Choose **Web UI** from TIC's main menu to start the browser interface at `http://127.0.0.1:8765/`. The web server is loopback-only; press Ctrl+C in the terminal to stop it and return to the CLI. Collection requests run as background jobs while this server is running, so you can navigate the interface and inspect results during a collection. On orderly shutdown, TIC drains active web requests, cancels queued collections, and waits for the active collection to finish before returning to the CLI.
+
+The interface provides collection and report actions, profile/configuration views, IP reputation lookup and inbox scans, a results browser, and the system connection check. Generated reports include PDF files that open in the browser's built-in PDF viewer. Result previews are limited to supported text formats and PDFs inside `results/`.
+
+The Configuration view can edit non-secret scalar and list settings and saves them for future sessions. Profile changes are also remembered. These local overrides are stored in ignored `config/user.json`; do not add credentials to web configuration. Ollama with the `llama3.1:8b` model is enabled by default.
+
 ## Main CLI Workflow
 Main menu:
 1. Run Collection
 2. Reports
 3. Configuration
 4. Results
-5. System
-6. Quit
+5. IP Reputation
+6. System
+7. Quit
 
 Collection flow:
 - Choose pipeline (`organizational_awareness`, `articles`, `geofeed`, or run all)

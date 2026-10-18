@@ -8,6 +8,16 @@ def ask_choice(prompt: str = "Select option: ") -> str:
     return input(prompt).strip()
 
 
+def ask_ip_address() -> str:
+    """Prompt for one IP address without altering the entered value."""
+    return input("Enter one public IPv4 or IPv6 address: ").strip()
+
+
+def ask_confirmation(prompt: str) -> bool:
+    """Return true only for an explicit yes response."""
+    return input(prompt).strip().casefold() in {"y", "yes"}
+
+
 def wait_for_continue(prompt: str = "\nPress Enter to continue...") -> None:
     """Pause until user confirms to return to menu."""
     input(prompt)

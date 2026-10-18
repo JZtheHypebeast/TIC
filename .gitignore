@@ -31,12 +31,16 @@ htmlcov/
 # Environment/local overrides
 .env
 .env.local
+config/user.json
+config/user.json.tmp
 
 # Logs and runtime output
 logs/
 results/
 data/cache/
 data/temp/
+data/ip_reputation/inbox/
+data/ip_reputation/processed/
 
 # Local build/distribution
 build/
