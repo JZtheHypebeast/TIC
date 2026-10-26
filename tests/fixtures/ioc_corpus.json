@@ -1,0 +1,423 @@
+{
+  "_about": "Labelled IOC extraction corpus. Real cases are short excerpts from articles collected 2026-10-26; synthetic cases cover common defanging and false-positive patterns. expected = must be extracted; forbidden = must not be extracted; ignore = neither counted as hit nor miss; complete = expected is the full truth, so anything else extracted (not ignored) counts as a false positive.",
+  "cases": [
+    {
+      "name": "real: Aokigahara SHA1 IOC table",
+      "complete": true,
+      "text": "Recent samples communicate using the Microsoft-CryptoAPI/10.0 User-Agent, reflecting continued development across analyzed versions and configuration changes.\nIOCs\nType\nValue\nAokigahara SHA1\n007137599bc4d69ee952a5228b5fcb2c3b9a95a7\nAokigahara SHA1\n00d52c7e759d878f0d8a117502f6d854af13f007\nAokigahara SHA1\n04eddccb79db41e03a4ee8542e8a33d7f1d9fe18\nAokigahara SHA1\n057a2d1dedeb93b7765c455a9e0c469e7cbe4843\nAokigahara SHA1\n079ddf5cc7d6ca2e02f860f87d4d18c83db9d331\nAokigahara SHA1\n0b74ce90a39278fb97fe94f6306af71cbe679503\nAokigahara SHA1\n0c46ac5555cf8f305c1345a21d0802c52bf52cd8\nNote:  IP addresses and domains are intentionally defanged (e.g.,  [.] ) to prevent accidental resolution or hyperlinking.",
+      "expected": [
+        [
+          "hash",
+          "007137599bc4d69ee952a5228b5fcb2c3b9a95a7"
+        ],
+        [
+          "hash",
+          "00d52c7e759d878f0d8a117502f6d854af13f007"
+        ],
+        [
+          "hash",
+          "04eddccb79db41e03a4ee8542e8a33d7f1d9fe18"
+        ],
+        [
+          "hash",
+          "057a2d1dedeb93b7765c455a9e0c469e7cbe4843"
+        ],
+        [
+          "hash",
+          "079ddf5cc7d6ca2e02f860f87d4d18c83db9d331"
+        ],
+        [
+          "hash",
+          "0b74ce90a39278fb97fe94f6306af71cbe679503"
+        ],
+        [
+          "hash",
+          "0c46ac5555cf8f305c1345a21d0802c52bf52cd8"
+        ]
+      ]
+    },
+    {
+      "name": "real: DarkCore RAT indicator table",
+      "complete": true,
+      "source_urls": [
+        "https://gbhackers.com/darkcore-rat/",
+        "https://gbhackers.com/feed/"
+      ],
+      "text": "The recovered settings specify direct TCP communication with 217.156.8[.]148:43592. Tor and WebSocket options are disabled.\nIndicators of Compromise\nIndicator\nRole\nhxxps://update[.]cdnlinks[.]org/ReportPDFReader.exe\nExecutable download configured in PdfView.lnk\n217.156.8[.]148:43592\nDirect TCP C2 configured in the supplied executable\n2deedea02811bb8e288db1a96aac44bbfb533fd624b25f000823fa92baabd9a1\nSHA-256: ReportPDFReader.exe\n5102c02a158bd53649de66ecf627966f744e4fd46240523eb6cd11c348b2dfab\nSHA-256: PdfView.lnk",
+      "expected": [
+        [
+          "url",
+          "https://update.cdnlinks.org/ReportPDFReader.exe"
+        ],
+        [
+          "domain",
+          "update.cdnlinks.org"
+        ],
+        [
+          "ip",
+          "217.156.8.148"
+        ],
+        [
+          "hash",
+          "2deedea02811bb8e288db1a96aac44bbfb533fd624b25f000823fa92baabd9a1"
+        ],
+        [
+          "hash",
+          "5102c02a158bd53649de66ecf627966f744e4fd46240523eb6cd11c348b2dfab"
+        ],
+        [
+          "filetype",
+          "reportpdfreader.exe"
+        ],
+        [
+          "filetype",
+          "pdfview.lnk"
+        ]
+      ]
+    },
+    {
+      "name": "real: Sansec skimmer loader domains (.click/.top TLDs)",
+      "complete": true,
+      "text": "The first four domains,  manulfie.click, neswnsssn.click, lanhd6549tdhse.top,  and  additionalver.com , were used across hundreds of stores. “neswnsssn.click and manulfie.click expired and were registered again in May 2026. Both now use the nameservers of a domain parking service (abovedomains.com).” In October 2026, the threat actor switched to the  deepveindrilling.com  loader domain.",
+      "expected": [
+        [
+          "domain",
+          "manulfie.click"
+        ],
+        [
+          "domain",
+          "neswnsssn.click"
+        ],
+        [
+          "domain",
+          "lanhd6549tdhse.top"
+        ],
+        [
+          "domain",
+          "additionalver.com"
+        ],
+        [
+          "domain",
+          "deepveindrilling.com"
+        ]
+      ],
+      "ignore": [
+        [
+          "domain",
+          "abovedomains.com"
+        ]
+      ]
+    },
+    {
+      "name": "real: macOS stealer host artifacts and defanged C2",
+      "complete": true,
+      "text": "Defenders should check for the com.apple.systemupdater.plist LaunchAgent, hidden logs such as /tmp/.update-helper.log and /tmp/.cache-update.log, and hidden ZIP archives in /tmp.\nTraffic to escapeai[.]live, including its WebSocket endpoint, and to mikoblico[.]xyz warrants immediate investigation.",
+      "expected": [
+        [
+          "filetype",
+          "com.apple.systemupdater.plist"
+        ],
+        [
+          "filetype",
+          "update-helper.log"
+        ],
+        [
+          "filetype",
+          "cache-update.log"
+        ],
+        [
+          "domain",
+          "escapeai.live"
+        ],
+        [
+          "domain",
+          "mikoblico.xyz"
+        ]
+      ]
+    },
+    {
+      "name": "real: Brotli package versions are not IPs",
+      "complete": true,
+      "text": "Affected versions: Node.js 22.23.4, 24.22.1, 26.12.1 Python Brotli 1.2.1 Python brotlicffi 1.2.1.0 Proof-of-concept (PoC) exploits for Node2Shell have been published. They have been patched with the release of versions 1.2.1 and 1.2.1.0, respectively.",
+      "expected": [],
+      "forbidden": [
+        [
+          "ip",
+          "1.2.1.0"
+        ],
+        [
+          "filetype",
+          "node.js"
+        ]
+      ]
+    },
+    {
+      "name": "real: product names that look like domains",
+      "complete": true,
+      "text": "OpenBSD’s `httpd` now rejects ambiguous CL.TE request framing. Applications may be affected if they process Brotli-compressed data through ASP.NET Core request decompression. DeepSeek, Moonshot AI, Alibaba, MiniMax, StepFun, and Z.AI extracted billions of tokens. ZDI-CAN-33759 X.Org CVSS: 7.0. The model runs locally through llama.cpp and the dashboard is built with Next.js and Vue.js.",
+      "expected": [],
+      "forbidden": [
+        [
+          "domain",
+          "cl.te"
+        ],
+        [
+          "domain",
+          "asp.net"
+        ],
+        [
+          "domain",
+          "z.ai"
+        ],
+        [
+          "domain",
+          "x.org"
+        ],
+        [
+          "filetype",
+          "llama.cpp"
+        ],
+        [
+          "filetype",
+          "next.js"
+        ],
+        [
+          "filetype",
+          "vue.js"
+        ]
+      ]
+    },
+    {
+      "name": "real: git commit in an advisory link is not a file hash",
+      "text": "Pixar Animation Studio has issued an update to correct this vulnerability. More details can be found at:\nhttps://github.com/PixarAnimationStudios/OpenUSD/commit/7c62a43d8823dd4e1ef8c49fc1d72729e1ce6e36\nDisclosure Timeline",
+      "expected": [],
+      "forbidden": [
+        [
+          "hash",
+          "7c62a43d8823dd4e1ef8c49fc1d72729e1ce6e36"
+        ]
+      ]
+    },
+    {
+      "name": "real: kernel version is not a package pin",
+      "complete": true,
+      "text": "Announced on October 26, 2026, this third release of the year includes 126 package updates and  upgrades the Linux kernel  from version 6.19 to 7.1.5.kali.",
+      "expected": [],
+      "forbidden": [
+        [
+          "package",
+          "updates==7.1.5"
+        ]
+      ]
+    },
+    {
+      "name": "synthetic: hxxp URLs with defanged hosts",
+      "complete": true,
+      "text": "The dropper pulls the payload from hxxps://evil-cdn[.]com/load.php and a fallback at hxxp://45.12.9[.]8/x.sh before executing it.",
+      "expected": [
+        [
+          "url",
+          "https://evil-cdn.com/load.php"
+        ],
+        [
+          "url",
+          "http://45.12.9.8/x.sh"
+        ],
+        [
+          "domain",
+          "evil-cdn.com"
+        ],
+        [
+          "ip",
+          "45.12.9.8"
+        ]
+      ],
+      "ignore": [
+        [
+          "filetype",
+          "load.php"
+        ],
+        [
+          "filetype",
+          "x.sh"
+        ]
+      ]
+    },
+    {
+      "name": "synthetic: single-label defanged domain",
+      "complete": true,
+      "text": "The implant beacons to its C2 domain evil-cdn[.]com every 60 seconds.",
+      "expected": [
+        [
+          "domain",
+          "evil-cdn.com"
+        ]
+      ]
+    },
+    {
+      "name": "synthetic: other defang notations",
+      "complete": true,
+      "text": "Operators rotated between bad-domain(.)net and bad-domain[dot]org, with a staging server at 185.220.101{.}4 and phishing pages on hxxps[:]//secure-login{.}live/verify.",
+      "expected": [
+        [
+          "domain",
+          "bad-domain.net"
+        ],
+        [
+          "domain",
+          "bad-domain.org"
+        ],
+        [
+          "ip",
+          "185.220.101.4"
+        ],
+        [
+          "url",
+          "https://secure-login.live/verify"
+        ],
+        [
+          "domain",
+          "secure-login.live"
+        ]
+      ]
+    },
+    {
+      "name": "synthetic: newer gTLDs used by attackers",
+      "complete": true,
+      "text": "The loader contacts stage2-panel[.]icu, login-verify[.]sbs and cdn-auth[.]buzz in rotation.",
+      "expected": [
+        [
+          "domain",
+          "stage2-panel.icu"
+        ],
+        [
+          "domain",
+          "login-verify.sbs"
+        ],
+        [
+          "domain",
+          "cdn-auth.buzz"
+        ]
+      ]
+    },
+    {
+      "name": "synthetic: IPv6, CIDR and defanged email",
+      "complete": true,
+      "text": "Scanning originated from 2a03:2880:f12f:83:face:b00c:0:25de and the 203.0.113.0/24 range, while lures were sent from billing@secure-pay[.]top.",
+      "expected": [
+        [
+          "ip",
+          "2a03:2880:f12f:83:face:b00c:0:25de"
+        ],
+        [
+          "cidr",
+          "203.0.113.0/24"
+        ],
+        [
+          "email",
+          "billing@secure-pay.top"
+        ]
+      ],
+      "ignore": [
+        [
+          "domain",
+          "secure-pay.top"
+        ],
+        [
+          "ip",
+          "203.0.113.0"
+        ]
+      ]
+    },
+    {
+      "name": "synthetic: version strings are not IPs",
+      "complete": true,
+      "text": "The flaw is fixed in Chrome 130.0.6723.58 and OpenSSL 3.0.15.1; appliances running firmware version 10.2.4.1 remain vulnerable.",
+      "expected": [],
+      "forbidden": [
+        [
+          "ip",
+          "3.0.15.1"
+        ],
+        [
+          "ip",
+          "10.2.4.1"
+        ]
+      ]
+    },
+    {
+      "name": "synthetic: real IPs in prose survive version filtering",
+      "complete": true,
+      "text": "Version 2 of the malware connects to its C2 server at 91.92.243.10 on port 8443, with a backup IP address 5.2.71.18.",
+      "expected": [
+        [
+          "ip",
+          "91.92.243.10"
+        ],
+        [
+          "ip",
+          "5.2.71.18"
+        ]
+      ]
+    },
+    {
+      "name": "synthetic: labelled MD5 and SHA256",
+      "complete": true,
+      "text": "MD5: 44d88612fea8a8f36de82e1278abb02f\nSHA256: 275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f",
+      "expected": [
+        [
+          "hash",
+          "44d88612fea8a8f36de82e1278abb02f"
+        ],
+        [
+          "hash",
+          "275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f"
+        ]
+      ]
+    },
+    {
+      "name": "synthetic: git commit in prose is not a file hash",
+      "complete": true,
+      "text": "The fix landed in commit 3f2a9c1d8e7b6a5f4e3d2c1b0a9f8e7d6c5b4a39 of the upstream repository.",
+      "expected": []
+    },
+    {
+      "name": "synthetic: hash inside a VirusTotal link is kept",
+      "text": "See https://www.virustotal.com/gui/file/275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f for the sample.",
+      "expected": [
+        [
+          "hash",
+          "275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f"
+        ]
+      ]
+    },
+    {
+      "name": "synthetic: mutex names, not prose words",
+      "complete": true,
+      "text": "It creates a mutex that prevents double execution. The mutex \"XRS-48k2\" is checked at startup.",
+      "expected": [
+        [
+          "mutex",
+          "XRS-48k2"
+        ]
+      ],
+      "forbidden": [
+        [
+          "mutex",
+          "that"
+        ]
+      ]
+    },
+    {
+      "name": "synthetic: malicious package install",
+      "complete": true,
+      "text": "Victims were told to run pip install requests-darwin-lite==2.27.1 to fix the error.",
+      "expected": [
+        [
+          "package",
+          "requests-darwin-lite==2.27.1"
+        ]
+      ]
+    }
+  ]
+}

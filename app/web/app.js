@@ -1235,7 +1235,12 @@ function renderConfigField(field) {
 }
 
 function system() {
-  content.innerHTML = '<div class="grid"><article class="card"><h2>Connection check</h2><p class="muted">Run TIC’s existing local runtime check.</p><button class="button" id="check">Run check</button><div id="checkResult" aria-live="polite"></div></article></div>';
+  content.innerHTML = `<div class="grid">
+    <article class="card"><h2>Connection check</h2><p class="muted">Run TIC’s existing local runtime check.</p><button class="button" id="check">Run check</button><div id="checkResult" aria-live="polite"></div></article>
+    <article class="card two"><div class="card-head"><h2>Source health</h2><button class="button secondary" type="button" id="checkSources">${icon('activity')}Check sources now</button></div>
+      <p class="muted" id="sourceSummary">Feed status recorded by each pipeline’s latest run.</p>
+      <div id="sourceHealth" class="table-wrap" aria-live="polite"><p class="muted">Loading…</p></div></article>
+  </div>`;
   $('#check').addEventListener('click', async event => {
     const button = event.currentTarget; button.disabled = true; $('#checkResult').innerHTML = '<p class="muted">Running system check…</p>';
     try {
@@ -1246,6 +1251,48 @@ function system() {
     catch (error) { $('#checkResult').innerHTML = errorCard(error); }
     finally { button.disabled = false; }
   });
+  $('#checkSources').addEventListener('click', async event => {
+    const button = event.currentTarget;
+    button.disabled = true;
+    $('#sourceSummary').textContent = 'Checking every configured feed and API…';
+    try {
+      const sources = (await api('/api/sources/check', {})).sources || [];
+      const failed = sources.filter(source => !source.ok).length;
+      $('#sourceSummary').textContent = `Live check just now · ${sources.length - failed} of ${sources.length} sources reachable`;
+      renderSourceTable(sources);
+    } catch (error) { $('#sourceHealth').innerHTML = errorCard(error); }
+    finally { if (button.isConnected) button.disabled = false; }
+  });
+  loadLatestSourceHealth();
+}
+
+async function loadLatestSourceHealth() {
+  try {
+    const pipelines = (await api('/api/sources/health')).pipelines || [];
+    const rows = [];
+    pipelines.forEach(pipeline => (pipeline.feeds || []).forEach(feed => rows.push({ ...feed, pipelines: [pipeline.category] })));
+    const missing = pipelines.filter(pipeline => !pipeline.feeds).map(pipeline => categoryName(pipeline.category));
+    if (!$('#sourceHealth')) return;
+    if (!rows.length) {
+      $('#sourceHealth').innerHTML = '<p class="muted">No run has recorded feed status yet. Run a collection, or check the sources now.</p>';
+      return;
+    }
+    rows.sort((a, b) => Number(a.ok) - Number(b.ok));
+    const failed = rows.filter(row => !row.ok).length;
+    $('#sourceSummary').textContent = `Latest runs · ${rows.length - failed} of ${rows.length} feeds read${missing.length ? ` · no status yet for ${missing.join(', ')}` : ''}`;
+    renderSourceTable(rows);
+  } catch (error) { if ($('#sourceHealth')) $('#sourceHealth').innerHTML = errorCard(error); }
+}
+
+function renderSourceTable(rows) {
+  const target = $('#sourceHealth');
+  if (!target) return;
+  const label = url => { try { const parsed = new URL(url); return `${parsed.hostname.replace(/^www\./, '')}${parsed.pathname.length > 1 ? parsed.pathname : ''}`; } catch { return url; } };
+  target.innerHTML = `<table class="table"><thead><tr><th>Source</th><th>Used by</th><th>Status</th><th class="num">Items</th></tr></thead><tbody>${rows.map(row => `<tr>
+      <td><span class="source-url" title="${esc(row.url)}">${esc(label(row.url))}</span></td>
+      <td><span class="chips">${(row.pipelines || []).map(pipeline => `<span class="cat-name"><i class="cat-dot" data-cat="${esc(pipeline)}"></i>${esc(categoryName(pipeline))}</span>`).join('')}</span></td>
+      <td>${row.ok ? '<span class="badge status-completed">OK</span>' : `<span class="badge status-failed">Failed</span><small class="source-error">${esc(row.error || 'unavailable')}</small>`}</td>
+      <td class="num">${row.entries == null ? '—' : esc(row.entries)}</td></tr>`).join('')}</tbody></table>`;
 }
 
 show(location.hash.slice(1) || 'dashboard');

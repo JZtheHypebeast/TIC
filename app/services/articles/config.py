@@ -40,6 +40,49 @@ DEFAULT_CLASSIFICATION_WEIGHTS: dict[str, dict[str, float]] = {
     },
 }
 
+# Vendor research sites (host + path prefix, without "www."). When a news article links to one of
+# these, the cited report is fetched one hop for its indicator section.
+DEFAULT_CITED_REPORT_SOURCES = [
+    "blog.talosintelligence.com/",
+    "unit42.paloaltonetworks.com/",
+    "welivesecurity.com/en/",
+    "thedfirreport.com/20",
+    "microsoft.com/en-us/security/blog/20",
+    "securelist.com/",
+    "research.checkpoint.com/20",
+    "sentinelone.com/labs/",
+    "huntress.com/blog/",
+    "elastic.co/security-labs/",
+    "proofpoint.com/us/blog/threat-insight/",
+    "sansec.io/research/",
+    "cloud.google.com/blog/topics/threat-intelligence/",
+    "trendmicro.com/en_us/research/",
+    "news.sophos.com/en-us/",
+    "crowdstrike.com/en-us/blog/",
+    "zscaler.com/blogs/security-research/",
+    "fortinet.com/blog/threat-research/",
+    "recordedfuture.com/research/",
+    "group-ib.com/blog/",
+    "trellix.com/blogs/research/",
+    "rapid7.com/blog/post/",
+    "socket.dev/blog/",
+    "aikido.dev/blog/",
+    "wiz.io/blog/",
+    "blog.sekoia.io/",
+    "blackfog.com/",
+    "morphisec.com/blog/",
+    "netskope.com/blog/",
+    "cyfirma.com/research/",
+    "any.run/cybersecurity-blog/",
+    "esentire.com/blog/",
+    "akamai.com/blog/security-research/",
+    "jfrog.com/blog/",
+    "seqrite.com/blog/",
+    "cyble.com/blog/",
+    "bitdefender.com/en-us/blog/labs/",
+    "cisa.gov/news-events/cybersecurity-advisories/",
+]
+
 DEFAULT_PRIORITY_THRESHOLDS = {"high": 8.0, "medium": 4.0}
 DEFAULT_IOC_BOOSTS = {"hash": 0.8, "ip": 0.6, "url": 0.3, "domain": 0.2, "email": 0.2}
 
@@ -57,6 +100,9 @@ class ArticlesConfig:
     priority_thresholds: dict[str, float]
     ioc_boosts: dict[str, float]
     classification_min_score: float
+    follow_cited_reports: bool = True
+    cited_report_sources: tuple[str, ...] = tuple(DEFAULT_CITED_REPORT_SOURCES)
+    max_cited_reports: int = 2
 
     @classmethod
     def from_app_config(cls, app_config: dict[str, Any]) -> "ArticlesConfig":
@@ -76,6 +122,12 @@ class ArticlesConfig:
             priority_thresholds=_parse_weights(block.get("priority_thresholds_csv"), DEFAULT_PRIORITY_THRESHOLDS),
             ioc_boosts=_parse_weights(block.get("ioc_boosts_csv"), DEFAULT_IOC_BOOSTS),
             classification_min_score=float(block.get("classification_min_score", 1.5)),
+            follow_cited_reports=bool(block.get("follow_cited_reports", True)),
+            cited_report_sources=tuple(
+                source.lower().removeprefix("https://").removeprefix("http://").removeprefix("www.")
+                for source in _parse_csv(block.get("cited_report_sources_csv"), DEFAULT_CITED_REPORT_SOURCES)
+            ),
+            max_cited_reports=max(0, int(block.get("max_cited_reports", 2))),
         )
 
 

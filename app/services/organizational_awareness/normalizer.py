@@ -24,7 +24,7 @@ POC_HOST_HINTS = (
 def normalize_cve(
     cve: dict[str, Any],
     vendor: str,
-    kev_ids: set[str],
+    kev_ids: set[str] | dict[str, dict[str, Any]],
     *,
     source_url: str | None,
     source_type: str,
@@ -40,8 +40,9 @@ def normalize_cve(
 
     nvd_detail_url = f"https://nvd.nist.gov/vuln/detail/{cve_id}" if cve_id else None
     primary_source_url = source_url or nvd_detail_url
+    kev_details = kev_ids.get(cve_id.upper()) if isinstance(kev_ids, dict) else None
 
-    return {
+    normalized = {
         "@timestamp": published_iso or datetime.now(timezone.utc).isoformat(),
         "vulnerability": {
             "id": cve_id,
@@ -59,12 +60,17 @@ def normalize_cve(
         "source": {
             "url": primary_source_url,
             "type": source_type,
-            "verified": source_type in {"nvd_published", "nvd_modified", "org_rss"},
+            "verified": source_type in {"nvd_published", "nvd_modified", "org_rss", "kev_added"},
             "discovery_url": source_url,
         },
         "references": references,
         "modified_only": modified_only,
     }
+    if kev_details:
+        normalized["vulnerability"]["kev"] = {
+            key: kev_details[key] for key in ("date_added", "due_date", "ransomware_use", "required_action") if kev_details.get(key)
+        }
+    return normalized
 
 
 def extract_description(cve: dict[str, Any]) -> str:
@@ -90,7 +96,8 @@ def extract_cvss(cve: dict[str, Any]) -> tuple[float | None, str | None]:
     if not isinstance(metrics, dict):
         return None, None
 
-    for metric_key in ["cvssMetricV31", "cvssMetricV30", "cvssMetricV2"]:
+    # CVSS 4.0 sits after 3.1: many fresh CNA records carry only a 4.0 score.
+    for metric_key in ["cvssMetricV31", "cvssMetricV40", "cvssMetricV30", "cvssMetricV2"]:
         metric_value = metrics.get(metric_key)
         if not metric_value:
             continue
@@ -100,7 +107,9 @@ def extract_cvss(cve: dict[str, Any]) -> tuple[float | None, str | None]:
             if isinstance(first, dict):
                 cvss_data = first.get("cvssData", {})
                 if isinstance(cvss_data, dict):
-                    return _to_float(cvss_data.get("baseScore")), _to_optional_str(cvss_data.get("baseSeverity"))
+                    # NVD 2.0 keeps the CVSS v2 severity on the metric, not inside cvssData.
+                    severity = cvss_data.get("baseSeverity") or first.get("baseSeverity")
+                    return _to_float(cvss_data.get("baseScore")), _to_optional_str(severity)
 
         if isinstance(metric_value, dict):
             cvss_data = metric_value.get("cvssData", {})

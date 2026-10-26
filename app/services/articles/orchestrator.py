@@ -6,6 +6,7 @@ import logging
 import json
 import ipaddress
 import re
+from collections import Counter
 from functools import lru_cache
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -17,8 +18,16 @@ from app.services.llm.client import LLMClient
 from app.services.llm.normalizers import normalize_article_payload
 from app.services.llm.prompts import articles as article_prompts
 from app.services.articles.article_fetcher import fetch_page
-from app.services.articles.classifier import classify_article, compute_priority, extract_iocs, ioc_boost_score
-from app.services.articles.cleaner import clean_article_text
+from app.services.articles.classifier import (
+    HASH_ALGORITHMS,
+    _valid_host,
+    classify_article,
+    compute_priority,
+    extract_iocs,
+    ioc_boost_score,
+    refang,
+)
+from app.services.articles.cleaner import clean_article_text, find_article_links
 from app.services.articles.config import ArticlesConfig
 from app.services.articles.dedupe import dedupe_records
 from app.services.articles.rss_client import FeedEntry, fetch_entries
@@ -80,6 +89,7 @@ def collect(
     logger.info("Articles: fetching RSS feeds=%s", len(cfg.rss_feeds))
     total_feeds = max(len(cfg.rss_feeds), 1)
     progress_bar(0, total_feeds, prefix="Articles", status=f"fetching RSS feeds 0/{len(cfg.rss_feeds)}")
+    feed_health: list[dict[str, Any]] = []
     feed_entries = fetch_entries(
         cfg.rss_feeds,
         logger,
@@ -90,8 +100,13 @@ def collect(
             prefix="Articles",
             status=f"fetching RSS feeds {current}/{total}",
         ),
+        health=feed_health,
     )
     logger.info("Articles: fetched feed entries=%s", len(feed_entries))
+    # Items that all link to one page (e.g. ZDI "upcoming advisories") point at a listing, not an
+    # article; their RSS summary is the useful content.
+    link_counts = Counter((entry.feed, entry.url) for entry in feed_entries)
+    listing_links = {key for key, count in link_counts.items() if count > 1}
 
     progress_bar(0, 100, prefix="Articles", status="filtering by lookback window")
     filtered = _filter_entries(feed_entries, start, cfg.include_entries_without_date)
@@ -103,7 +118,8 @@ def collect(
     fetch_start = datetime.now(timezone.utc)
     for index, entry in enumerate(filtered, start=1):
         _render_entry_progress(index - 1, len(filtered), fetch_start, entry.title or "Untitled", stage="fetch")
-        raw_body = fetch_page(entry.url, logger) if cfg.allow_network else ""
+        is_listing = (entry.feed, entry.url) in listing_links
+        raw_body = fetch_page(entry.url, logger) if cfg.allow_network and not is_listing else ""
         fetched_text = clean_article_text(raw_body, min_words=cfg.min_text_words) if raw_body else ""
         if fetched_text and _looks_like_navigation_noise(fetched_text):
             logger.info(
@@ -122,6 +138,14 @@ def collect(
             text = summary_text or fetched_text
 
         iocs = extract_iocs(text, source_urls=[entry.url, entry.feed])
+        cited_reports: list[str] = []
+        if raw_body and cfg.follow_cited_reports and cfg.max_cited_reports:
+            for cited_url in _cited_report_urls(raw_body, entry.url, cfg.cited_report_sources, cfg.max_cited_reports):
+                cited_iocs = _cited_report_iocs(cited_url, [entry.url, entry.feed], cfg.min_text_words, logger)
+                if cited_iocs is None:
+                    continue
+                cited_reports.append(cited_url)
+                iocs = _merge_cited_iocs(iocs, cited_iocs)
         classification, class_score, class_reasons = classify_article(
             text,
             cfg.classification_weights,
@@ -141,6 +165,7 @@ def collect(
                 "classification_signals": class_reasons,
                 "priority": compute_priority(score, cfg.priority_thresholds),
                 "iocs": iocs,
+                "cited_reports": cited_reports,
                 "text_preview": text[:2200] if text else "",
                 "raw_text": text[:30000] if text else "",
                 "llm_text": _build_llm_input_text(entry.title or "Untitled", text),
@@ -301,10 +326,64 @@ def collect(
         llm_enriched=llm_enriched,
         progress={"processed": len(processed_records), "total": len(processed_records)},
     )
+    final_payload["sources"]["feed_health"] = feed_health
     progress_bar(0, 100, prefix="Articles", status="writing outputs")
     _write_partial_snapshot(run_dir=run_dir, repository=repository, payload=final_payload)
     progress_bar(100, 100, prefix="Articles", status="done")
     return final_payload
+
+
+def _cited_report_urls(raw_html: str, article_url: str, sources: tuple[str, ...], limit: int) -> list[str]:
+    """Links in the article body that point to a known vendor research report (not its homepage)."""
+    article_host = _bare_host(article_url)
+    picked: list[str] = []
+    for link in find_article_links(raw_html, article_url):
+        parsed = urlparse(link)
+        host = _bare_host(link)
+        if not host or host == article_host:
+            continue
+        location = f"{host}{parsed.path}".lower()
+        for prefix in sources:
+            if location.startswith(prefix) and len(location) - len(prefix) > 6:
+                clean = link.split("#", 1)[0]
+                if clean not in picked:
+                    picked.append(clean)
+                break
+        if len(picked) >= limit:
+            break
+    return picked
+
+
+def _cited_report_iocs(url: str, citing_urls: list[str], min_words: int, logger: logging.Logger) -> list[dict[str, Any]] | None:
+    """Extract IOCs from a cited report; None when the page could not be read."""
+    page = fetch_page(url, logger)
+    text = clean_article_text(page, min_words=min_words) if page else ""
+    if not text:
+        return None
+    iocs = extract_iocs(text, source_urls=[url, *citing_urls])
+    for ioc in iocs:
+        ioc["source"] = url
+    return iocs
+
+
+def _merge_cited_iocs(base: list[dict[str, Any]], cited: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Append cited-report IOCs that the article itself did not already contain."""
+    seen = {(item.get("type"), item.get("value")) for item in base}
+    merged = list(base)
+    for item in cited:
+        key = (item.get("type"), item.get("value"))
+        if key not in seen:
+            seen.add(key)
+            merged.append(item)
+    return merged
+
+
+def _bare_host(url: str) -> str:
+    try:
+        host = (urlparse(url).hostname or "").lower()
+    except ValueError:
+        return ""
+    return host.removeprefix("www.")
 
 
 def _active_profile_name(config: dict[str, Any]) -> str:
@@ -714,8 +793,8 @@ def _has_ioc_signal(text: str) -> bool:
     if not text:
         return False
     lowered = text.casefold()
-    if "[.]" in text:
-        return True
+    if refang(text)[1]:
+        return True  # defanged indicators ([.], hxxp, [@] ...)
     if "http://" in lowered or "https://" in lowered:
         return True
     if re.search(r"\b(?:\d{1,3}\.){3}\d{1,3}\b", text):
@@ -1611,6 +1690,8 @@ def _merge_validated_llm_iocs(
             continue
         seen.add(key)
         entry: dict[str, Any] = {"type": normalized_type, "value": normalized_value}
+        if normalized_type == "hash":
+            entry["algorithm"] = HASH_ALGORITHMS[len(normalized_value)]
         if normalized_type == "ip":
             entry["ip_scope"] = _ip_scope(normalized_value)
             details = str(candidate.get("context") or "").strip()
@@ -1623,21 +1704,38 @@ def _merge_validated_llm_iocs(
 
 def _normalize_ioc_type(raw_type: str) -> str:
     """Map IOC type aliases to report IOC types."""
-    alias = raw_type.strip().lower()
-    if alias in {"filename", "file", "filepath"}:
+    alias = re.sub(r"[\s_-]+", " ", raw_type.strip().lower())
+    if alias in {"filename", "file", "filepath", "file name", "file path"}:
         return "filetype"
     if alias in {"function", "method", "symbol"}:
         return "code_symbol"
     if alias in {"pkg", "dependency"}:
         return "package"
-    return alias
+    if alias in {"md5", "sha1", "sha 1", "sha256", "sha 256", "sha512", "sha 512", "file hash", "hash", "checksum"}:
+        return "hash"
+    if alias in {"ipv4", "ipv6", "ip address", "ipv4 address", "ipv6 address", "ip"}:
+        return "ip"
+    if alias in {"hostname", "fqdn", "domain name", "domain"}:
+        return "domain"
+    if alias in {"uri", "url"}:
+        return "url"
+    if alias in {"email address", "e mail", "email"}:
+        return "email"
+    if alias in {"registry", "registry key", "registry_key"}:
+        return "registry_key"
+    return alias.replace(" ", "_")
 
 
 def _normalize_ioc_value(ioc_type: str, value: str) -> str:
     """Normalize IOC value shape for deterministic matching."""
-    out = value.strip().strip("[](){}<>\"'.,;:")
+    out = refang(value.strip())[0].strip("[](){}<>\"'.,;:")
+    if ioc_type == "hash":
+        out = out.lower()
+        return out if re.fullmatch(r"[0-9a-f]+", out) and len(out) in HASH_ALGORITHMS else ""
+    if ioc_type == "email":
+        out = out.lower()
+        return out if re.fullmatch(r"[a-z0-9._%+-]{1,64}@[a-z0-9.-]+", out) and _valid_host(out.split("@", 1)[1]) else ""
     if ioc_type == "url":
-        out = out.replace("[.]", ".")
         out = out.split()[0]
         try:
             parsed = urlparse(out)
@@ -1660,15 +1758,7 @@ def _normalize_ioc_value(ioc_type: str, value: str) -> str:
         out = out.split("/", 1)[0].split(":", 1)[0].strip()
         if out.startswith("www."):
             out = out[4:]
-        if "." not in out:
-            return ""
-        labels = out.split(".")
-        if any(not label for label in labels):
-            return ""
-        tld = labels[-1]
-        if not tld.isalpha() or len(tld) < 2:
-            return ""
-        return out
+        return out if _valid_host(out) else ""
     if ioc_type == "ip":
         out = out.replace("[.]", ".")
         if out.startswith("http://") or out.startswith("https://"):
@@ -1708,13 +1798,11 @@ def _ioc_value_present_in_text(ioc_type: str, value: str, raw_text: str) -> bool
     """Ensure candidate IOC appears in source text to avoid hallucinated additions."""
     if not raw_text:
         return False
+    # Compare against the refanged article so every defang style ([.], (.), hxxp, [@]) matches.
+    raw_text = refang(raw_text)[0]
     haystack = raw_text.casefold()
     if ioc_type == "ip":
-        parts = value.split(".")
-        if len(parts) != 4:
-            return False
-        defanged = "[.]".join(parts).casefold()
-        return value.casefold() in haystack or defanged in haystack
+        return re.search(rf"(?<![\w.:]){re.escape(value.casefold())}(?![\w]|\.\d)", haystack) is not None
     if ioc_type == "hash":
         compact = re.sub(r"[^a-fA-F0-9]", "", value).casefold()
         if not compact:

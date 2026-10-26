@@ -102,6 +102,23 @@ source_registry:
       rss_url: https://gbhackers.com/feed/,https://www.bleepingcomputer.com/feed/,https://thehackernews.com/feeds/posts/default,https://www.securityweek.com/feed,https://advisories.ncsc.nl/rss/advisories,https://filestore.fortinet.com/fortiguard/rss/ir.xml,https://www.exploit-db.com/rss.xml,https://www.zerodayinitiative.com/rss/upcoming/,https://www.zerodayinitiative.com/rss/published/
       notes: Legacy article intelligence source mix used in pre-healthcare version.
 
+    vendor_threat_research:
+      id: vendor_threat_research
+      name: Vendor Threat Research Blogs
+      enabled: true
+      category_targets: articles,organizational_awareness
+      source_type: threat_research
+      classification: operational_alert_sources
+      priority: high
+      region: international
+      sector: cross-sector
+      language: en
+      collection_mode: rss
+      format: rss/html
+      url: ""
+      rss_url: https://blog.talosintelligence.com/rss/,https://unit42.paloaltonetworks.com/feed/,https://www.welivesecurity.com/en/rss/feed/,https://thedfirreport.com/feed/,https://www.microsoft.com/en-us/security/blog/topic/threat-intelligence/feed/,https://securelist.com/feed/,https://research.checkpoint.com/feed/,https://www.sentinelone.com/labs/feed/,https://www.huntress.com/blog/rss.xml,https://www.elastic.co/security-labs/rss/feed.xml,https://www.proofpoint.com/us/threat-insight-blog.xml
+      notes: Primary research (Talos, Unit 42, ESET, DFIR Report, Microsoft, Securelist, Check Point, SentinelLabs, Huntress, Elastic, Proofpoint) with full indicator sections.
+
     legacy_fin_geofeed_regional:
       id: legacy_fin_geofeed_regional
       name: Legacy Financial GeoFeed - Regional Geopolitical Cyber Context

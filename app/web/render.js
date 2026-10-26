@@ -159,7 +159,9 @@
 
   function renderMarkdown(source) {
     const ctx = { ids: new Set(), headings: [] };
-    const body = decorate(blocks(String(source ?? '').replace(/\r\n?/g, '\n').split('\n'), ctx));
+    // [[PAGE_BREAK]] is a PDF-export marker; on screen the section headings already separate entries.
+    const lines = String(source ?? '').replace(/\r\n?/g, '\n').split('\n').filter(line => line.trim() !== '[[PAGE_BREAK]]');
+    const body = decorate(blocks(lines, ctx));
     const sections = ctx.headings.filter(item => item.level === 2);
     const toc = sections.length >= 3
       ? `<nav class="md-toc" aria-label="Report sections"><p class="md-toc-title">Sections <small>${sections.length}</small></p><ol>${sections.map(item => `<li><a href="#${item.id}" data-md-anchor="${item.id}">${item.html.replace(/<a\b[^>]*>|<\/a>/g, '')}</a></li>`).join('')}</ol></nav>`

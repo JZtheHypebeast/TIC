@@ -13,6 +13,7 @@ from urllib.parse import unquote, urlparse
 from typing import Any, TYPE_CHECKING
 
 from app.web.jobs import JobManager
+from app.web.sources import check_sources, latest_feed_health
 from app.core.settings import save_user_overrides
 
 if TYPE_CHECKING:
@@ -62,6 +63,8 @@ def create_handler(actions: MenuActions, results_root: Path, config: dict[str, A
                 self._json(200, {"tree": _result_tree(results_root)})
             elif parsed.path == "/api/results/runs":
                 self._json(200, {"runs": _result_runs(results_root)})
+            elif parsed.path == "/api/sources/health":
+                self._json(200, {"pipelines": latest_feed_health(results_root)})
             elif parsed.path.startswith("/api/file/"):
                 self._serve_file(unquote(parsed.path[len("/api/file/"):]))
             else:
@@ -148,6 +151,8 @@ def create_handler(actions: MenuActions, results_root: Path, config: dict[str, A
                     self._json(200, _json_safe(actions.scan_ip_reputation_inbox(set(selected))))
                 elif path == "/api/system/check":
                     self._json(200, {"result": actions.test_connections()})
+                elif path == "/api/sources/check":
+                    self._json(200, {"sources": check_sources(config)})
                 else:
                     self._json(404, {"error": "Not found"})
             except (ValueError, TypeError) as exc:

@@ -4,6 +4,9 @@ from __future__ import annotations
 
 import ipaddress
 import re
+from bisect import bisect_left
+from functools import lru_cache
+from pathlib import Path
 from typing import Any
 from urllib.parse import urlparse
 
@@ -56,33 +59,109 @@ def compute_priority(score: float, thresholds: dict[str, float] | None = None) -
     return "low"
 
 
+_DEFANG_RE = re.compile(
+    r"(?P<scheme>\bh(?:xx|XX|xX|Xx)p(?=s?(?::|\[)))"
+    r"|(?P<sep>\[:\]//|\[://\]|\[:/{1,2}\]/?)"
+    r"|(?P<dot>[ \t]?(?:\[\.\]|\(\.\)|\{\.\}|\[dot\]|\(dot\)|\{dot\})[ \t]?)"
+    r"|(?P<at>\[@\]|\(@\)|\[at\]|\(at\))",
+    re.IGNORECASE,
+)
+_DEFANG_REPLACEMENTS = {"scheme": "http", "sep": "://", "dot": ".", "at": "@"}
+_URL_RE = re.compile(r"https?://[^\s<>'\"\]\)]+", re.IGNORECASE)
+_IPV4_RE = re.compile(r"(?<![\d.])(?:\d{1,3}\.){3}\d{1,3}(?!\d|\.\d)")
+_IPV6_RE = re.compile(r"(?<![\w:.])(?=[0-9A-Fa-f:]*::?[0-9A-Fa-f]*:)[0-9A-Fa-f:]{6,39}(?![\w:])")
+_EMAIL_RE = re.compile(r"(?<![\w.+-])[A-Za-z0-9._%+-]{1,64}@([A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+)\b")
+# Not inside a longer dotted token, but a leading "." after "/" or a space is a hidden file (/tmp/.cache.log).
+_DOMAIN_RE = re.compile(r"(?<![\w@-])(?<!\w\.)([A-Za-z0-9][A-Za-z0-9-]{0,62}(?:\.[A-Za-z0-9-]{1,63})+)(?![\w-])")
+_HASH_RE = re.compile(r"\b[a-fA-F0-9]{32,128}\b")
+_DOTTED_NUMBER_RE = re.compile(r"(?<![\d.])\d+(?:\.\d+){2,}(?![\d.])")
+# Words directly before a dotted number that mark it as a software version rather than an address.
+_VERSION_CUE_RE = re.compile(
+    r"(?:\bversions?|\bv|\breleases?|\bbuild|\bfirmware|\bkernel|\bpatch(?:ed)?|\bupdated?|\bupgraded?|\bfixed in|\bprior to|\bbefore|\bthrough)\W{0,3}$",
+    re.IGNORECASE,
+)
+# Words near an address that confirm it is network infrastructure.
+_IP_CUE_RE = re.compile(r"\b(?:ip|ipv4|c2|c&c|server|address|host|connects?|beacon\w*|callback|port|resolv\w*|infrastructure|scann\w*)\b", re.IGNORECASE)
+_COMMIT_CONTEXT_RE = re.compile(r"(?:/commits?/|/tree/|/blob/|\bcommit\s*(?:id|hash|sha)?\s*[:#]?\s*)$", re.IGNORECASE)
+HASH_ALGORITHMS = {32: "md5", 40: "sha1", 56: "sha224", 64: "sha256", 96: "sha384", 128: "sha512"}
+
+
+def refang(text: str) -> tuple[str, list[int]]:
+    """Undo common defanging (hxxp, [.], (.), {.}, [dot], [:]//, [@]).
+
+    Returns the refanged text and the sorted output offsets where a replacement happened, so callers
+    can tell which values the author defanged on purpose.
+    """
+    pieces: list[str] = []
+    marks: list[int] = []
+    size = 0
+    last = 0
+    for match in _DEFANG_RE.finditer(text):
+        chunk = text[last : match.start()]
+        pieces.append(chunk)
+        size += len(chunk)
+        replacement = _DEFANG_REPLACEMENTS[match.lastgroup or "dot"]
+        marks.append(size)
+        pieces.append(replacement)
+        size += len(replacement)
+        last = match.end()
+    pieces.append(text[last:])
+    return "".join(pieces), marks
+
+
+def _is_commit_id(text: str, start: int) -> bool:
+    """Version-control commit IDs share the SHA1 shape but are not file hashes."""
+    return bool(_COMMIT_CONTEXT_RE.search(text[max(0, start - 40) : start]))
+
+
+def _touches(marks: list[int], start: int, end: int) -> bool:
+    """Return True when any defang replacement offset falls inside [start, end]."""
+    index = bisect_left(marks, start)
+    return index < len(marks) and marks[index] <= end
+
+
 def extract_iocs(text: str, source_urls: list[str] | None = None) -> list[dict[str, str]]:
     """Extract article IOCs while suppressing source-site self references."""
     if not text:
         return []
 
-    url_re = re.compile(r"https?://[^\s<>'\"\]\)]+", re.IGNORECASE)
-    ip_re = re.compile(r"\b(?:\d{1,3}\.){3}\d{1,3}\b")
-    defanged_ip_re = re.compile(r"\b\d{1,3}(?:\[\.\]|\.)\d{1,3}(?:\[\.\]|\.)\d{1,3}(?:\[\.\]|\.)\d{1,3}\b")
-    defanged_domain_re = re.compile(r"\b([A-Za-z0-9-]+(?:\[\.\]|\.)[A-Za-z0-9-]+(?:\[\.\][A-Za-z0-9-]+)+)\b")
-    domain_re = re.compile(r"\b([A-Za-z0-9.-]+\.[A-Za-z]{2,})\b")
-    hash_re = re.compile(r"\b[a-fA-F0-9]{32,128}\b")
+    text, defang_marks = refang(text)
     source_domains = _collect_source_domains(source_urls or [])
 
     found: list[dict[str, str]] = []
-    for match in url_re.findall(text):
-        url_value = _normalize_url_ioc(match.rstrip(").,;:!?'\""))
-        if not url_value:
+    url_spans: list[tuple[int, int, bool]] = []
+    for match in _URL_RE.finditer(text):
+        raw = match.group(0).rstrip(").,;:!?'\"")
+        url_value = _normalize_url_ioc(raw)
+        if not url_value or not _valid_host(_normalize_domain(url_value)):
             continue
+        url_spans.append((match.start(), match.start() + len(raw), _touches(defang_marks, match.start(), match.start() + len(raw))))
         if _url_is_source(url_value, source_domains):
             continue
         found.append({"type": "url", "value": url_value})
+
+    def in_url(start: int, end: int) -> tuple[bool, bool]:
+        """(inside a URL, inside a defanged URL)."""
+        for url_start, url_end, defanged in url_spans:
+            if url_start <= start and end <= url_end:
+                return True, defanged
+        return False, False
+
     ip_occurrences: list[tuple[int, int, str]] = []
-    for match in ip_re.finditer(text):
-        ip_occurrences.append((match.start(), match.end(), match.group(0)))
-    for match in defanged_ip_re.finditer(text):
-        ip_occurrences.append((match.start(), match.end(), match.group(0).replace("[.]", ".")))
-    ip_occurrences.sort(key=lambda item: item[0])
+    for match in _IPV4_RE.finditer(text):
+        value = match.group(0)
+        try:
+            ipaddress.IPv4Address(value)
+        except ValueError:
+            continue
+        cidr = re.match(r"/(\d{1,2})\b", text[match.end() : match.end() + 4])
+        if cidr and int(cidr.group(1)) <= 32:
+            found.append({"type": "cidr", "value": str(ipaddress.ip_network(f"{value}/{cidr.group(1)}", strict=False))})
+            continue
+        defanged = _touches(defang_marks, match.start(), match.end()) or in_url(match.start(), match.end())[1]
+        if not defanged and _looks_like_version_number(text, match.start(), match.end()):
+            continue
+        ip_occurrences.append((match.start(), match.end(), value))
     for idx, (start, end, value) in enumerate(ip_occurrences):
         next_start = ip_occurrences[idx + 1][0] if idx + 1 < len(ip_occurrences) else None
         found.append(
@@ -93,6 +172,18 @@ def extract_iocs(text: str, source_urls: list[str] | None = None) -> list[dict[s
                 "details": _extract_ip_details(text, start, end, next_start),
             }
         )
+    for match in _IPV6_RE.finditer(text):
+        try:
+            address = ipaddress.IPv6Address(match.group(0))
+        except ValueError:
+            continue
+        if address.is_unspecified or address.is_loopback:
+            continue
+        found.append({"type": "ip", "value": str(address), "ip_scope": _ip_scope(str(address))})
+    for match in _EMAIL_RE.finditer(text):
+        domain = match.group(1).lower()
+        if _valid_host(domain) and domain not in source_domains:
+            found.append({"type": "email", "value": match.group(0).lower()})
     found.extend(_extract_package_iocs(text))
     found.extend(_extract_code_symbol_iocs(text))
     found.extend(_extract_registry_iocs(text))
@@ -101,57 +192,63 @@ def extract_iocs(text: str, source_urls: list[str] | None = None) -> list[dict[s
     found.extend(_extract_k8s_artifacts(text))
     found.extend(_extract_path_iocs(text))
     found.extend(_extract_command_iocs(text))
-    for match in defanged_domain_re.finditer(text):
-        value = _normalize_domain_ioc(match.group(1))
-        if not value:
-            continue
-        if _looks_like_filename(value):
-            found.append({"type": "filetype", "value": value, "context": _extract_file_context(text, value)})
-            continue
-        if _looks_like_code_token(value):
-            continue
-        if _looks_like_false_domain_token(value, text, match.start(1), match.end(1)):
-            continue
-        if value not in source_domains:
-            found.append({"type": "domain", "value": value})
-    hash_matches = list(hash_re.finditer(text))
+    hash_matches = list(_HASH_RE.finditer(text))
     for idx, match in enumerate(hash_matches):
         normalized = match.group(0).lower()
-        if len(normalized) in {32, 40, 56, 64, 96, 128}:
+        if len(normalized) in HASH_ALGORITHMS:
             if _is_wrapped_hash_fragment(text, match.start(), match.end()):
+                continue
+            if _is_commit_id(text, match.start()):
                 continue
             next_start = hash_matches[idx + 1].start() if idx + 1 < len(hash_matches) else None
             found.append(
                 {
                     "type": "hash",
                     "value": normalized,
+                    "algorithm": HASH_ALGORITHMS[len(normalized)],
                     "context": _extract_hash_context(text, match.start(), match.end(), next_start=next_start),
                 }
             )
     separated_hashes = _extract_separated_hashes(text)
     for idx, (value, start, end) in enumerate(separated_hashes):
+        if _is_commit_id(text, start):
+            continue
         next_start = separated_hashes[idx + 1][1] if idx + 1 < len(separated_hashes) else None
         found.append(
             {
                 "type": "hash",
                 "value": value,
+                "algorithm": HASH_ALGORITHMS[len(value)],
                 "context": _extract_hash_context(text, start, end, next_start=next_start),
             }
         )
-    for match in domain_re.finditer(text):
-        value = _normalize_domain_ioc(match.group(1))
+    for match in _DOMAIN_RE.finditer(text):
+        token = match.group(1)
+        value = _normalize_domain_ioc(token)
         if not value:
             continue
         if value.startswith("www."):
             value = value[4:]
+        inside_url, url_defanged = in_url(match.start(1), match.end(1))
+        defanged = url_defanged or _touches(defang_marks, match.start(1), match.end(1))
+        if value in KNOWN_SOFTWARE_NAMES:
+            continue
+        if text[match.end(1) : match.end(1) + 1] == "(":
+            continue  # a call such as express.json() is code, not a file or host
         if _looks_like_filename(value):
+            if inside_url or _looks_like_product_filename(token):
+                continue  # URL path segments duplicate the URL IOC; "Node.js"-style names are products
             found.append({"type": "filetype", "value": value, "context": _extract_file_context(text, value)})
+            continue
+        if not _valid_host(value):
             continue
         if _looks_like_code_token(value):
             continue
         if _looks_like_false_domain_token(value, text, match.start(1), match.end(1)):
             continue
-        if value.count(".") >= 1 and not value.replace(".", "").isdigit() and value not in source_domains:
+        if not defanged and token != token.lower():
+            continue  # "ASP.NET", "Z.AI", "X.Org" or a run-together sentence ("attack.Microsoft"), not a written domain
+        if value not in source_domains:
             found.append({"type": "domain", "value": value})
 
     deduped: list[dict[str, str]] = []
@@ -406,6 +503,37 @@ FILE_EXTENSIONS = {
     "log",
     "pdf",
     "mp3",
+    "lnk",
+    "msi",
+    "iso",
+    "img",
+    "vhd",
+    "vhdx",
+    "hta",
+    "jse",
+    "vbe",
+    "wsf",
+    "scr",
+    "cpl",
+    "docm",
+    "xlsm",
+    "pptm",
+    "chm",
+    "dmg",
+    "pkg",
+    "deb",
+    "rpm",
+    "cmd",
+    "psm1",
+    "xll",
+    "dylib",
+    "sys",
+    "plist",
+}
+# Well-known software whose names look like files or domains.
+KNOWN_SOFTWARE_NAMES = {
+    "node.js", "next.js", "nuxt.js", "vue.js", "react.js", "express.js", "angular.js", "three.js", "chart.js", "d3.js",
+    "socket.io", "asp.net", "ado.net", "vb.net", "llama.cpp", "whisper.cpp",
 }
 
 CODE_TOKEN_SUFFIXES = {"on", "off", "in", "out", "ref", "map"}
@@ -540,22 +668,71 @@ def _looks_like_code_token(token: str) -> bool:
     return False
 
 
+@lru_cache(maxsize=1)
+def _known_tlds() -> frozenset[str]:
+    """IANA top-level domains (config/iana_tlds.txt), falling back to a common subset."""
+    path = Path(__file__).resolve().parents[3] / "config" / "iana_tlds.txt"
+    try:
+        lines = path.read_text(encoding="utf-8").splitlines()
+    except OSError:
+        return frozenset(COMMON_TLDS | {"onion"})
+    return frozenset(line.strip().lower() for line in lines if line.strip() and not line.startswith("#")) | {"onion"}
+
+
+def _valid_host(host: str) -> bool:
+    """Return True for an IP address or a domain with well-formed labels and a real TLD."""
+    if not host:
+        return False
+    try:
+        ipaddress.ip_address(host.strip("[]"))
+        return True
+    except ValueError:
+        pass
+    labels = host.lower().split(".")
+    if len(labels) < 2 or any(not label or len(label) > 63 or label.startswith("-") or label.endswith("-") for label in labels):
+        return False
+    return labels[-1] in _known_tlds()
+
+
+def _looks_like_product_filename(token: str) -> bool:
+    """'Node.js'/'Three.js' style product names: capitalized name with a script extension."""
+    return token.rsplit(".", 1)[-1].lower() in {"js", "ts"} and token[:1].isupper()
+
+
+def _looks_like_version_number(text: str, start: int, end: int) -> bool:
+    """Return True when a fanged dotted quad reads as a software version rather than an address."""
+    value = text[start:end]
+    line_begin = text.rfind("\n", 0, start) + 1
+    line_stop = text.find("\n", end)
+    line_stop = len(text) if line_stop < 0 else line_stop
+    if re.fullmatch(rf"\s*{re.escape(value)}(?::\d{{1,5}})?\s*", text[line_begin:line_stop]):
+        return False  # an address on its own line is an indicator table row
+    if re.match(r":\d{2,5}\b", text[end : end + 6]):
+        return False  # address:port
+    left = text[max(line_begin, start - 80) : start]
+    if _IP_CUE_RE.search(left[-40:]) or re.search(r"\b(?:indicators?|iocs?)\b", left, re.IGNORECASE):
+        return False
+    if _VERSION_CUE_RE.search(left[-24:]):
+        return True
+    for match in _DOTTED_NUMBER_RE.finditer(text[max(line_begin, start - 80) : min(line_stop, end + 80)]):
+        token = match.group(0)
+        if token == value:
+            continue
+        if token.count(".") != 3:
+            return True  # neighbouring 3-part or 5+-part numbers make this a version list
+        try:
+            ipaddress.IPv4Address(token)
+        except ValueError:
+            return True
+    return False
+
+
 def _looks_like_false_domain_token(token: str, text: str, start: int, end: int) -> bool:
     """Filter non-domain tokens that look like guard/code identifiers."""
     if token in KNOWN_FALSE_DOMAINS:
         return True
     if token.startswith(("fd.", "var.", "let.", "const.", "this.")):
         return True
-
-    labels = token.split(".")
-    if len(labels) >= 2:
-        tld = labels[-1]
-        if not tld.isalpha():
-            return True
-        if tld not in COMMON_TLDS and len(tld) != 2:
-            return True
-        if tld not in COMMON_TLDS and len(labels) == 2 and len(labels[0]) <= 3 and len(tld) >= 8:
-            return True
 
     left = text[max(0, start - 28) : start].lower()
     right = text[end : min(len(text), end + 28)].lower()
@@ -611,9 +788,10 @@ def _extract_mutex_iocs(text: str) -> list[dict[str, str]]:
     """Extract explicit mutex names from malware analysis text."""
     out: list[dict[str, str]] = []
     seen: set[str] = set()
+    # A mutex value must be quoted or explicitly labelled; "a mutex that ..." is prose.
     patterns = [
-        re.compile(r"\bmutex(?:\s+name)?\s*[:=]?\s*[\"'`]?([A-Za-z0-9_.:\-]{3,64})[\"'`]?", re.IGNORECASE),
-        re.compile(r"\bmutex\s+[\"'`]?([A-Za-z0-9_.:\-]{3,64})[\"'`]?", re.IGNORECASE),
+        re.compile(r"\bmutex(?:\s+(?:name|named|called))?\s*[:=]?\s*[\"'`“”]([^\"'`“”\s]{3,64})[\"'`“”]", re.IGNORECASE),
+        re.compile(r"\bmutex\s+(?:name|named|called)\s*[:=]?\s*([A-Za-z0-9_.:\\\-]{3,64})", re.IGNORECASE),
     ]
     for pattern in patterns:
         for match in pattern.finditer(text):
@@ -750,7 +928,8 @@ def _extract_package_iocs(text: str) -> list[dict[str, str]]:
         seen.add(value)
         out.append({"type": "package", "value": value})
 
-    pinned_re = re.compile(r"\b([a-z][a-z0-9_.-]{1,63})\s*(?:==|=)\s*v?([0-9]+(?:\.[0-9A-Za-z_-]+){1,4})\b")
+    # Only pip-style "==" pins; a single "=" in prose is usually a score or setting ("CVSS = 9.8").
+    pinned_re = re.compile(r"\b([a-z][a-z0-9_.-]{1,63})\s*==\s*v?([0-9]+(?:\.[0-9A-Za-z_-]+){1,4})\b")
     for match in pinned_re.finditer(text):
         name = match.group(1).lower()
         version = match.group(2)
@@ -789,11 +968,16 @@ def _extract_package_iocs(text: str) -> list[dict[str, str]]:
         seen.add(value)
         out.append({"type": "package", "value": value})
 
+    # The name must be introduced ("called"/"named") or quoted; "126 package updates" is prose.
     name_re = re.compile(
-        r"\b(?:python\s+package|package)\s+(?:called\s+|named\s+)?[`'\"“”]?([a-z][a-z0-9_.-]{1,63})[`'\"“”]?\b",
+        r"\b(?:python\s+package|package)\s+(?:(?:called|named)\s+[`'\"“”]?([a-z][a-z0-9_.-]{1,63})[`'\"“”]?|[`'\"“”]([a-z][a-z0-9_.-]{1,63})[`'\"“”])",
         re.IGNORECASE,
     )
-    package_names = {m.group(1).lower() for m in name_re.finditer(text) if not _is_package_stopword(m.group(1).lower())}
+    package_names = {
+        name
+        for match in name_re.finditer(text)
+        if not _is_package_stopword(name := (match.group(1) or match.group(2)).lower())
+    }
     for name in package_names:
         list_re = re.compile(
             rf"\b{name}\b[\s\S]{{0,220}}?(?:versions?|releases?)\b[\s\S]{{0,220}}?((?:\d+\.\d+\.\d+(?:\s*(?:,|and)\s*)?)+)",

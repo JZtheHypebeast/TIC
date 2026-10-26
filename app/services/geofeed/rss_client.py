@@ -11,7 +11,7 @@ import re
 from typing import Callable
 from xml.etree import ElementTree
 
-from app.services.organizational_awareness.http_client import get_text
+from app.core.http import fetch_feed, finish_feed_health
 
 
 @dataclass(frozen=True)
@@ -31,20 +31,22 @@ def fetch_entries(
     allow_network: bool,
     max_items_per_feed: int,
     on_feed_progress: Callable[[int, int, str], None] | None = None,
+    health: list[dict] | None = None,
 ) -> list[GeoFeedEntry]:
-    """Fetch geofeed entries from configured feeds."""
+    """Fetch geofeed entries from configured feeds; per-feed status is appended to `health` when given."""
     if not allow_network:
         return []
 
     entries: list[GeoFeedEntry] = []
     total = len(feeds)
     for index, feed_url in enumerate(feeds, start=1):
-        xml_text = get_text(feed_url, logger)
-        if not xml_text:
-            if on_feed_progress is not None:
-                on_feed_progress(index, total, feed_url)
-            continue
-        parsed = _parse_feed(xml_text, feed_url)
+        xml_text, status = fetch_feed(feed_url, user_agent="TIC-GeoFeed/1.0")
+        parsed = _parse_feed(xml_text, feed_url) if xml_text else []
+        finish_feed_health(status, xml_text, len(parsed))
+        if status["error"]:
+            logger.warning("GeoFeed: feed unavailable %s (%s)", feed_url, status["error"])
+        if health is not None:
+            health.append(status)
         entries.extend(parsed[:max_items_per_feed])
         if on_feed_progress is not None:
             on_feed_progress(index, total, feed_url)
@@ -74,7 +76,8 @@ def _parse_feed(xml_text: str, feed_url: str) -> list[GeoFeedEntry]:
             )
         return out
 
-    atom = root.find("{http://www.w3.org/2005/Atom}feed")
+    # In Atom the document root is itself <feed>.
+    atom = root if root.tag == "{http://www.w3.org/2005/Atom}feed" else root.find("{http://www.w3.org/2005/Atom}feed")
     if atom is None:
         return []
 
@@ -94,7 +97,7 @@ def _parse_feed(xml_text: str, feed_url: str) -> list[GeoFeedEntry]:
                 url=link,
                 summary=_clean_summary_text(raw_summary),
                 published=_parse_datetime(
-                    (entry.findtext(f"{ns}updated") or entry.findtext(f"{ns}published") or "").strip()
+                    (entry.findtext(f"{ns}published") or entry.findtext(f"{ns}updated") or "").strip()
                 ),
                 feed=feed_url,
             )

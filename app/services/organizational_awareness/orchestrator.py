@@ -10,6 +10,8 @@ from app.core.progress import progress_bar
 from app.services.llm.client import LLMClient
 from app.services.llm.prompts.organizational_awareness import build_cve_refine_prompt
 from app.services.organizational_awareness.config import OrgAwarenessConfig
+from app.services.organizational_awareness.cve_org_client import CVEOrgClient
+from app.services.organizational_awareness.epss_client import EPSS_API, fetch_epss
 from app.services.organizational_awareness.kev_client import KEVClient
 from app.services.organizational_awareness.normalizer import normalize_cve
 from app.services.organizational_awareness.nvd_client import NVDClient
@@ -35,14 +37,15 @@ def collect(config: dict[str, Any], logger: logging.Logger) -> dict[str, Any]:
 
     nvd_client = NVDClient(cfg.nvd_api_base, logger, cfg.allow_network)
     kev_client = KEVClient(cfg.cisa_kev_url, cfg.community_kev_url, logger, cfg.allow_network)
+    cve_org = CVEOrgClient(logger, cfg.allow_network, cfg.cve_org_api_base)
     llm_client = _llm_client_from_config(config)
     llm_client.ensure_ready()
     logger.info("OrgAwareness: LLM preflight OK provider=%s model=%s", llm_client.provider, llm_client.model)
     progress_bar(100, 100, prefix="OrgAwareness", status="initializing done")
 
     logger.info("OrgAwareness: fetching KEV IDs")
-    kev_ids = _run_with_activity_bar("OrgAwareness", "fetching KEV IDs", kev_client.fetch_ids)
-    logger.info("OrgAwareness: KEV IDs loaded=%s", len(kev_ids))
+    kev_catalog = _run_with_activity_bar("OrgAwareness", "fetching KEV IDs", kev_client.fetch_catalog)
+    logger.info("OrgAwareness: KEV IDs loaded=%s", len(kev_catalog))
     logger.info("OrgAwareness: fetching NVD published window %s -> %s", start.isoformat(), end.isoformat())
     published_data = _run_with_activity_bar(
         "OrgAwareness",
@@ -58,11 +61,17 @@ def collect(config: dict[str, Any], logger: logging.Logger) -> dict[str, Any]:
     )
     logger.info("OrgAwareness: NVD modified vulnerabilities=%s", len(modified_data))
     logger.info("OrgAwareness: parsing RSS CVE discovery feeds=%s", len(cfg.rss_feeds))
+    feed_health: list[dict[str, Any]] = []
     rss_hits = _run_with_activity_bar(
         "OrgAwareness",
         "parsing RSS feeds",
-        lambda: discover_cves_from_feeds(cfg.rss_feeds, logger, cfg.allow_network),
+        lambda: discover_cves_from_feeds(cfg.rss_feeds, logger, cfg.allow_network, health=feed_health),
     )
+    # One lookup per CVE; the first article that mentioned it is kept as the discovery link.
+    unique_hits: dict[str, dict[str, str]] = {}
+    for hit in rss_hits:
+        unique_hits.setdefault(str(hit.get("cve", "")).upper(), hit)
+    rss_hits = [hit for cve_id, hit in unique_hits.items() if cve_id]
     logger.info("OrgAwareness: RSS CVE hints discovered=%s", len(rss_hits))
     if len(rss_hits) > cfg.rss_nvd_fetch_max:
         logger.info(
@@ -73,22 +82,37 @@ def collect(config: dict[str, Any], logger: logging.Logger) -> dict[str, Any]:
         rss_hits = rss_hits[: cfg.rss_nvd_fetch_max]
 
     results: dict[str, dict[str, Any]] = {}
-    vendor_skipped = 0
-    excluded_software = 0
+    tally = {"vendor_skipped": 0, "excluded_software": 0}
+    cve_org_lookups = 0
 
+    def lookup_cve_org(cve_id: str) -> dict[str, Any] | None:
+        nonlocal cve_org_lookups
+        if cve_org_lookups >= cfg.cve_org_lookup_max:
+            return None
+        cve_org_lookups += 1
+        return cve_org.fetch(cve_id)
+
+    def keep(entry: dict[str, Any] | None, status: str | None, *, overwrite: bool = True) -> bool:
+        if status in tally:
+            tally[status] += 1
+            return False
+        cve_id = entry.get("vulnerability", {}).get("id") if entry else None
+        if not isinstance(cve_id, str) or not cve_id or (not overwrite and cve_id in results):
+            return False
+        results[cve_id] = entry
+        return True
+
+    awaiting_analysis: list[dict[str, Any]] = []
     for item in published_data:
         cve = _extract_cve(item)
         if not cve:
             continue
-        entry, status = _process_cve(cve, patterns, cfg.excluded_software, kev_ids, source_url=None, source_type="nvd_published")
-        if status == "vendor_skipped":
-            vendor_skipped += 1
-        elif status == "excluded_software":
-            excluded_software += 1
-        elif entry:
-            cve_id = entry.get("vulnerability", {}).get("id")
-            if isinstance(cve_id, str) and cve_id:
-                results[cve_id] = entry
+        entry, status = _process_cve(cve, patterns, cfg.excluded_software, kev_catalog, source_url=None, source_type="nvd_published")
+        if status == "vendor_skipped" and not iter_cpe_uris(cve):
+            # NVD has not analysed it yet (no CPEs); the CNA record on CVE.org names the vendor.
+            awaiting_analysis.append(cve)
+            continue
+        keep(entry, status)
 
     for item in modified_data:
         cve = _extract_cve(item)
@@ -98,21 +122,15 @@ def collect(config: dict[str, Any], logger: logging.Logger) -> dict[str, Any]:
             cve,
             patterns,
             cfg.excluded_software,
-            kev_ids,
+            kev_catalog,
             source_url=None,
             source_type="nvd_modified",
             force_modified=True,
         )
-        if status == "vendor_skipped":
-            vendor_skipped += 1
-        elif status == "excluded_software":
-            excluded_software += 1
-        elif entry:
-            cve_id = entry.get("vulnerability", {}).get("id")
-            if isinstance(cve_id, str) and cve_id and cve_id not in results:
-                results[cve_id] = entry
+        keep(entry, status, overwrite=False)
 
     rss_added = 0
+    nvd_fallbacks = 0
     consecutive_single_fetch_failures = 0
     total_rss_hits = len(rss_hits)
     for idx, hit in enumerate(rss_hits, start=1):
@@ -121,12 +139,16 @@ def collect(config: dict[str, Any], logger: logging.Logger) -> dict[str, Any]:
         if not cve_id or cve_id in results:
             continue
 
-        cve = nvd_client.fetch_single(cve_id)
+        # CVE.org first: no key and no NVD rate limit. NVD single lookups (6 s apart) only as a small fallback.
+        cve = lookup_cve_org(cve_id)
+        if cve is None and nvd_fallbacks < 10:
+            nvd_fallbacks += 1
+            cve = nvd_client.fetch_single(cve_id)
         if not cve:
             consecutive_single_fetch_failures += 1
             if consecutive_single_fetch_failures >= cfg.rss_nvd_consecutive_fail_break:
                 logger.warning(
-                    "OrgAwareness: stopping RSS CVE resolution after %s consecutive NVD fetch failures (likely rate limit)",
+                    "OrgAwareness: stopping RSS CVE resolution after %s consecutive lookup failures",
                     consecutive_single_fetch_failures,
                 )
                 break
@@ -137,20 +159,63 @@ def collect(config: dict[str, Any], logger: logging.Logger) -> dict[str, Any]:
             cve,
             patterns,
             cfg.excluded_software,
-            kev_ids,
+            kev_catalog,
             source_url=str(hit.get("link", "")) or None,
             source_type="org_rss",
         )
-        if status == "vendor_skipped":
-            vendor_skipped += 1
-            continue
-        if status == "excluded_software":
-            excluded_software += 1
-            continue
-        if entry:
-            results[cve_id] = entry
+        if keep(entry, status):
             rss_added += 1
     progress_bar(max(total_rss_hits, 1), max(total_rss_hits, 1), prefix="OrgAwareness", status=f"RSS CVE resolution done ({rss_added} added)")
+
+    # CVEs CISA added to KEV inside the window: often older CVEs that no NVD window would surface.
+    window_start_day = start.date().isoformat()
+    kev_added = 0
+    newly_added = [cve_id for cve_id, details in kev_catalog.items() if str(details.get("date_added") or "") >= window_start_day]
+    for idx, cve_id in enumerate(newly_added, start=1):
+        progress_bar(idx, max(len(newly_added), 1), prefix="OrgAwareness", status=f"resolving KEV additions {idx}/{len(newly_added)}")
+        if cve_id not in results:
+            cve = lookup_cve_org(cve_id)
+            if not cve:
+                continue
+            kev_vendor = str(kev_catalog[cve_id].get("vendor") or "")
+            if kev_vendor:
+                cve["vendorProject"] = kev_vendor
+            entry, status = _process_cve(
+                cve,
+                patterns,
+                cfg.excluded_software,
+                kev_catalog,
+                source_url=f"https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext={cve_id}",
+                source_type="kev_added",
+            )
+            if not keep(entry, status):
+                continue
+        results[cve_id]["vulnerability"].setdefault("kev", {})["newly_added"] = True
+        kev_added += 1
+
+    # Lowest-value lookups last, with whatever CVE.org budget remains: news-mentioned CVEs and KEV
+    # additions above matter more than vendor checks on fresh CVEs NVD has not analysed yet.
+    cna_matched = 0
+    for idx, cve in enumerate(awaiting_analysis, start=1):
+        progress_bar(idx, max(len(awaiting_analysis), 1), prefix="OrgAwareness", status=f"checking CVE.org {idx}/{len(awaiting_analysis)}")
+        record = lookup_cve_org(str(cve.get("id") or ""))
+        merged = _merge_cna_record(cve, record) if record else cve
+        entry, status = _process_cve(merged, patterns, cfg.excluded_software, kev_catalog, source_url=None, source_type="nvd_published")
+        if keep(entry, status) and record:
+            cna_matched += 1
+    if awaiting_analysis:
+        progress_bar(len(awaiting_analysis), len(awaiting_analysis), prefix="OrgAwareness", status=f"checking CVE.org done ({cna_matched} matched)")
+
+    epss_scores: dict[str, dict[str, Any]] = {}
+    if cfg.epss_enabled:
+        epss_scores = _run_with_activity_bar(
+            "OrgAwareness",
+            "fetching EPSS scores",
+            lambda: fetch_epss(list(results), logger, cfg.allow_network),
+        )
+        for cve_id, entry in results.items():
+            if cve_id in epss_scores:
+                entry["vulnerability"]["epss"] = epss_scores[cve_id]
     progress_bar(0, 100, prefix="OrgAwareness", status=f"matching done ({len(results)} CVEs)")
     progress_bar(100, 100, prefix="OrgAwareness", status=f"matching done ({len(results)} CVEs)")
 
@@ -186,30 +251,50 @@ def collect(config: dict[str, Any], logger: logging.Logger) -> dict[str, Any]:
             "nvd_api_base": cfg.nvd_api_base,
             "cisa_kev_url": cfg.cisa_kev_url,
             "community_kev_url": cfg.community_kev_url,
+            "cve_org_api_base": cfg.cve_org_api_base,
+            "epss_api": EPSS_API if cfg.epss_enabled else None,
             "rss_feeds": cfg.rss_feeds,
             "network_enabled": cfg.allow_network,
+            "feed_health": feed_health,
         },
         "summary": {
             "total_matches": len(items),
             "kev_hits": kev_hits,
+            "kev_added": kev_added,
             "new": new_count,
             "modified": modified_count,
-            "vendor_skipped": vendor_skipped,
-            "excluded_software": excluded_software,
+            "vendor_skipped": tally["vendor_skipped"],
+            "excluded_software": tally["excluded_software"],
             "rss_discovered": rss_added,
             "nvd_published_total": len(published_data),
             "nvd_modified_total": len(modified_data),
+            "nvd_errors": nvd_client.errors,
             "rss_hits_total": len(rss_hits),
+            "cve_org_lookups": cve_org_lookups,
+            "cve_org_vendor_matches": cna_matched,
+            "epss_scored": len([item for item in items if item.get("vulnerability", {}).get("epss")]),
         },
         "items": items,
     }
+
+
+def _merge_cna_record(nvd_cve: dict[str, Any], record: dict[str, Any]) -> dict[str, Any]:
+    """Add the CNA's vendor/product (and CPEs or scores NVD has not added yet) to an NVD record."""
+    merged = dict(nvd_cve)
+    merged["vendorProject"] = record.get("vendorProject") or ""
+    merged["affectedProducts"] = record.get("affectedProducts") or []
+    if not iter_cpe_uris(nvd_cve) and record.get("configurations"):
+        merged["configurations"] = record["configurations"]
+    if not (nvd_cve.get("metrics") or {}) and record.get("metrics"):
+        merged["metrics"] = record["metrics"]
+    return merged
 
 
 def _process_cve(
     cve: dict[str, Any],
     patterns,
     excluded_software: set[str],
-    kev_ids: set[str],
+    kev_ids: set[str] | dict[str, dict[str, Any]],
     *,
     source_url: str | None,
     source_type: str,
@@ -243,8 +328,10 @@ def _process_cve(
 def _detect_vendor(cve: dict[str, Any], patterns) -> str | None:
     """Apply vendor detection strategy in priority order."""
     vendor_field = str(cve.get("vendorProject") or cve.get("sourceIdentifier") or "")
+    affected = " ; ".join(str(product) for product in cve.get("affectedProducts") or [])
     return (
         match_vendor(vendor_field, patterns)
+        or match_vendor(affected, patterns)
         or extract_vendor_from_cpes(cve, patterns)
         or scan_text_fields_for_vendor(cve, patterns)
     )

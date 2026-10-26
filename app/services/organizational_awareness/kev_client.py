@@ -3,12 +3,13 @@
 from __future__ import annotations
 
 import logging
+from typing import Any
 
 from app.services.organizational_awareness.http_client import get_json
 
 
 class KEVClient:
-    """Fetches and merges KEV CVE IDs from configured sources."""
+    """Fetches and merges KEV entries from configured sources."""
 
     def __init__(
         self,
@@ -24,11 +25,15 @@ class KEVClient:
 
     def fetch_ids(self) -> set[str]:
         """Return uppercase KEV CVE IDs from all KEV sources."""
-        if not self.allow_network:
-            return set()
+        return set(self.fetch_catalog())
 
-        kev_ids: set[str] = set()
-        for url in [self.cisa_kev_url, self.community_kev_url]:
+    def fetch_catalog(self) -> dict[str, dict[str, Any]]:
+        """Return KEV details keyed by uppercase CVE ID; CISA's fields win over community data."""
+        if not self.allow_network:
+            return {}
+
+        catalog: dict[str, dict[str, Any]] = {}
+        for url in [self.community_kev_url, self.cisa_kev_url]:
             payload = get_json(url, self.logger)
             vulnerabilities = payload.get("vulnerabilities", [])
             if not isinstance(vulnerabilities, list):
@@ -37,6 +42,17 @@ class KEVClient:
                 if not isinstance(item, dict):
                     continue
                 cve_id = item.get("cveID") or item.get("cve_id")
-                if isinstance(cve_id, str) and cve_id.strip():
-                    kev_ids.add(cve_id.strip().upper())
-        return kev_ids
+                if not isinstance(cve_id, str) or not cve_id.strip():
+                    continue
+                details = {
+                    "date_added": item.get("dateAdded") or item.get("date_added"),
+                    "due_date": item.get("dueDate") or item.get("due_date"),
+                    "ransomware_use": item.get("knownRansomwareCampaignUse") or item.get("known_ransomware_campaign_use"),
+                    "vendor": item.get("vendorProject") or item.get("vendor_project"),
+                    "product": item.get("product"),
+                    "name": item.get("vulnerabilityName") or item.get("vulnerability_name"),
+                    "required_action": item.get("requiredAction") or item.get("required_action"),
+                }
+                entry = catalog.setdefault(cve_id.strip().upper(), {})
+                entry.update({key: value for key, value in details.items() if value})
+        return catalog

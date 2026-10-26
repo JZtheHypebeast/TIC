@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from datetime import datetime, timezone
 from typing import Any
+from urllib.parse import urlparse
 
 
 def link_label(label: str, url: str | None) -> str:
@@ -11,6 +12,18 @@ def link_label(label: str, url: str | None) -> str:
     if url and str(url).startswith(("http://", "https://")):
         return f"[{label}]({url})"
     return label
+
+
+def unavailable_sources_line(data: dict[str, Any]) -> str | None:
+    """Header line naming feeds that could not be read this run, or None when all were fine."""
+    health = (data.get("sources") or {}).get("feed_health")
+    if not isinstance(health, list):
+        return None
+    failed = [item for item in health if isinstance(item, dict) and not item.get("ok")]
+    if not failed:
+        return None
+    labels = [f"{urlparse(str(item.get('url') or '')).hostname or item.get('url')} ({item.get('error') or 'unavailable'})" for item in failed]
+    return f"**Sources unavailable:** {'; '.join(labels)}"
 
 
 def format_generated_utc(value: Any) -> str:

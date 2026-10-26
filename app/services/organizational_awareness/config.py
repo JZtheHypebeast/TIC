@@ -83,6 +83,9 @@ class OrgAwarenessConfig:
     llm_refinement_max_items: int
     rss_nvd_fetch_max: int
     rss_nvd_consecutive_fail_break: int
+    cve_org_api_base: str = "https://cveawg.mitre.org/api/cve/"
+    cve_org_lookup_max: int = 400
+    epss_enabled: bool = True
 
     @classmethod
     def from_app_config(cls, app_config: dict[str, Any]) -> "OrgAwarenessConfig":
@@ -114,6 +117,9 @@ class OrgAwarenessConfig:
             llm_refinement_max_items=max(0, int(block.get("llm_refinement_max_items", 150))),
             rss_nvd_fetch_max=max(1, int(block.get("rss_nvd_fetch_max", 120))),
             rss_nvd_consecutive_fail_break=max(1, int(block.get("rss_nvd_consecutive_fail_break", 25))),
+            cve_org_api_base=str(block.get("cve_org_api_base", "https://cveawg.mitre.org/api/cve/")),
+            cve_org_lookup_max=max(0, int(block.get("cve_org_lookup_max", 400))),
+            epss_enabled=bool(block.get("epss_enabled", True)),
         )
 
 

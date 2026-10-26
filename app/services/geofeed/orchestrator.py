@@ -50,6 +50,7 @@ def collect(
     logger.info("GeoFeed: fetching RSS feeds=%s", len(cfg.rss_feeds))
     total_feeds = max(len(cfg.rss_feeds), 1)
     progress_bar(0, total_feeds, prefix="GeoFeed", status=f"fetching RSS feeds 0/{len(cfg.rss_feeds)}")
+    feed_health: list[dict[str, Any]] = []
     feed_entries = fetch_entries(
         cfg.rss_feeds,
         logger,
@@ -61,6 +62,7 @@ def collect(
             prefix="GeoFeed",
             status=f"fetching RSS feeds {current}/{total}",
         ),
+        health=feed_health,
     )
     logger.info("GeoFeed: fetched feed entries=%s", len(feed_entries))
     progress_bar(100, 100, prefix="GeoFeed", status=f"RSS fetch done ({len(feed_entries)} entries)")
@@ -265,6 +267,7 @@ def collect(
         comparison_error=comparison_error,
         progress={"processed": len(compared), "total": len(compared)},
     )
+    payload["sources"]["feed_health"] = feed_health
     progress_bar(0, 100, prefix="GeoFeed", status="writing outputs")
     _write_partial_snapshot(run_dir=run_dir, repository=repository, payload=payload)
     progress_bar(100, 100, prefix="GeoFeed", status="done")

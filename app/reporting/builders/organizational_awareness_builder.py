@@ -6,7 +6,7 @@ from collections import defaultdict
 from datetime import datetime
 from typing import Any
 
-from app.reporting.builders.common import format_generated_utc, link_label
+from app.reporting.builders.common import format_generated_utc, link_label, unavailable_sources_line
 
 
 def build_report(data: dict[str, Any]) -> str:
@@ -26,10 +26,13 @@ def build_report(data: dict[str, Any]) -> str:
         f"**New CVEs:** {summary.get('new', 0)}",
         f"**Top Vendor by Count:** {top_vendor} ({top_count})",
         f"**Modified CVEs:** {summary.get('modified', 0)}",
-        "",
-        "---",
-        "",
+        f"**Known Exploited (KEV):** {summary.get('kev_hits', 0)}"
+        + (f" ({summary['kev_added']} newly added)" if summary.get("kev_added") else ""),
     ]
+    unavailable = unavailable_sources_line(data)
+    if unavailable:
+        lines.append(unavailable)
+    lines.extend(["", "---", ""])
 
     if not vendor_groups:
         lines.append("_No CVEs found in the selected window._")
@@ -60,9 +63,17 @@ def build_report(data: dict[str, Any]) -> str:
             lines.append(f"### {link_label(cve_id, cve_link)}{modified_marker}")
             lines.append(f"- **CVSS Base Score:** {score if score is not None else 'N/A'}")
             lines.append(f"- **Severity:** {vulnerability.get('severity') or 'N/A'}")
+            epss = _epss_text(vulnerability.get("epss"))
+            if epss:
+                lines.append(f"- **EPSS:** {epss}")
             lines.append(f"- **Published:** {vulnerability.get('published') or 'N/A'}")
             lines.append(f"- **Last Modified:** {vulnerability.get('last_modified') or 'N/A'}")
             lines.append(f"- **Known Exploited (KEV):** {_yes_no(vulnerability.get('known_exploited'))}")
+            kev = vulnerability.get("kev") if isinstance(vulnerability.get("kev"), dict) else {}
+            if kev.get("date_added"):
+                lines.append(f"- **Added to KEV:** {kev['date_added']}{' (new in this window)' if kev.get('newly_added') else ''}")
+            if str(kev.get("ransomware_use") or "").casefold() == "known":
+                lines.append("- **Ransomware Use:** Known")
             lines.append(f"- **PoC Available:** {_yes_no(vulnerability.get('poc_available'))}")
             lines.append(f"- **Source Verified:** {_yes_no(_source_verified(source))}")
             lines.append(f"- **Description:** {_description_text(vulnerability, item)}")
@@ -167,6 +178,19 @@ def _source_verified(source: Any) -> bool:
 def _description_text(vulnerability: dict[str, Any], item: dict[str, Any]) -> str:
     """Resolve best available entry description text."""
     return str(vulnerability.get("description_llm") or vulnerability.get("description") or item.get("notes") or "N/A")
+
+
+def _epss_text(epss: Any) -> str:
+    """'94.1% chance of exploitation in 30 days (99th percentile)' from an EPSS record."""
+    if not isinstance(epss, dict):
+        return ""
+    try:
+        score = float(epss["score"])
+        percentile = round(float(epss["percentile"]) * 100)
+    except (KeyError, TypeError, ValueError):
+        return ""
+    suffix = "th" if 10 <= percentile % 100 <= 20 else {1: "st", 2: "nd", 3: "rd"}.get(percentile % 10, "th")
+    return f"{score * 100:.1f}% chance of exploitation in 30 days ({percentile}{suffix} percentile)"
 
 
 def _yes_no(value: Any) -> str:

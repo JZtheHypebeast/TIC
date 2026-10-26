@@ -156,6 +156,27 @@ Threat actor and ATT&CK reference data:
 - `config/actors/threat_actors.yaml`
 - `config/mitre/enterprise_attack_techniques.json`
 
+IOC reference data:
+- `config/iana_tlds.txt`: IANA top-level domains used to validate domain IOCs. Refresh it occasionally from
+  https://data.iana.org/TLD/tlds-alpha-by-domain.txt (new TLDs are otherwise not recognised).
+
+## Collection Sources
+All sources work without API keys or extra dependencies.
+
+- Organizational awareness:
+  - NVD CVE API 2.0: paged, and paced at one request per 6 seconds (the keyless rate limit).
+  - CVE.org (CVE Services): resolves CVEs mentioned in news feeds and names the vendor of new CVEs that NVD
+    has not analysed yet.
+  - CISA KEV: date added, ransomware use and due date. CVEs added to KEV inside the window are included.
+  - FIRST EPSS: probability of exploitation in the next 30 days.
+- Articles:
+  - Security news and vendor research feeds (`config/feeds/articles.yaml`).
+  - When a news article links to a vendor research report, that report is fetched once for its indicators.
+    The sites are listed in `articles.cited_report_sources_csv`, and following can be switched off with
+    `articles.follow_cited_reports: false`.
+- Every run records per-feed status in `sources.feed_health`. The web UI shows it under
+  System → Source health, which can also check every source live.
+
 ## Testing
 Run all tests:
 
@@ -168,6 +189,13 @@ Run a subset:
 ```bash
 python3 -m pytest tests/unit
 python3 -m pytest tests/integration
+```
+
+IOC extraction is scored against a labelled corpus (`tests/fixtures/ioc_corpus.json`). Print precision and
+recall per case with:
+
+```bash
+python3 -m tests.unit.test_ioc_corpus
 ```
 
 ## Healthcare Relevance Scoring (Healthcare Profile Only)

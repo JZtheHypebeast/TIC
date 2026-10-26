@@ -4,7 +4,12 @@ from __future__ import annotations
 
 from typing import Any
 
-from app.reporting.builders.common import format_generated_utc, link_label
+from urllib.parse import urlparse
+
+from app.reporting.builders.common import format_generated_utc, link_label, unavailable_sources_line
+
+# Cited reports can list hundreds of indicators; the JSON output keeps all of them.
+CITED_IOC_DISPLAY_LIMIT = 40
 
 
 def build_report(data: dict[str, Any]) -> str:
@@ -19,8 +24,11 @@ def build_report(data: dict[str, Any]) -> str:
         f"**Generated:** {format_generated_utc(data.get('generated_at'))}",
         f"**Window:** Last {window.get('hours', 'n/a')} hours",
         f"**Collected:** {summary.get('deduped', len(items) if isinstance(items, list) else 0)} items",
-        "",
     ]
+    unavailable = unavailable_sources_line(data)
+    if unavailable:
+        lines.append(unavailable)
+    lines.append("")
 
     if not isinstance(items, list) or not items:
         lines.append("_No article entries found in the selected window._")
@@ -38,6 +46,9 @@ def build_report(data: dict[str, Any]) -> str:
 
         lines.append(f"## {idx}. {link_label(title, url)}")
         lines.append(f"_Source: {source_feed} | Timestamp: {published}_")
+        cited = [str(url) for url in item.get("cited_reports") or [] if url]
+        if cited:
+            lines.append(f"_Cited report: {', '.join(link_label(_host(url), url) for url in cited)}_")
         lines.append("")
 
         llm = item.get("llm", {}) if isinstance(item.get("llm"), dict) else {}
@@ -69,27 +80,25 @@ def build_report(data: dict[str, Any]) -> str:
 
         iocs = item.get("iocs", [])
         if isinstance(iocs, list) and iocs:
-            ioc_lines: list[str] = []
-            for ioc in iocs:
-                if not isinstance(ioc, dict):
-                    continue
-                ioc_type = str(ioc.get("type") or "ioc")
-                ioc_value = str(ioc.get("value") or "")
-                if ioc_value:
-                    extra_parts: list[str] = []
-                    if ioc_type == "ip":
-                        scope = str(ioc.get("ip_scope") or "").strip()
-                        details = str(ioc.get("details") or "").strip()
-                        if scope:
-                            extra_parts.append(f"scope={scope}")
-                        if details:
-                            extra_parts.append(f"details={details}")
-                    suffix = f" ({'; '.join(extra_parts)})" if extra_parts else ""
-                    ioc_lines.append(f"- {ioc_type}: {ioc_value}{suffix}")
+            own = [ioc for ioc in iocs if isinstance(ioc, dict) and not ioc.get("source")]
+            ioc_lines = [line for line in (_ioc_line(ioc) for ioc in own) if line]
             if ioc_lines:
                 lines.append("")
                 lines.append("**IOCs:**")
                 lines.extend(ioc_lines)
+            by_report: dict[str, list[dict[str, Any]]] = {}
+            for ioc in iocs:
+                if isinstance(ioc, dict) and ioc.get("source"):
+                    by_report.setdefault(str(ioc["source"]), []).append(ioc)
+            for report_url, report_iocs in by_report.items():
+                report_lines = [line for line in (_ioc_line(ioc) for ioc in report_iocs) if line]
+                if not report_lines:
+                    continue
+                lines.append("")
+                lines.append(f"**IOCs from cited report ({link_label(_host(report_url), report_url)}):**")
+                lines.extend(report_lines[:CITED_IOC_DISPLAY_LIMIT])
+                if len(report_lines) > CITED_IOC_DISPLAY_LIMIT:
+                    lines.append(f"- {len(report_lines) - CITED_IOC_DISPLAY_LIMIT} more in the JSON output")
 
         detections = item.get("detection_artifacts")
         if not isinstance(detections, list) and isinstance(llm, dict):
@@ -116,6 +125,36 @@ def build_report(data: dict[str, Any]) -> str:
             lines.extend(["", "[[PAGE_BREAK]]", ""])
 
     return "\n".join(lines) + "\n"
+
+
+def _ioc_line(ioc: dict[str, Any]) -> str:
+    """One IOC as a markdown list line: '- type: value (extras)'."""
+    ioc_type = str(ioc.get("type") or "ioc")
+    ioc_value = str(ioc.get("value") or "")
+    if not ioc_value:
+        return ""
+    extra_parts: list[str] = []
+    if ioc_type == "ip":
+        scope = str(ioc.get("ip_scope") or "").strip()
+        details = str(ioc.get("details") or "").strip()
+        if scope:
+            extra_parts.append(f"scope={scope}")
+        if details:
+            extra_parts.append(f"details={details}")
+    if ioc_type == "hash":
+        algorithm = str(ioc.get("algorithm") or "").strip()
+        context = " ".join(str(ioc.get("context") or "").split())
+        if algorithm:
+            extra_parts.append(algorithm.upper())
+        if context and len(context) <= 60 and ioc_value not in context and not context.startswith("..."):
+            extra_parts.append(context)
+    suffix = f" ({'; '.join(extra_parts)})" if extra_parts else ""
+    return f"- {ioc_type}: {ioc_value}{suffix}"
+
+
+def _host(url: str) -> str:
+    host = urlparse(url).hostname or url
+    return host.removeprefix("www.")
 
 
 def _render_article_summary(item: dict[str, Any], llm: dict[str, Any]) -> str:

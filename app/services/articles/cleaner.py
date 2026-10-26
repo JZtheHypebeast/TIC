@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import html
 import re
+from urllib.parse import urljoin
 
 
 BOILERPLATE_TERMS = [
@@ -62,6 +63,16 @@ def clean_article_text(raw_html_or_text: str, min_words: int = 30) -> str:
     return cleaned
 
 
+def find_article_links(raw_html: str, base_url: str) -> list[str]:
+    """Absolute http(s) links inside the article body (not the page chrome), in order of appearance."""
+    links: list[str] = []
+    for match in re.finditer(r"""(?is)<a\b[^>]*\bhref\s*=\s*["']([^"'#]+)["']""", _extract_primary_html_segment(raw_html or "")):
+        url = urljoin(base_url, html.unescape(match.group(1).strip()))
+        if url.startswith(("http://", "https://")) and url not in links:
+            links.append(url)
+    return links
+
+
 def _extract_primary_html_segment(raw_html_or_text: str) -> str:
     """Best-effort extraction of the main article block from full HTML pages."""
     text = raw_html_or_text or ""
@@ -69,24 +80,60 @@ def _extract_primary_html_segment(raw_html_or_text: str) -> str:
     if "<html" not in lowered and "<body" not in lowered:
         return text
 
-    article_match = re.search(r"(?is)<article\b[^>]*>(.*?)</article>", text)
-    if article_match:
-        return article_match.group(1)
+    # Pages often carry several <article> blocks (sidebar promos, related posts); the story is the
+    # one with the most visible text, not necessarily the first.
+    candidates = [match.group(1) for match in re.finditer(r"(?is)<article\b[^>]*>(.*?)</article>", text)]
+    candidates += [match.group(1) for match in re.finditer(r"(?is)<main\b[^>]*>(.*?)</main>", text)]
+    candidates += _content_divs(text)
+    if not candidates:
+        return text
+    best = max(candidates, key=_visible_word_count)
+    body_match = re.search(r"(?is)<body\b[^>]*>(.*)</body>", text)
+    body = body_match.group(1) if body_match else text
+    best_words = _visible_word_count(best)
+    if best_words < 120 and _visible_word_count(body) > 3 * max(best_words, 1):
+        return body  # the story lives outside every recognised container
+    return best
 
-    main_match = re.search(r"(?is)<main\b[^>]*>(.*?)</main>", text)
-    if main_match:
-        return main_match.group(1)
 
-    return text
+_CONTENT_DIV_RE = re.compile(
+    r"""(?is)<div\b[^>]*\bclass\s*=\s*["'][^"']*(?:entry-content|post-content|article-content|article-body|articlebody|post-body|story-body|single-content)[^"']*["'][^>]*>"""
+)
+_DIV_TAG_RE = re.compile(r"(?i)<(/?)div\b[^>]*>")
+
+
+def _content_divs(text: str, limit: int = 6) -> list[str]:
+    """Inner HTML of common CMS article-body containers, matched with balanced <div> nesting."""
+    blocks: list[str] = []
+    for opening in _CONTENT_DIV_RE.finditer(text):
+        depth = 1
+        for tag in _DIV_TAG_RE.finditer(text, opening.end()):
+            depth += -1 if tag.group(1) else 1
+            if depth == 0:
+                blocks.append(text[opening.end() : tag.start()])
+                break
+        if len(blocks) >= limit:
+            break
+    return blocks
+
+
+def _visible_word_count(html_segment: str) -> int:
+    """Approximate number of readable words in an HTML fragment."""
+    without_code = re.sub(r"(?is)<(script|style|noscript|svg)\b.*?</\1>", " ", html_segment)
+    return len(re.sub(r"<[^>]+>", " ", without_code).split())
 
 
 def _truncate_trailing_sections(text: str) -> str:
-    """Cut navigation/sidebar sections that pollute scoring and IOC extraction."""
-    lowered = text.lower()
-    cut_points = [lowered.find(marker) for marker in TRAILING_SECTION_MARKERS if lowered.find(marker) != -1]
-    if not cut_points:
-        return text
-    cut_at = min(cut_points)
-    if cut_at <= 0:
-        return text
-    return text[:cut_at].strip()
+    """Cut navigation/sidebar sections that pollute scoring and IOC extraction.
+
+    Only a marker that stands as its own heading line in the back part of the text counts; the same
+    word in a menu near the top ("Topics") or inside a sentence must not cut the story.
+    """
+    minimum_offset = int(len(text) * 0.3)
+    offset = 0
+    for line in text.split("\n"):
+        heading = line.strip().lower().rstrip(":")
+        if offset >= minimum_offset and heading in TRAILING_SECTION_MARKERS:
+            return text[:offset].strip()
+        offset += len(line) + 1
+    return text

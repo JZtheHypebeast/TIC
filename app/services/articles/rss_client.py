@@ -9,7 +9,7 @@ from email.utils import parsedate_to_datetime
 from typing import Callable
 from xml.etree import ElementTree
 
-from app.services.organizational_awareness.http_client import get_text
+from app.core.http import fetch_feed, finish_feed_health
 
 
 @dataclass(frozen=True)
@@ -28,20 +28,23 @@ def fetch_entries(
     logger: logging.Logger,
     allow_network: bool,
     on_feed_progress: Callable[[int, int, str], None] | None = None,
+    health: list[dict] | None = None,
 ) -> list[FeedEntry]:
-    """Fetch and parse entries from feed URLs."""
+    """Fetch and parse entries from feed URLs; per-feed status is appended to `health` when given."""
     if not allow_network:
         return []
 
     entries: list[FeedEntry] = []
     total = len(feeds)
     for index, feed_url in enumerate(feeds, start=1):
-        xml_text = get_text(feed_url, logger)
-        if not xml_text:
-            if on_feed_progress is not None:
-                on_feed_progress(index, total, feed_url)
-            continue
-        entries.extend(_parse_feed(xml_text, feed_url))
+        xml_text, status = fetch_feed(feed_url, user_agent="TIC-Articles/1.0")
+        parsed = _parse_feed(xml_text, feed_url) if xml_text else []
+        finish_feed_health(status, xml_text, len(parsed))
+        if status["error"]:
+            logger.warning("Articles: feed unavailable %s (%s)", feed_url, status["error"])
+        if health is not None:
+            health.append(status)
+        entries.extend(parsed)
         if on_feed_progress is not None:
             on_feed_progress(index, total, feed_url)
     return entries
@@ -58,7 +61,8 @@ def _parse_feed(xml_text: str, feed_url: str) -> list[FeedEntry]:
     if channel is not None:
         return _parse_rss(channel, feed_url)
 
-    atom_feed = root.find("{http://www.w3.org/2005/Atom}feed")
+    # In Atom the document root is itself <feed>.
+    atom_feed = root if root.tag == "{http://www.w3.org/2005/Atom}feed" else root.find("{http://www.w3.org/2005/Atom}feed")
     if atom_feed is not None:
         return _parse_atom(atom_feed, feed_url)
 
@@ -84,7 +88,8 @@ def _parse_atom(feed: ElementTree.Element, feed_url: str) -> list[FeedEntry]:
     for entry in feed.findall(f"{ns}entry"):
         title = (entry.findtext(f"{ns}title") or "").strip()
         summary = (entry.findtext(f"{ns}summary") or entry.findtext(f"{ns}content") or "").strip()
-        published_raw = (entry.findtext(f"{ns}updated") or entry.findtext(f"{ns}published") or "").strip()
+        # Prefer the original publication time; "updated" resurfaces edited old posts.
+        published_raw = (entry.findtext(f"{ns}published") or entry.findtext(f"{ns}updated") or "").strip()
         link = ""
         for link_node in entry.findall(f"{ns}link"):
             href = link_node.attrib.get("href")

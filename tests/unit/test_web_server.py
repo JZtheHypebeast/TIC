@@ -8,6 +8,7 @@ import threading
 import time
 import unittest
 from http.server import ThreadingHTTPServer
+from unittest.mock import patch
 from pathlib import Path
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
@@ -160,6 +161,22 @@ class WebServerTest(unittest.TestCase):
         self.assertEqual(status, 200)
         self.assertTrue(content_type.startswith("application/pdf"))
         self.assertEqual(body[:5], b"%PDF-")
+
+    def test_source_health_endpoints(self) -> None:
+        run = self.results / "articles" / "20261027" / "060000"
+        run.mkdir(parents=True)
+        health = [{"url": "https://feed.example/rss", "ok": False, "error": "HTTP 404", "entries": 0, "seconds": 0.1}]
+        (run / "articles.json").write_text(json.dumps({"generated_at": "2026-10-27T05:00:00+00:00", "sources": {"feed_health": health}}), encoding="utf-8")
+        status, _content_type, payload = self.request("/api/sources/health")
+        self.assertEqual(status, 200)
+        articles = next(item for item in payload["pipelines"] if item["category"] == "articles")
+        self.assertEqual((articles["run"], articles["feeds"]), ("articles/20261027/060000", health))
+        self.assertIsNone(next(item for item in payload["pipelines"] if item["category"] == "geofeed")["feeds"])
+
+        checked = [{"url": "https://feed.example/rss", "ok": True, "error": None, "entries": 3, "kind": "feed", "pipelines": ["articles"]}]
+        with patch("app.web.server.check_sources", return_value=checked):
+            status, _content_type, payload = self.post("/api/sources/check", {})
+        self.assertEqual((status, payload["sources"]), (200, checked))
 
     def test_all_non_collection_post_workflows_and_config_persistence(self) -> None:
         self.actions.config["test_integrations"] = [{"api-key": "never-return-this"}]

@@ -59,14 +59,16 @@ def scan_text_fields_for_vendor(cve: dict[str, Any], patterns: list[tuple[str, r
             if isinstance(item, dict):
                 texts.append(str(item.get("value", "")))
 
-    references = cve.get("references", {})
+    references = cve.get("references", [])
+    # NVD API 2.0 returns a list; the legacy 1.x feed nested it under reference_data.
+    ref_items = references if isinstance(references, list) else []
     if isinstance(references, dict):
         ref_items = references.get("reference_data", []) or references.get("referenceData", [])
-        if isinstance(ref_items, list):
-            for ref in ref_items:
-                if isinstance(ref, dict):
-                    texts.append(str(ref.get("url", "")))
-                    texts.append(str(ref.get("description", "")))
+    if isinstance(ref_items, list):
+        for ref in ref_items:
+            if isinstance(ref, dict):
+                texts.append(str(ref.get("url", "")))
+                texts.append(str(ref.get("description", "")))
 
     combined = "\n".join(texts)
     return match_vendor(combined, patterns) if combined else None
@@ -85,10 +87,16 @@ def collect_cpe_products(cve: dict[str, Any]) -> list[str]:
 
 
 def iter_cpe_uris(cve: dict[str, Any]) -> list[str]:
-    """Collect all CPE URIs present in CVE configuration nodes."""
+    """Collect CPE URIs of the vulnerable products in CVE configuration nodes.
+
+    Platform-only entries (vulnerable: false, e.g. "runs on Microsoft Windows") are skipped so they
+    do not attribute a CVE to the platform vendor.
+    """
     uris: list[str] = []
-    configurations = cve.get("configurations") or {}
-    nodes = configurations.get("nodes", []) if isinstance(configurations, dict) else []
+    configurations = cve.get("configurations") or []
+    # NVD API 2.0: a list of {"nodes": [...]}; the legacy 1.x feed used a single {"nodes": [...]}.
+    blocks = configurations if isinstance(configurations, list) else [configurations]
+    nodes = [node for block in blocks if isinstance(block, dict) for node in block.get("nodes", []) or []]
     for node in nodes:
         if not isinstance(node, dict):
             continue
@@ -98,7 +106,9 @@ def iter_cpe_uris(cve: dict[str, Any]) -> list[str]:
         for match in matches:
             if not isinstance(match, dict):
                 continue
+            if match.get("vulnerable") is False:
+                continue
             uri = match.get("cpe23Uri") or match.get("criteria")
-            if isinstance(uri, str) and uri:
+            if isinstance(uri, str) and uri and uri not in uris:
                 uris.append(uri)
     return uris
