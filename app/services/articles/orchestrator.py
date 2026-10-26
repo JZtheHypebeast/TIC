@@ -27,6 +27,7 @@ from app.utils.healthcare_relevance import compute_financial_relevance, compute_
 
 
 CATEGORY = "articles"
+_MAX_CONSECUTIVE_LLM_FAILURES = 3
 _MITRE_STOPWORDS = {
     "attack",
     "technique",
@@ -101,6 +102,7 @@ def collect(
     candidate_records: list[dict[str, Any]] = []
     fetch_start = datetime.now(timezone.utc)
     for index, entry in enumerate(filtered, start=1):
+        _render_entry_progress(index - 1, len(filtered), fetch_start, entry.title or "Untitled", stage="fetch")
         raw_body = fetch_page(entry.url, logger) if cfg.allow_network else ""
         fetched_text = clean_article_text(raw_body, min_words=cfg.min_text_words) if raw_body else ""
         if fetched_text and _looks_like_navigation_noise(fetched_text):
@@ -172,14 +174,33 @@ def collect(
         logger.info("Articles: LLM preflight OK")
         progress_bar(0, max(len(deduped), 1), prefix="Articles", status=f"LLM enrichment 0/{len(deduped)}")
         llm_start = datetime.now(timezone.utc)
+        consecutive_failures = 0
         for index, record in enumerate(deduped, start=1):
+            _render_entry_progress(index - 1, len(deduped), llm_start, str(record.get("title") or "Untitled"), stage="llm")
             prompt = article_prompts.build_prompt_from_raw(record)
-            payload = llm_client.generate_json(
-                prompt=prompt,
-                system_instruction=article_prompts.SYSTEM_INSTRUCTION,
-                schema=None,
-                temperature=float(config.get("llm", {}).get("temperature", 0.2)),
-            )
+            try:
+                payload = llm_client.generate_json(
+                    prompt=prompt,
+                    system_instruction=article_prompts.SYSTEM_INSTRUCTION,
+                    schema=None,
+                    temperature=float(config.get("llm", {}).get("temperature", 0.2)),
+                )
+                consecutive_failures = 0
+            except RuntimeError as exc:
+                # One unparseable or slow article must not discard the whole run; keep it unenriched.
+                # Repeated failures mean Ollama itself is unhealthy, so stop instead of timing out on every record.
+                consecutive_failures += 1
+                if consecutive_failures >= _MAX_CONSECUTIVE_LLM_FAILURES:
+                    raise
+                logger.warning(
+                    "Articles: LLM enrichment failed for entry %s/%s (%s): %s",
+                    index,
+                    len(deduped),
+                    str(record.get("title") or "untitled")[:120],
+                    exc,
+                )
+                record["llm_error"] = str(exc)
+                payload = None
             if isinstance(payload, dict):
                 normalized_llm = normalize_article_payload(payload)
                 if isinstance(normalized_llm, dict):
@@ -210,30 +231,8 @@ def collect(
                     record["priority"] = llm_priority
                 record["priority"] = _refine_priority(record)
                 record["detection_artifacts"] = _extract_detection_artifacts(normalized_llm, record)
-                healthcare_relevance = compute_healthcare_relevance(
-                    profile_name=active_profile,
-                    title=str(record.get("title") or ""),
-                    text=str(record.get("raw_text") or record.get("text_preview") or ""),
-                    nl_healthcare_relevance=str(record.get("nl_healthcare_relevance") or ""),
-                    iocs=record.get("iocs") if isinstance(record.get("iocs"), list) else [],
-                    vulnerabilities=record.get("vulnerabilities") if isinstance(record.get("vulnerabilities"), list) else [],
-                    threat_actors=record.get("threat_actors") if isinstance(record.get("threat_actors"), list) else [],
-                    llm_payload=normalized_llm if isinstance(normalized_llm, dict) else {},
-                )
-                if isinstance(healthcare_relevance, dict):
-                    record["healthcare_relevance"] = healthcare_relevance
-                financial_relevance = compute_financial_relevance(
-                    profile_name=active_profile,
-                    title=str(record.get("title") or ""),
-                    text=str(record.get("raw_text") or record.get("text_preview") or ""),
-                    iocs=record.get("iocs") if isinstance(record.get("iocs"), list) else [],
-                    vulnerabilities=record.get("vulnerabilities") if isinstance(record.get("vulnerabilities"), list) else [],
-                    threat_actors=record.get("threat_actors") if isinstance(record.get("threat_actors"), list) else [],
-                    llm_payload=normalized_llm if isinstance(normalized_llm, dict) else {},
-                )
-                if isinstance(financial_relevance, dict):
-                    record["financial_relevance"] = financial_relevance
                 llm_enriched += 1
+            _apply_profile_relevance(record, active_profile)
             processed_records.append(record)
             _append_partial_entry(run_dir=run_dir, record=record)
             _write_partial_snapshot(
@@ -263,29 +262,7 @@ def collect(
         progress_bar(0, max(len(processed_records), 1), prefix="Articles", status=f"processing records 0/{len(processed_records)}")
         proc_start = datetime.now(timezone.utc)
         for index, record in enumerate(processed_records, start=1):
-            healthcare_relevance = compute_healthcare_relevance(
-                profile_name=active_profile,
-                title=str(record.get("title") or ""),
-                text=str(record.get("raw_text") or record.get("text_preview") or ""),
-                nl_healthcare_relevance=str(record.get("nl_healthcare_relevance") or ""),
-                iocs=record.get("iocs") if isinstance(record.get("iocs"), list) else [],
-                vulnerabilities=record.get("vulnerabilities") if isinstance(record.get("vulnerabilities"), list) else [],
-                threat_actors=record.get("threat_actors") if isinstance(record.get("threat_actors"), list) else [],
-                llm_payload=record.get("llm") if isinstance(record.get("llm"), dict) else {},
-            )
-            if isinstance(healthcare_relevance, dict):
-                record["healthcare_relevance"] = healthcare_relevance
-            financial_relevance = compute_financial_relevance(
-                profile_name=active_profile,
-                title=str(record.get("title") or ""),
-                text=str(record.get("raw_text") or record.get("text_preview") or ""),
-                iocs=record.get("iocs") if isinstance(record.get("iocs"), list) else [],
-                vulnerabilities=record.get("vulnerabilities") if isinstance(record.get("vulnerabilities"), list) else [],
-                threat_actors=record.get("threat_actors") if isinstance(record.get("threat_actors"), list) else [],
-                llm_payload=record.get("llm") if isinstance(record.get("llm"), dict) else {},
-            )
-            if isinstance(financial_relevance, dict):
-                record["financial_relevance"] = financial_relevance
+            _apply_profile_relevance(record, active_profile)
             _append_partial_entry(run_dir=run_dir, record=record)
             _write_partial_snapshot(
                 run_dir=run_dir,
@@ -345,6 +322,37 @@ def _active_profile_name(config: dict[str, Any]) -> str:
     return "standard"
 
 
+def _apply_profile_relevance(record: dict[str, Any], active_profile: str) -> None:
+    """Score healthcare and financial relevance from the record, using its LLM payload when present."""
+    llm_payload = record.get("llm") if isinstance(record.get("llm"), dict) else {}
+    iocs = record.get("iocs") if isinstance(record.get("iocs"), list) else []
+    vulnerabilities = record.get("vulnerabilities") if isinstance(record.get("vulnerabilities"), list) else []
+    threat_actors = record.get("threat_actors") if isinstance(record.get("threat_actors"), list) else []
+    healthcare_relevance = compute_healthcare_relevance(
+        profile_name=active_profile,
+        title=str(record.get("title") or ""),
+        text=str(record.get("raw_text") or record.get("text_preview") or ""),
+        nl_healthcare_relevance=str(record.get("nl_healthcare_relevance") or ""),
+        iocs=iocs,
+        vulnerabilities=vulnerabilities,
+        threat_actors=threat_actors,
+        llm_payload=llm_payload,
+    )
+    if isinstance(healthcare_relevance, dict):
+        record["healthcare_relevance"] = healthcare_relevance
+    financial_relevance = compute_financial_relevance(
+        profile_name=active_profile,
+        title=str(record.get("title") or ""),
+        text=str(record.get("raw_text") or record.get("text_preview") or ""),
+        iocs=iocs,
+        vulnerabilities=vulnerabilities,
+        threat_actors=threat_actors,
+        llm_payload=llm_payload,
+    )
+    if isinstance(financial_relevance, dict):
+        record["financial_relevance"] = financial_relevance
+
+
 def _extract_nl_healthcare_relevance(*, llm_payload: dict[str, Any], profile_name: str) -> str:
     """Return profile-specific Dutch healthcare relevance output when applicable."""
     if profile_name != "healthcare":
@@ -393,6 +401,8 @@ def _llm_client_from_config(config: dict[str, Any]) -> LLMClient:
         enabled=bool(llm_cfg.get("enabled", False)),
         host=str(llm_cfg.get("host", "http://localhost:11434")),
         timeout_seconds=int(llm_cfg.get("timeout_seconds", 120)),
+        num_ctx=int(llm_cfg.get("num_ctx", 12288)),
+        num_predict=int(llm_cfg.get("num_predict", 3072)),
         temperature=float(llm_cfg.get("temperature", 0.2)),
     )
 
@@ -1789,7 +1799,7 @@ def _render_entry_progress(current: int, total: int, start_ts: datetime, title: 
     _ = stage
     prefix = "Articles"
     status = f"total articles: {current}/{total} | time left: {_format_eta(remaining)} | item: {label}"
-    progress_bar(current, total if total > 0 else 1, prefix=prefix, status=status)
+    progress_bar(current, total if total > 0 else 1, prefix=prefix, status=status, item=" ".join(title.split()))
 
 
 def _format_eta(seconds: float) -> str:

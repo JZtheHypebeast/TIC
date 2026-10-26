@@ -9,8 +9,10 @@ import sys
 import threading
 import time
 from contextlib import contextmanager
-from typing import Iterator
+from typing import Any, Callable, Iterator
 
+
+ProgressListener = Callable[[dict[str, Any]], None]
 
 TERMINAL_WIDTH_DEFAULT = 80
 PROGRESS_MIN_LEN = 10
@@ -18,6 +20,32 @@ PROGRESS_MAX_LEN = 60
 INLINE_CLEAR = "\x1b[K"
 DEFAULT_ANIMATE_DELAY = 0.05
 DEFAULT_LIVE_DELAY = 0.08
+
+_listeners: list[ProgressListener] = []
+_listeners_lock = threading.Lock()
+
+
+@contextmanager
+def progress_listener(callback: ProgressListener) -> Iterator[None]:
+    """Forward every progress_bar update to callback while the context is active."""
+    with _listeners_lock:
+        _listeners.append(callback)
+    try:
+        yield
+    finally:
+        with _listeners_lock:
+            _listeners.remove(callback)
+
+
+def _notify_listeners(event: dict[str, Any]) -> None:
+    """Deliver a progress event; listener failures must never break a pipeline."""
+    with _listeners_lock:
+        listeners = list(_listeners)
+    for callback in listeners:
+        try:
+            callback(event)
+        except Exception:
+            pass
 
 
 def _terminal_width(default: int = TERMINAL_WIDTH_DEFAULT) -> int:
@@ -37,9 +65,16 @@ def progress_bar(
     length: int | None = None,
     fill: str = "#",
     status: str | None = None,
+    item: str | None = None,
     force: bool = False,
 ) -> None:
-    """Render a single progress-bar frame in-place."""
+    """Render a single progress-bar frame in-place.
+
+    ``item`` names the record currently being processed (CVE ID, article title);
+    it is forwarded to progress listeners and not drawn in the terminal.
+    """
+    if _listeners:
+        _notify_listeners({"prefix": prefix, "current": current, "total": total, "status": status or "", "item": item})
     _ensure_resize_handler()
     width = _terminal_width(TERMINAL_WIDTH_DEFAULT)
     if length is None:

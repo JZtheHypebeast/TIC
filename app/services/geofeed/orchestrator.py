@@ -108,6 +108,7 @@ def collect(
     progress_bar(0, max(len(filtered), 1), prefix="GeoFeed", status=f"LLM enrichment 0/{len(filtered)}")
     llm_start = datetime.now(timezone.utc)
     for index, entry in enumerate(filtered, start=1):
+        _render_entry_progress(index - 1, len(filtered), llm_start, entry.title or "Untitled")
         text = _entry_text(entry)
         score, reasons = escalation_score(text, cfg.signal_weights, cfg.amplifiers, cfg.dampeners)
         risk = risk_level(score, cfg.risk_thresholds)
@@ -349,6 +350,8 @@ def _llm_client_from_config(config: dict[str, Any]) -> LLMClient:
         enabled=bool(llm_cfg.get("enabled", False)),
         host=str(llm_cfg.get("host", "http://localhost:11434")),
         timeout_seconds=int(llm_cfg.get("timeout_seconds", 120)),
+        num_ctx=int(llm_cfg.get("num_ctx", 12288)),
+        num_predict=int(llm_cfg.get("num_predict", 3072)),
         temperature=float(llm_cfg.get("temperature", 0.2)),
     )
 
@@ -698,7 +701,7 @@ def _render_entry_progress(current: int, total: int, start_ts: datetime, title: 
         remaining = (total - current) * (elapsed / current)
     label = _shorten_label(title, 48)
     status = f"total entries: {current}/{total} | time left: {_format_eta(remaining)} | item: {label}"
-    progress_bar(current, total if total > 0 else 1, prefix="GeoFeed", status=status)
+    progress_bar(current, total if total > 0 else 1, prefix="GeoFeed", status=status, item=" ".join(title.split()))
 
 
 def _format_eta(seconds: float) -> str:

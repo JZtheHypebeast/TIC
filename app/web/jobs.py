@@ -10,6 +10,9 @@ from threading import Lock
 from uuid import uuid4
 from typing import Any, Callable
 
+from app.core.progress import progress_listener
+from app.web.tracking import ProgressTracker
+
 
 def _now() -> str:
     return datetime.now(timezone.utc).isoformat()
@@ -39,6 +42,7 @@ class JobManager:
     def __init__(self) -> None:
         self._executor = ThreadPoolExecutor(max_workers=1, thread_name_prefix="tic-collection")
         self._jobs: dict[str, Job] = {}
+        self._trackers: dict[str, ProgressTracker] = {}
         self._lock = Lock()
         self._closed = False
 
@@ -48,6 +52,7 @@ class JobManager:
                 raise RuntimeError("Collection worker is shutting down")
             job = Job(id=uuid4().hex, kind=kind, progress={"completed": 0, "total": total, "label": "Queued", "records": 0})
             self._jobs[job.id] = job
+            self._trackers[job.id] = ProgressTracker(total)
             self._executor.submit(self._run, job, action)
         return job
 
@@ -67,42 +72,51 @@ class JobManager:
     def get(self, job_id: str) -> Job | None:
         with self._lock:
             job = self._jobs.get(job_id)
-            return Job(**job.to_dict()) if job else None
+            return Job(**self._export(job)) if job else None
 
     def list(self) -> list[dict[str, Any]]:
         with self._lock:
-            return [job.to_dict() for job in sorted(self._jobs.values(), key=lambda item: item.created_at, reverse=True)[:50]]
+            return [self._export(job) for job in sorted(self._jobs.values(), key=lambda item: item.created_at, reverse=True)[:50]]
+
+    def _export(self, job: Job) -> dict[str, Any]:
+        """Serialize a job, refreshing live progress (elapsed time, ETA) for running jobs. Caller holds the lock."""
+        tracker = self._trackers.get(job.id)
+        if job.status == "running" and tracker is not None:
+            job.progress = tracker.snapshot()
+        return job.to_dict()
 
     def _run(self, job: Job, action: Callable[[Callable[..., None]], Any]) -> None:
         with self._lock:
             job.status = "running"
             job.started_at = _now()
-            job.progress["label"] = "Starting"
+            tracker = self._trackers[job.id]
+            tracker.start()
+            job.progress = tracker.snapshot()
 
-        def report_progress(*, completed: int, total: int, label: str, records: int = 0) -> None:
+        def report_progress(*, completed: int, total: int, label: str, records: int = 0, pipeline: str | None = None) -> None:
             with self._lock:
-                job.progress = {
-                    "completed": max(0, min(int(completed), int(total))),
-                    "total": max(1, int(total)),
-                    "label": str(label),
-                    "records": max(0, int(records)),
-                }
+                tracker.milestone(completed=completed, total=total, label=label, records=records, pipeline=pipeline)
+                job.progress = tracker.snapshot()
+
+        def on_progress_event(event: dict[str, Any]) -> None:
+            with self._lock:
+                tracker.event(event)
         try:
             try:
                 accepts_progress = bool(inspect.signature(action).parameters)
             except (TypeError, ValueError):
                 accepts_progress = True
-            result = action(report_progress) if accepts_progress else action()  # type: ignore[call-arg]
+            with progress_listener(on_progress_event):
+                result = action(report_progress) if accepts_progress else action()  # type: ignore[call-arg]
             with self._lock:
                 job.result = _json_safe(result)
                 job.status = "completed"
-                if job.progress["completed"] < job.progress["total"]:
-                    job.progress["completed"] = job.progress["total"]
-                    job.progress["label"] = "Complete"
+                job.progress = tracker.snapshot(final=True)
         except Exception as exc:  # surfaced to the browser as a job error
             with self._lock:
                 job.error = str(exc)
                 job.status = "failed"
+                job.progress = tracker.snapshot()
         finally:
             with self._lock:
                 job.finished_at = _now()

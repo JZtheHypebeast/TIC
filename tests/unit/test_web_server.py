@@ -139,11 +139,21 @@ class WebServerTest(unittest.TestCase):
         run.mkdir(parents=True)
         (run / "articles.md").write_text("# Result", encoding="utf-8")
         (run / "report.pdf").write_bytes(b"%PDF-1.4\n%%EOF")
-        for path in ("/", "/style.css", "/app.js", "/api/dashboard", "/api/config", "/api/jobs", "/api/ip/inbox", "/api/results"):
+        for path in ("/", "/style.css", "/app.js", "/render.js", "/theme.js", "/assets/cba-mark.svg", "/assets/backdrop-light.svg", "/assets/backdrop-dark.svg", "/api/dashboard", "/api/config", "/api/jobs", "/api/ip/inbox", "/api/results"):
             status, _content_type, _payload = self.request(path)
             self.assertEqual(status, 200, path)
+        status, content_type, _payload = self.request("/assets/cba-mark.svg")
+        self.assertTrue(content_type.startswith("image/svg+xml"))
+        for path in ("/assets/../server.py", "/assets/%2e%2e%2fserver.py", "/assets/missing.svg", "/assets/theme.js"):
+            status, _content_type, _payload = self.request(path)
+            self.assertEqual(status, 404, path)
         status, _content_type, tree = self.request("/api/results")
         self.assertTrue(any(item["path"].startswith("articles/20261018/120000") for item in tree["tree"]))
+        status, _content_type, runs = self.request("/api/results/runs")
+        self.assertEqual(status, 200)
+        run = next(item for item in runs["runs"] if item["path"] == "articles/20261018/120000")
+        self.assertEqual((run["category"], run["date"], run["time"]), ("articles", "20261018", "120000"))
+        self.assertEqual({item["name"] for item in run["files"]}, {"articles.md", "report.pdf"})
         status, content_type, body = self.request("/api/file/articles/20261018/120000/articles.md")
         self.assertEqual((status, body.decode()), (200, "# Result"))
         status, content_type, body = self.request("/api/file/articles/20261018/120000/report.pdf")

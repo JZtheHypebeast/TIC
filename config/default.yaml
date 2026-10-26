@@ -31,6 +31,10 @@ llm:
   host: http://localhost:11434
   timeout_seconds: 120
   temperature: 0.2
+  # Context window (tokens) and output cap sent to Ollama with every request.
+  # Article prompts reach ~7k tokens; a smaller window silently drops the instructions.
+  num_ctx: 12288
+  num_predict: 3072
 
 siem:
   enabled: false

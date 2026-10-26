@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import mimetypes
+import re
 import webbrowser
 import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -20,6 +21,8 @@ if TYPE_CHECKING:
 MAX_PREVIEW_BYTES = 2 * 1024 * 1024
 MAX_PDF_BYTES = 20 * 1024 * 1024
 ALLOWED_TEXT_SUFFIXES = {".json", ".md", ".txt", ".csv", ".yaml", ".yml", ".log"}
+ASSETS_DIR = Path(__file__).parent / "assets"
+ASSET_TYPES = {".svg": "image/svg+xml", ".png": "image/png"}
 
 
 def create_handler(actions: MenuActions, results_root: Path, config: dict[str, Any], jobs: JobManager):
@@ -37,9 +40,11 @@ def create_handler(actions: MenuActions, results_root: Path, config: dict[str, A
             parsed = urlparse(self.path)
             if parsed.path == "/":
                 self._send(200, (Path(__file__).parent / "index.html").read_bytes(), "text/html; charset=utf-8")
-            elif parsed.path in {"/style.css", "/app.js"}:
+            elif parsed.path in {"/style.css", "/app.js", "/render.js", "/theme.js"}:
                 asset = Path(__file__).parent / parsed.path.lstrip("/")
                 self._send(200, asset.read_bytes(), "text/css; charset=utf-8" if asset.suffix == ".css" else "text/javascript; charset=utf-8")
+            elif parsed.path.startswith("/assets/"):
+                self._serve_asset(unquote(parsed.path[len("/assets/"):]))
             elif parsed.path == "/api/dashboard":
                 results_config = config.get("results", {})
                 results_base_dir = results_config.get("base_dir", "results") if isinstance(results_config, dict) else "results"
@@ -55,6 +60,8 @@ def create_handler(actions: MenuActions, results_root: Path, config: dict[str, A
                 self._json(200, {"files": [path.name for path in actions.ip_reputation_inbox_files()]})
             elif parsed.path == "/api/results":
                 self._json(200, {"tree": _result_tree(results_root)})
+            elif parsed.path == "/api/results/runs":
+                self._json(200, {"runs": _result_runs(results_root)})
             elif parsed.path.startswith("/api/file/"):
                 self._serve_file(unquote(parsed.path[len("/api/file/"):]))
             else:
@@ -226,6 +233,14 @@ def create_handler(actions: MenuActions, results_root: Path, config: dict[str, A
                 self._json(413, {"error": "File exceeds the preview size limit"})
                 return
             self._send(200, candidate.read_bytes(), content_type + ("; charset=utf-8" if content_type.startswith("text/") or "json" in content_type else ""))
+
+        def _serve_asset(self, name: str) -> None:
+            # Flat directory of bundled UI images; names never contain separators.
+            asset = ASSETS_DIR / name
+            if "/" in name or "\\" in name or asset.suffix.lower() not in ASSET_TYPES or not asset.is_file():
+                self._json(404, {"error": "Not found"})
+                return
+            self._send(200, asset.read_bytes(), ASSET_TYPES[asset.suffix.lower()])
 
         def _json(self, status: int, payload: Any) -> None:
             self._send(status, json.dumps(payload, default=str).encode(), "application/json; charset=utf-8")
@@ -419,3 +434,34 @@ def _result_tree(root: Path) -> list[dict[str, Any]]:
         except OSError:
             continue
     return nodes[:5000]
+
+
+_RUN_DATE = re.compile(r"\d{8}")
+_RUN_TIME = re.compile(r"\d{6}")
+
+
+def _result_runs(root: Path) -> list[dict[str, Any]]:
+    """List run folders laid out as <category>/<YYYYMMDD>/<HHMMSS>/, newest first."""
+    runs: list[dict[str, Any]] = []
+    if not root.is_dir():
+        return runs
+    for category in root.iterdir():
+        if category.is_symlink() or not category.is_dir():
+            continue
+        for day in category.iterdir():
+            if day.is_symlink() or not day.is_dir() or not _RUN_DATE.fullmatch(day.name):
+                continue
+            for run in day.iterdir():
+                if run.is_symlink() or not run.is_dir() or not _RUN_TIME.fullmatch(run.name):
+                    continue
+                try:
+                    files = [
+                        {"name": item.name, "path": item.relative_to(root).as_posix(), "size": item.stat().st_size}
+                        for item in sorted(run.iterdir())
+                        if item.is_file() and not item.is_symlink()
+                    ]
+                except OSError:
+                    continue
+                runs.append({"category": category.name, "date": day.name, "time": run.name, "path": run.relative_to(root).as_posix(), "files": files})
+    runs.sort(key=lambda item: (item["date"], item["time"], item["category"]), reverse=True)
+    return runs

@@ -47,5 +47,35 @@ class LLMClientTest(unittest.TestCase):
                         client.ensure_ready()
 
 
+    def test_generate_sends_context_window_and_output_cap(self):
+        # Without num_ctx Ollama truncates long prompts from the front, dropping the instructions.
+        response = Mock()
+        response.__enter__ = Mock(return_value=response)
+        response.__exit__ = Mock(return_value=False)
+        response.read.return_value = json.dumps({"response": '{"summary": "ok"}'}).encode()
+        client = LLMClient(provider="ollama", enabled=True, num_ctx=16384, num_predict=2048)
+        client._validated, client._api_mode = True, "ollama_api"
+
+        with patch("app.services.llm.client.urlopen", return_value=response) as opened:
+            self.assertEqual(client.generate_json(prompt="extract", temperature=0.1), {"summary": "ok"})
+
+        body = json.loads(opened.call_args.args[0].data)
+        self.assertEqual(body["options"], {"num_ctx": 16384, "num_predict": 2048, "temperature": 0.1})
+        self.assertEqual(body["format"], "json")
+
+    def test_openai_compatible_calls_cap_output_tokens(self):
+        response = Mock()
+        response.__enter__ = Mock(return_value=response)
+        response.__exit__ = Mock(return_value=False)
+        response.read.return_value = json.dumps({"choices": [{"message": {"content": '{"a": 1}'}}]}).encode()
+        client = LLMClient(provider="ollama", enabled=True, num_predict=1024)
+        client._validated, client._api_mode = True, "openai_compat"
+
+        with patch("app.services.llm.client.urlopen", return_value=response) as opened:
+            self.assertEqual(client.generate_json(prompt="extract"), {"a": 1})
+
+        self.assertEqual(json.loads(opened.call_args.args[0].data)["max_tokens"], 1024)
+
+
 if __name__ == "__main__":
     unittest.main()

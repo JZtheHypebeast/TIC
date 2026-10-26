@@ -227,6 +227,8 @@ class ReportingService:
             enabled=bool(llm_cfg.get("enabled", False)),
             host=str(llm_cfg.get("host", "http://localhost:11434")),
             timeout_seconds=int(llm_cfg.get("timeout_seconds", 120)),
+            num_ctx=int(llm_cfg.get("num_ctx", 12288)),
+            num_predict=int(llm_cfg.get("num_predict", 3072)),
             temperature=float(llm_cfg.get("temperature", 0.2)),
         )
         prompt = build_executive_summary_prompt(

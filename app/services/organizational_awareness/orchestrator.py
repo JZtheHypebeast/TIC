@@ -286,6 +286,7 @@ def _refine_with_llm(
         )
         records = records[:max_items]
     logger.info("OrgAwareness: starting LLM refinement items=%s", len(records))
+    progress_bar(0, max(len(records), 1), prefix="OrgAwareness LLM", status=f"LLM refinement 0/{len(records)}")
 
     start_ts = datetime.now(timezone.utc)
     for idx, record in enumerate(records, start=1):
@@ -303,9 +304,10 @@ def _refine_with_llm(
             "configurations": {"nodes": [{"cpeMatch": [{"criteria": cpe} for cpe in cpes]}]},
         }
         current_vendor = str(record.get("vendor", {}).get("name", ""))
+        current_cve = str(vuln.get("id") or "unknown-cve")
+        _render_llm_progress(idx - 1, len(records), start_ts, current_cve)
         prompt = build_cve_refine_prompt(record, cve_raw, cpes, current_vendor)
         llm_resp = client.generate_json(prompt=prompt, schema="json", temperature=0.0)
-        current_cve = str(vuln.get("id") or "unknown-cve")
         if not isinstance(llm_resp, dict):
             _render_llm_progress(idx, len(records), start_ts, current_cve)
             continue
@@ -351,6 +353,8 @@ def _llm_client_from_config(app_config: dict[str, Any]) -> LLMClient:
         enabled=bool(llm_cfg.get("enabled", False)),
         host=str(llm_cfg.get("host", "http://localhost:11434")),
         timeout_seconds=int(llm_cfg.get("timeout_seconds", 120)),
+        num_ctx=int(llm_cfg.get("num_ctx", 12288)),
+        num_predict=int(llm_cfg.get("num_predict", 3072)),
         temperature=float(llm_cfg.get("temperature", 0.2)),
     )
 
@@ -363,7 +367,7 @@ def _render_llm_progress(current: int, total: int, start_ts: datetime, current_c
     if current > 0 and total > 0:
         remaining = (total - current) * (elapsed / current)
     status = f"total CVE: {current}/{total} | time left: {_format_eta(remaining)} | CVE: {current_cve}"
-    progress_bar(current, total if total > 0 else 1, prefix="OrgAwareness LLM", status=status)
+    progress_bar(current, total if total > 0 else 1, prefix="OrgAwareness LLM", status=status, item=current_cve)
 
 
 def _format_eta(seconds: float) -> str:

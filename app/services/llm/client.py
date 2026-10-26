@@ -19,6 +19,11 @@ class LLMClient:
     host: str = "http://localhost:11434"
     timeout_seconds: int = 120
     temperature: float = 0.2
+    num_ctx: int = 12288
+    """Context window in tokens. Ollama otherwise falls back to a small default and silently
+    drops the start of longer prompts, which is where the instructions and schema live."""
+    num_predict: int = 3072
+    """Output token cap, so a runaway generation ends instead of running into the timeout."""
     extra_headers: dict[str, str] = field(default_factory=dict)
     _validated: bool = field(default=False, init=False, repr=False)
     _api_mode: str | None = field(default=None, init=False, repr=False)
@@ -92,11 +97,10 @@ class LLMClient:
             "model": self.model,
             "prompt": prompt,
             "stream": False,
+            "options": {**self._model_options(), **(options or {})},
         }
         if format_spec is not None:
             body["format"] = format_spec
-        if options is not None:
-            body["options"] = options
 
         encoded = json.dumps(body).encode("utf-8")
         headers = {"Content-Type": "application/json", **self.extra_headers}
@@ -115,6 +119,7 @@ class LLMClient:
             "model": self.model,
             "messages": [{"role": "user", "content": prompt}],
             "stream": False,
+            "max_tokens": self.num_predict,
         }
         if isinstance(options, dict) and "temperature" in options:
             body["temperature"] = options["temperature"]
@@ -200,9 +205,14 @@ class LLMClient:
             )
         self._validated = True
 
+    def _model_options(self) -> dict[str, Any]:
+        """Ollama runtime options sent with every native call, the probe included, so the
+        model loads once with the same context size instead of reloading on the first real call."""
+        return {"num_ctx": self.num_ctx, "num_predict": self.num_predict}
+
     def _probe_ollama_generate(self) -> bool:
         """Probe native Ollama generate endpoint for this model."""
-        body = {"model": self.model, "prompt": "ping", "stream": False}
+        body = {"model": self.model, "prompt": "ping", "stream": False, "options": {**self._model_options(), "num_predict": 8}}
         encoded = json.dumps(body).encode("utf-8")
         headers = {"Content-Type": "application/json", **self.extra_headers}
         request = Request(f"{self.host.rstrip('/')}/api/generate", data=encoded, headers=headers, method="POST")

@@ -102,7 +102,7 @@ class MenuActions:
         records = 0
         job_config = deepcopy(self.config)
         for index, name in enumerate(selected, start=1):
-            report_progress(completed=index - 1, total=total, label=f"Running {name.replace('_', ' ')}", records=records)
+            report_progress(completed=index - 1, total=total, label=f"Running {name.replace('_', ' ')}", records=records, pipeline=name)
             run_config = deepcopy(job_config)
             block = run_config.setdefault(name, {})
             if isinstance(block, dict):
@@ -111,7 +111,7 @@ class MenuActions:
                 output = methods[name](self.repository, self.logger, run_config)
             records += _count_run_records(Path(output["run_dir"]), name)
             outputs.append(output)
-            report_progress(completed=index, total=total, label=f"Completed {name.replace('_', ' ')}", records=records)
+            report_progress(completed=index, total=total, label=f"Completed {name.replace('_', ' ')}", records=records, pipeline=name)
         return outputs
 
     def generate_category_report(self, category: str):
@@ -141,6 +141,8 @@ class MenuActions:
             enabled=bool(llm_cfg.get("enabled", False)),
             host=str(llm_cfg.get("host", "http://localhost:11434")),
             timeout_seconds=int(llm_cfg.get("timeout_seconds", 120)),
+            num_ctx=int(llm_cfg.get("num_ctx", 12288)),
+            num_predict=int(llm_cfg.get("num_predict", 3072)),
         )
         try:
             return client.summarize("test connectivity")
