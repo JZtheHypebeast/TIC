@@ -35,16 +35,28 @@ button{font-family:inherit}
 .nav-badge{display:grid;place-items:center;min-width:20px;height:20px;margin-left:auto;padding:0 6px;border-radius:999px;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;font-size:11px;font-weight:700;box-shadow:0 4px 10px -4px var(--accent)}
 .nav-badge[hidden]{display:none}
 .side-recent{flex:0 1 auto;min-height:0;overflow:hidden;margin:14px 0 12px;padding-top:4px;border-top:1px solid var(--line)}
-.recent-list{list-style:none;margin:0;padding:0;display:grid;gap:2px}
-.recent-list>li.muted{padding:4px 12px;font-size:12.5px}
-.recent-list button{display:flex;align-items:center;gap:11px;width:100%;padding:7px 10px;border:0;border-radius:12px;background:none;color:var(--text);text-align:left;cursor:pointer;transition:background .2s}
-.recent-list button:hover{background:var(--panel)}
-.run-avatar{position:relative;display:grid;place-items:center;width:32px;height:32px;flex:none;border-radius:50%;background:linear-gradient(140deg,color-mix(in srgb,var(--cat,var(--accent)) 70%,#fff),var(--cat,var(--accent)));color:#fff;font-size:10.5px;font-weight:750;letter-spacing:.02em;box-shadow:0 6px 14px -8px var(--cat,var(--accent))}
-.recent-text{display:grid;min-width:0;line-height:1.3}
-.recent-text strong{font-size:12.5px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.recent-text small{font-size:11.5px;color:var(--text-3)}
-.side-foot{display:flex;align-items:center;gap:10px;margin-top:auto;padding:12px 14px;border-radius:var(--r);background:var(--panel);border:1px solid var(--panel-border);font-size:12.5px;font-weight:600;color:var(--text)}
+/* The dashboard agenda, tightened to fit the sidebar column. */
+.agenda.side-agenda{gap:12px}
+.side-agenda>p.muted{margin:0;padding:4px 12px;font-size:12.5px}
+.side-agenda [hidden]{display:none}
+.side-agenda .agenda-day{margin:0 12px 4px;font-size:10.5px}
+.side-agenda .agenda-item{grid-template-columns:34px 3px minmax(0,1fr);gap:8px;padding:6px}
+.side-agenda .agenda-item time{font-size:12px}
+.side-agenda .agenda-bar{width:3px;height:30px}
+.side-agenda .agenda-item strong{font-size:12.5px}
+.side-foot{display:grid;gap:10px;margin-top:auto;padding:12px 14px;border-radius:var(--r);background:var(--panel);border:1px solid var(--panel-border);font-size:12.5px;font-weight:600;color:var(--text);transition:border-color .3s}
+.instance-row{display:flex;align-items:center;gap:10px}
 .side-foot small{display:block;font-weight:400;color:var(--text-3);font:11px var(--mono)}
+.side-foot[data-state=checking] .online{background:var(--text-3)}
+.side-foot[data-state=offline]{border-color:color-mix(in srgb,var(--bad) 40%,transparent)}
+.side-foot[data-state=offline] .online{background:var(--bad)}
+.side-foot:not([data-state=online]) .online::after{display:none}
+.instance-devices{display:flex;align-items:flex-start;gap:8px;padding-top:10px;border-top:1px solid var(--line);font-size:11.5px;font-weight:500;color:var(--text-3)}
+.instance-devices[hidden]{display:none}
+.instance-devices .icon{width:14px;height:14px;margin-top:1px}
+.instance-devices[data-active]{color:var(--text);font-weight:600}
+.instance-devices[data-active] .icon{color:var(--accent)}
+.instance-devices ul{list-style:none;margin:3px 0 0;padding:0;font:11px var(--mono);color:var(--text-3)}
 .online{position:relative;width:9px;height:9px;flex:none;border-radius:50%;background:var(--good)}
 .online::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--good);animation:live-ping 2.4s cubic-bezier(0,0,.2,1) infinite}
 main{min-width:0;padding:22px 32px 36px}
@@ -117,9 +129,6 @@ h1{margin:4px 0 0;font-size:28px;line-height:1.15;font-weight:650;letter-spacing
 .link-more{display:inline-flex;align-items:center;gap:3px;padding:4px 2px;border:0;background:none;color:var(--text-2);font:500 12.5px var(--font);cursor:pointer;transition:color .2s}
 .link-more .icon{width:15px;height:15px}
 .link-more:hover{color:var(--text)}
-.plus-button{display:grid;place-items:center;width:30px;height:30px;flex:none;border:0;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;cursor:pointer;box-shadow:0 8px 16px -8px var(--accent);transition:transform .2s}
-.plus-button .icon{width:16px;height:16px;stroke-width:2.4}
-.plus-button:hover{transform:scale(1.08)}
 .metric{font-size:28px;font-weight:650;letter-spacing:-.02em;color:var(--text)}
 .row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid var(--line)}
 .row:last-child{border-bottom:0}
@@ -178,6 +187,8 @@ h1{margin:4px 0 0;font-size:28px;line-height:1.15;font-weight:650;letter-spacing
 /* ---------- Dashboard ---------- */
 .dash{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:20px;align-items:start}
 .dash-main,.dash-side{display:grid;gap:20px;min-width:0}
+/* The side column holds only the live-collection card; keep it in view while the main column scrolls. */
+.dash-side{position:sticky;top:var(--gap)}
 .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 .hello-card{display:flex;flex-direction:column;justify-content:space-between}
@@ -257,13 +268,6 @@ h1{margin:4px 0 0;font-size:28px;line-height:1.15;font-weight:650;letter-spacing
 .agenda-bar{width:4px;height:34px;border-radius:4px;background:var(--cat,var(--accent))}
 .agenda-item strong{display:block;font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .agenda-item small{font-size:11.5px;color:var(--text-3)}
-.task-list{list-style:none;margin:0;padding:0}
-.task-list button{display:flex;align-items:center;gap:12px;width:100%;padding:12px 4px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--text);font:600 13px var(--font);text-align:left;cursor:pointer;transition:color .2s}
-.task-list li:last-child button{border-bottom:0}
-.task-list button:hover{color:var(--accent-ink)}
-.task-list .icon{width:15px;height:15px;margin-left:auto;color:var(--text-3)}
-.task-dot{width:7px;height:7px;flex:none;border-radius:50%;background:var(--cat,var(--accent))}
-.empty-state{display:grid;justify-items:center;gap:6px;padding:18px 8px;text-align:center;color:var(--text-2);font-size:13px}
 
 /* ---------- Live collection jobs ---------- */
 .job-list{display:grid;gap:10px}
@@ -504,7 +508,15 @@ h1{margin:4px 0 0;font-size:28px;line-height:1.15;font-weight:650;letter-spacing
 .profile-active strong{display:block;font-size:17px}
 
 /* ---------- Responsive ---------- */
-@media(max-width:1440px){.dash{grid-template-columns:minmax(0,1fr)}.dash-side{grid-template-columns:repeat(auto-fit,minmax(290px,1fr));align-items:start}}
+@media(max-width:1440px){.dash{grid-template-columns:minmax(0,1fr)}.dash-side{position:static}}
+/* Full-width live-collection card: gauge beside its controls instead of one tall centred column. */
+@media(max-width:1440px) and (min-width:721px){
+  .gauge-card{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"head head" "gauge modes" "gauge start";justify-items:stretch;column-gap:36px;row-gap:14px}
+  .gauge-card .card-head{grid-area:head}
+  .gauge-card .gauge{grid-area:gauge}
+  .gauge-card .mode-grid{grid-area:modes;align-self:end}
+  .gauge-card .button{grid-area:start;align-self:start}
+}
 @media(max-width:1180px) and (min-width:721px){
   .shell{grid-template-columns:92px minmax(0,1fr)}
   .sidebar{align-items:center;padding:22px 12px 18px}
@@ -514,7 +526,7 @@ h1{margin:4px 0 0;font-size:28px;line-height:1.15;font-weight:650;letter-spacing
   .nav{width:48px;height:48px;padding:0;justify-content:center;border-radius:50%}
   .nav-text{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   .nav-badge{position:absolute;top:-2px;right:-2px;min-width:18px;height:18px;font-size:10px}
-  .side-foot{padding:12px;background:none;border:0}.side-foot>span:last-child{display:none}
+  .side-foot{padding:12px;background:none;border:0}.instance-text,.instance-devices{display:none}
 }
 @media(max-width:1100px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.split{grid-template-columns:1fr}main{padding:20px 22px 30px}.md-doc.has-toc{grid-template-columns:1fr}.md-toc{position:static;max-height:260px}}
 @media(max-width:900px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.hello-card{grid-column:1/-1}.breakdown{grid-template-columns:1fr}}

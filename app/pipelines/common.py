@@ -32,14 +32,19 @@ def run_pipeline(
         logger.info("Running pipeline for category=%s", category)
         logger.debug("Pipeline run directory=%s", run_info.run_dir)
 
-        payload = _invoke_collector(
-            collector=collector,
-            config=config,
-            logger=logger,
-            run_dir=run_info.run_dir,
-            repository=repository,
-        )
-        markdown = markdown_builder(payload)
+        try:
+            payload = _invoke_collector(
+                collector=collector,
+                config=config,
+                logger=logger,
+                run_dir=run_info.run_dir,
+                repository=repository,
+            )
+            markdown = markdown_builder(payload)
+        except Exception:
+            # The web UI only shows the exception message; keep the traceback in the run log.
+            logger.exception("Pipeline category=%s failed", category)
+            raise
 
         json_path = export_json(repository, run_info.run_dir / f"{category}.json", payload)
         md_path = export_markdown(repository, run_info.run_dir / f"{category}.md", markdown)

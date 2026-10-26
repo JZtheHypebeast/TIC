@@ -8,7 +8,7 @@ from typing import Any
 
 from app.core.progress import progress_bar
 from app.services.llm.client import LLMClient
-from app.services.llm.prompts.organizational_awareness import build_cve_refine_prompt
+from app.services.llm.prompts.organizational_awareness import build_cve_refine_prompt, summarize_versions
 from app.services.organizational_awareness.config import OrgAwarenessConfig
 from app.services.organizational_awareness.cve_org_client import CVEOrgClient
 from app.services.organizational_awareness.epss_client import EPSS_API, fetch_epss
@@ -24,6 +24,10 @@ from app.services.organizational_awareness.vendor_matcher import (
     match_vendor,
     scan_text_fields_for_vendor,
 )
+
+_MAX_CONSECUTIVE_LLM_FAILURES = 3
+# Versions the model fills in when it has none; the report shows just the product instead.
+_PLACEHOLDER_VERSIONS = {"affected", "unknown", "n/a", "none", "*", "-"}
 
 
 def collect(config: dict[str, Any], logger: logging.Logger) -> dict[str, Any]:
@@ -219,7 +223,7 @@ def collect(config: dict[str, Any], logger: logging.Logger) -> dict[str, Any]:
     progress_bar(0, 100, prefix="OrgAwareness", status=f"matching done ({len(results)} CVEs)")
     progress_bar(100, 100, prefix="OrgAwareness", status=f"matching done ({len(results)} CVEs)")
 
-    _refine_with_llm(
+    llm_failed = _refine_with_llm(
         results,
         patterns,
         client=llm_client,
@@ -273,6 +277,7 @@ def collect(config: dict[str, Any], logger: logging.Logger) -> dict[str, Any]:
             "cve_org_lookups": cve_org_lookups,
             "cve_org_vendor_matches": cna_matched,
             "epss_scored": len([item for item in items if item.get("vulnerability", {}).get("epss")]),
+            "llm_refinement_failed": llm_failed,
         },
         "items": items,
     }
@@ -362,8 +367,11 @@ def _refine_with_llm(
     client: LLMClient,
     logger: logging.Logger,
     max_items: int,
-) -> None:
-    """Apply legacy-style CVE metadata refinement with strict prompt and validation."""
+) -> int:
+    """Apply legacy-style CVE metadata refinement with strict prompt and validation.
+
+    Returns how many CVEs could not be refined; those keep their NVD/CNA text.
+    """
     records = list(results.values())
     if max_items > 0 and len(records) > max_items:
         logger.info(
@@ -376,6 +384,8 @@ def _refine_with_llm(
     progress_bar(0, max(len(records), 1), prefix="OrgAwareness LLM", status=f"LLM refinement 0/{len(records)}")
 
     start_ts = datetime.now(timezone.utc)
+    failed = 0
+    consecutive_failures = 0
     for idx, record in enumerate(records, start=1):
         vuln = record.get("vulnerability", {})
         if not isinstance(vuln, dict):
@@ -394,7 +404,23 @@ def _refine_with_llm(
         current_cve = str(vuln.get("id") or "unknown-cve")
         _render_llm_progress(idx - 1, len(records), start_ts, current_cve)
         prompt = build_cve_refine_prompt(record, cve_raw, cpes, current_vendor)
-        llm_resp = client.generate_json(prompt=prompt, schema="json", temperature=0.0)
+        try:
+            llm_resp = client.generate_json(prompt=prompt, schema="json", temperature=0.0)
+            consecutive_failures = 0
+        except RuntimeError as exc:
+            # Refinement only polishes text the record already has, so a failed CVE keeps its
+            # NVD/CNA description instead of discarding the whole collection. Repeated failures
+            # mean Ollama itself is unhealthy: stop refining rather than time out on every CVE.
+            failed += 1
+            consecutive_failures += 1
+            logger.warning("OrgAwareness: LLM refinement failed for %s (%s/%s): %s", current_cve, idx, len(records), exc)
+            if consecutive_failures >= _MAX_CONSECUTIVE_LLM_FAILURES:
+                skipped = len(records) - idx
+                logger.warning("OrgAwareness: stopping LLM refinement after %s consecutive failures; %s CVEs left unrefined", consecutive_failures, skipped)
+                failed += skipped
+                break
+            _render_llm_progress(idx, len(records), start_ts, current_cve)
+            continue
         if not isinstance(llm_resp, dict):
             _render_llm_progress(idx, len(records), start_ts, current_cve)
             continue
@@ -413,7 +439,8 @@ def _refine_with_llm(
 
         affected = llm_resp.get("affected")
         if isinstance(affected, list):
-            clean_affected: list[dict[str, str]] = []
+            # The model sometimes still answers one object per version; fold them into one line per product.
+            versions_by_product: dict[str, tuple[str, list[str]]] = {}
             for item in affected:
                 if not isinstance(item, dict):
                     continue
@@ -421,14 +448,21 @@ def _refine_with_llm(
                 version = item.get("version")
                 if not isinstance(product, str) or not product.strip():
                     continue
-                normalized = {"product": product.strip()}
-                if isinstance(version, str) and version.strip():
-                    normalized["version"] = version.strip()
+                _, versions = versions_by_product.setdefault(product.strip().casefold(), (product.strip(), []))
+                version = version.strip() if isinstance(version, str) else ""
+                if version and version.casefold() not in _PLACEHOLDER_VERSIONS and version not in versions:
+                    versions.append(version)
+            clean_affected: list[dict[str, str]] = []
+            for product, versions in versions_by_product.values():
+                normalized = {"product": product}
+                if versions:
+                    normalized["version"] = summarize_versions(versions)
                 clean_affected.append(normalized)
             if clean_affected:
                 vuln["affected_software"] = clean_affected
 
         _render_llm_progress(idx, len(records), start_ts, current_cve)
+    return failed
 
 
 def _llm_client_from_config(app_config: dict[str, Any]) -> LLMClient:

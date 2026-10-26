@@ -29,9 +29,12 @@
       </nav>
       <div class="side-recent">
         <p class="side-label">Recent runs</p>
-        <ul class="recent-list" id="recentRuns"><li class="muted">Loading…</li></ul>
+        <div class="agenda side-agenda" id="recentRuns"><p class="muted">Loading…</p></div>
       </div>
-      <div class="side-foot"><span class="online" aria-hidden="true"></span><span>Local instance<small>127.0.0.1</small></span></div>
+      <div class="side-foot" id="instance" data-state="checking" role="status">
+        <div class="instance-row"><span class="online" aria-hidden="true"></span><span class="instance-text"><span id="instanceLabel">Connecting…</span><small id="instanceAddress"></small></span></div>
+        <div class="instance-devices" id="instanceDevices" hidden></div>
+      </div>
     </aside>
     <main>
       <header class="topbar">

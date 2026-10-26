@@ -32,6 +32,8 @@ def build_report(data: dict[str, Any]) -> str:
     unavailable = unavailable_sources_line(data)
     if unavailable:
         lines.append(unavailable)
+    if summary.get("llm_refinement_failed"):
+        lines.append(f"**LLM refinement skipped:** {summary['llm_refinement_failed']} CVEs show the original NVD/CNA description")
     lines.extend(["", "---", ""])
 
     if not vendor_groups:

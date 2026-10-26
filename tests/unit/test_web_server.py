@@ -14,7 +14,7 @@ from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
 from app.web.jobs import JobManager
-from app.web.server import create_handler
+from app.web.server import ConnectedClients, create_handler
 
 
 class FakeActions:
@@ -161,6 +161,22 @@ class WebServerTest(unittest.TestCase):
         self.assertEqual(status, 200)
         self.assertTrue(content_type.startswith("application/pdf"))
         self.assertEqual(body[:5], b"%PDF-")
+
+    def test_status_reports_loopback_address_and_no_network_devices(self) -> None:
+        status, _content_type, payload = self.request("/api/status")
+        self.assertEqual(status, 200)
+        self.assertEqual(payload, {"address": f"127.0.0.1:{self.server.server_port}", "network_access": False, "network_devices": []})
+
+    def test_connected_clients_lists_recent_non_local_addresses(self) -> None:
+        clients = ConnectedClients(window_seconds=30)
+        with patch("app.web.server.time.time", return_value=1000.0):
+            for address in ("127.0.0.1", "::1", "192.168.1.40", "192.168.1.20"):
+                clients.touch(address)
+        with patch("app.web.server.time.time", return_value=1020.0):
+            clients.touch("192.168.1.40")
+            self.assertEqual([device["address"] for device in clients.network_devices()], ["192.168.1.20", "192.168.1.40"])
+        with patch("app.web.server.time.time", return_value=1045.0):
+            self.assertEqual(clients.network_devices(), [{"address": "192.168.1.40", "last_seen": "1970-01-01T00:17:00+00:00"}])
 
     def test_source_health_endpoints(self) -> None:
         run = self.results / "articles" / "20261027" / "060000"

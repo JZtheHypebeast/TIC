@@ -2,11 +2,14 @@
 
 from __future__ import annotations
 
+import ipaddress
 import json
 import mimetypes
 import re
+import time
 import webbrowser
 import threading
+from datetime import datetime, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import unquote, urlparse
@@ -24,10 +27,37 @@ MAX_PDF_BYTES = 20 * 1024 * 1024
 ALLOWED_TEXT_SUFFIXES = {".json", ".md", ".txt", ".csv", ".yaml", ".yml", ".log"}
 ASSETS_DIR = Path(__file__).parent / "assets"
 ASSET_TYPES = {".svg": "image/svg+xml", ".png": "image/png"}
+# Every open page polls /api/status every 10 seconds, so an address quiet for longer has closed TIC.
+CLIENT_WINDOW_SECONDS = 30.0
+
+
+class ConnectedClients:
+    """Addresses that have used the web UI recently; the sidebar lists the ones from other devices."""
+
+    def __init__(self, window_seconds: float = CLIENT_WINDOW_SECONDS) -> None:
+        self.window_seconds = window_seconds
+        self._seen: dict[str, float] = {}
+        self._lock = threading.Lock()
+
+    def touch(self, address: str) -> None:
+        with self._lock:
+            self._seen[address] = time.time()
+
+    def network_devices(self) -> list[dict[str, str]]:
+        cutoff = time.time() - self.window_seconds
+        with self._lock:
+            self._seen = {address: seen for address, seen in self._seen.items() if seen >= cutoff}
+            active = sorted(self._seen.items())
+        return [
+            {"address": address, "last_seen": datetime.fromtimestamp(seen, timezone.utc).isoformat(timespec="seconds")}
+            for address, seen in active
+            if not _is_loopback(address)
+        ]
 
 
 def create_handler(actions: MenuActions, results_root: Path, config: dict[str, Any], jobs: JobManager):
     results_root = results_root.resolve()
+    clients = ConnectedClients()
 
     class Handler(BaseHTTPRequestHandler):
         server_version = "TICLocal/1.0"
@@ -38,6 +68,7 @@ def create_handler(actions: MenuActions, results_root: Path, config: dict[str, A
         def do_GET(self) -> None:
             if not self._check_host():
                 return
+            clients.touch(self.client_address[0])
             parsed = urlparse(self.path)
             if parsed.path == "/":
                 self._send(200, (Path(__file__).parent / "index.html").read_bytes(), "text/html; charset=utf-8")
@@ -65,6 +96,14 @@ def create_handler(actions: MenuActions, results_root: Path, config: dict[str, A
                 self._json(200, {"runs": _result_runs(results_root)})
             elif parsed.path == "/api/sources/health":
                 self._json(200, {"pipelines": latest_feed_health(results_root)})
+            elif parsed.path == "/api/status":
+                host, port = self.server.server_address[:2]
+                self._json(200, {
+                    "address": f"[{host}]:{port}" if ":" in str(host) else f"{host}:{port}",
+                    # Always false until the server can bind beyond loopback; see serve().
+                    "network_access": not _is_loopback(str(host)),
+                    "network_devices": clients.network_devices(),
+                })
             elif parsed.path.startswith("/api/file/"):
                 self._serve_file(unquote(parsed.path[len("/api/file/"):]))
             else:
@@ -74,6 +113,7 @@ def create_handler(actions: MenuActions, results_root: Path, config: dict[str, A
             nonlocal results_root
             if not self._check_host():
                 return
+            clients.touch(self.client_address[0])
             if not self._check_post_origin():
                 return
             try:
@@ -288,6 +328,15 @@ def serve(actions: MenuActions, results_root: Path, config: dict[str, Any], host
         server.shutdown()
         server.server_close()
         jobs.shutdown()
+
+
+def _is_loopback(host: str) -> bool:
+    if host == "localhost":
+        return True
+    try:
+        return ipaddress.ip_address(host.split("%", 1)[0]).is_loopback
+    except ValueError:
+        return False
 
 
 def _positive_int(value: Any, default: int) -> int:

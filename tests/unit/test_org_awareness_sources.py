@@ -8,7 +8,8 @@ import unittest
 from datetime import datetime, timedelta, timezone
 from unittest.mock import patch
 
-from app.services.organizational_awareness import epss_client, nvd_client
+from app.services.llm.prompts.organizational_awareness import build_cve_refine_prompt, summarize_cpes
+from app.services.organizational_awareness import epss_client, nvd_client, orchestrator
 from app.services.organizational_awareness.cve_org_client import to_nvd_shape
 from app.services.organizational_awareness.normalizer import extract_cvss, normalize_cve
 from app.services.organizational_awareness.vendor_matcher import (
@@ -132,6 +133,77 @@ class EPSSTest(unittest.TestCase):
         with patch.object(epss_client, "fetch_text", return_value=(body, None)):
             scores = epss_client.fetch_epss(["cve-2024-3400"], LOG, True)
         self.assertEqual(scores, {"CVE-2024-3400": {"score": 0.94, "percentile": 0.999, "date": "2026-10-26"}})
+
+
+class CPEPromptSummaryTest(unittest.TestCase):
+    def test_many_versions_collapse_to_a_range_per_product(self) -> None:
+        cpes = [f"cpe:2.3:a:cisco:ucs:4.1\\({build}\\):*:*:*:*:*:*:*" for build in ("3a", "1b", "2c", "4d", "5e", "6f")]
+        cpes += ["cpe:2.3:a:cisco:nfvis:3.3.1:*:*:*:*:*:*:*", "cpe:2.3:a:cisco:nfvis:4.18.2a:*:*:*:*:*:*:*"]
+        cpes.append("cpe:2.3:a:cisco:ise:*:*:*:*:*:*:*:*")
+        self.assertEqual(
+            summarize_cpes(cpes),
+            ["cisco:ucs - 6 versions from 4.1(1b) through 4.1(6f)", "cisco:nfvis - 3.3.1, 4.18.2a", "cisco:ise"],
+        )
+
+    def test_prompt_lists_products_not_raw_cpes(self) -> None:
+        cpes = [f"cpe:2.3:a:cisco:ucs:{minor}.0:*:*:*:*:*:*:*" for minor in range(300)]
+        prompt = build_cve_refine_prompt({"vulnerability": {"id": "CVE-2026-0001"}}, {}, cpes, "Cisco")
+        self.assertIn("cisco:ucs - 300 versions from 0.0 through 299.0", prompt)
+        self.assertNotIn("cpe:2.3", prompt)
+
+
+class _ScriptedLLM:
+    """Returns (or raises) one scripted response per generate_json call."""
+
+    def __init__(self, *responses) -> None:
+        self.responses = list(responses)
+        self.calls = 0
+
+    def generate_json(self, **_kwargs):
+        self.calls += 1
+        response = self.responses.pop(0)
+        if isinstance(response, Exception):
+            raise response
+        return response
+
+
+def _refine_records(count: int) -> dict:
+    return {
+        f"CVE-2026-{index:04d}": {"vendor": {"name": "Cisco"}, "vulnerability": {"id": f"CVE-2026-{index:04d}", "description": "Original text."}}
+        for index in range(count)
+    }
+
+
+class LLMRefinementTest(unittest.TestCase):
+    def test_failed_cve_keeps_its_text_and_the_rest_are_refined(self) -> None:
+        results = _refine_records(3)
+        client = _ScriptedLLM(
+            RuntimeError("Ollama response did not contain valid JSON."),
+            {"description": "Refined one."},
+            {"description": "Refined two."},
+        )
+        failed = orchestrator._refine_with_llm(results, build_vendor_patterns(["Cisco"]), client=client, logger=LOG, max_items=0)
+        descriptions = [item["vulnerability"].get("description_llm") for item in results.values()]
+        self.assertEqual(failed, 1)
+        self.assertEqual(descriptions, [None, "Refined one.", "Refined two."])
+
+    def test_per_version_answers_fold_into_one_line_per_product(self) -> None:
+        results = _refine_records(1)
+        affected = [{"product": "ucs", "version": f"4.{minor}"} for minor in (10, 2, 9, 1, 3, 4)]
+        affected += [{"product": "UCS", "version": "4.2"}, {"product": "imc", "version": "affected"}]
+        client = _ScriptedLLM({"affected": affected})
+        orchestrator._refine_with_llm(results, build_vendor_patterns(["Cisco"]), client=client, logger=LOG, max_items=0)
+        self.assertEqual(
+            results["CVE-2026-0000"]["vulnerability"]["affected_software"],
+            [{"product": "ucs", "version": "6 versions from 4.1 through 4.10"}, {"product": "imc"}],
+        )
+
+    def test_repeated_failures_stop_refinement_without_raising(self) -> None:
+        results = _refine_records(6)
+        client = _ScriptedLLM(*[RuntimeError("timed out")] * 6)
+        failed = orchestrator._refine_with_llm(results, build_vendor_patterns(["Cisco"]), client=client, logger=LOG, max_items=0)
+        self.assertEqual(client.calls, 3)
+        self.assertEqual(failed, 6)
 
 
 if __name__ == "__main__":

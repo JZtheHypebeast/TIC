@@ -12,7 +12,6 @@ const subtitles = {
 };
 const ICON_PATHS = {
   chevron: '<path d="m9 18 6-6-6-6"/>',
-  plus: '<path d="M5 12h14"/><path d="M12 5v14"/>',
   play: '<path d="M7 4.8v14.4a1 1 0 0 0 1.5.86l11.4-7.2a1 1 0 0 0 0-1.72L8.5 3.94A1 1 0 0 0 7 4.8Z"/>',
   layers: '<path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/>',
   shield: '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>',
@@ -21,6 +20,7 @@ const ICON_PATHS = {
   calendar: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/>',
   page: '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18"/><path d="M9 21V9"/>',
   activity: '<path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/>',
+  network: '<rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/><path d="M12 12V8"/>',
 };
 function icon(name) { return `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${ICON_PATHS[name] || ''}</svg>`; }
 let jobTimer = null;
@@ -29,7 +29,13 @@ let toastTimer = null;
 let resultsBaseDir = 'results';
 
 async function api(path, body) {
-  const response = await fetch(path, body === undefined ? {} : { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+  let response;
+  try {
+    response = await fetch(path, body === undefined ? {} : { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+  } catch {
+    pollInstance(); // update the sidebar indicator now instead of at the next poll
+    throw new Error('The TIC server is not responding');
+  }
   const type = response.headers.get('content-type') || '';
   const data = type.includes('application/json') ? await response.json() : {};
   if (!response.ok) throw new Error(data.error || data.message || `Request failed (${response.status})`);
@@ -125,8 +131,30 @@ async function loadRuns(force = false) {
 }
 function refreshSidebar() { loadRuns(true).then(renderRecentRuns).catch(() => {}); }
 function renderRecentRuns(runs) {
-  $('#recentRuns').innerHTML = runs.length ? runs.slice(0, 4).map(run => `<li><button type="button" data-cat="${esc(run.category)}" data-open-run="${esc(run.date)}|${esc(run.path)}"><span class="run-avatar" aria-hidden="true">${esc(CATEGORY_INITIALS[run.category] || initials(run.category))}</span><span class="recent-text"><strong>${esc(categoryName(run.category))}</strong><small>${esc(dayLabel(run.date))} · ${runTime(run).slice(0, 5)}</small></span></button></li>`).join('') : '<li class="muted">No runs yet</li>';
+  const groups = new Map();
+  runs.slice(0, 6).forEach(run => { if (!groups.has(run.date)) groups.set(run.date, []); groups.get(run.date).push(run); });
+  $('#recentRuns').innerHTML = groups.size ? [...groups].map(([date, list]) => {
+    const day = keyDate(date).toLocaleDateString([], { weekday: 'short', day: 'numeric' });
+    const label = ['Today', 'Yesterday'].includes(dayLabel(date)) ? `${dayLabel(date)} · ${day}` : keyDate(date).toLocaleDateString([], { weekday: 'short', day: 'numeric', month: 'short' });
+    return `<div><p class="agenda-day">${esc(label)}</p>${list.map(run => {
+      const total = run.files.reduce((sum, file) => sum + (file.size || 0), 0);
+      return `<button type="button" class="agenda-item" data-cat="${esc(run.category)}" data-open-run="${esc(run.date)}|${esc(run.path)}"><time>${runTime(run).slice(0, 5)}</time><span class="agenda-bar"></span><span><strong>${esc(categoryName(run.category))}</strong><small>${run.files.length ? `${plural(run.files.length, 'file')} · ${fileSize(total)}` : 'No output files'}</small></span></button>`;
+    }).join('')}</div>`;
+  }).join('') : '<p class="muted">No runs yet</p>';
+  fitRecentRuns();
 }
+// Short windows have room for fewer runs: drop the ones that would be cut off instead of clipping one in half.
+function fitRecentRuns() {
+  const list = $('#recentRuns');
+  const groups = [...list.querySelectorAll(':scope > div')];
+  const items = [...list.querySelectorAll('.agenda-item')];
+  [...groups, ...items].forEach(element => { element.hidden = false; });
+  const bottom = list.parentElement.getBoundingClientRect().bottom;
+  let full = false;
+  items.forEach(item => { full = full || item.getBoundingClientRect().bottom > bottom + 0.5; item.hidden = full; });
+  groups.forEach(group => { group.hidden = !group.querySelector('.agenda-item:not([hidden])'); });
+}
+addEventListener('resize', fitRecentRuns);
 
 let lastActiveJobs = 0;
 function updateJobIndicators(jobs) {
@@ -152,6 +180,53 @@ function pollJobIndicators() {
   // Poll faster while something is running so the finish notification arrives promptly.
   setTimeout(() => { pollJobIndicators(); scheduleJobPoll(); }, lastActiveJobs ? 3000 : 10000);
 })();
+
+// Sidebar instance indicator: whether the TIC server answers, its address, and other devices using it.
+const instance = { state: 'checking', devices: null, timer: null, polling: false };
+async function pollInstance() {
+  if (instance.polling) return;
+  instance.polling = true;
+  clearTimeout(instance.timer);
+  let response = null, data = null;
+  try {
+    response = await fetch('/api/status', { cache: 'no-store', signal: AbortSignal.timeout(5000) });
+    if (response.ok) data = await response.json();
+  } catch { /* unreachable or too slow: offline */ }
+  const state = response ? 'online' : 'offline';
+  if (instance.state === 'online' && state === 'offline') toast('Lost connection to the TIC server', 'bad', 6000);
+  if (instance.state === 'offline' && state === 'online') { toast('Reconnected to the TIC server', 'good'); refreshSidebar(); }
+  instance.state = state;
+  renderInstance(data);
+  instance.polling = false;
+  // Retry quickly while offline so the indicator recovers soon after TIC restarts.
+  instance.timer = setTimeout(pollInstance, state === 'online' ? 10000 : 3000);
+}
+function renderInstance(data) {
+  const box = $('#instance');
+  const online = instance.state === 'online';
+  const address = data?.address || location.host;
+  box.dataset.state = instance.state;
+  $('#instanceLabel').textContent = online ? 'Local instance' : instance.state === 'offline' ? 'Server offline' : 'Connecting…';
+  $('#instanceAddress').textContent = address;
+  const devices = data?.network_devices || [];
+  const row = $('#instanceDevices');
+  row.hidden = !online || !data;
+  row.toggleAttribute('data-active', devices.length > 0);
+  if (!data) {
+    box.title = online ? `TIC server at ${address}` : `The TIC server at ${address} is not responding. Retrying…`;
+    return;
+  }
+  const summary = !data.network_access ? 'Network access off' : devices.length ? plural(devices.length, 'network device') : 'No network devices';
+  row.title = data.network_access ? 'Other devices on your network that have TIC open' : 'Only this computer can open TIC. Devices on your network appear here once network access is enabled.';
+  row.innerHTML = `${icon('network')}<span>${esc(summary)}${devices.length ? `<ul>${devices.slice(0, 3).map(device => `<li>${esc(device.address)}</li>`).join('')}${devices.length > 3 ? `<li>+${devices.length - 3} more</li>` : ''}</ul>` : ''}</span>`;
+  box.title = `TIC server at ${address} · ${summary.toLowerCase()}`;
+  // Announce devices that joined since the last poll; the ones already there on page load are just listed.
+  const addresses = new Set(devices.map(device => device.address));
+  if (instance.devices) addresses.forEach(device => { if (!instance.devices.has(device)) toast(`A device on your network connected: ${device}`); });
+  instance.devices = addresses;
+}
+pollInstance();
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') pollInstance(); });
 
 // Notifications: finished and failed jobs the user has not seen yet. Job timestamps all come from the
 // server in one ISO format, so they compare correctly as strings.
@@ -592,9 +667,7 @@ function watchJobs() {
 }
 
 const CATEGORY_ORDER = ['organizational_awareness', 'articles', 'geofeed', 'ip_reputation', 'reporting'];
-const CATEGORY_INITIALS = { organizational_awareness: 'OA', articles: 'AR', geofeed: 'GF', ip_reputation: 'IP', reporting: 'RP' };
 const QUICK_PIPELINES = [['all', 'All', 'layers'], ['organizational_awareness', 'Org', 'shield'], ['articles', 'Articles', 'file'], ['geofeed', 'GeoFeed', 'globe']];
-const QUICK_ACTIONS = [['reports', 'Generate a report', 'organizational_awareness'], ['results', 'Browse the results calendar', 'articles'], ['ip', 'Check an IP address', 'ip_reputation'], ['system', 'Run a system check', 'geofeed'], ['configuration', 'Review configuration', 'reporting']];
 let quickPipeline = 'all';
 
 function greeting() {
@@ -689,8 +762,6 @@ async function dashboard() {
     </div>
     <aside class="dash-side">
       <article class="card gauge-card">${gaugeMarkup()}</article>
-      <article class="card"><div class="card-head"><h2>Recent runs</h2><button class="plus-button" type="button" data-nav="collections" aria-label="Start a collection">${icon('plus')}</button></div><div id="agenda" class="agenda"><p class="muted">Loading…</p></div></article>
-      <article class="card"><div class="card-head"><h2>Quick actions</h2></div><ul class="task-list">${QUICK_ACTIONS.map(([view, label, cat]) => `<li><button type="button" data-nav="${view}" data-cat="${cat}"><span class="task-dot"></span>${esc(label)}${icon('chevron')}</button></li>`).join('')}</ul></article>
     </aside>
   </div>`;
   document.querySelectorAll('[data-quick]').forEach(button => button.addEventListener('click', () => {
@@ -727,7 +798,6 @@ async function loadDashboardData() {
   renderMonthChart(runs);
   renderBreakdown(runs);
   renderLatest(runs);
-  renderAgenda(runs);
 }
 
 function renderMonthChart(runs) {
@@ -767,19 +837,6 @@ function renderLatest(runs) {
     return `<tr><td>${last ? `<button type="button" class="filelink" data-open-run="${esc(last.date)}|${esc(last.path)}">${name}</button>` : name}</td><td>${last ? `${esc(dayLabel(last.date))} · ${runTime(last).slice(0, 5)}` : '<span class="muted">Never</span>'}</td><td class="num">${current}</td><td class="num"><span class="trend ${trend}">${trend === 'up' ? '↑ ' : trend === 'down' ? '↓ ' : ''}${change}</span></td></tr>`;
   });
   $('#latestResults').innerHTML = `<table class="table"><thead><tr><th>Category</th><th>Last run</th><th class="num">Runs · 30 days</th><th class="num">Trend</th></tr></thead><tbody>${rows.join('')}</tbody></table>`;
-}
-
-function renderAgenda(runs) {
-  const groups = new Map();
-  runs.slice(0, 6).forEach(run => { if (!groups.has(run.date)) groups.set(run.date, []); groups.get(run.date).push(run); });
-  $('#agenda').innerHTML = groups.size ? [...groups].map(([date, list]) => {
-    const day = keyDate(date).toLocaleDateString([], { weekday: 'short', day: 'numeric' });
-    const label = ['Today', 'Yesterday'].includes(dayLabel(date)) ? `${dayLabel(date)} · ${day}` : keyDate(date).toLocaleDateString([], { weekday: 'short', day: 'numeric', month: 'short' });
-    return `<div><p class="agenda-day">${esc(label)}</p>${list.map(run => {
-      const total = run.files.reduce((sum, file) => sum + (file.size || 0), 0);
-      return `<button type="button" class="agenda-item" data-cat="${esc(run.category)}" data-open-run="${esc(run.date)}|${esc(run.path)}"><time>${runTime(run).slice(0, 5)}</time><span class="agenda-bar"></span><span><strong>${esc(categoryName(run.category))}</strong><small>${run.files.length ? `${plural(run.files.length, 'file')} · ${fileSize(total)}` : 'No output files'}</small></span></button>`;
-    }).join('')}</div>`;
-  }).join('') : '<div class="empty-state">No collection runs yet.<button class="button secondary" type="button" data-nav="collections">Start a collection</button></div>';
 }
 
 function collections() {
