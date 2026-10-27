@@ -10,7 +10,7 @@ import re
 import time
 import webbrowser
 import threading
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import unquote, urlparse
@@ -19,6 +19,7 @@ from typing import Any, TYPE_CHECKING
 from app.web.jobs import JobManager
 from app.web.sources import check_sources, latest_feed_health
 from app.core.settings import save_user_overrides
+from app.storage.run_logs import logs_root_for, run_log_errors
 
 if TYPE_CHECKING:
     from app.cli.actions import MenuActions
@@ -57,8 +58,7 @@ class ConnectedClients:
 
 
 def create_handler(actions: MenuActions, results_root: Path, config: dict[str, Any], jobs: JobManager):
-    # Pipelines write one log per run beside the results folder; see app/pipelines/common.py.
-    logs_root = results_root.parent / "logs"
+    logs_root = logs_root_for(results_root)
     results_root = results_root.resolve()
     clients = ConnectedClients()
 
@@ -83,7 +83,7 @@ def create_handler(actions: MenuActions, results_root: Path, config: dict[str, A
             elif parsed.path == "/api/dashboard":
                 results_config = config.get("results", {})
                 results_base_dir = results_config.get("base_dir", "results") if isinstance(results_config, dict) else "results"
-                self._json(200, {"latest": actions.latest_result_folders(), "profile": actions.active_profile_name(), "jobs": jobs.list(), "results_base_dir": str(results_base_dir), "errors": _run_errors(logs_root)})
+                self._json(200, {"latest": actions.latest_result_folders(), "profile": actions.active_profile_name(), "jobs": jobs.list(), "results_base_dir": str(results_base_dir), "errors": run_log_errors(logs_root)})
             elif parsed.path == "/api/config":
                 self._json(200, {"active": actions.active_profile_name(), "profiles": actions.available_profiles(), "source_profile": actions.active_source_profile(), "config": _hide_secrets(config)})
             elif parsed.path == "/api/jobs":
@@ -544,34 +544,3 @@ def _subfolders(folder: str) -> list[os.DirEntry[str]]:
     """Real (non-symlink) directories directly inside folder."""
     with os.scandir(folder) as listing:
         return [entry for entry in listing if entry.is_dir(follow_symlinks=False)]
-
-
-_LOG_NAME = re.compile(r"(?P<category>.+)_(?P<time>\d{6})\.log")
-_LOG_ERROR = re.compile(r"\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2} \| (?:ERROR|CRITICAL) \| ")
-
-
-def _run_errors(logs_root: Path, days: int = 60) -> list[dict[str, Any]]:
-    """Count ERROR and CRITICAL entries in run logs laid out as <YYYYMMDD>/<category>_<HHMMSS>.log, newest first.
-
-    Only the last `days` days are read: the dashboard compares 30 days with the 30 before them.
-    """
-    errors: list[dict[str, Any]] = []
-    if not logs_root.is_dir():
-        return errors
-    oldest = (datetime.now() - timedelta(days=days)).strftime("%Y%m%d")
-    for day in logs_root.iterdir():
-        if day.is_symlink() or not day.is_dir() or not _RUN_DATE.fullmatch(day.name) or day.name < oldest:
-            continue
-        for log in day.iterdir():
-            match = _LOG_NAME.fullmatch(log.name)
-            if not match or log.is_symlink() or not log.is_file():
-                continue
-            try:
-                with log.open(encoding="utf-8", errors="replace") as handle:
-                    count = sum(1 for line in handle if _LOG_ERROR.match(line))
-            except OSError:
-                continue
-            if count:
-                errors.append({"category": match["category"], "date": day.name, "time": match["time"], "errors": count})
-    errors.sort(key=lambda item: (item["date"], item["time"], item["category"]), reverse=True)
-    return errors

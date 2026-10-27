@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import logging
 import tempfile
 import unittest
@@ -42,8 +43,8 @@ class ReportingServiceTest(unittest.TestCase):
                     "generated_at": "n/a",
                     "summary": {},
                     "items": [
-                        {"vulnerability": {"known_exploited": True}},
-                        {"vulnerability": {"known_exploited": False}},
+                        {"vulnerability": {"id": "CVE-2026-0001", "known_exploited": True, "severity": "CRITICAL"}, "vendor": {"name": "Cisco"}},
+                        {"vulnerability": {"id": "CVE-2026-0002", "known_exploited": False, "severity": "HIGH"}, "vendor": {"name": "Cisco"}},
                     ],
                 },
             )
@@ -54,8 +55,8 @@ class ReportingServiceTest(unittest.TestCase):
                     "generated_at": "n/a",
                     "summary": {},
                     "items": [
-                        {"priority": "high", "iocs": [{"value": "1.1.1.1"}]},
-                        {"priority": "low", "iocs": []},
+                        {"title": "one", "url": "https://news.example/one", "priority": "high", "iocs": [{"type": "ip", "value": "1.1.1.1"}]},
+                        {"title": "two", "url": "https://news.example/two", "priority": "low", "iocs": []},
                     ],
                 },
             )
@@ -65,7 +66,7 @@ class ReportingServiceTest(unittest.TestCase):
                     "category": "geofeed",
                     "generated_at": "n/a",
                     "summary": {},
-                    "items": [{"risk_level": "high", "decision": "action required"}],
+                    "items": [{"title": "event", "url": "https://geo.example/event", "risk_level": "high", "decision": "action required"}],
                 },
             )
 
@@ -76,9 +77,14 @@ class ReportingServiceTest(unittest.TestCase):
             )
             report = reporting.generate_executive_summary()
             markdown = report.artifacts["markdown"].read_text(encoding="utf-8")
+            totals = json.loads(report.artifacts["data"].read_text(encoding="utf-8"))["stats"]["totals"]
 
-            self.assertIn("## Aggregate Metrics", markdown)
-            self.assertIn("Total items:", markdown)
+            self.assertTrue(report.artifacts["pdf"].read_bytes().startswith(b"%PDF-"))
+            self.assertIn("## At a glance", markdown)
+            self.assertEqual(
+                (totals["cves"], totals["kev_cves"], totals["critical_cves"], totals["articles"], totals["high_priority_articles"], totals["indicators"], totals["geo_action_required"]),
+                (2, 1, 1, 2, 1, 1, 1),
+            )
 
     def test_generate_executive_summary_filters_by_lookback_days(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
@@ -122,14 +128,12 @@ class ReportingServiceTest(unittest.TestCase):
             )
 
             report_2d = reporting.generate_executive_summary(lookback_days=2)
-            markdown_2d = report_2d.artifacts["markdown"].read_text(encoding="utf-8")
-            self.assertIn("Window: last 2 day(s)", markdown_2d)
-            self.assertIn("Total items: 1", markdown_2d)
+            self.assertIn("(last 2 days)", report_2d.artifacts["markdown"].read_text(encoding="utf-8"))
+            self.assertEqual(json.loads(report_2d.artifacts["data"].read_text(encoding="utf-8"))["stats"]["totals"]["articles"], 1)
 
             report_30d = reporting.generate_executive_summary(lookback_days=30)
-            markdown_30d = report_30d.artifacts["markdown"].read_text(encoding="utf-8")
-            self.assertIn("Window: last 30 day(s)", markdown_30d)
-            self.assertIn("Total items: 2", markdown_30d)
+            self.assertIn("(last 30 days)", report_30d.artifacts["markdown"].read_text(encoding="utf-8"))
+            self.assertEqual(json.loads(report_30d.artifacts["data"].read_text(encoding="utf-8"))["stats"]["totals"]["articles"], 2)
 
     def test_executive_summary_category_overview_is_management_friendly(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
@@ -155,7 +159,8 @@ class ReportingServiceTest(unittest.TestCase):
             markdown = report.artifacts["markdown"].read_text(encoding="utf-8")
 
             self.assertNotIn("summary={", markdown)
-            self.assertIn("Articles:", markdown)
+            self.assertIn("| Threat articles | 1 | 0 | 0 | 1 |", markdown)
+            self.assertIn("| GeoFeed | 0 | 0 | 0 | 0 | Not run |", markdown)
 
     def test_sanitize_exec_brief_removes_unsupported_claims(self) -> None:
         raw = {
@@ -196,27 +201,21 @@ class ReportingServiceTest(unittest.TestCase):
             )
             report = reporting.generate_executive_summary(lookback_days=7)
             markdown = report.artifacts["markdown"].read_text(encoding="utf-8")
-            self.assertIn("## Top Threat Actors (Recent)", markdown)
-            self.assertIn("Lazarus", markdown)
-            self.assertIn("APT28", markdown)
+            self.assertIn("## Most referenced threat actors", markdown)
+            self.assertIn("| Lazarus | 2 |", markdown)
+            self.assertIn("| APT28 | 2 |", markdown)
 
     def test_generic_recommendations_are_replaced_with_actionable_fallback(self) -> None:
-        metrics = {
-            "known_exploited_cves": 8,
-            "article_ioc_count": 122,
-            "high_priority_or_risk": 84,
-            "geofeed_action_required": 0,
-            "top_threat_actors": [{"name": "Lazarus", "count": 5}],
-        }
+        fallback = ["Within 48 hours, Vulnerability Management Team: patch the 8 known exploited CVEs."]
         brief = {"recommended_actions": ["Review security controls", "Consider improvements"]}
-        out = ReportingService._ensure_actionable_recommendations(brief, metrics)
-        self.assertIsNotNone(out)
-        assert out is not None
-        actions = out.get("recommended_actions", [])
-        self.assertTrue(isinstance(actions, list) and len(actions) >= 3)
-        joined = " ".join(actions).lower()
-        self.assertIn("owner", joined)
-        self.assertTrue(any(token in joined for token in ("within 24h", "within 48h", "within 7 days")))
+        out = ReportingService._ensure_actionable_recommendations(brief, fallback)
+        self.assertEqual(out, {"recommended_actions": fallback})
+        concrete = [
+            "Within 24h, SOC team: load the 122 indicators into blocking controls.",
+            "Within 48h, Vulnerability team: patch the 8 KEV CVEs.",
+            "Within 7 days, Risk team: record a decision for each critical CVE.",
+        ]
+        self.assertEqual(ReportingService._ensure_actionable_recommendations({"recommended_actions": concrete}, fallback), {"recommended_actions": concrete})
 
 
 if __name__ == "__main__":

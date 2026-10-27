@@ -199,6 +199,8 @@ h1{margin:4px 0 0;font-size:28px;line-height:1.15;font-weight:650;letter-spacing
 .gauge.idle .gauge-value{font-size:40px}
 .gauge.idle .gauge-value small{display:none}
 .report-runs{display:grid;gap:14px;margin-bottom:12px}
+#reportHelp{margin:-4px 0 16px;max-width:72ch}
+.report-open{margin:12px 0 6px}
 .mode-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:100%}
 .mode{display:grid;justify-items:center;gap:6px;padding:11px 4px 9px;border:1px solid var(--panel-border);border-radius:var(--r);background:var(--panel);color:var(--text-2);font:600 11.5px var(--font);cursor:pointer;transition:background .2s,color .2s,border-color .2s,transform .2s}
 .mode .icon{width:19px;height:19px}

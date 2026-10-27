@@ -4,7 +4,7 @@ const titles = { dashboard: 'Dashboard', collections: 'Collections', reports: 'R
 const subtitles = {
   dashboard: 'Live collections, recent runs and activity at a glance.',
   collections: 'Start pipelines and follow their progress in real time.',
-  reports: 'Generate category reports and executive summaries.',
+  reports: 'Executive PDF reports for leadership, and per-pipeline category reports.',
   results: 'Browse every collection run by day, or by folder.',
   ip: 'Check public IP addresses against reputation providers.',
   configuration: 'Source profile and application settings.',
@@ -646,7 +646,7 @@ function inWindow(run, from, to) { return run.date >= daysAgoKey(from) && run.da
 function fileExt(name) { return (name.includes('.') ? name.split('.').pop() : 'file').toLowerCase(); }
 function fileChip(file) {
   const ext = fileExt(file.name);
-  return `<button type="button" class="file-chip" data-open-file="${esc(file.path)}" title="${ext === 'pdf' ? 'View PDF' : 'Preview'} ${esc(file.name)}"><span class="file-ext" data-ext="${esc(ext)}">${esc(ext)}</span><span class="file-name">${esc(file.name)}</span><small>${fileSize(file.size || 0)}</small></button>`;
+  return `<button type="button" class="file-chip" data-open-file="${esc(file.path)}" title="${ext === 'pdf' ? 'View PDF' : 'Preview'} ${esc(file.name)}"><span class="file-ext" data-ext="${esc(ext)}">${esc(ext)}</span><span class="file-name">${esc(file.name)}</span>${file.size == null ? '' : `<small>${fileSize(file.size)}</small>`}</button>`;
 }
 
 function gaugeMarkup() {
@@ -794,29 +794,54 @@ function collections() {
 }
 
 function reports() {
-  const types = [['organizational_awareness', 'Organizational awareness'], ['articles', 'Articles'], ['geofeed', 'GeoFeed'], ['executive_summary', 'Executive summary']];
+  const types = [['executive_summary', 'Executive report'], ['organizational_awareness', 'Organizational awareness'], ['articles', 'Articles'], ['geofeed', 'GeoFeed']];
+  const dayOptions = (allowed, chosen) => allowed.map(days => `<label><input type="radio" name="days" value="${days}" ${days === chosen ? 'checked' : ''}><span>${plural(days, 'day')}</span></label>`).join('');
   content.innerHTML = `<div class="grid">
     <article class="card two"><h2>Generate report</h2>
+      <p class="muted" id="reportHelp"></p>
       <form class="form-stack" id="report">
         <div class="field"><span class="field-label" id="reportTypeLabel">Report</span><div class="pill-tabs" role="radiogroup" aria-labelledby="reportTypeLabel">${types.map(([value, label], index) => `<label><input type="radio" name="reportType" value="${value}" ${index === 0 ? 'checked' : ''}><span>${label}</span></label>`).join('')}</div></div>
-        <div class="field" id="daysField" hidden><span class="field-label" id="daysLabel">Lookback days</span><div class="pill-tabs" role="radiogroup" aria-labelledby="daysLabel">${[2, 7, 30].map(days => `<label><input type="radio" name="days" value="${days}" ${days === 7 ? 'checked' : ''}><span>${days} days</span></label>`).join('')}</div></div>
+        <div class="field" id="daysField"><span class="field-label" id="daysLabel">Reporting period</span><div class="pill-tabs" role="radiogroup" aria-labelledby="daysLabel" id="dayOptions">${dayOptions([2, 7, 30], 7)}</div></div>
         <div class="form-actions"><button class="button">${icon('file')}Generate report</button></div>
       </form>
       <div id="reportResult" aria-live="polite"></div></article>
     <article class="card"><div class="card-head"><h2>Recent reports</h2><button class="link-more" data-nav="results">Results${icon('chevron')}</button></div><div id="recentReports"><p class="muted">Loading…</p></div><p class="muted">PDF reports open in your browser’s built-in viewer.</p></article>
   </div>`;
   const reportType = () => $('input[name="reportType"]:checked').value;
-  document.querySelectorAll('input[name="reportType"]').forEach(input => input.addEventListener('change', () => { $('#daysField').hidden = reportType() !== 'executive_summary'; }));
+  const describe = () => {
+    const executive = reportType() === 'executive_summary';
+    $('#daysField').hidden = !executive;
+    $('#reportHelp').textContent = executive
+      ? 'A PDF for leadership covering every collection run in the period: headline figures, the most common attack types and their techniques, threat actors, vulnerability exposure and recommended actions.'
+      : 'A detailed report of the latest run of this pipeline, as Markdown and PDF.';
+  };
+  document.querySelectorAll('input[name="reportType"]').forEach(input => input.addEventListener('change', describe));
+  describe();
+  api('/api/config').then(data => {
+    const settings = data.config?.reports || {};
+    // Without PyYAML the config loader keeps inline lists as text ("[2, 7, 30]").
+    const raw = settings.executive_summary_allowed_days;
+    const allowed = [...new Set((Array.isArray(raw) ? raw : String(raw || '').match(/\d+/g) || []).map(Number).filter(days => days > 0))].sort((a, b) => a - b);
+    if (!allowed.length || !$('#dayOptions')) return;
+    const preferred = Number(settings.executive_summary_default_days);
+    $('#dayOptions').innerHTML = dayOptions(allowed, allowed.includes(preferred) ? preferred : allowed.includes(7) ? 7 : allowed[0]);
+  }).catch(() => {});
   $('#report').addEventListener('submit', async event => {
     event.preventDefault();
     const submit = event.submitter;
     submit.disabled = true;
-    const result = $('#reportResult'); result.innerHTML = '<p class="muted">Generating report…</p>';
+    const executive = reportType() === 'executive_summary';
+    const result = $('#reportResult'); result.innerHTML = `<p class="muted">${executive ? 'Building the executive report…' : 'Generating report…'}</p>`;
     try {
-      const response = await api('/api/reports', { category: reportType(), lookback_days: Number($('input[name="days"]:checked').value) });
+      const response = await api('/api/reports', { category: reportType(), lookback_days: Number($('input[name="days"]:checked')?.value || 7) });
       const artifacts = response.artifacts || response.outputs || {};
       const values = Object.entries(artifacts).filter(([, path]) => typeof path === 'string');
-      result.innerHTML = `<div class="notice" role="status">Report generated: ${esc(response.report_name || 'report')}</div>${values.length ? values.map(([name, path]) => `<div class="row"><span>${esc(name)}</span><button class="filelink" data-open-file="${esc(relativeResultPath(path))}">${esc(path)}</button></div>`).join('') : '<div id="reportJson"></div>'}`;
+      const pdf = typeof artifacts.pdf === 'string' ? artifacts.pdf : '';
+      const others = values.filter(([name]) => name !== 'pdf');
+      result.innerHTML = `<div class="notice" role="status">${executive ? 'Executive report ready.' : `Report generated: ${esc(response.report_name || 'report')}`}</div>
+        ${pdf ? `<div class="form-actions report-open"><button type="button" class="button" data-open-file="${esc(relativeResultPath(pdf))}">${icon('file')}Open PDF report</button></div>` : ''}
+        ${others.length ? `<div class="run-files">${others.map(([, path]) => fileChip({ name: path.split(/[\\/]/).pop(), path: relativeResultPath(path) })).join('')}</div>` : ''}
+        ${values.length ? '' : '<div id="reportJson"></div>'}`;
       if (!values.length) jsonInto($('#reportJson'), response);
       renderRecentReports(true);
     } catch (error) { result.innerHTML = errorCard(error); }

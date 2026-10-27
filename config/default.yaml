@@ -18,6 +18,8 @@ pipelines:
     enabled: true
 
 reports:
+  # Shown on the executive report's cover and footer.
+  organization_name: Centrale Bank van Aruba
   include_placeholder_details: true
   llm_executive_narrative_enabled: true
   llm_executive_narrative_required: true
