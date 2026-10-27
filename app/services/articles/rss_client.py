@@ -9,7 +9,7 @@ from email.utils import parsedate_to_datetime
 from typing import Callable
 from xml.etree import ElementTree
 
-from app.core.http import fetch_feed, finish_feed_health
+from app.core.http import fetch_feed, finish_feed_health, map_concurrently
 
 
 @dataclass(frozen=True)
@@ -36,8 +36,8 @@ def fetch_entries(
 
     entries: list[FeedEntry] = []
     total = len(feeds)
-    for index, feed_url in enumerate(feeds, start=1):
-        xml_text, status = fetch_feed(feed_url, user_agent="TIC-Articles/1.0")
+    fetched = map_concurrently(lambda feed_url: fetch_feed(feed_url, user_agent="TIC-Articles/1.0"), feeds)
+    for index, (feed_url, (xml_text, status)) in enumerate(zip(feeds, fetched), start=1):
         parsed = _parse_feed(xml_text, feed_url) if xml_text else []
         finish_feed_health(status, xml_text, len(parsed))
         if status["error"]:

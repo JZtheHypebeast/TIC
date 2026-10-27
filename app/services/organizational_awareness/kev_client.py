@@ -5,6 +5,7 @@ from __future__ import annotations
 import logging
 from typing import Any
 
+from app.core.http import map_concurrently
 from app.services.organizational_awareness.http_client import get_json
 
 
@@ -33,8 +34,8 @@ class KEVClient:
             return {}
 
         catalog: dict[str, dict[str, Any]] = {}
-        for url in [self.community_kev_url, self.cisa_kev_url]:
-            payload = get_json(url, self.logger)
+        urls = [self.community_kev_url, self.cisa_kev_url]
+        for payload in map_concurrently(lambda url: get_json(url, self.logger), urls):
             vulnerabilities = payload.get("vulnerabilities", [])
             if not isinstance(vulnerabilities, list):
                 continue

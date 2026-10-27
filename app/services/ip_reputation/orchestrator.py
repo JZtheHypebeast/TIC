@@ -9,6 +9,7 @@ from pathlib import Path
 import re
 from typing import Any, Mapping
 
+from app.core.http import map_concurrently
 from app.services.ip_reputation.input_files import list_ip_files, parse_ip_file
 from app.services.ip_reputation.input_parser import InputError, ParseResult, ParsedAddress, parse_manual_ip
 from app.services.ip_reputation.models import ProviderResult
@@ -111,11 +112,13 @@ class IPReputationService:
             raise ValueError("Only globally routable public IP addresses can be looked up.")
 
         env = self.environment if self.environment is not None else os.environ
-        abuse_result = _safe_provider_lookup(
-            self.abuseipdb, address.address, env.get("ABUSEIPDB_API_KEY"), "AbuseIPDB"
-        )
-        vt_result = _safe_provider_lookup(
-            self.virustotal, address.address, env.get("VIRUSTOTAL_API_KEY"), "VirusTotal"
+        # The two providers are independent services: ask both at once.
+        abuse_result, vt_result = map_concurrently(
+            lambda lookup: _safe_provider_lookup(*lookup),
+            [
+                (self.abuseipdb, address.address, env.get("ABUSEIPDB_API_KEY"), "AbuseIPDB"),
+                (self.virustotal, address.address, env.get("VIRUSTOTAL_API_KEY"), "VirusTotal"),
+            ],
         )
         provider_results = [abuse_result, vt_result]
         risk_level, risk_explanation = _assess_risk(abuse_result, vt_result)

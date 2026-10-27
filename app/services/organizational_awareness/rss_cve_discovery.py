@@ -6,7 +6,7 @@ import logging
 import re
 from xml.etree import ElementTree
 
-from app.core.http import fetch_feed, finish_feed_health
+from app.core.http import fetch_feed, finish_feed_health, map_concurrently
 
 
 CVE_REGEX = re.compile(r"CVE-\d{4}-\d{4,7}", re.IGNORECASE)
@@ -23,8 +23,8 @@ def discover_cves_from_feeds(
         return []
 
     hits: list[dict[str, str]] = []
-    for feed_url in feeds:
-        xml_text, status = fetch_feed(feed_url, user_agent="TIC-OrgAwareness/1.0")
+    fetched = map_concurrently(lambda feed_url: fetch_feed(feed_url, user_agent="TIC-OrgAwareness/1.0"), feeds)
+    for feed_url, (xml_text, status) in zip(feeds, fetched):
         items: list[ElementTree.Element] = []
         if xml_text:
             try:

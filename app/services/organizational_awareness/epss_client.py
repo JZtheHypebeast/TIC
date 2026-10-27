@@ -7,7 +7,7 @@ import logging
 from typing import Any
 from urllib.parse import quote
 
-from app.core.http import fetch_text
+from app.core.http import fetch_text, map_concurrently
 
 EPSS_API = "https://api.first.org/data/v1/epss"
 _BATCH = 80  # keeps the comma-separated query comfortably under URL length limits
@@ -19,9 +19,8 @@ def fetch_epss(cve_ids: list[str], logger: logging.Logger, allow_network: bool) 
         return {}
     scores: dict[str, dict[str, Any]] = {}
     unique = sorted({cve_id.upper() for cve_id in cve_ids if cve_id})
-    for offset in range(0, len(unique), _BATCH):
-        batch = unique[offset : offset + _BATCH]
-        body, error = fetch_text(f"{EPSS_API}?cve={quote(','.join(batch), safe=',')}", user_agent="TIC-OrgAwareness/1.0", timeout=30)
+    urls = [f"{EPSS_API}?cve={quote(','.join(unique[offset : offset + _BATCH]), safe=',')}" for offset in range(0, len(unique), _BATCH)]
+    for body, error in map_concurrently(lambda url: fetch_text(url, user_agent="TIC-OrgAwareness/1.0", timeout=30), urls, workers=4):
         if error:
             logger.warning("OrgAwareness: EPSS lookup failed (%s)", error)
             continue

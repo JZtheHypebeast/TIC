@@ -38,19 +38,12 @@
     </aside>
     <main>
       <header class="topbar">
-        <div class="search" role="search">
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-          <input id="search" type="search" placeholder="Search pages, runs and files…" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="searchResults" aria-autocomplete="list" aria-label="Search">
-          <kbd>/</kbd>
-          <div class="search-results" id="searchResults" role="listbox" hidden></div>
-        </div>
         <div class="top-actions">
           <button class="round-button" id="themeToggle" type="button" aria-label="Switch to dark theme"><svg class="icon theme-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg><svg class="icon theme-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
           <div class="notify">
             <button class="round-button" id="bellButton" type="button" aria-label="Notifications" aria-haspopup="dialog" aria-expanded="false" aria-controls="notifyPanel"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.27 21a2 2 0 0 0 3.46 0"/><path d="M3.26 15.33A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.67C19.41 13.96 18 12.5 18 8A6 6 0 0 0 6 8c0 4.5-1.41 5.96-2.74 7.33"/></svg><span class="bell-count" id="bellCount" hidden></span></button>
             <div class="notify-panel" id="notifyPanel" role="dialog" aria-label="Notifications" hidden></div>
           </div>
-          <div class="profile"><span class="profile-text"><small>Active profile</small><strong id="profile">Loading…</strong></span><span class="avatar" id="profileAvatar" aria-hidden="true">TI</span></div>
         </div>
       </header>
       <div class="page-head"><p class="eyebrow">Threat Intelligence Collector</p><h1 id="title">Dashboard</h1><p class="page-sub" id="subtitle"></p></div>

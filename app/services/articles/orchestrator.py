@@ -13,6 +13,7 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import urlparse
 
+from app.core.http import map_concurrently
 from app.core.progress import progress_bar
 from app.services.llm.client import LLMClient
 from app.services.llm.normalizers import normalize_article_payload
@@ -116,10 +117,19 @@ def collect(
     progress_bar(0, max(len(filtered), 1), prefix="Articles", status=f"building records 0/{len(filtered)}")
     candidate_records: list[dict[str, Any]] = []
     fetch_start = datetime.now(timezone.utc)
-    for index, entry in enumerate(filtered, start=1):
-        _render_entry_progress(index - 1, len(filtered), fetch_start, entry.title or "Untitled", stage="fetch")
+
+    def fetch_entry(entry: FeedEntry) -> tuple[str, list[tuple[str, list[dict[str, Any]] | None]]]:
+        # Network only: the article page, then IOCs from the vendor reports it cites.
         is_listing = (entry.feed, entry.url) in listing_links
         raw_body = fetch_page(entry.url, logger) if cfg.allow_network and not is_listing else ""
+        cited: list[tuple[str, list[dict[str, Any]] | None]] = []
+        if raw_body and cfg.follow_cited_reports and cfg.max_cited_reports:
+            for cited_url in _cited_report_urls(raw_body, entry.url, cfg.cited_report_sources, cfg.max_cited_reports):
+                cited.append((cited_url, _cited_report_iocs(cited_url, [entry.url, entry.feed], cfg.min_text_words, logger)))
+        return raw_body, cited
+
+    for index, (entry, (raw_body, cited)) in enumerate(zip(filtered, map_concurrently(fetch_entry, filtered)), start=1):
+        _render_entry_progress(index - 1, len(filtered), fetch_start, entry.title or "Untitled", stage="fetch")
         fetched_text = clean_article_text(raw_body, min_words=cfg.min_text_words) if raw_body else ""
         if fetched_text and _looks_like_navigation_noise(fetched_text):
             logger.info(
@@ -139,13 +149,11 @@ def collect(
 
         iocs = extract_iocs(text, source_urls=[entry.url, entry.feed])
         cited_reports: list[str] = []
-        if raw_body and cfg.follow_cited_reports and cfg.max_cited_reports:
-            for cited_url in _cited_report_urls(raw_body, entry.url, cfg.cited_report_sources, cfg.max_cited_reports):
-                cited_iocs = _cited_report_iocs(cited_url, [entry.url, entry.feed], cfg.min_text_words, logger)
-                if cited_iocs is None:
-                    continue
-                cited_reports.append(cited_url)
-                iocs = _merge_cited_iocs(iocs, cited_iocs)
+        for cited_url, cited_iocs in cited:
+            if cited_iocs is None:
+                continue
+            cited_reports.append(cited_url)
+            iocs = _merge_cited_iocs(iocs, cited_iocs)
         classification, class_score, class_reasons = classify_article(
             text,
             cfg.classification_weights,

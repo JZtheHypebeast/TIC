@@ -4,12 +4,17 @@ from __future__ import annotations
 
 import json
 import logging
+import re
+import sys
+import threading
+import time
 import unittest
 from datetime import datetime, timedelta, timezone
 from unittest.mock import patch
 
+from app.core import http
 from app.services.llm.prompts.organizational_awareness import build_cve_refine_prompt, summarize_cpes
-from app.services.organizational_awareness import epss_client, nvd_client, orchestrator
+from app.services.organizational_awareness import epss_client, nvd_client, orchestrator, vendor_matcher
 from app.services.organizational_awareness.cve_org_client import to_nvd_shape
 from app.services.organizational_awareness.normalizer import extract_cvss, normalize_cve
 from app.services.organizational_awareness.vendor_matcher import (
@@ -204,6 +209,61 @@ class LLMRefinementTest(unittest.TestCase):
         failed = orchestrator._refine_with_llm(results, build_vendor_patterns(["Cisco"]), client=client, logger=LOG, max_items=0)
         self.assertEqual(client.calls, 3)
         self.assertEqual(failed, 6)
+
+
+class VendorHintTest(unittest.TestCase):
+    """The substring pre-check must never hide a vendor its regex would match."""
+
+    def test_case_fold_covers_every_character_regex_matches_to_an_ascii_letter(self) -> None:
+        letter = re.compile("[a-z]", re.IGNORECASE)
+        folded = {chr(cp) for cp in range(128, sys.maxunicode + 1) if letter.fullmatch(chr(cp))}
+        self.assertEqual({chr(cp) for cp in vendor_matcher._REGEX_CASE_FOLD}, folded)
+
+    def test_hints_keep_unicode_case_matches(self) -> None:
+        patterns = build_vendor_patterns(["Cisco", "Swift", "Palo Alto Networks", "Fox-IT", "Société Générale"])
+        for text, vendor in (("CİSCO IOS", "Cisco"), ("ſwift gpi", "Swift"), ("PAN-OS 11", "Palo Alto Networks"),
+                             ("PaloAlto firewall", "Palo Alto Networks"), ("fox-it advisory", "Fox-IT"), ("SOCIÉTÉ  GÉNÉRALE", "Société Générale")):
+            self.assertEqual(vendor_matcher.match_vendor(text, patterns), vendor, text)
+        self.assertIsNone(vendor_matcher.match_vendor("Ciscoe and Swiftly", patterns))
+
+
+class RSSLookupTest(unittest.TestCase):
+    """CVE.org lookups for RSS hints run concurrently but resolve exactly as the sequential loop did."""
+
+    def collect(self, hits: list[str], records: dict[str, dict], **settings) -> tuple[dict, list[str]]:
+        fetched: list[str] = []
+        lock = threading.Lock()
+
+        def fetch(_client, cve_id):
+            with lock:
+                fetched.append(cve_id)
+            time.sleep(0.01)
+            return records.get(cve_id)
+
+        config = {"organizational_awareness": {"epss_enabled": False, "vendors_csv": "Cisco", **settings}}
+        llm = _ScriptedLLM(*[{}] * len(hits))
+        llm.provider, llm.model, llm.ensure_ready = "ollama", "test", lambda: None
+        with patch.object(orchestrator.KEVClient, "fetch_catalog", return_value={}), \
+                patch.object(orchestrator.NVDClient, "fetch_window", return_value=[]), \
+                patch.object(orchestrator.NVDClient, "fetch_single", return_value=None), \
+                patch.object(orchestrator, "discover_cves_from_feeds", return_value=[{"cve": cve_id, "link": f"https://news.example/{cve_id}"} for cve_id in hits]), \
+                patch.object(orchestrator.CVEOrgClient, "fetch", fetch), \
+                patch.object(orchestrator, "_llm_client_from_config", return_value=llm):
+            return orchestrator.collect(config, LOG), fetched
+
+    def test_matches_keep_feed_order(self) -> None:
+        hits = [f"CVE-2026-{index:04d}" for index in range(12)]
+        records = {cve_id: {"id": cve_id, "vendorProject": "Cisco", "descriptions": [{"lang": "en", "value": "Cisco flaw."}]} for cve_id in hits[::2]}
+        payload, _fetched = self.collect(hits, records)
+        self.assertEqual([item["vulnerability"]["id"] for item in payload["items"]], hits[::2])
+        self.assertEqual(payload["summary"]["cve_org_lookups"], 12)
+
+    def test_consecutive_failures_still_stop_the_loop(self) -> None:
+        hits = [f"CVE-2026-{index:04d}" for index in range(60)]
+        payload, fetched = self.collect(hits, {}, rss_nvd_consecutive_fail_break=3)
+        # Only the three lookups the loop used count toward the budget; a few more may have been in flight.
+        self.assertEqual(payload["summary"]["cve_org_lookups"], 3)
+        self.assertLess(len(fetched), 3 + 2 * http.FETCH_WORKERS)
 
 
 if __name__ == "__main__":

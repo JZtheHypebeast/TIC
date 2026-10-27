@@ -8,6 +8,8 @@ from typing import Any
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
+from app.core.http import reachable_loopback_url
+
 
 @dataclass
 class LLMClient:
@@ -27,6 +29,7 @@ class LLMClient:
     extra_headers: dict[str, str] = field(default_factory=dict)
     _validated: bool = field(default=False, init=False, repr=False)
     _api_mode: str | None = field(default=None, init=False, repr=False)
+    _base_url: str | None = field(default=None, init=False, repr=False)
 
     def ensure_ready(self) -> None:
         """Public preflight check for provider availability/configuration."""
@@ -104,7 +107,7 @@ class LLMClient:
 
         encoded = json.dumps(body).encode("utf-8")
         headers = {"Content-Type": "application/json", **self.extra_headers}
-        request = Request(f"{self.host.rstrip('/')}/api/generate", data=encoded, headers=headers, method="POST")
+        request = Request(self._url("/api/generate"), data=encoded, headers=headers, method="POST")
         try:
             with urlopen(request, timeout=self.timeout_seconds) as response:
                 raw = response.read().decode("utf-8", errors="replace")
@@ -128,7 +131,7 @@ class LLMClient:
 
         encoded = json.dumps(body).encode("utf-8")
         headers = {"Content-Type": "application/json", **self.extra_headers}
-        request = Request(f"{self.host.rstrip('/')}/v1/chat/completions", data=encoded, headers=headers, method="POST")
+        request = Request(self._url("/v1/chat/completions"), data=encoded, headers=headers, method="POST")
         try:
             with urlopen(request, timeout=self.timeout_seconds) as response:
                 raw = response.read().decode("utf-8", errors="replace")
@@ -158,10 +161,11 @@ class LLMClient:
         if self._validated:
             return
 
-        host = self.host.rstrip("/")
+        # Resolved on every validation, so a server started after a failed check is found again.
+        self._base_url = reachable_loopback_url(self.host.rstrip("/"))
         discovered_models: list[str] = []
         tags_ok = False
-        request = Request(f"{host}/api/tags", method="GET")
+        request = Request(self._url("/api/tags"), method="GET")
         try:
             with urlopen(request, timeout=self.timeout_seconds) as response:
                 raw = response.read().decode("utf-8", errors="replace")
@@ -172,7 +176,7 @@ class LLMClient:
             discovered_models = _extract_ollama_models(parsed)
         except (OSError, URLError, HTTPError, json.JSONDecodeError):
             # Fallback for OpenAI-compatible-only deployments.
-            compat_request = Request(f"{host}/v1/models", method="GET")
+            compat_request = Request(self._url("/v1/models"), method="GET")
             try:
                 with urlopen(compat_request, timeout=self.timeout_seconds) as response:
                     raw = response.read().decode("utf-8", errors="replace")
@@ -205,6 +209,12 @@ class LLMClient:
             )
         self._validated = True
 
+    def _url(self, path: str) -> str:
+        """Endpoint URL on the configured host, through the loopback address that answers."""
+        if self._base_url is None:
+            self._base_url = reachable_loopback_url(self.host.rstrip("/"))
+        return f"{self._base_url}{path}"
+
     def _model_options(self) -> dict[str, Any]:
         """Ollama runtime options sent with every native call, the probe included, so the
         model loads once with the same context size instead of reloading on the first real call."""
@@ -212,10 +222,12 @@ class LLMClient:
 
     def _probe_ollama_generate(self) -> bool:
         """Probe native Ollama generate endpoint for this model."""
-        body = {"model": self.model, "prompt": "ping", "stream": False, "options": {**self._model_options(), "num_predict": 8}}
+        # Collection can take several minutes between this preflight and the first real call; keep the model
+        # loaded across that gap instead of Ollama's 5-minute default. Real calls restore the default.
+        body = {"model": self.model, "prompt": "ping", "stream": False, "keep_alive": "15m", "options": {**self._model_options(), "num_predict": 8}}
         encoded = json.dumps(body).encode("utf-8")
         headers = {"Content-Type": "application/json", **self.extra_headers}
-        request = Request(f"{self.host.rstrip('/')}/api/generate", data=encoded, headers=headers, method="POST")
+        request = Request(self._url("/api/generate"), data=encoded, headers=headers, method="POST")
         try:
             with urlopen(request, timeout=min(self.timeout_seconds, 30)) as response:
                 raw = response.read().decode("utf-8", errors="replace")
@@ -235,7 +247,7 @@ class LLMClient:
         encoded = json.dumps(body).encode("utf-8")
         headers = {"Content-Type": "application/json", **self.extra_headers}
         request = Request(
-            f"{self.host.rstrip('/')}/v1/chat/completions",
+            self._url("/v1/chat/completions"),
             data=encoded,
             headers=headers,
             method="POST",

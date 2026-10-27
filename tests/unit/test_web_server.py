@@ -7,6 +7,7 @@ import tempfile
 import threading
 import time
 import unittest
+from datetime import datetime, timedelta
 from http.server import ThreadingHTTPServer
 from unittest.mock import patch
 from pathlib import Path
@@ -161,6 +162,27 @@ class WebServerTest(unittest.TestCase):
         self.assertEqual(status, 200)
         self.assertTrue(content_type.startswith("application/pdf"))
         self.assertEqual(body[:5], b"%PDF-")
+
+    def test_dashboard_counts_error_entries_in_recent_run_logs(self) -> None:
+        logs = self.results.parent / "logs"
+        today = logs / datetime.now().strftime("%Y%m%d")
+        old = logs / (datetime.now() - timedelta(days=90)).strftime("%Y%m%d")
+        for folder in (today, old):
+            folder.mkdir(parents=True)
+        (today / "organizational_awareness_142005.log").write_text(
+            "2026-10-27 14:20:05 | INFO | tic | Running pipeline\n"
+            "2026-10-27 14:20:13 | ERROR | tic | Pipeline category=organizational_awareness failed\n"
+            "Traceback (most recent call last):\n"
+            "  ERROR | not a log entry\n"
+            "2026-10-27 14:20:14 | CRITICAL | tic | Ollama is not running\n",
+            encoding="utf-8",
+        )
+        (today / "articles_150000.log").write_text("2026-10-27 15:00:00 | WARNING | tic | Feed timed out\n", encoding="utf-8")
+        (today / "notes.txt").write_text("2026-10-27 15:00:00 | ERROR | tic | not a run log\n", encoding="utf-8")
+        (old / "geofeed_090000.log").write_text("2026-07-29 09:00:00 | ERROR | tic | outside the window\n", encoding="utf-8")
+        status, _content_type, payload = self.request("/api/dashboard")
+        self.assertEqual(status, 200)
+        self.assertEqual(payload["errors"], [{"category": "organizational_awareness", "date": today.name, "time": "142005", "errors": 2}])
 
     def test_status_reports_loopback_address_and_no_network_devices(self) -> None:
         status, _content_type, payload = self.request("/api/status")

@@ -2,7 +2,10 @@
 
 from __future__ import annotations
 
+import socket
 import ssl
+import threading
+import time
 import unittest
 from unittest.mock import patch
 from urllib.error import URLError
@@ -12,6 +15,32 @@ from app.reporting.builders.articles_builder import build_report as build_articl
 from app.reporting.builders.organizational_awareness_builder import build_report as build_org_report
 
 CERT_ERROR = URLError(ssl.SSLCertVerificationError(1, "certificate verify failed: unable to get local issuer certificate"))
+
+
+class MapConcurrentlyTest(unittest.TestCase):
+    def test_results_keep_input_order_while_calls_overlap(self) -> None:
+        def slow(value: int) -> int:
+            time.sleep(0.3 - value * 0.05)  # earlier items finish last
+            return value * 10
+
+        started = time.monotonic()
+        self.assertEqual(list(http.map_concurrently(slow, range(4))), [0, 10, 20, 30])
+        self.assertLess(time.monotonic() - started, 0.6)
+
+    def test_stopping_early_cancels_calls_not_started(self) -> None:
+        calls: list[int] = []
+        lock = threading.Lock()
+
+        def record(value: int) -> int:
+            with lock:
+                calls.append(value)
+            time.sleep(0.05)
+            return value
+
+        results = http.map_concurrently(record, range(100), workers=2)
+        self.assertEqual(next(results), 0)
+        results.close()
+        self.assertLess(len(calls), 10)
 
 
 class OpenUrlTest(unittest.TestCase):
@@ -29,6 +58,17 @@ class OpenUrlTest(unittest.TestCase):
         with patch.object(http, "urlopen", side_effect=CERT_ERROR), patch.object(http, "_recover_windows_trust", return_value=False):
             with self.assertRaises(URLError):
                 http.open_url("https://feed.example/rss")
+
+    def test_localhost_urls_use_the_loopback_address_that_listens(self) -> None:
+        # localhost resolves to ::1 first; Windows spends ~2 s failing it when only 127.0.0.1 listens.
+        with socket.socket() as server:
+            server.bind(("127.0.0.1", 0))
+            server.listen()
+            port = server.getsockname()[1]
+            self.assertEqual(http.reachable_loopback_url(f"http://localhost:{port}/api"), f"http://127.0.0.1:{port}/api")
+        self.assertEqual(http.reachable_loopback_url("http://ollama.example:11434"), "http://ollama.example:11434")
+        # Nothing listening: the URL is kept so the caller reports the configured address.
+        self.assertEqual(http.reachable_loopback_url(f"http://localhost:{port}"), f"http://localhost:{port}")
 
     def test_recovery_is_attempted_once_per_host_and_only_on_windows(self) -> None:
         with patch.object(http.sys, "platform", "linux"):

@@ -16,13 +16,38 @@ import ssl
 import sys
 import threading
 import time
-from typing import Any
+from concurrent.futures import ThreadPoolExecutor
+from typing import Any, Callable, Iterable, Iterator, TypeVar
 from urllib.error import HTTPError, URLError
-from urllib.parse import urlparse
+from urllib.parse import urlparse, urlunparse
 from urllib.request import Request, urlopen
 
 _recovered_hosts: set[str] = set()
 _recovery_lock = threading.Lock()
+
+T = TypeVar("T")
+R = TypeVar("R")
+# Concurrent requests per batch of independent fetches (feeds, article pages, CVE records).
+FETCH_WORKERS = 8
+
+
+def map_concurrently(fn: Callable[[T], R], items: Iterable[T], *, workers: int = FETCH_WORKERS) -> Iterator[R]:
+    """Yield fn(item) for each item in input order while up to `workers` calls run at once.
+
+    Network waits overlap; callers still consume results one by one, in the original order. Leaving the
+    loop early (break, exception, closing the generator) cancels the calls that have not started.
+    """
+    items = list(items)
+    if workers <= 1 or len(items) <= 1:
+        for item in items:
+            yield fn(item)
+        return
+    pool = ThreadPoolExecutor(max_workers=min(workers, len(items)), thread_name_prefix="tic-fetch")
+    try:
+        for future in [pool.submit(fn, item) for item in items]:
+            yield future.result()
+    finally:
+        pool.shutdown(wait=True, cancel_futures=True)
 
 
 def open_url(request: Request | str, timeout: float = 20) -> Any:
@@ -59,6 +84,28 @@ def finish_feed_health(health: dict[str, Any], body: str, entries: int) -> dict[
         health["ok"] = False
         health["error"] = "not a valid RSS/Atom feed"
     return health
+
+
+def reachable_loopback_url(url: str) -> str:
+    """Rewrite a `localhost` URL to the loopback address that is actually listening.
+
+    `localhost` resolves to ::1 first. When a server listens on 127.0.0.1 only (Ollama's default),
+    Windows takes about two seconds to give up on ::1 before falling back, and urllib pays that on
+    every request. Other hosts, and servers that are not running, keep the URL unchanged.
+    """
+    parsed = urlparse(url)
+    if (parsed.hostname or "").lower() != "localhost" or "@" in parsed.netloc:
+        return url
+    port = parsed.port or (443 if parsed.scheme == "https" else 80)
+    for address, literal in (("127.0.0.1", "127.0.0.1"), ("::1", "[::1]")):
+        try:
+            with socket.create_connection((address, port), timeout=0.5):
+                pass
+        except OSError:
+            continue
+        netloc = f"{literal}:{parsed.port}" if parsed.port else literal
+        return urlunparse(parsed._replace(netloc=netloc))
+    return url
 
 
 def describe_error(exc: BaseException) -> str:

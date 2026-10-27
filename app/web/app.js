@@ -18,7 +18,6 @@ const ICON_PATHS = {
   file: '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M16 13H8"/><path d="M16 17H8"/>',
   globe: '<circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/>',
   calendar: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/>',
-  page: '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18"/><path d="M9 21V9"/>',
   activity: '<path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/>',
   network: '<rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/><path d="M12 12V8"/>',
 };
@@ -117,10 +116,6 @@ applyTheme(document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light')
 function initials(text) {
   const words = String(text || '').replace(/[_-]+/g, ' ').trim().split(/\s+/).filter(Boolean);
   return (words.length > 1 ? words[0][0] + words[1][0] : (words[0] || 'TI').slice(0, 2)).toUpperCase();
-}
-function setProfile(name) {
-  $('#profile').textContent = name || 'Unknown';
-  $('#profileAvatar').textContent = initials(name);
 }
 function setText(element, value) { if (element && element.textContent !== value) element.textContent = value; }
 
@@ -346,79 +341,6 @@ document.addEventListener('click', event => { if (!event.target.closest('.notify
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape' && !$('#notifyPanel').hidden) { toggleNotifyPanel(false); $('#bellButton').focus(); }
 });
-
-const search = { items: [], active: -1 };
-function searchEntries(query) {
-  const q = query.trim().toLowerCase();
-  const pages = Object.entries(titles)
-    .filter(([view, title]) => !q || title.toLowerCase().includes(q) || subtitles[view].toLowerCase().includes(q))
-    .map(([view, title]) => ({ kind: 'page', label: title, meta: 'Page', icon: 'page', run: () => show(view) }));
-  if (!q) return pages;
-  const runs = [], files = [];
-  for (const run of runsCache || []) {
-    const name = categoryName(run.category);
-    const haystack = `${name} ${run.category} ${run.date} ${longDate(run.date)} ${runTime(run)} ${dayLabel(run.date)}`.toLowerCase();
-    if (runs.length < 6 && haystack.includes(q)) runs.push({ kind: 'run', label: `${name} · ${dayLabel(run.date)} ${runTime(run).slice(0, 5)}`, meta: run.files.length ? plural(run.files.length, 'file') : 'empty', icon: 'calendar', run: () => show('results', { day: run.date, path: run.path }) });
-    for (const file of run.files) {
-      if (files.length < 6 && file.name.toLowerCase().includes(q)) files.push({ kind: 'file', label: file.name, meta: `${dayLabel(run.date)} ${runTime(run).slice(0, 5)}`, icon: 'file', run: () => openFile(file.path) });
-    }
-  }
-  return [...pages.slice(0, 4), ...runs, ...files];
-}
-function renderSearch() {
-  const box = $('#searchResults');
-  const input = $('#search');
-  const groups = [['page', 'Pages'], ['run', 'Runs'], ['file', 'Files']];
-  const html = groups.map(([kind, label]) => {
-    const items = search.items.map((item, index) => [item, index]).filter(([item]) => item.kind === kind);
-    if (!items.length) return '';
-    return `<p class="sr-group">${label}</p>${items.map(([item, index]) => `<button type="button" class="sr-item" role="option" id="sr-${index}" data-sr="${index}" aria-selected="${index === search.active}">${icon(item.icon)}<span class="sr-text">${esc(item.label)}</span><span class="sr-meta">${esc(item.meta)}</span></button>`).join('')}`;
-  }).join('');
-  box.innerHTML = html || '<p class="sr-empty">No pages, runs or files match.</p>';
-  box.hidden = false;
-  input.setAttribute('aria-expanded', 'true');
-  if (search.active >= 0) input.setAttribute('aria-activedescendant', `sr-${search.active}`); else input.removeAttribute('aria-activedescendant');
-}
-function closeSearch() {
-  $('#searchResults').hidden = true;
-  $('#search').setAttribute('aria-expanded', 'false');
-  $('#search').removeAttribute('aria-activedescendant');
-}
-function runSearchItem(index) {
-  const item = search.items[index];
-  if (!item) return;
-  const input = $('#search');
-  input.value = '';
-  input.blur();
-  closeSearch();
-  item.run();
-}
-function wireSearch() {
-  const input = $('#search');
-  const box = $('#searchResults');
-  const update = () => { search.items = searchEntries(input.value); search.active = search.items.length ? 0 : -1; renderSearch(); };
-  input.addEventListener('focus', () => { update(); if (!runsCache) loadRuns().then(() => { if (document.activeElement === input) update(); }).catch(() => {}); });
-  input.addEventListener('input', update);
-  input.addEventListener('blur', closeSearch);
-  input.addEventListener('keydown', event => {
-    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
-      event.preventDefault();
-      if (!search.items.length) return;
-      search.active = (search.active + (event.key === 'ArrowDown' ? 1 : -1) + search.items.length) % search.items.length;
-      renderSearch();
-      $(`#sr-${search.active}`)?.scrollIntoView({ block: 'nearest' });
-    } else if (event.key === 'Enter') { event.preventDefault(); runSearchItem(search.active); }
-    else if (event.key === 'Escape') { input.blur(); }
-  });
-  // Keep focus in the input while clicking a result so blur does not close the list first.
-  box.addEventListener('mousedown', event => event.preventDefault());
-  box.addEventListener('click', event => { const item = event.target.closest('[data-sr]'); if (item) runSearchItem(Number(item.dataset.sr)); });
-  document.addEventListener('keydown', event => {
-    const typing = event.target.closest?.('input, textarea, select, [contenteditable="true"]');
-    if ((event.key === '/' && !typing) || (event.key.toLowerCase() === 'k' && (event.ctrlKey || event.metaKey))) { event.preventDefault(); input.focus(); input.select(); }
-  });
-}
-wireSearch();
 
 function errorCard(error) { return `<article class="card danger" role="alert">${esc(error.message || error)}</article>`; }
 function pathFrom(value) {
@@ -670,10 +592,6 @@ const CATEGORY_ORDER = ['organizational_awareness', 'articles', 'geofeed', 'ip_r
 const QUICK_PIPELINES = [['all', 'All', 'layers'], ['organizational_awareness', 'Org', 'shield'], ['articles', 'Articles', 'file'], ['geofeed', 'GeoFeed', 'globe']];
 let quickPipeline = 'all';
 
-function greeting() {
-  const hour = new Date().getHours();
-  return hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening';
-}
 function daysAgoKey(days) {
   const date = new Date();
   date.setHours(0, 0, 0, 0);
@@ -719,10 +637,10 @@ function bucketed(runs, buckets, size, weight) {
     return sum;
   });
 }
-function statCard(target, title, current, previous, series, unit) {
-  const trend = current > previous ? 'up' : current < previous ? 'down' : 'flat';
+function statCard(target, title, current, previous, series, unit, lowerIsBetter = false) {
+  const tone = current === previous ? 'flat' : (current > previous) !== lowerIsBetter ? 'good' : 'bad';
   const delta = previous ? `${current >= previous ? '+' : ''}${((current - previous) / previous * 100).toFixed(1)}%` : current ? 'New' : '±0%';
-  target.innerHTML = `<h2>${esc(title)}</h2><div class="stat-row"><span class="stat-big">${current.toLocaleString()}</span>${sparkline(series, trend)}</div><div class="stat-foot"><span>${esc(unit)} vs previous 30 days</span><span class="delta ${trend}">${delta}</span></div>`;
+  target.innerHTML = `<h2>${esc(title)}</h2><div class="stat-row"><span class="stat-big">${current.toLocaleString()}</span>${sparkline(series, tone)}</div><div class="stat-foot"><span>${esc(unit)} vs previous 30 days</span><span class="delta ${tone}">${delta}</span></div>`;
 }
 function inWindow(run, from, to) { return run.date >= daysAgoKey(from) && run.date <= daysAgoKey(to); }
 function fileExt(name) { return (name.includes('.') ? name.split('.').pop() : 'file').toLowerCase(); }
@@ -749,9 +667,9 @@ async function dashboard() {
   content.innerHTML = `<div class="dash">
     <div class="dash-main">
       <div class="tiles">
-        <article class="card hello-card"><div><span class="avatar" id="helloAvatar" aria-hidden="true">TI</span><h2 class="hello-title">${esc(greeting())}</h2><p class="muted" id="helloSub">Loading activity…</p></div></article>
         <article class="card stat-card" id="statRuns"><h2>Collection runs</h2><p class="muted">Loading…</p></article>
         <article class="card stat-card" id="statFiles"><h2>Output files</h2><p class="muted">Loading…</p></article>
+        <article class="card stat-card" id="statErrors"><h2>Errors</h2><p class="muted">Loading…</p></article>
       </div>
       <article class="card"><div class="card-head"><h2>Collection jobs</h2><button class="link-more" data-nav="collections">Open collections${icon('chevron')}</button></div><div data-job-list class="job-list">Loading…</div></article>
       <div class="split">
@@ -786,15 +704,14 @@ async function dashboard() {
 async function loadDashboardData() {
   const [data, runs] = await Promise.all([api('/api/dashboard'), loadRuns(true)]);
   setResultsBaseDir(data.results_base_dir);
-  setProfile(data.profile);
   renderRecentRuns(runs);
   if (!$('#statRuns')) return; // navigated away while loading
-  const today = runs.filter(run => run.date === daysAgoKey(0)).length;
-  $('#helloAvatar').textContent = initials(data.profile);
-  $('#helloSub').textContent = today ? `${plural(today, 'collection run')} today on the ${data.profile || 'active'} profile.` : `No runs yet today. Profile: ${data.profile || 'unknown'}.`;
   const files = run => run.files.length;
   statCard($('#statRuns'), 'Collection runs', runs.filter(run => inWindow(run, 29, 0)).length, runs.filter(run => inWindow(run, 59, 30)).length, bucketed(runs, 10, 3, () => 1), 'Runs');
   statCard($('#statFiles'), 'Output files', runs.filter(run => inWindow(run, 29, 0)).reduce((sum, run) => sum + files(run), 0), runs.filter(run => inWindow(run, 59, 30)).reduce((sum, run) => sum + files(run), 0), bucketed(runs, 10, 3, files), 'Files');
+  // One entry per run log with ERROR or CRITICAL lines; fewer errors is the good direction.
+  const errors = data.errors || [], count = entry => entry.errors;
+  statCard($('#statErrors'), 'Errors', errors.filter(entry => inWindow(entry, 29, 0)).reduce((sum, entry) => sum + count(entry), 0), errors.filter(entry => inWindow(entry, 59, 30)).reduce((sum, entry) => sum + count(entry), 0), bucketed(errors, 10, 3, count), 'Errors', true);
   renderMonthChart(runs);
   renderBreakdown(runs);
   renderLatest(runs);
@@ -1258,7 +1175,6 @@ async function configuration() {
         await configuration();
       } catch (error) { toast(error.message); button.disabled = false; }
     });
-    setProfile(data.active);
   } catch (error) { $('#profileInfo').innerHTML = errorCard(error); }
 }
 
@@ -1354,8 +1270,8 @@ function renderSourceTable(rows) {
 
 show(location.hash.slice(1) || 'dashboard');
 if (currentView !== 'dashboard') {
-  // The dashboard loads these itself; other start pages still need the profile and sidebar.
+  // The dashboard loads these itself; other start pages still need the results folder and sidebar.
   refreshSidebar();
   pollJobIndicators();
-  api('/api/dashboard').then(data => { setResultsBaseDir(data.results_base_dir); setProfile(data.profile); }).catch(() => {});
+  api('/api/dashboard').then(data => setResultsBaseDir(data.results_base_dir)).catch(() => {});
 }

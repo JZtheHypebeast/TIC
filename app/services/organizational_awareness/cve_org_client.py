@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import logging
+import threading
 from typing import Any
 
 from app.core.http import RateLimiter, fetch_text
@@ -20,6 +21,7 @@ class CVEOrgClient:
         self.allow_network = allow_network
         self.api_base = api_base.rstrip("/") + "/"
         self.failures = 0
+        self._lock = threading.Lock()  # fetch runs on several threads at once
 
     def fetch(self, cve_id: str) -> dict[str, Any] | None:
         """Return an NVD-shaped CVE dict for `cve_id`, or None when unavailable."""
@@ -28,13 +30,15 @@ class CVEOrgClient:
         _CVE_ORG_LIMITER.wait()
         body, error = fetch_text(f"{self.api_base}{cve_id}", user_agent="TIC-OrgAwareness/1.0", timeout=30)
         if error:
-            self.failures += 1
+            with self._lock:
+                self.failures += 1
             self.logger.debug("CVE.org fetch failed cve=%s err=%s", cve_id, error)
             return None
         try:
             record = json.loads(body)
         except json.JSONDecodeError:
-            self.failures += 1
+            with self._lock:
+                self.failures += 1
             return None
         return to_nvd_shape(record) if isinstance(record, dict) else None
 

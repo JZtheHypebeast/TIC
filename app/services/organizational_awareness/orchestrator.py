@@ -4,8 +4,9 @@ from __future__ import annotations
 
 import logging
 from datetime import datetime, timedelta, timezone
-from typing import Any
+from typing import Any, Callable
 
+from app.core.http import map_concurrently
 from app.core.progress import progress_bar
 from app.services.llm.client import LLMClient
 from app.services.llm.prompts.organizational_awareness import build_cve_refine_prompt, summarize_versions
@@ -89,12 +90,16 @@ def collect(config: dict[str, Any], logger: logging.Logger) -> dict[str, Any]:
     tally = {"vendor_skipped": 0, "excluded_software": 0}
     cve_org_lookups = 0
 
-    def lookup_cve_org(cve_id: str) -> dict[str, Any] | None:
+    def lookup_cve_org(cve_id: str, prefetched: _Prefetched | None = None) -> dict[str, Any] | None:
         nonlocal cve_org_lookups
         if cve_org_lookups >= cfg.cve_org_lookup_max:
             return None
         cve_org_lookups += 1
-        return cve_org.fetch(cve_id)
+        return prefetched.take(cve_id) if prefetched else cve_org.fetch(cve_id)
+
+    def prefetch_cve_org(cve_ids: list[str]) -> _Prefetched:
+        # Start the lookups a loop is about to make (within the budget left) so their network waits overlap.
+        return _Prefetched(cve_org.fetch, cve_ids[: max(0, cfg.cve_org_lookup_max - cve_org_lookups)])
 
     def keep(entry: dict[str, Any] | None, status: str | None, *, overwrite: bool = True) -> bool:
         if status in tally:
@@ -137,6 +142,7 @@ def collect(config: dict[str, Any], logger: logging.Logger) -> dict[str, Any]:
     nvd_fallbacks = 0
     consecutive_single_fetch_failures = 0
     total_rss_hits = len(rss_hits)
+    rss_lookups = prefetch_cve_org([cve_id for cve_id in (str(hit.get("cve", "")).upper() for hit in rss_hits) if cve_id and cve_id not in results])
     for idx, hit in enumerate(rss_hits, start=1):
         progress_bar(idx, max(total_rss_hits, 1), prefix="OrgAwareness", status=f"resolving RSS CVEs {idx}/{total_rss_hits}")
         cve_id = str(hit.get("cve", "")).upper()
@@ -144,7 +150,7 @@ def collect(config: dict[str, Any], logger: logging.Logger) -> dict[str, Any]:
             continue
 
         # CVE.org first: no key and no NVD rate limit. NVD single lookups (6 s apart) only as a small fallback.
-        cve = lookup_cve_org(cve_id)
+        cve = lookup_cve_org(cve_id, rss_lookups)
         if cve is None and nvd_fallbacks < 10:
             nvd_fallbacks += 1
             cve = nvd_client.fetch_single(cve_id)
@@ -169,16 +175,18 @@ def collect(config: dict[str, Any], logger: logging.Logger) -> dict[str, Any]:
         )
         if keep(entry, status):
             rss_added += 1
+    rss_lookups.close()
     progress_bar(max(total_rss_hits, 1), max(total_rss_hits, 1), prefix="OrgAwareness", status=f"RSS CVE resolution done ({rss_added} added)")
 
     # CVEs CISA added to KEV inside the window: often older CVEs that no NVD window would surface.
     window_start_day = start.date().isoformat()
     kev_added = 0
     newly_added = [cve_id for cve_id, details in kev_catalog.items() if str(details.get("date_added") or "") >= window_start_day]
+    kev_lookups = prefetch_cve_org([cve_id for cve_id in newly_added if cve_id not in results])
     for idx, cve_id in enumerate(newly_added, start=1):
         progress_bar(idx, max(len(newly_added), 1), prefix="OrgAwareness", status=f"resolving KEV additions {idx}/{len(newly_added)}")
         if cve_id not in results:
-            cve = lookup_cve_org(cve_id)
+            cve = lookup_cve_org(cve_id, kev_lookups)
             if not cve:
                 continue
             kev_vendor = str(kev_catalog[cve_id].get("vendor") or "")
@@ -196,17 +204,20 @@ def collect(config: dict[str, Any], logger: logging.Logger) -> dict[str, Any]:
                 continue
         results[cve_id]["vulnerability"].setdefault("kev", {})["newly_added"] = True
         kev_added += 1
+    kev_lookups.close()
 
     # Lowest-value lookups last, with whatever CVE.org budget remains: news-mentioned CVEs and KEV
     # additions above matter more than vendor checks on fresh CVEs NVD has not analysed yet.
     cna_matched = 0
+    cna_lookups = prefetch_cve_org([str(cve.get("id") or "") for cve in awaiting_analysis])
     for idx, cve in enumerate(awaiting_analysis, start=1):
         progress_bar(idx, max(len(awaiting_analysis), 1), prefix="OrgAwareness", status=f"checking CVE.org {idx}/{len(awaiting_analysis)}")
-        record = lookup_cve_org(str(cve.get("id") or ""))
+        record = lookup_cve_org(str(cve.get("id") or ""), cna_lookups)
         merged = _merge_cna_record(cve, record) if record else cve
         entry, status = _process_cve(merged, patterns, cfg.excluded_software, kev_catalog, source_url=None, source_type="nvd_published")
         if keep(entry, status) and record:
             cna_matched += 1
+    cna_lookups.close()
     if awaiting_analysis:
         progress_bar(len(awaiting_analysis), len(awaiting_analysis), prefix="OrgAwareness", status=f"checking CVE.org done ({cna_matched} matched)")
 
@@ -281,6 +292,24 @@ def collect(config: dict[str, Any], logger: logging.Logger) -> dict[str, Any]:
         },
         "items": items,
     }
+
+
+class _Prefetched:
+    """fn(key) for keys in order, computed a few at a time ahead of use; take(key) hands them out one by one."""
+
+    def __init__(self, fn: Callable[[str], Any], keys: list[str]) -> None:
+        self._fn = fn
+        self._results = map_concurrently(lambda key: (key, fn(key)), keys)
+
+    def take(self, key: str) -> Any:
+        for done, value in self._results:
+            if done == key:
+                return value
+        return self._fn(key)  # not planned ahead
+
+    def close(self) -> None:
+        """Cancel lookups not started yet, e.g. after the loop stopped early."""
+        self._results.close()
 
 
 def _merge_cna_record(nvd_cve: dict[str, Any], record: dict[str, Any]) -> dict[str, Any]:

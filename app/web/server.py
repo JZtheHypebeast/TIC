@@ -5,11 +5,12 @@ from __future__ import annotations
 import ipaddress
 import json
 import mimetypes
+import os
 import re
 import time
 import webbrowser
 import threading
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import unquote, urlparse
@@ -56,6 +57,8 @@ class ConnectedClients:
 
 
 def create_handler(actions: MenuActions, results_root: Path, config: dict[str, Any], jobs: JobManager):
+    # Pipelines write one log per run beside the results folder; see app/pipelines/common.py.
+    logs_root = results_root.parent / "logs"
     results_root = results_root.resolve()
     clients = ConnectedClients()
 
@@ -80,7 +83,7 @@ def create_handler(actions: MenuActions, results_root: Path, config: dict[str, A
             elif parsed.path == "/api/dashboard":
                 results_config = config.get("results", {})
                 results_base_dir = results_config.get("base_dir", "results") if isinstance(results_config, dict) else "results"
-                self._json(200, {"latest": actions.latest_result_folders(), "profile": actions.active_profile_name(), "jobs": jobs.list(), "results_base_dir": str(results_base_dir)})
+                self._json(200, {"latest": actions.latest_result_folders(), "profile": actions.active_profile_name(), "jobs": jobs.list(), "results_base_dir": str(results_base_dir), "errors": _run_errors(logs_root)})
             elif parsed.path == "/api/config":
                 self._json(200, {"active": actions.active_profile_name(), "profiles": actions.available_profiles(), "source_profile": actions.active_source_profile(), "config": _hide_secrets(config)})
             elif parsed.path == "/api/jobs":
@@ -475,19 +478,35 @@ def _merge_in_place(target: dict[str, Any], patch: dict[str, Any]) -> None:
 def _result_tree(root: Path) -> list[dict[str, Any]]:
     if not root.exists():
         return []
-    nodes = []
-    for path in sorted(root.rglob("*")):
+    # os.scandir reports type and size with the listing; per-path Path checks cost several stat calls each.
+    nodes: list[tuple[list[str], dict[str, Any]]] = []
+    pending: list[tuple[str, tuple[str, ...]]] = [(str(root), ())]
+    while pending:
+        folder, parts = pending.pop()
         try:
-            if path.is_symlink():
-                continue
-            relative = path.relative_to(root).as_posix()
-            if path.is_dir():
-                nodes.append({"path": relative, "type": "directory"})
-            elif path.is_file():
-                nodes.append({"path": relative, "type": "file", "size": path.stat().st_size})
+            with os.scandir(folder) as listing:
+                entries = list(listing)
         except OSError:
             continue
-    return nodes[:5000]
+        for entry in entries:
+            try:
+                if entry.is_symlink():
+                    continue
+                relative = (*parts, entry.name)
+                if entry.is_dir():
+                    nodes.append((_sort_parts(relative), {"path": "/".join(relative), "type": "directory"}))
+                    pending.append((entry.path, relative))
+                elif entry.is_file():
+                    nodes.append((_sort_parts(relative), {"path": "/".join(relative), "type": "file", "size": entry.stat().st_size}))
+            except OSError:
+                continue
+    nodes.sort(key=lambda node: node[0])
+    return [node for _, node in nodes[:5000]]
+
+
+def _sort_parts(parts: tuple[str, ...]) -> list[str]:
+    """Sort key matching how Path objects order (case-insensitively on Windows)."""
+    return [os.path.normcase(part) for part in parts]
 
 
 _RUN_DATE = re.compile(r"\d{8}")
@@ -499,23 +518,60 @@ def _result_runs(root: Path) -> list[dict[str, Any]]:
     runs: list[dict[str, Any]] = []
     if not root.is_dir():
         return runs
-    for category in root.iterdir():
-        if category.is_symlink() or not category.is_dir():
-            continue
-        for day in category.iterdir():
-            if day.is_symlink() or not day.is_dir() or not _RUN_DATE.fullmatch(day.name):
+    for category in _subfolders(str(root)):
+        for day in _subfolders(category.path):
+            if not _RUN_DATE.fullmatch(day.name):
                 continue
-            for run in day.iterdir():
-                if run.is_symlink() or not run.is_dir() or not _RUN_TIME.fullmatch(run.name):
+            for run in _subfolders(day.path):
+                if not _RUN_TIME.fullmatch(run.name):
                     continue
+                path = f"{category.name}/{day.name}/{run.name}"
                 try:
-                    files = [
-                        {"name": item.name, "path": item.relative_to(root).as_posix(), "size": item.stat().st_size}
-                        for item in sorted(run.iterdir())
-                        if item.is_file() and not item.is_symlink()
-                    ]
+                    with os.scandir(run.path) as listing:
+                        files = [
+                            {"name": item.name, "path": f"{path}/{item.name}", "size": item.stat().st_size}
+                            for item in sorted(listing, key=lambda item: os.path.normcase(item.name))
+                            if item.is_file(follow_symlinks=False)
+                        ]
                 except OSError:
                     continue
-                runs.append({"category": category.name, "date": day.name, "time": run.name, "path": run.relative_to(root).as_posix(), "files": files})
+                runs.append({"category": category.name, "date": day.name, "time": run.name, "path": path, "files": files})
     runs.sort(key=lambda item: (item["date"], item["time"], item["category"]), reverse=True)
     return runs
+
+
+def _subfolders(folder: str) -> list[os.DirEntry[str]]:
+    """Real (non-symlink) directories directly inside folder."""
+    with os.scandir(folder) as listing:
+        return [entry for entry in listing if entry.is_dir(follow_symlinks=False)]
+
+
+_LOG_NAME = re.compile(r"(?P<category>.+)_(?P<time>\d{6})\.log")
+_LOG_ERROR = re.compile(r"\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2} \| (?:ERROR|CRITICAL) \| ")
+
+
+def _run_errors(logs_root: Path, days: int = 60) -> list[dict[str, Any]]:
+    """Count ERROR and CRITICAL entries in run logs laid out as <YYYYMMDD>/<category>_<HHMMSS>.log, newest first.
+
+    Only the last `days` days are read: the dashboard compares 30 days with the 30 before them.
+    """
+    errors: list[dict[str, Any]] = []
+    if not logs_root.is_dir():
+        return errors
+    oldest = (datetime.now() - timedelta(days=days)).strftime("%Y%m%d")
+    for day in logs_root.iterdir():
+        if day.is_symlink() or not day.is_dir() or not _RUN_DATE.fullmatch(day.name) or day.name < oldest:
+            continue
+        for log in day.iterdir():
+            match = _LOG_NAME.fullmatch(log.name)
+            if not match or log.is_symlink() or not log.is_file():
+                continue
+            try:
+                with log.open(encoding="utf-8", errors="replace") as handle:
+                    count = sum(1 for line in handle if _LOG_ERROR.match(line))
+            except OSError:
+                continue
+            if count:
+                errors.append({"category": match["category"], "date": day.name, "time": match["time"], "errors": count})
+    errors.sort(key=lambda item: (item["date"], item["time"], item["category"]), reverse=True)
+    return errors
