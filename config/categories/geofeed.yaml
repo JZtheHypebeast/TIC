@@ -9,9 +9,5 @@ geofeed:
   signal_weights_csv: airstrike:4,missile:4,blockade:5,interdiction:4,incursion:4,sanctions:3,state of emergency:3
   amplifiers_csv: port:1,pipeline:2,refinery:2,carrier:3,task force:2
   dampeners_csv: exercise:2,drill:2,analysis:1,opinion:2
-  risk_thresholds_csv: high:9,elevated:6,moderate:3
-  decision_thresholds_csv: prepare_score:6,action_required_score:8
-  decision_prepare_risk_csv: Elevated,High
-  decision_action_required_risk_csv: High
   relevance_filter_enabled: true
   relevance_exclude_terms_csv: movie,film,box office,trailer,tv series,tv show,episode,season finale,netflix,hbo,disney+,prime video,celebrity,red carpet,oscars,grammys,billboard,concert tour,premiere,sitcom,reality show,yankees,nba,nfl,mlb,uefa,fifa,premier league,world cup qualifier,matchday

@@ -8,8 +8,8 @@ from typing import Any
 
 DEFAULT_GEOFEED_FEEDS = [
     "https://news.usni.org/feed",
-    "https://www.maritime-executive.com/rss",
-    "https://liveuamap.com/rss",
+    "https://maritime-executive.com/articles.rss",
+    "https://dialogo-americas.com/feed/",
 ]
 
 DEFAULT_SIGNAL_WEIGHTS = {
@@ -37,10 +37,6 @@ DEFAULT_DAMPENERS = {
     "opinion": 2.0,
 }
 
-DEFAULT_RISK_THRESHOLDS = {"high": 9.0, "elevated": 6.0, "moderate": 3.0}
-DEFAULT_DECISION_THRESHOLDS = {"prepare_score": 6.0, "action_required_score": 8.0}
-DEFAULT_DECISION_PREPARE_RISKS = ["Elevated", "High"]
-DEFAULT_DECISION_ACTION_REQUIRED_RISKS = ["High"]
 DEFAULT_RELEVANCE_EXCLUDE_TERMS = [
     "movie",
     "film",
@@ -89,10 +85,6 @@ class GeoFeedConfig:
     signal_weights: dict[str, float]
     amplifiers: dict[str, float]
     dampeners: dict[str, float]
-    risk_thresholds: dict[str, float]
-    decision_thresholds: dict[str, float]
-    decision_prepare_risks: set[str]
-    decision_action_required_risks: set[str]
     relevance_filter_enabled: bool
     relevance_exclude_terms: list[str]
 
@@ -111,12 +103,6 @@ class GeoFeedConfig:
             signal_weights=_parse_weights(block.get("signal_weights_csv"), DEFAULT_SIGNAL_WEIGHTS),
             amplifiers=_parse_weights(block.get("amplifiers_csv"), DEFAULT_AMPLIFIERS),
             dampeners=_parse_weights(block.get("dampeners_csv"), DEFAULT_DAMPENERS),
-            risk_thresholds=_parse_weights(block.get("risk_thresholds_csv"), DEFAULT_RISK_THRESHOLDS),
-            decision_thresholds=_parse_weights(block.get("decision_thresholds_csv"), DEFAULT_DECISION_THRESHOLDS),
-            decision_prepare_risks={x.title() for x in _parse_csv(block.get("decision_prepare_risk_csv"), DEFAULT_DECISION_PREPARE_RISKS)},
-            decision_action_required_risks={
-                x.title() for x in _parse_csv(block.get("decision_action_required_risk_csv"), DEFAULT_DECISION_ACTION_REQUIRED_RISKS)
-            },
             relevance_filter_enabled=bool(block.get("relevance_filter_enabled", True)),
             relevance_exclude_terms=_parse_csv(
                 block.get("relevance_exclude_terms_csv"),

@@ -13,24 +13,18 @@ from urllib.parse import urlparse
 from app.core.progress import progress_bar
 from app.services.llm.client import LLMClient
 from app.services.llm.prompts import geofeed as geofeed_prompts
-from app.services.geofeed.classifier import (
-    classify_domain,
-    decision_label,
-    extract_countries,
-    extract_primary_actors,
-    escalation_score,
-    infer_event_type,
-    risk_level,
-    summary_metrics,
-)
+from app.services.geofeed.analysis import NOT_SPECIFIED, analyze, assess, decision, headline_key, is_on_topic, sort_key, split_publisher
+from app.services.geofeed.classifier import classify_domain, escalation_score, infer_event_type, summary_metrics
 from app.services.geofeed.comparator import attach_comparison_flags, changed_count
 from app.services.geofeed.config import GeoFeedConfig
 from app.services.geofeed.rss_client import GeoFeedEntry, fetch_entries
+from app.reporting.builders.pdf_layout import organization_name
 from app.storage.repository import Repository
 from app.utils.healthcare_relevance import compute_financial_relevance, compute_healthcare_relevance
 
 
 CATEGORY = "geofeed"
+_SIGNAL_DOMAINS = {"naval": "maritime", "blockade": "maritime", "air": "air", "airspace": "air", "strike": "", "ground": "land"}
 
 
 def collect(
@@ -80,8 +74,20 @@ def collect(
     if excluded:
         for term, title in excluded[:15]:
             logger.info("GeoFeed: excluded non-intel entry term=%s title=%s", term, title[:160])
-    filtered = relevant
+    filtering = {"fetched": len(feed_entries), "in_window": len(relevant) + len(excluded), "excluded_terms": len(excluded)}
+    filtered, filtering["duplicates"] = _dedupe(relevant)
+    on_topic = [entry for entry in filtered if is_on_topic(_entry_text(entry))]
+    filtering["off_topic"] = len(filtered) - len(on_topic)
+    filtered = on_topic
+    filtering["analysed"] = len(filtered)
+    logger.info(
+        "GeoFeed: removed duplicates=%s off-topic=%s; analysing=%s",
+        filtering["duplicates"],
+        filtering["off_topic"],
+        len(filtered),
+    )
     progress_bar(100, 100, prefix="GeoFeed", status=f"relevance filter done ({len(filtered)} kept)")
+    organization = organization_name(config)
 
     enriched: list[dict[str, Any]] = []
     llm_enriched = 0
@@ -104,6 +110,7 @@ def collect(
             comparison_markdown=None,
             comparison_error=None,
             progress={"processed": 0, "total": len(filtered)},
+            filtering=filtering,
         ),
     )
 
@@ -113,10 +120,14 @@ def collect(
         _render_entry_progress(index - 1, len(filtered), llm_start, entry.title or "Untitled")
         text = _entry_text(entry)
         score, reasons = escalation_score(text, cfg.signal_weights, cfg.amplifiers, cfg.dampeners)
-        risk = risk_level(score, cfg.risk_thresholds)
-        prompt = geofeed_prompts.build_situation_summary_prompt(
-            entry.title,
-            text,
+        if "news.google." in entry.url:
+            headline, feed_summary, publisher = split_publisher(entry.title, entry.summary)
+        else:
+            headline, feed_summary, publisher = entry.title.strip(), entry.summary.strip(), ""
+        prompt = geofeed_prompts.build_assessment_prompt(
+            headline,
+            "\n".join(part for part in (headline, feed_summary) if part),
+            organization=organization,
             profile_context=active_profile,
         )
         llm_summary: dict[str, Any] | None = None
@@ -124,7 +135,8 @@ def collect(
             llm_summary = llm_client.generate_json(prompt=prompt, schema="json", temperature=0.0)
             if isinstance(llm_summary, dict):
                 llm_enriched += 1
-                risk = str(llm_summary.get("risk_level") or risk)
+            else:
+                llm_summary = None
         except Exception as exc:
             llm_failures += 1
             logger.warning(
@@ -142,9 +154,9 @@ def collect(
                 total=len(filtered),
             )
 
-        fallback_actors = ", ".join(extract_primary_actors(text)) or "Not specified"
-        fallback_countries = ", ".join(extract_countries(text)) or "Not specified"
-        fallback_summary = entry.summary.strip() or entry.title.strip() or "Not specified"
+        analysis = analyze(headline, feed_summary, llm_summary)
+        actors = [name for name in (analysis["aggressor"], analysis["target"]) if name != NOT_SPECIFIED]
+        signal_domains = {_SIGNAL_DOMAINS[signal["type"]] for signal in analysis["war_signals"]} - {""}
 
         record = {
             "title": entry.title,
@@ -153,21 +165,18 @@ def collect(
             "source_feed": entry.feed,
             "source_verified": _is_verified_source(entry.url, entry.feed, cfg.rss_feeds),
             "published": entry.published.isoformat() if entry.published else None,
-            "domain": classify_domain(text),
-            "event_type": infer_event_type(text),
+            "domain": ("multi" if len(signal_domains) > 1 else signal_domains.pop()) if signal_domains else classify_domain(text),
+            "event_type": analysis["event"] if analysis["event"] != "other" else infer_event_type(text),
             "score": round(score, 2),
-            "risk_level": risk,
-            "decision": decision_label(
-                risk,
-                score,
-                cfg.decision_thresholds,
-                prepare_risks=cfg.decision_prepare_risks,
-                action_required_risks=cfg.decision_action_required_risks,
-            ),
+            "risk_level": analysis["risk_level"],
+            "decision": decision(analysis["cba"]["level"], analysis["risk_level"]),
             "signals": reasons,
-            "summary": fallback_summary,
-            "primary_actors": fallback_actors,
-            "countries_involved": fallback_countries,
+            "publisher": publisher,
+            "feed_summary": feed_summary,
+            "summary": analysis["summary"] or feed_summary or headline or NOT_SPECIFIED,
+            "primary_actors": ", ".join(actors) or ", ".join(analysis["countries"][:3]) or NOT_SPECIFIED,
+            "countries_involved": ", ".join(analysis["countries"]) or NOT_SPECIFIED,
+            **{key: value for key, value in analysis.items() if key not in {"summary", "risk_level"}},
             "nl_healthcare_relevance": _extract_nl_healthcare_relevance(
                 llm_payload=llm_summary,
                 profile_name=active_profile,
@@ -212,6 +221,7 @@ def collect(
                 comparison_markdown=None,
                 comparison_error=None,
                 progress={"processed": index, "total": len(filtered)},
+                filtering=filtering,
             ),
         )
         _render_entry_progress(index, len(filtered), llm_start, entry.title or "Untitled")
@@ -222,7 +232,7 @@ def collect(
         status=f"LLM enrichment done ({llm_enriched} ok, {llm_failures} failed)",
     )
 
-    compared = attach_comparison_flags(enriched)
+    compared = attach_comparison_flags(sorted(enriched, key=sort_key))
     if not compared:
         compared = [_offline_placeholder(end)]
         _append_partial_entry(run_dir=run_dir, record=compared[0])
@@ -266,6 +276,7 @@ def collect(
         comparison_markdown=comparison_markdown,
         comparison_error=comparison_error,
         progress={"processed": len(compared), "total": len(compared)},
+        filtering=filtering,
     )
     payload["sources"]["feed_health"] = feed_health
     progress_bar(0, 100, prefix="GeoFeed", status="writing outputs")
@@ -287,6 +298,19 @@ def _filter_by_window(entries: list[GeoFeedEntry], cutoff: datetime) -> list[Geo
         if entry.published is None or entry.published >= cutoff:
             output.append(entry)
     return output
+
+
+def _dedupe(entries: list[GeoFeedEntry]) -> tuple[list[GeoFeedEntry], int]:
+    """Keep the first copy of each story; news searches overlap, so one headline often arrives several times."""
+    seen: set[str] = set()
+    unique: list[GeoFeedEntry] = []
+    for entry in entries:
+        keys = {key for key in (headline_key(entry.title), entry.url.strip().lower()) if key}
+        if keys & seen:
+            continue
+        seen |= keys
+        unique.append(entry)
+    return unique, len(entries) - len(unique)
 
 
 def _filter_non_intel_entries(
@@ -401,8 +425,10 @@ def _build_payload(
     comparison_markdown: str | None,
     comparison_error: str | None,
     progress: dict[str, int] | None = None,
+    filtering: dict[str, int] | None = None,
 ) -> dict[str, Any]:
     """Build normalized geofeed payload for final and checkpoint writes."""
+    items = sorted(items, key=sort_key)
     summary = summary_metrics(items)
     summary["changed"] = changed_count(items)
     summary["llm_enriched"] = llm_enriched
@@ -422,8 +448,10 @@ def _build_payload(
             "rss_feeds": cfg.rss_feeds,
             "network_enabled": cfg.allow_network,
             "fetched_entries": len(feed_entries),
+            "filtering": filtering or {},
         },
         "summary": summary,
+        "assessment": assess(items),
         "items": items,
         "comparison": {
             "mode": cfg.compare_mode,

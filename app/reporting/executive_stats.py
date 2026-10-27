@@ -17,6 +17,7 @@ from pathlib import Path
 from typing import Any, Iterable
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
+from app.services.geofeed.analysis import assess, backfill, display_title, sort_key
 from app.storage.run_logs import run_log_errors
 
 PIPELINES = ("organizational_awareness", "articles", "geofeed")
@@ -119,7 +120,7 @@ def compute_executive_stats(results_root: Path, logs_root: Path, days: int, *, t
         )
     stats["attack_types"] = _attack_types(articles)
     stats["threat_actors"] = _threat_actors(articles)
-    stats["techniques"] = _top_techniques(articles.values(), limit=10)
+    stats["techniques"] = top_techniques(articles.values(), limit=10)
     stats["notable_reports"] = _notable_reports(articles)
     stats["vulnerabilities"] = _vulnerabilities(cves, articles)
     stats["indicators"] = _indicators(articles)
@@ -285,7 +286,7 @@ def _attack_types(articles: dict[str, dict[str, Any]]) -> dict[str, Any]:
             "name": name,
             "articles": len(items),
             "share": round(len(items) / len(articles), 3) if articles else 0,
-            "techniques": _top_techniques(items, limit=3),
+            "techniques": top_techniques(items, limit=3),
             "high_priority": sum(1 for item in items if str(item.get("priority", "")).lower() in {"critical", "high"}),
         }
         for name, items in by_type.items()
@@ -294,7 +295,7 @@ def _attack_types(articles: dict[str, dict[str, Any]]) -> dict[str, Any]:
     return {"types": rows, "articles_without_type": unmatched}
 
 
-def _actor_names(item: dict[str, Any]) -> list[str]:
+def actor_names(item: dict[str, Any]) -> list[str]:
     names = []
     for actor in item.get("threat_actors") or []:
         name = actor.get("name") if isinstance(actor, dict) else actor
@@ -307,7 +308,7 @@ def _threat_actors(articles: dict[str, dict[str, Any]], limit: int = 8) -> list[
     grouped: dict[str, list[dict[str, Any]]] = defaultdict(list)
     display: dict[str, str] = {}
     for item in articles.values():
-        for name in dict.fromkeys(_actor_names(item)):
+        for name in dict.fromkeys(actor_names(item)):
             grouped[name.lower()].append(item)
             display.setdefault(name.lower(), name)
     rows = []
@@ -318,7 +319,7 @@ def _threat_actors(articles: dict[str, dict[str, Any]], limit: int = 8) -> list[
                 "name": display[key],
                 "articles": len(items),
                 "attack_types": [name for name, _ in Counter(name for item in items for name in article_attack_types(item)).most_common(3)],
-                "techniques": _top_techniques(items, limit=3),
+                "techniques": top_techniques(items, limit=3),
                 "first_seen": min(item["_first_seen"] for item in items),
                 "last_seen": max(item["_first_seen"] for item in items),
                 "latest_report": {"title": str(latest.get("title") or ""), "url": str(latest.get("url") or "")},
@@ -328,7 +329,7 @@ def _threat_actors(articles: dict[str, dict[str, Any]], limit: int = 8) -> list[
     return rows[:limit]
 
 
-def _top_techniques(items: Iterable[dict[str, Any]], *, limit: int) -> list[dict[str, Any]]:
+def top_techniques(items: Iterable[dict[str, Any]], *, limit: int) -> list[dict[str, Any]]:
     counts: Counter[str] = Counter()
     names: dict[str, str] = {}
     for item in items:
@@ -345,14 +346,14 @@ def _top_techniques(items: Iterable[dict[str, Any]], *, limit: int) -> list[dict
     return [{"id": technique_id, "name": names[technique_id], "articles": count} for technique_id, count in sorted(counts.items(), key=lambda pair: (-pair[1], pair[0]))[:limit]]
 
 
-_PRIORITY_RANK = {"critical": 0, "high": 1, "medium": 2, "low": 3}
+PRIORITY_RANK = {"critical": 0, "high": 1, "medium": 2, "low": 3}
 
 
 def _notable_reports(articles: dict[str, dict[str, Any]], limit: int = 5) -> list[dict[str, Any]]:
     candidates = [item for item in articles.values() if str(item.get("priority", "")).lower() in {"critical", "high"}]
     candidates.sort(
         key=lambda item: (
-            _PRIORITY_RANK.get(str(item.get("priority", "")).lower(), 9),
+            PRIORITY_RANK.get(str(item.get("priority", "")).lower(), 9),
             str(item.get("classification")) != "active_exploitation",
             -len(item.get("iocs") or []),
             str(item.get("published") or ""),
@@ -370,7 +371,7 @@ def _notable_reports(articles: dict[str, dict[str, Any]], limit: int = 5) -> lis
                 "date": str(item.get("published") or item["_first_seen"])[:10],
                 "summary": _clean(llm.get("summary") or item.get("text_preview")),
                 "attack_types": article_attack_types(item),
-                "actors": _actor_names(item),
+                "actors": actor_names(item),
             }
         )
     return out
@@ -457,14 +458,15 @@ def _geopolitical(geo: dict[str, dict[str, Any]]) -> dict[str, Any]:
             country = country.strip()
             if country and country.lower() not in {"not specified", "unknown", "n/a"}:
                 countries[country] += 1
-    actionable = [item for item in geo.values() if str(item.get("decision", "")).lower() == "action required"]
-    actionable.sort(key=lambda item: -(_number(item.get("score")) or 0))
+    actionable = [backfill(item) for item in geo.values() if str(item.get("decision", "")).lower() == "action required"]
+    actionable.sort(key=sort_key)
+    regional = assess([backfill(item) for item in geo.values()])
     return {
         "events": len(geo),
         "risk": {level: risk.get(level, 0) for level in ("High", "Elevated", "Moderate", "Low")},
         "action_required": [
             {
-                "title": str(item.get("title") or "Untitled"),
+                "title": display_title(item),
                 "url": str(item.get("url") or ""),
                 "risk": str(item.get("risk_level") or ""),
                 "countries": str(item.get("countries_involved") or ""),
@@ -474,6 +476,11 @@ def _geopolitical(geo: dict[str, dict[str, Any]]) -> dict[str, Any]:
         ],
         "action_required_total": len(actionable),
         "countries": [{"name": name, "events": count} for name, count in countries.most_common(6)],
+        # The region around Aruba, which is what GeoFeed is for.
+        "focus_events": regional["focus_items"],
+        "war_signal_focus_events": regional["war_signal_focus_items"],
+        "trend": regional["trend"]["overall"],
+        "posture": regional["posture"],
     }
 
 
@@ -610,7 +617,11 @@ def report_facts(stats: dict[str, Any]) -> list[str]:
     facts.append(f"{totals['indicators']:,} indicators of compromise were extracted from {_plural(stats['indicators']['articles_with_indicators'], 'report')}.")
     geo = stats["geopolitical"]
     if geo["events"]:
-        facts.append(f"{_plural(geo['events'], 'geopolitical event')} were tracked; {geo['action_required_total']} need action.")
+        facts.append(
+            f"{_plural(geo['events'], 'geopolitical event')} were tracked; {geo['action_required_total']} need action. "
+            f"{geo['focus_events']} concern Aruba and the wider Caribbean, {geo['war_signal_focus_events']} of them with war signals; "
+            f"the regional conflict trend is {geo['trend'].lower()}."
+        )
     notable = stats["notable_reports"][:3]
     if notable:
         facts.append("Notable reports: " + "; ".join(f"\"{row['title']}\"" for row in notable) + ".")

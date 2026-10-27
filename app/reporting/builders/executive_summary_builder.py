@@ -83,6 +83,10 @@ def build_report(stats: dict[str, Any], brief: dict[str, Any], *, organization: 
     lines += ["", "## Geopolitical developments"]
     if geo["events"]:
         lines.append(f"- {geo['events']} events tracked; {geo['action_required_total']} need action.")
+        lines.append(
+            f"- {geo['focus_events']} in the Aruba and Caribbean focus region, {geo['war_signal_focus_events']} with war signals; "
+            f"regional trend {geo['trend'].lower()}, posture {geo['posture'].lower()}."
+        )
         lines += [f"- Action required: [{row['title']}]({row['url']}) ({row['risk']}, {row['countries']})" for row in geo["action_required"]]
     else:
         lines.append("No GeoFeed collection ran in this period.")

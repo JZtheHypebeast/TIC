@@ -1,4 +1,4 @@
-"""Markdown report builder for geofeed outputs."""
+"""Markdown report builder for geofeed outputs (the run itself is reported as a PDF by geofeed_pdf)."""
 
 from __future__ import annotations
 
@@ -6,151 +6,94 @@ from datetime import datetime, timezone
 from typing import Any
 
 from app.reporting.builders.common import link_label
+from app.services.geofeed.analysis import NOT_SPECIFIED, assess, backfill, display_title, is_relevant, sort_key
 
 
 def build_report(data: dict[str, Any]) -> str:
-    """Build markdown geofeed report using legacy visual structure."""
-    summary = data.get("summary", {})
-    items = data.get("items", [])
+    """Region-first GeoFeed summary: the picture around Aruba, then each relevant development."""
     window = data.get("window", {})
-    comparison = data.get("comparison", {})
-
+    raw = data.get("items", [])
+    items = sorted((backfill(item) for item in raw if isinstance(item, dict) and "example.invalid" not in str(item.get("url") or "")), key=sort_key) if isinstance(raw, list) else []
     lines = [
-        "# GeoFeed Summary",
+        "# GeoFeed Situation Report",
         "",
         f"Window: last {window.get('hours', 'n/a')} hours",
         f"Generated: {data.get('generated_at', 'unknown')}",
-        f"Collected: {summary.get('records_checked', len(items) if isinstance(items, list) else 0)} items",
         "",
     ]
-
-    if not isinstance(items, list) or not items:
+    if not items:
         lines.append("_No geofeed entries found in the selected window._")
         return "\n".join(lines) + "\n"
 
-    for idx, item in enumerate(items, start=1):
-        if not isinstance(item, dict):
+    assessment = assess(items)
+    trend = assessment["trend"]
+    lines += [
+        "## At a glance",
+        "",
+        f"- Developments analysed: {assessment['items']} ({assessment['focus_items']} in the Aruba and Caribbean focus region)",
+        f"- With war signals: {assessment['war_signal_items']} ({assessment['war_signal_focus_items']} in the focus region)",
+        f"- Regional conflict trend: {trend['overall']} ({trend['escalating']} escalating, {trend['de_escalating']} de-escalating, {trend['stable']} stable)",
+        f"- Regional risk posture: {assessment['posture']}",
+        f"- Relevance to the bank: {assessment['relevance']['High']} high, {assessment['relevance']['Medium']} medium, {assessment['relevance']['Low']} low",
+        "",
+    ]
+    if assessment["channels"]:
+        lines += ["## Risk to the bank", "", "| Channel | In region | All | What it means |", "| --- | ---: | ---: | --- |"]
+        lines += [f"| {row['label']} | {row['focus_items']} | {row['items']} | {row['meaning']} |" for row in assessment["channels"]]
+        lines.append("")
+
+    sections = (
+        ("Aruba and Caribbean developments", [item for item in items if item["region"].get("in_focus") and is_relevant(item)]),
+        ("Elsewhere in the world", [item for item in items if not item["region"].get("in_focus") and is_relevant(item)]),
+    )
+    for heading, chosen in sections:
+        if not chosen:
             continue
-
-        title = str(item.get("title") or "Untitled")
-        url = str(item.get("url") or "")
-        published = _date_label(item.get("published"))
-        llm = item.get("llm", {}) if isinstance(item.get("llm"), dict) else {}
-
-        risk = str(llm.get("risk_level") or item.get("risk_level") or "Not specified")
-        trend = str(llm.get("trend") or _trend_from_status(item.get("status")))
-        decision = str(llm.get("decision") or item.get("decision") or "Monitor")
-        actors = str(llm.get("primary_actors") or item.get("primary_actors") or "Not specified")
-        countries = str(llm.get("countries_involved") or item.get("countries_involved") or "Not specified")
-        summary_text = str(llm.get("summary") or item.get("summary") or "Not specified")
-        impact = str(llm.get("situation", {}).get("impact") or "Not specified") if isinstance(llm.get("situation"), dict) else "Not specified"
-        key_signals = str(llm.get("situation", {}).get("key_indicators") or "Not specified") if isinstance(llm.get("situation"), dict) else "Not specified"
-        osint = str(llm.get("situation", {}).get("osint_indicators") or "Not specified") if isinstance(llm.get("situation"), dict) else "Not specified"
-        nl_healthcare_relevance = str(
-            item.get("nl_healthcare_relevance")
-            or llm.get("nl_healthcare_relevance")
-            or ""
-        ).strip()
-
-        lines.append(f"### {idx}. {link_label(title, url)}")
-        lines.append(f"**Risk:** {risk} | **Trend:** {trend} | **Date:** {published}")
-        lines.append(f"**Decision:** {decision}")
-        lines.append(f"**Primary Actors:** {actors}  ")
-        lines.append(f"**Countries Involved:** {countries}")
-        lines.append("")
-        lines.append("**Summary**")
-        lines.append(summary_text)
-        lines.append("")
-        lines.append("**Why It Matters**")
-        lines.append(impact)
-        if nl_healthcare_relevance and nl_healthcare_relevance.casefold() != "not applicable":
-            lines.append("")
-            lines.append("**Dutch Healthcare Relevance**")
-            lines.append(nl_healthcare_relevance)
-        healthcare_label = _format_healthcare_relevance(item)
-        if healthcare_label:
-            lines.append("")
-            lines.append(healthcare_label)
-        financial_label = _format_financial_relevance(item)
-        if financial_label:
-            lines.append("")
-            lines.append(financial_label)
-        lines.append("")
-        lines.append("**Key Signals**")
-        lines.append(f"Key Indicators: {key_signals}")
-        lines.append(f"OSINT Indicators: {osint}")
-
-        if idx < len(items):
-            lines.extend(["", "[[PAGE_BREAK]]", ""])
-
+        lines += [f"## {heading}", ""]
+        for item in chosen:
+            lines += _development(item)
+    comparison = data.get("comparison", {})
     comparison_md = comparison.get("markdown") if isinstance(comparison, dict) else None
     comparison_error = comparison.get("error") if isinstance(comparison, dict) else None
     if isinstance(comparison_md, str) and comparison_md.strip():
-        lines.extend(["", "## Comparison", comparison_md.strip()])
+        lines.extend(["## Comparison", comparison_md.strip()])
     elif comparison_error:
-        lines.extend(["", "## Comparison", f"Status: unavailable ({comparison_error})"])
+        lines.extend(["## Comparison", f"Status: unavailable ({comparison_error})"])
+    return "\n".join(lines).rstrip() + "\n"
 
-    return "\n".join(lines) + "\n"
 
-
-def _trend_from_status(status: Any) -> str:
-    """Map internal comparison status to report trend label."""
-    status_text = str(status or "").lower()
-    if status_text == "new":
-        return "New"
-    if status_text == "unchanged":
-        return "Stable"
-    return "Not specified"
+def _development(item: dict[str, Any]) -> list[str]:
+    cba = item.get("cba") if isinstance(item.get("cba"), dict) else {}
+    lines = [
+        f"### {link_label(display_title(item), str(item.get('url') or ''))}",
+        f"**Region:** {item['region'].get('name')} | **Risk:** {item.get('risk_level') or 'Low'} | **Trend:** {item.get('trend') or 'Stable'} | "
+        f"**Relevance to the bank:** {cba.get('level') or 'Low'} | **Date:** {_date_label(item.get('published'))}",
+    ]
+    if item.get("aggressor", NOT_SPECIFIED) != NOT_SPECIFIED or item.get("target", NOT_SPECIFIED) != NOT_SPECIFIED:
+        lines.append(f"**Aggressor:** {item.get('aggressor') or NOT_SPECIFIED} | **Target:** {item.get('target') or NOT_SPECIFIED}")
+    lines.append(f"**Countries involved:** {', '.join(item.get('countries') or []) or NOT_SPECIFIED}")
+    signals = item.get("war_signals") or []
+    if signals:
+        exercise = " (exercise or training)" if item.get("military_exercise") else ""
+        lines.append(f"**War signals{exercise}:** " + "; ".join(f"{signal['label']} (\"{signal['evidence']}\")" for signal in signals))
+    channels = cba.get("channels") or []
+    if channels:
+        lines.append(f"**Reaches the bank through:** {', '.join(channel['label'] for channel in channels)}")
+    summary = str(item.get("summary") or "").strip()
+    if summary and summary.rstrip(".") != display_title(item).rstrip("."):
+        lines += ["", summary]
+    nl_healthcare_relevance = str(item.get("nl_healthcare_relevance") or "").strip()
+    if nl_healthcare_relevance and nl_healthcare_relevance.casefold() != "not applicable":
+        lines += ["", f"**Dutch Healthcare Relevance:** {nl_healthcare_relevance}"]
+    return lines + [""]
 
 
 def _date_label(value: Any) -> str:
     """Format item datetime into readable date label."""
     if not isinstance(value, str) or not value:
-        return "Not specified"
+        return NOT_SPECIFIED
     try:
         dt = datetime.fromisoformat(value.replace("Z", "+00:00")).astimezone(timezone.utc)
     except ValueError:
         return value
     return dt.strftime("%d %b %Y")
-
-
-def _format_healthcare_relevance(item: dict[str, Any]) -> str:
-    """Render healthcare relevance score/meter for healthcare-profile entries."""
-    relevance = item.get("healthcare_relevance")
-    if not isinstance(relevance, dict):
-        return ""
-    score = relevance.get("score")
-    level = str(relevance.get("level") or "").strip()
-    meter = str(relevance.get("meter") or "").strip()
-    confidence = str(relevance.get("confidence") or "").strip()
-    if not isinstance(score, int):
-        return ""
-    label = f"**Healthcare Relevance:** {score}/100"
-    if level:
-        label += f" ({level})"
-    if meter:
-        label += f" {meter}"
-    if confidence:
-        label += f" | confidence={confidence}"
-    return label
-
-
-def _format_financial_relevance(item: dict[str, Any]) -> str:
-    """Render financial relevance score/meter for financial profile entries."""
-    relevance = item.get("financial_relevance")
-    if not isinstance(relevance, dict):
-        return ""
-    score = relevance.get("score")
-    level = str(relevance.get("level") or "").strip()
-    meter = str(relevance.get("meter") or "").strip()
-    confidence = str(relevance.get("confidence") or "").strip()
-    if not isinstance(score, int):
-        return ""
-    label = f"**Financial Relevance:** {score}/100"
-    if level:
-        label += f" ({level})"
-    if meter:
-        label += f" {meter}"
-    if confidence:
-        label += f" | confidence={confidence}"
-    return label

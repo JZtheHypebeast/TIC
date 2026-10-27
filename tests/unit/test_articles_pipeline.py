@@ -14,14 +14,15 @@ from app.storage.repository import Repository
 class ArticlesPipelineTest(unittest.TestCase):
     """Validates article pipeline stub output."""
 
-    def test_run_writes_json_and_markdown(self) -> None:
+    def test_run_writes_json_and_pdf(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             repository = Repository(results_root=Path(tmp))
             result = run(repository, logging.getLogger("test"), {})
 
             run_dir = Path(result["run_dir"])
             self.assertTrue((run_dir / "articles.json").exists())
-            self.assertTrue((run_dir / "articles.md").exists())
+            self.assertTrue((run_dir / "articles.pdf").read_bytes().startswith(b"%PDF-"))
+            self.assertFalse((run_dir / "articles.md").exists())
 
 
 if __name__ == "__main__":

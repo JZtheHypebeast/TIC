@@ -2,37 +2,31 @@
 
 from __future__ import annotations
 
-import re
 from datetime import date, datetime
-from pathlib import Path
 from typing import Any
 
-from app.services.export.pdf_canvas import PAGE_HEIGHT, PAGE_WIDTH, PdfCanvas, text_width, truncate, wrap
+from app.reporting.builders.pdf_layout import (
+    ACCENT,
+    BAD,
+    GOOD,
+    HAIRLINE,
+    INK,
+    INK_2,
+    MARGIN,
+    MUTED,
+    SEVERITY_COLORS,
+    TINT,
+    WIDTH,
+    ReportLayout,
+    day_label,
+    is_iso,
+    paragraphs,
+    percent,
+    when_label,
+)
+from app.services.export.pdf_canvas import text_width, truncate
 
-MARGIN = 40.0
-WIDTH = PAGE_WIDTH - 2 * MARGIN
-CONTENT_TOP = 62.0  # below the running header on continuation pages
-BOTTOM = PAGE_HEIGHT - 46.0  # content stops above the footer
-
-# Warm neutrals from the TIC interface; data marks use one accent that passes the dataviz palette
-# checks on white (lightness band, chroma, 3:1 contrast). Severity uses the fixed status colors.
-INK = "#1f1a17"
-INK_2 = "#5b524b"
-MUTED = "#8b8079"
-HAIRLINE = "#e8e2db"
-AXIS = "#cdc5bc"
-TINT = "#f7f3ee"
-ACCENT = "#d4711f"
-BAND = "#2b2018"
-BAND_INK = "#ffffff"
-BAND_INK_2 = "#d8cdc3"
-LOGO = "#f0912f"
-GOOD = "#006300"
-BAD = "#c42b2b"
-SEVERITY_COLORS = {"Critical": "#d03b3b", "High": "#ec835a", "Medium": "#fab219", "Low": "#b9b1a9", "Unknown": "#e3ddd6"}
-LOGO_PATH = Path(__file__).resolve().parents[2] / "web" / "assets" / "cba-mark.svg"
 TITLE = "Threat Intelligence Executive Report"
-_RIGHT_PAD = 14.0  # numeric columns end short of the next column so headings never touch
 
 
 def build_pdf(stats: dict[str, Any], brief: dict[str, Any], *, organization: str, generated: datetime | None = None) -> bytes:
@@ -44,23 +38,18 @@ def period_label(stats: dict[str, Any]) -> str:
     """'21–27 Oct 2026', '28 Sep – 27 Oct 2026' or '27 Oct 2026'."""
     start, end = date.fromisoformat(stats["window"]["start"]), date.fromisoformat(stats["window"]["end"])
     if start == end:
-        return _day(end, year=True)
+        return day_label(end, year=True)
     if (start.year, start.month) == (end.year, end.month):
-        return f"{start.day}–{_day(end, year=True)}"
-    return f"{_day(start, year=start.year != end.year)} – {_day(end, year=True)}"
+        return f"{start.day}–{day_label(end, year=True)}"
+    return f"{day_label(start, year=start.year != end.year)} – {day_label(end, year=True)}"
 
 
-class _Report:
+class _Report(ReportLayout):
     def __init__(self, stats: dict[str, Any], brief: dict[str, Any], organization: str, generated: datetime) -> None:
+        super().__init__(title=TITLE, period=period_label(stats), organization=organization, generated=generated, footer_label="TIC executive report")
         self.stats = stats
         self.brief = brief
-        self.organization = organization
-        self.generated = generated
-        self.period = period_label(stats)
         self.days = int(stats["window"]["days"])
-        self.c = PdfCanvas(title=f"{TITLE} – {self.period}", author=organization)
-        self.logo = _logo_subpaths()
-        self.y = 0.0
 
     def build(self) -> bytes:
         self.c.add_page()
@@ -84,83 +73,12 @@ class _Report:
         self.footers()
         return self.c.to_bytes()
 
-    # -- page furniture ----------------------------------------------------------------------
-
-    def new_page(self) -> None:
-        self.c.add_page()
-        if self.logo:
-            self.c.polygons(self.logo, LOGO, x=MARGIN, y=24, scale=0.17)
-        self.c.text(MARGIN + (30 if self.logo else 0), 32, TITLE, size=8, bold=True, color=INK)
-        self.c.text(MARGIN + WIDTH, 32, self.period, size=8, color=MUTED, align="right")
-        self.c.line(MARGIN, 42, MARGIN + WIDTH, 42, HAIRLINE)
-        self.y = CONTENT_TOP
-
-    def need(self, height: float) -> None:
-        if self.y + height > BOTTOM:
-            self.new_page()
-
-    def footers(self) -> None:
-        total = len(self.c.pages)
-        for number in range(1, total + 1):
-            self.c.select_page(number)
-            self.c.line(MARGIN, PAGE_HEIGHT - 34, MARGIN + WIDTH, PAGE_HEIGHT - 34, HAIRLINE)
-            self.c.text(MARGIN, PAGE_HEIGHT - 22, f"{self.organization} · TIC executive report · generated {_day(self.generated.date(), year=True)}", size=7, color=MUTED)
-            self.c.text(MARGIN + WIDTH, PAGE_HEIGHT - 22, f"Page {number} of {total}", size=7, color=MUTED, align="right")
-
-    def section(self, title: str, note: str = "", *, keep: float = 70) -> None:
-        """Section heading; `keep` is how much of the body must fit on the same page."""
-        note_height = self.measure(note, WIDTH, size=8.5) if note else 0
-        self.need(26 + note_height + keep)
-        self.y += 10
-        self.c.rect(MARGIN, self.y + 2, 3, 11, ACCENT)
-        self.c.text(MARGIN + 9, self.y + 12, title, size=12.5, bold=True, color=INK)
-        self.y += 20
-        if note:
-            self.y += self.paragraph(MARGIN, self.y, WIDTH, note, size=8.5, color=INK_2) + 2
-        self.y += 6
-
-    def eyebrow(self, x: float, baseline: float, text: str, color: str = MUTED, *, align: str = "left") -> None:
-        self.c.text(x, baseline, text.upper(), size=7, bold=True, color=color, spacing=0.8, align=align)
-
-    # -- text --------------------------------------------------------------------------------
-
-    def paragraph(self, x: float, top: float, width: float, text: str, *, size: float = 9.5, color: str = INK, bold: bool = False, leading: float | None = None, max_lines: int | None = None, link: str = "") -> float:
-        """Draw wrapped text with its first line's top at `top`; returns the height used."""
-        lines = self.lines(text, width, size, bold, max_lines)
-        leading = leading or size * 1.42
-        for index, line in enumerate(lines):
-            drawn = self.c.text(x, top + size * 0.8 + index * leading, line, size=size, bold=bold, color=color)
-            if link:
-                self.c.link(x, top + index * leading, drawn, leading, link)
-        return _block_height(len(lines), size, leading)
-
-    def measure(self, text: str, width: float, *, size: float = 9.5, bold: bool = False, leading: float | None = None, max_lines: int | None = None) -> float:
-        return _block_height(len(self.lines(text, width, size, bold, max_lines)), size, leading or size * 1.42)
-
-    @staticmethod
-    def lines(text: str, width: float, size: float, bold: bool, max_lines: int | None) -> list[str]:
-        lines = [line for line in wrap(text, width, size, bold)] or [""]
-        if max_lines and len(lines) > max_lines:
-            lines = lines[: max_lines - 1] + [truncate(" ".join(lines[max_lines - 1 :]) + " …", width, size, bold)]
-        return lines
-
     # -- page 1 ------------------------------------------------------------------------------
 
     def cover(self) -> None:
-        band = 128.0
-        self.c.rect(0, 0, PAGE_WIDTH, band, BAND)
-        self.c.rect(0, band, PAGE_WIDTH, 3, ACCENT)
-        if self.logo:
-            self.c.polygons(self.logo, LOGO, x=MARGIN, y=24, scale=0.36)
-        self.c.text(MARGIN + (62 if self.logo else 0), 41, self.organization.upper(), size=7.5, bold=True, color=BAND_INK_2, spacing=1.1)
-        self.c.text(MARGIN + WIDTH, 34, f"Generated {_day(self.generated.date(), year=True)}, {self.generated:%H:%M}", size=7.5, color=BAND_INK_2, align="right")
         profile = str(self.stats.get("profile") or "").replace("_", " ").strip()
-        if profile:
-            self.c.text(MARGIN + WIDTH, 45, f"Profile: {profile.capitalize()}", size=7.5, color=BAND_INK_2, align="right")
-        self.c.text(MARGIN, 88, TITLE, size=22, bold=True, color=BAND_INK)
         span = "Last day" if self.days == 1 else f"Last {self.days} days"
-        self.c.text(MARGIN, 108, f"{self.period}  ·  {span}", size=11, color=BAND_INK_2)
-        self.y = band + 22
+        super().cover(f"{self.period}  ·  {span}", details=(f"Profile: {profile.capitalize()}",) if profile else ())
 
     def at_a_glance(self) -> None:
         totals, previous = self.stats["totals"], self.stats.get("previous_totals")
@@ -174,15 +92,7 @@ class _Report:
             ("CVEs affecting vendors", totals["cves"], self.delta(totals, previous, "cves", "bad") or (f"{totals['critical_cves']} critical · {totals['kev_cves']} in CISA KEV", INK_2)),
             ("Indicators of compromise", totals["indicators"], self.delta(totals, previous, "indicators", "neutral") or (f"from {self.stats['indicators']['articles_with_indicators']} reports", INK_2)),
         ]
-        gap = 10
-        tile_width = (WIDTH - gap * (len(tiles) - 1)) / len(tiles)
-        for index, (label, value, (detail, detail_color)) in enumerate(tiles):
-            x = MARGIN + index * (tile_width + gap)
-            self.c.rect(x, self.y, tile_width, 70, TINT, radius=6)
-            self.c.text(x + 12, self.y + 18, truncate(label, tile_width - 24, 8), size=8, color=INK_2)
-            self.c.text(x + 12, self.y + 45, f"{value:,}", size=22, bold=True, color=INK)
-            self.c.text(x + 12, self.y + 60, truncate(detail, tile_width - 24, 7.5), size=7.5, color=detail_color)
-        self.y += 70 + 8
+        self.kpi_tiles([(label, f"{value:,}", detail, color) for label, value, (detail, color) in tiles])
 
     def delta(self, totals: dict[str, int], previous: dict[str, int] | None, key: str, up_is: str) -> tuple[str, str] | None:
         """Signed change against the previous period, colored by whether up is good, bad or neither."""
@@ -199,7 +109,7 @@ class _Report:
 
     def summary(self) -> None:
         self.section("Executive summary", keep=60)
-        for paragraph in _paragraphs(self.brief.get("executive_summary")):
+        for paragraph in paragraphs(self.brief.get("executive_summary")):
             height = self.measure(paragraph, WIDTH, size=9.5)
             self.need(height)
             self.y += self.paragraph(MARGIN, self.y, WIDTH, paragraph, size=9.5) + 7
@@ -207,15 +117,7 @@ class _Report:
             self.y += self.paragraph(MARGIN, self.y - 2, WIDTH, "Summary drafted by TIC's local language model from the figures in this report.", size=7.5, color=MUTED) + 6
         posture = str(self.brief.get("risk_posture") or "").strip()
         if posture:
-            text_height = self.measure(posture, WIDTH - 32, size=9.5)
-            box = text_height + 30
-            self.need(box + 6)
-            self.y += 3
-            self.c.rect(MARGIN, self.y, WIDTH, box, TINT, radius=5)
-            self.c.rect(MARGIN, self.y, 3, box, ACCENT)
-            self.eyebrow(MARGIN + 16, self.y + 15, "Risk posture", INK_2)
-            self.paragraph(MARGIN + 16, self.y + 21, WIDTH - 32, posture, size=9.5)
-            self.y += box + 4
+            self.callout("Risk posture", posture)
 
     def findings(self) -> None:
         findings = self.stats["key_findings"]
@@ -296,7 +198,7 @@ class _Report:
                     str(actor["articles"]),
                     {"text": ", ".join(actor["attack_types"]) or "–", "max_lines": 3},
                     {"text": ", ".join(f"{item['id']} {item['name']}" for item in actor["techniques"]) or "–", "max_lines": 3},
-                    _day(date.fromisoformat(actor["last_seen"])),
+                    day_label(date.fromisoformat(actor["last_seen"])),
                 ]
                 for actor in actors
             ],
@@ -327,7 +229,7 @@ class _Report:
             height = 30 + summary_height
             self.need(height + 8)
             self.y += self.paragraph(MARGIN, self.y, WIDTH, report["title"], size=9.5, bold=True, max_lines=2, link=report["url"]) + 2
-            meta = " · ".join(part for part in (report["source"], _day(date.fromisoformat(report["date"])) if _is_iso(report["date"]) else report["date"], f"{report['priority']} priority", ", ".join(report["attack_types"][:3]), ", ".join(report["actors"])) if part)
+            meta = " · ".join(part for part in (report["source"], day_label(date.fromisoformat(report["date"])) if is_iso(report["date"]) else report["date"], f"{report['priority']} priority", ", ".join(report["attack_types"][:3]), ", ".join(report["actors"])) if part)
             self.y += self.paragraph(MARGIN, self.y, WIDTH, meta, size=7.5, color=MUTED, max_lines=1) + 3
             if report["summary"]:
                 self.y += self.paragraph(MARGIN, self.y, WIDTH, report["summary"], size=8.5, color=INK_2, max_lines=3)
@@ -347,7 +249,7 @@ class _Report:
             return
         tiles = [
             ("CVEs tracked", f"{vulns['total']:,}", f"{vulns['new']:,} newly published"),
-            ("Critical severity", f"{vulns['severity']['CRITICAL']:,}", f"{_percent(vulns['severity']['CRITICAL'], vulns['total'])} of tracked CVEs"),
+            ("Critical severity", f"{vulns['severity']['CRITICAL']:,}", f"{percent(vulns['severity']['CRITICAL'], vulns['total'])} of tracked CVEs"),
             ("Known exploited (KEV)", f"{vulns['kev']:,}", f"{vulns['kev_newly_added']} newly added to the catalogue"),
             ("Most affected vendor", vulns["vendors"][0]["name"] if vulns["vendors"] else "–", f"{vulns['vendors'][0]['cves']} CVEs" if vulns["vendors"] else ""),
         ]
@@ -402,7 +304,7 @@ class _Report:
         for label, count in levels:
             self.c.rect(x, self.y - 7, 7, 7, SEVERITY_COLORS[label], radius=1.5)
             x += 11
-            x += self.c.text(x, self.y, f"{label} {count:,} ({_percent(count, total)})", size=8, color=INK_2) + 16
+            x += self.c.text(x, self.y, f"{label} {count:,} ({percent(count, total)})", size=8, color=INK_2) + 16
         self.y += 16
 
     def priority_cves(self) -> None:
@@ -429,13 +331,18 @@ class _Report:
 
     def geopolitical(self) -> None:
         geo = self.stats["geopolitical"]
-        self.section("Geopolitical developments", "Regional and geopolitical events from GeoFeed that can affect operations.", keep=40)
+        self.section("Geopolitical developments", "Events from GeoFeed, which watches Aruba and the wider Caribbean first. Each run's GeoFeed PDF has the detail.", keep=40)
         if not geo["events"]:
             self.note("No GeoFeed collection ran in this period, so geopolitical developments are not covered.")
             return
         risk = ", ".join(f"{count} {level.lower()}" for level, count in geo["risk"].items() if count)
         countries = ", ".join(row["name"] for row in geo["countries"][:4])
-        summary = f"{geo['events']} events tracked ({risk or 'no risk ratings'}); {geo['action_required_total']} need action." + (f" Most involved: {countries}." if countries else "")
+        summary = (
+            f"{geo['events']} events tracked ({risk or 'no risk ratings'}); {geo['action_required_total']} need action. "
+            f"{geo['focus_events']} concern Aruba and the wider Caribbean, {geo['war_signal_focus_events']} of them with war signals; "
+            f"the regional conflict trend is {geo['trend'].lower()} and the regional risk posture {geo['posture'].lower()}."
+            + (f" Most involved: {countries}." if countries else "")
+        )
         self.y += self.paragraph(MARGIN, self.y, WIDTH, summary, size=9.5) + 6
         if geo["action_required"]:
             self.table(
@@ -457,13 +364,7 @@ class _Report:
         if not actions:
             return
         self.section("Recommended actions", keep=50)
-        for number, action in enumerate(actions, start=1):
-            height = max(18.0, self.measure(action, WIDTH - 28, size=9.5))
-            self.need(height + 8)
-            self.c.rect(MARGIN, self.y - 1, 16, 16, ACCENT, radius=8)
-            self.c.text(MARGIN + 8, self.y + 10.5, str(number), size=8, bold=True, color="#ffffff", align="center")
-            self.paragraph(MARGIN + 28, self.y + 1, WIDTH - 28, action, size=9.5)
-            self.y += height + 8
+        self.numbered(actions)
 
     def coverage(self) -> None:
         self.section("Collection coverage", "Collection runs in this period. Failed runs logged errors; incomplete runs stopped before writing final results.", keep=90)
@@ -476,7 +377,7 @@ class _Report:
                     {"text": str(row["failed_runs"]), "color": BAD if row["failed_runs"] else INK},
                     str(row["incomplete_runs"]),
                     f"{row['unique_items']:,}",
-                    _when(row["last_run"]) if row["last_run"] else "Not run",
+                    when_label(row["last_run"]) if row["last_run"] else "Not run",
                 ]
                 for row in self.stats["coverage"]
             ],
@@ -489,174 +390,3 @@ class _Report:
         self.need(self.measure(notes, WIDTH, size=7.5) + 10)
         self.y += 8
         self.y += self.paragraph(MARGIN, self.y, WIDTH, notes, size=7.5, color=MUTED)
-
-    # -- building blocks ---------------------------------------------------------------------
-
-    def note(self, text: str) -> None:
-        height = self.measure(text, WIDTH - 24, size=9) + 18
-        self.need(height)
-        self.c.rect(MARGIN, self.y, WIDTH, height, TINT, radius=5)
-        self.paragraph(MARGIN + 12, self.y + 9, WIDTH - 24, text, size=9, color=INK_2)
-        self.y += height + 6
-
-    def bars(self, rows: list[tuple[str, int]], *, label_width: float, unit: str, width: float = WIDTH) -> float:
-        """Horizontal bars from one baseline, value at each tip; returns the bottom y."""
-        if not rows:
-            return self.y
-        row_height = 19.0
-        self.need(row_height * len(rows) + 4)
-        top = self.y
-        plot_x = MARGIN + label_width
-        top_value = max(value for _, value in rows) or 1
-        value_room = max(text_width(f"{value:,}" + (f" {unit}s" if unit else ""), 8) for _, value in rows) + 8
-        plot_width = width - label_width - value_room
-        for index, (label, value) in enumerate(rows):
-            middle = top + index * row_height + row_height / 2
-            self.c.text(MARGIN, middle + 3, truncate(label, label_width - 10, 8.5), size=8.5, color=INK)
-            length = max(2.0, plot_width * value / top_value)
-            self.c.rect(plot_x, middle - 4, length, 8, ACCENT, radius=3, corners="right")
-            suffix = f" {unit}{'' if value == 1 else 's'}" if unit else ""
-            self.c.text(plot_x + length + 5, middle + 3, f"{value:,}{suffix}", size=8, color=INK_2)
-        self.c.line(plot_x, top + 2, plot_x, top + row_height * len(rows) - 2, AXIS, 0.75)
-        self.y = top + row_height * len(rows) + 6
-        return self.y
-
-    def columns(self, series: list[tuple[date, int]], *, height: float) -> None:
-        """Columns per day from one baseline, with hairline gridlines and selective value labels."""
-        self.need(height + 26)
-        axis_width = 24.0
-        plot_left, plot_right = MARGIN + axis_width, MARGIN + WIDTH
-        top, baseline = self.y + 6, self.y + 6 + height
-        peak = max(value for _, value in series)
-        scale = _nice_max(peak)
-        for fraction in (0.5, 1.0):
-            y = baseline - height * fraction
-            self.c.line(plot_left, y, plot_right, y, HAIRLINE)
-            self.c.text(plot_left - 6, y + 2.5, f"{round(scale * fraction):,}", size=7, color=MUTED, align="right")
-        self.c.text(plot_left - 6, baseline + 2.5, "0", size=7, color=MUTED, align="right")
-        slot = (plot_right - plot_left) / len(series)
-        column = min(18.0, slot * 0.62)
-        label_every = max(1, round(len(series) / 10))
-        for index, (day, value) in enumerate(series):
-            x = plot_left + index * slot + (slot - column) / 2
-            if value:
-                column_height = max(2.0, height * value / scale)
-                self.c.rect(x, baseline - column_height, column, column_height, ACCENT, radius=3, corners="top")
-                if value == peak or index == len(series) - 1:
-                    self.c.text(x + column / 2, baseline - column_height - 4, f"{value:,}", size=7.5, color=INK_2, align="center")
-            if (len(series) - 1 - index) % label_every == 0:  # counted back from the latest day, which is always labelled
-                label, center = _day(day), x + column / 2
-                if center + text_width(label, 7) / 2 > plot_right:  # keep the last date inside the margin
-                    self.c.text(plot_right, baseline + 12, label, size=7, color=MUTED, align="right")
-                else:
-                    self.c.text(center, baseline + 12, label, size=7, color=MUTED, align="center")
-        self.c.line(plot_left, baseline, plot_right, baseline, AXIS, 0.75)
-        self.y = baseline + 22
-
-    def table(self, columns: list[tuple[str, float, str]], rows: list[list[Any]]) -> None:
-        """Rows separated by hairlines; the header repeats when a row moves to a new page."""
-        size, leading, pad = 8.0, 11.0, 6.0
-
-        def header() -> None:
-            x = MARGIN
-            for title, width, align in columns:
-                self.eyebrow(x + width - _RIGHT_PAD if align == "right" else x, self.y + 8, title, align=align)
-                x += width
-            self.y += 13
-            self.c.line(MARGIN, self.y, MARGIN + WIDTH, self.y, AXIS, 0.75)
-
-        self.need(13 + 2 * pad + leading)
-        header()
-        for row in rows:
-            cells = [cell if isinstance(cell, dict) else {"text": str(cell)} for cell in row]
-            line_counts = []
-            for cell, (_title, width, align) in zip(cells, columns):
-                inner = width - (_RIGHT_PAD if align == "right" else 8) - (9 if cell.get("dot") else 0)
-                line_counts.append(len(self.lines(cell["text"], inner, size, bool(cell.get("bold")), cell.get("max_lines", 2))))
-            height = max(line_counts) * leading + 2 * pad - 2
-            if self.y + height > BOTTOM:
-                self.new_page()
-                header()
-            x = MARGIN
-            for cell, (_title, width, align) in zip(cells, columns):
-                inner = width - (_RIGHT_PAD if align == "right" else 8)
-                text_x = x
-                if cell.get("dot"):
-                    self.c.rect(x, self.y + pad + 2, 6, 6, cell["dot"], radius=3)
-                    text_x, inner = x + 9, inner - 9
-                lines = self.lines(cell["text"], inner, size, bool(cell.get("bold")), cell.get("max_lines", 2))
-                for index, line in enumerate(lines):
-                    baseline = self.y + pad + size * 0.8 + index * leading
-                    if align == "right":
-                        drawn = self.c.text(x + width - _RIGHT_PAD, baseline, line, size=size, bold=bool(cell.get("bold")), color=cell.get("color", INK), align="right")
-                    else:
-                        drawn = self.c.text(text_x, baseline, line, size=size, bold=bool(cell.get("bold")), color=cell.get("color", INK))
-                    if cell.get("link") and align != "right":
-                        self.c.link(text_x, baseline - size, drawn, size + 3, cell["link"])
-                x += width
-            self.y += height
-            self.c.line(MARGIN, self.y, MARGIN + WIDTH, self.y, HAIRLINE)
-        self.y += 6
-
-
-def _block_height(lines: int, size: float, leading: float) -> float:
-    return size * 1.1 + (lines - 1) * leading
-
-
-def _paragraphs(text: Any) -> list[str]:
-    return [" ".join(part.split()) for part in re.split(r"\n\s*\n", str(text or "")) if part.strip()]
-
-
-def _day(value: date, *, year: bool = False) -> str:
-    return f"{value.day} {value:%b}" + (f" {value.year}" if year else "")
-
-
-def _when(iso: str) -> str:
-    moment = datetime.fromisoformat(iso)
-    return f"{_day(moment.date())}, {moment:%H:%M}"
-
-
-def _is_iso(value: str) -> bool:
-    try:
-        date.fromisoformat(value)
-    except ValueError:
-        return False
-    return True
-
-
-def _percent(part: int, whole: int) -> str:
-    return f"{round(part / whole * 100)}%" if whole else "0%"
-
-
-def _nice_max(value: int) -> int:
-    for step in (1, 2, 5, 10, 20, 25, 50, 100, 200, 250, 500, 1000, 2000, 5000):
-        if step * 4 >= value:
-            return max(step * 4, 4)
-    return -(-value // 4) * 4
-
-
-def _logo_subpaths() -> list[list[tuple[float, float]]]:
-    """The CBA mark's outline from the web asset (M/L/Z path commands only), in its own unit space."""
-    try:
-        svg = LOGO_PATH.read_text(encoding="utf-8")
-    except OSError:
-        return []
-    match = re.search(r'\sd="([^"]+)"', svg)
-    if not match:
-        return []
-    subpaths: list[list[tuple[float, float]]] = []
-    current: list[tuple[float, float]] = []
-    numbers: list[float] = []
-    for token in re.findall(r"[MLZ]|-?\d*\.?\d+", match.group(1)):
-        if token in "MLZ":
-            if token in "MZ" and current:
-                subpaths.append(current)
-                current = []
-            continue
-        numbers.append(float(token))
-        if len(numbers) == 2:
-            current.append((numbers[0] + 2, numbers[1] + 2))  # the viewBox starts at -2, -2
-            numbers = []
-    if current:
-        subpaths.append(current)
-    return subpaths

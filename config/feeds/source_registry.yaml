@@ -133,8 +133,8 @@ source_registry:
       collection_mode: rss
       format: rss/query
       url: ""
-      rss_url: https://news.google.com/rss/search?q=(Venezuela+OR+Guyana+OR+Suriname+OR+Aruba+OR+Caribbean)+(sanctions+OR+OFAC+OR+airspace+OR+NOTAM+OR+closure+OR+deployment+OR+ultimatum+OR+retaliation)+when:7d&hl=en-US&gl=US&ceid=US:en,https://news.google.com/rss/search?q=(Venezuela+OR+Guyana+OR+Suriname+OR+Colombia+OR+Aruba+OR+%22United+States%22)+(war+OR+military+OR+escalation+OR+ultimatum+OR+retaliation)+when:7d&hl=en-US&gl=US&ceid=US:en,https://news.google.com/rss/search?q=(Venezuela+OR+Guyana+OR+Suriname+OR+Colombia+OR+Aruba+OR+%22United+States%22)+(sanctions+OR+embargo+OR+asset+freeze+OR+designation+OR+secondary+sanctions)+when:14d&hl=en-US&gl=US&ceid=US:en
-      notes: Legacy regional sanctions/escalation geofeed query set.
+      rss_url: https://news.google.com/rss/search?q=(Aruba+OR+Curacao+OR+Bonaire+OR+%22ABC+islands%22+OR+%22Dutch+Caribbean%22)+(Venezuela+OR+military+OR+navy+OR+%22coast+guard%22+OR+security+OR+migrants+OR+smuggling+OR+airspace+OR+sanctions+OR+oil+OR+attack+OR+threat)+-HPE+-%22Aruba+Networking%22+-%22Aruba+Central%22+when:7d&hl=en-US&gl=US&ceid=US:en,https://news.google.com/rss/search?q=(Aruba+OR+Cura%C3%A7ao+OR+Bonaire+OR+%22Sint+Maarten%22)+(Venezuela+OR+defensie+OR+marine+OR+kustwacht+OR+militair+OR+veiligheid+OR+migranten+OR+luchtruim+OR+sancties)+when:7d&hl=nl&gl=NL&ceid=NL:nl,https://news.google.com/rss/search?q=Caribbean+(%22aircraft+carrier%22+OR+%22carrier+strike+group%22+OR+warship+OR+destroyer+OR+%22fighter+jets%22+OR+F-35+OR+bombers+OR+B-52+OR+amphibious+OR+submarine)+when:7d&hl=en-US&gl=US&ceid=US:en,https://news.google.com/rss/search?q=(Cuba+OR+Haiti+OR+%22Dominican+Republic%22+OR+Jamaica+OR+%22Trinidad+and+Tobago%22+OR+%22Puerto+Rico%22+OR+Barbados+OR+Bahamas+OR+Grenada+OR+%22Saint+Lucia%22+OR+Antigua)+(military+OR+troops+OR+navy+OR+attack+OR+strike+OR+blockade+OR+sanctions+OR+unrest+OR+gangs+OR+coup)+when:7d&hl=en-US&gl=US&ceid=US:en,https://news.google.com/rss/search?q=Venezuela+(troops+OR+infantry+OR+%22ground+forces%22+OR+invasion+OR+airstrike+OR+%22air+strike%22+OR+attack+OR+mobilization+OR+militia)+when:7d&hl=en-US&gl=US&ceid=US:en,https://news.google.com/rss/search?q=(Venezuela+OR+Guyana+OR+Suriname+OR+Aruba+OR+Caribbean)+(sanctions+OR+OFAC+OR+airspace+OR+NOTAM+OR+closure+OR+deployment+OR+ultimatum+OR+retaliation)+-HPE+when:7d&hl=en-US&gl=US&ceid=US:en,https://news.google.com/rss/search?q=(Venezuela+OR+Guyana+OR+Suriname+OR+Colombia+OR+Aruba+OR+%22United+States%22)+(war+OR+military+OR+escalation+OR+ultimatum+OR+retaliation)+-HPE+when:7d&hl=en-US&gl=US&ceid=US:en,https://news.google.com/rss/search?q=(Venezuela+OR+Guyana+OR+Suriname+OR+Colombia+OR+Aruba+OR+%22United+States%22)+(sanctions+OR+embargo+OR+asset+freeze+OR+designation+OR+secondary+sanctions)+-HPE+when:14d&hl=en-US&gl=US&ceid=US:en
+      notes: Aruba, Dutch Caribbean and wider Caribbean security queries, plus regional sanctions and escalation queries.
 
     legacy_fin_geofeed_osint:
       id: legacy_fin_geofeed_osint
@@ -150,7 +150,7 @@ source_registry:
       collection_mode: rss
       format: rss
       url: ""
-      rss_url: https://theaviationist.com/feed/,https://news.usni.org/feed,https://www.maritime-executive.com/rss,https://gcaptain.com/feed/,https://www.understandingwar.org/rss.xml,https://liveuamap.com/rss,https://www.bellingcat.com/feed/
+      rss_url: https://theaviationist.com/feed/,https://news.usni.org/feed,https://maritime-executive.com/articles.rss,https://gcaptain.com/feed/,https://www.bellingcat.com/feed/,https://dialogo-americas.com/feed/,https://caribischnetwerk.ntr.nl/feed/
       notes: Legacy OSINT feeds for regional military/maritime context.
 
     ncsc_advisories_nl:

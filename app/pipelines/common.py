@@ -9,6 +9,7 @@ from pathlib import Path
 from typing import Any
 
 from app.models.results import PipelineResult
+from app.reporting.builders.pdf_layout import organization_name
 from app.services.export.elastic_exporter import export_to_elastic
 from app.services.export.json_exporter import export_json
 from app.services.export.markdown_exporter import export_markdown
@@ -19,12 +20,16 @@ def run_pipeline(
     *,
     category: str,
     collector,
-    markdown_builder,
+    markdown_builder=None,
+    pdf_builder=None,
     repository: Repository,
     logger: logging.Logger,
     config: dict[str, Any],
 ) -> PipelineResult:
-    """Execute a category pipeline with shared persistence/export behavior."""
+    """Execute a category pipeline with shared persistence/export behavior.
+
+    The run's readable result is a designed PDF when `pdf_builder` is given, otherwise Markdown.
+    """
     run_info = repository.create_run_dir(category)
     logs_root = repository.results_root.parent / "logs"
     run_log_path = logs_root / run_info.date_key / f"{category}_{run_info.time_key}.log"
@@ -40,20 +45,20 @@ def run_pipeline(
                 run_dir=run_info.run_dir,
                 repository=repository,
             )
-            markdown = markdown_builder(payload)
+            markdown = markdown_builder(payload) if markdown_builder is not None else ""
+            document = pdf_builder(payload, organization=organization_name(config)) if pdf_builder is not None else None
         except Exception:
             # The web UI only shows the exception message; keep the traceback in the run log.
             logger.exception("Pipeline category=%s failed", category)
             raise
 
-        json_path = export_json(repository, run_info.run_dir / f"{category}.json", payload)
-        md_path = export_markdown(repository, run_info.run_dir / f"{category}.md", markdown)
-
-        artifacts = {
-            "json": json_path,
-            "markdown": md_path,
-            "log": run_log_path,
-        }
+        artifacts = {"json": export_json(repository, run_info.run_dir / f"{category}.json", payload)}
+        if markdown_builder is not None:
+            artifacts["markdown"] = export_markdown(repository, run_info.run_dir / f"{category}.md", markdown)
+        if document is not None:
+            artifacts["pdf"] = repository.write_bytes(run_info.run_dir / f"{category}.pdf", document)
+        artifacts["log"] = run_log_path
+        json_path = artifacts["json"]
 
         siem_cfg = config.get("siem", {}) if isinstance(config, dict) else {}
         if isinstance(siem_cfg, dict):

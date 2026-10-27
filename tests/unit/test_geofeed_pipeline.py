@@ -14,14 +14,15 @@ from app.storage.repository import Repository
 class GeoFeedPipelineTest(unittest.TestCase):
     """Validates geofeed pipeline stub output."""
 
-    def test_run_writes_json_and_markdown(self) -> None:
+    def test_run_writes_json_and_pdf(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             repository = Repository(results_root=Path(tmp))
             result = run(repository, logging.getLogger("test"), {})
 
             run_dir = Path(result["run_dir"])
             self.assertTrue((run_dir / "geofeed.json").exists())
-            self.assertTrue((run_dir / "geofeed.md").exists())
+            self.assertTrue((run_dir / "geofeed.pdf").read_bytes().startswith(b"%PDF-"))
+            self.assertFalse((run_dir / "geofeed.md").exists())
 
     def test_compare_requires_llm_when_enabled(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

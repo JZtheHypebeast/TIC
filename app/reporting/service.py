@@ -14,7 +14,9 @@ from app.reporting.builders import (
     geofeed_builder,
     organizational_awareness_builder,
 )
+from app.reporting.builders import articles_pdf, geofeed_pdf
 from app.reporting.builders.executive_pdf import build_pdf
+from app.reporting.builders.pdf_layout import organization_name
 from app.reporting.executive_stats import compute_executive_stats, deterministic_brief, report_facts, risk_level
 from app.services.llm.client import LLMClient
 from app.services.llm.prompts.reporting import build_executive_summary_prompt
@@ -25,7 +27,8 @@ from app.storage.run_logs import logs_root_for
 
 
 BuilderFn = Callable[[dict], str]
-DEFAULT_ORGANIZATION = "Centrale Bank van Aruba"
+# Pipelines whose report is a designed PDF; the others get a plain PDF of their Markdown.
+DESIGNED_PDFS: dict[str, Callable[..., bytes]] = {"geofeed": geofeed_pdf.build_pdf, "articles": articles_pdf.build_pdf}
 
 
 class ReportingService:
@@ -75,7 +78,9 @@ class ReportingService:
 
             builder = self._category_builder(category)
             markdown = builder(payload)
-            result = self._write_report_artifacts(report_name=category, markdown=markdown)
+            designed = DESIGNED_PDFS.get(category)
+            document = designed(payload, organization=self._organization()) if designed else None
+            result = self._write_report_artifacts(report_name=category, markdown=markdown, document=document)
             self.logger.info(
                 "Reporting: category report success category=%s markdown=%s pdf=%s",
                 category,
@@ -118,15 +123,18 @@ class ReportingService:
             self.logger.error("Reporting: executive report failed lookback_days=%s error=%s", days, exc, exc_info=True)
             raise
 
-    def _write_report_artifacts(self, report_name: str, markdown: str) -> ReportResult:
+    def _write_report_artifacts(self, report_name: str, markdown: str, document: bytes | None = None) -> ReportResult:
         run_info = self.repository.create_run_dir("reporting")
         md_path = export_markdown(self.repository, run_info.run_dir / f"{report_name}.md", markdown)
-        pdf_path = export_pdf_placeholder(
-            self.repository,
-            run_info.run_dir / f"{report_name}.pdf",
-            title=report_name,
-            source_markdown=markdown,
-        )
+        if document is not None:
+            pdf_path = self.repository.write_bytes(run_info.run_dir / f"{report_name}.pdf", document)
+        else:
+            pdf_path = export_pdf_placeholder(
+                self.repository,
+                run_info.run_dir / f"{report_name}.pdf",
+                title=report_name,
+                source_markdown=markdown,
+            )
 
         self.logger.info("Report generated name=%s run_dir=%s", report_name, run_info.run_dir)
         return ReportResult(
@@ -210,8 +218,7 @@ class ReportingService:
         return sanitized
 
     def _organization(self) -> str:
-        reporting_cfg = self.config.get("reports", {}) if isinstance(self.config, dict) else {}
-        return str(reporting_cfg.get("organization_name") or DEFAULT_ORGANIZATION).strip()
+        return organization_name(self.config)
 
     def _profile_name(self) -> str:
         runtime = self.config.get("runtime", {}) if isinstance(self.config, dict) else {}

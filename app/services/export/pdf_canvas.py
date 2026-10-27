@@ -247,9 +247,13 @@ def _encode(text: str) -> bytes:
         try:
             out += char.encode("cp1252")
         except UnicodeEncodeError:
-            base = unicodedata.normalize("NFKD", char).encode("cp1252", "ignore")
+            base = unicodedata.normalize("NFKD", _LOOKALIKES.get(char, char)).encode("cp1252", "ignore")
             out += base or b"?"
     return bytes(out)
+
+
+# Letters and symbols with no WinAnsi code and no decomposition to one (Turkish ı, Polish ł, arrows).
+_LOOKALIKES = {"ı": "i", "İ": "I", "ł": "l", "Ł": "L", "đ": "d", "Đ": "D", "ħ": "h", "→": "›", "←": "‹", "−": "-", "≈": "~", "≤": "<=", "≥": ">="}
 
 
 def _measure(encoded: bytes, size: float, bold: bool) -> float:

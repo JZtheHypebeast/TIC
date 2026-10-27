@@ -935,7 +935,7 @@ async function showResultsView(view, focus) {
     renderRecentRuns(calendar.runs);
     calendar.byDay = new Map();
     calendar.runs.forEach(run => { if (!calendar.byDay.has(run.date)) calendar.byDay.set(run.date, []); calendar.byDay.get(run.date).push(run); });
-    calendar.byDay.forEach(list => list.sort((a, b) => a.time.localeCompare(b.time)));
+    calendar.byDay.forEach(list => list.sort((a, b) => b.time.localeCompare(a.time)));
     const latest = calendar.runs[0];
     calendar.selected = focus?.day ?? latest?.date ?? null;
     const anchor = calendar.selected ? keyDate(calendar.selected) : new Date();

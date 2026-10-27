@@ -122,7 +122,8 @@ Profile definitions:
 ## Outputs and Folder Layout
 Per pipeline run:
 - JSON payload: `results/<category>/<YYYYMMDD>/<HHMMSS>/<category>.json`
-- Markdown report: `results/<category>/<YYYYMMDD>/<HHMMSS>/<category>.md`
+- Report: `<category>.pdf` for `articles` and `geofeed` (designed PDF in the executive report's style),
+  `<category>.md` for `organizational_awareness`
 - Pipeline log: `logs/<YYYYMMDD>/<category>_<HHMMSS>.log`
 
 Incremental recovery artifacts:
@@ -174,6 +175,15 @@ All sources work without API keys or extra dependencies.
   - When a news article links to a vendor research report, that report is fetched once for its indicators.
     The sites are listed in `articles.cited_report_sources_csv`, and following can be switched off with
     `articles.follow_cited_reports: false`.
+- GeoFeed:
+  - News searches and regional OSINT feeds (`config/feeds/geofeed.yaml`), led by Aruba, the Dutch Caribbean
+    (English and Dutch), Caribbean naval and air activity, the Caribbean islands and Venezuela.
+  - Duplicate headlines and items that are not security or geopolitical news are dropped before analysis.
+  - Each development is placed by proximity to Aruba (Aruba, Dutch Caribbean, Venezuela and Colombia, wider
+    Caribbean, rest of world). The LLM proposes aggressor, target, war signals (naval, combat aircraft,
+    strikes, ground forces, blockades, airspace closures) and trend; each is kept only when the item's own
+    text supports it (`app/services/geofeed/analysis.py`). Relevance to the bank and its risk channels (fuel
+    prices, sanctions, tourism, shipping, migration, cyber, dollar funding) are computed from these.
 - Every run records per-feed status in `sources.feed_health`. The web UI shows it under
   System → Source health, which can also check every source live.
 
