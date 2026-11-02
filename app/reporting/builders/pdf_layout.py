@@ -33,6 +33,9 @@ SEVERITY_COLORS = {"Critical": "#d03b3b", "High": "#ec835a", "Medium": "#fab219"
 LOGO_PATH = Path(__file__).resolve().parents[2] / "web" / "assets" / "cba-mark.svg"
 DEFAULT_ORGANIZATION = "Centrale Bank van Aruba"
 _RIGHT_PAD = 14.0  # numeric columns end short of the next column so headings never touch
+# Traffic Light Protocol labels: coloured text on black, as the standard prescribes.
+TLP_COLORS = {"CLEAR": "#ffffff", "GREEN": "#33ff00", "AMBER": "#ffc000", "AMBER+STRICT": "#ffc000", "RED": "#ff2b2b"}
+_UNKNOWN_MARKING_FALLBACK = "AMBER+STRICT"
 
 
 def organization_name(config: dict[str, Any] | None) -> str:
@@ -41,15 +44,25 @@ def organization_name(config: dict[str, Any] | None) -> str:
     return str((reports or {}).get("organization_name") or DEFAULT_ORGANIZATION).strip()
 
 
+def report_marking(config: dict[str, Any] | None, report: str) -> str:
+    """The TLP level of a report (reports.tlp_<report>); "" when not set. A typing mistake must not make a report shareable."""
+    reports = (config or {}).get("reports") if isinstance(config, dict) else None
+    value = str((reports or {}).get(f"tlp_{report}") or "").strip().upper().removeprefix("TLP:")
+    if not value:
+        return ""
+    return value if value in TLP_COLORS else _UNKNOWN_MARKING_FALLBACK
+
+
 class ReportLayout:
     """A report under construction: `self.y` is the top of the next free space on the current page."""
 
-    def __init__(self, *, title: str, period: str, organization: str, generated: datetime, footer_label: str) -> None:
+    def __init__(self, *, title: str, period: str, organization: str, generated: datetime, footer_label: str, marking: str = "") -> None:
         self.title = title
         self.period = period
         self.organization = organization
         self.generated = generated
         self.footer_label = footer_label
+        self.marking = marking
         self.c = PdfCanvas(title=f"{title} – {period}", author=organization)
         self.logo = logo_subpaths()
         self.y = 0.0
@@ -91,6 +104,15 @@ class ReportLayout:
             self.c.line(MARGIN, PAGE_HEIGHT - 34, MARGIN + WIDTH, PAGE_HEIGHT - 34, HAIRLINE)
             self.c.text(MARGIN, PAGE_HEIGHT - 22, f"{self.organization} · {self.footer_label} · generated {day_label(self.generated.date(), year=True)}", size=7, color=MUTED)
             self.c.text(MARGIN + WIDTH, PAGE_HEIGHT - 22, f"Page {number} of {total}", size=7, color=MUTED, align="right")
+            if self.marking:
+                self._marking_label()
+
+    def _marking_label(self) -> None:
+        """The handling label, top right of every page."""
+        label = f"TLP:{self.marking}"
+        width = text_width(label, 7.5, True) + 12
+        self.c.rect(MARGIN + WIDTH - width, 8, width, 13, "#000000", radius=2)
+        self.c.text(MARGIN + WIDTH - 6, 17.5, label, size=7.5, bold=True, color=TLP_COLORS.get(self.marking, "#ffffff"), align="right")
 
     def section(self, title: str, note: str = "", *, keep: float = 70) -> None:
         """Section heading; `keep` is how much of the body must fit on the same page."""

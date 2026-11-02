@@ -217,6 +217,15 @@ def public_address(value: str) -> tuple[bool, str]:
     return True, ""
 
 
+def is_excluded_value(kind: str, value: str) -> bool:
+    """Today's hard exclusions, for a value an earlier run kept: the lists grow, stored runs do not change."""
+    if kind in {"ip", "cidr"}:
+        return not public_address(value)[0]
+    if kind == "domain":
+        return is_benign_host(value) or value.lower() in _domain_lists()[1]
+    return False
+
+
 def hash_is_plausible(value: str) -> bool:
     """A file hash looks random: digits and letters mixed, many distinct characters."""
     if value.isdigit() or value.isalpha():

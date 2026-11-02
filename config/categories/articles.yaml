@@ -3,6 +3,9 @@ articles:
   lookback_hours: 24
   # A standard 24-hour run also reaches back to the last finished run, up to this many hours (0 turns it off).
   catch_up_max_hours: 168
+  # Days after a report last named an indicator before it leaves the blocklist and load files.
+  ioc_expiry_days: 90
+  ioc_hash_expiry_days: 365
   allow_network: true
   include_entries_without_date: true
   min_text_words: 30

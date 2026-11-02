@@ -125,6 +125,8 @@ Per pipeline run:
 - Report: `<category>.pdf` for `articles` and `geofeed` (designed PDF in the executive report's style),
   `<category>.md` for `organizational_awareness`
 - Pipeline log: `logs/<YYYYMMDD>/<category>_<HHMMSS>.log`
+- Indicator package (`articles` only): `iocs/`, explained by the `README.txt` inside it. See
+  [Sharing indicators](#sharing-indicators).
 
 Incremental recovery artifacts:
 - Articles:
@@ -137,6 +139,35 @@ Incremental recovery artifacts:
 
 Reporting outputs are written under:
 - `results/reporting/<YYYYMMDD>/<HHMMSS>/`
+
+## Sharing indicators
+Each `articles` run writes its indicators as files, ready for manual import. Nothing is sent anywhere automatically.
+
+`iocs/for_soc/` holds live values and stays internal:
+- `sentinel_import.json`: indicators still to load, as the plain array Sentinel's "Import using a file" expects.
+- `elastic_import.ndjson`: the same indicators (except IP ranges) as flat ECS records for Kibana's file upload.
+- `blocklist.csv`: the complete current list across all runs. Replace the previous list rather than appending to it.
+- `hunt_queries.txt`: ready-to-paste searches for Sentinel and Kibana.
+- `iocs.csv`: every indicator of the run with its status, reports and suggested use.
+
+`iocs/for_peers/` is meant to be attached to an email together with `articles.pdf`:
+- `iocs_defanged.csv`: every indicator, defanged so it is safe in an email.
+- `iocs.stix.json`: a standard STIX 2.1 bundle. STIX patterns need live values, so a mail filter may hold it back.
+
+How indicators are treated:
+- **Memory.** Earlier runs in `results/articles/` are read back on each run, so each indicator shows when TIC first
+  saw it and how many reports named it. Deleting old runs removes that history. The load files hold only what the SOC
+  has not been given yet, plus indicators named again 30 or more days after they were last loaded, to extend their expiry.
+- **Suggested use.** `block` needs high-confidence evidence and an IP, range, domain, URL or hash. `detect` is for
+  weaker evidence and email addresses. `hunt` is for file names, paths and registry keys, which are too weak to match
+  automatically. `review` means the value is on the never-block list.
+- **Expiry.** IPs, domains and URLs expire 90 days after a report last named them, hashes after 365
+  (`ioc_expiry_days` and `ioc_hash_expiry_days` in `config/categories/articles.yaml`).
+- **Never-block list.** Copy `config/ioc_never_block.example.txt` to `config/ioc_never_block.txt`, which Git ignores,
+  and add the bank's own domains and address ranges, partners and confirmed false positives. A match stays visible in
+  `iocs.csv` but is left out of the PDF, the load files, the blocklist and everything for peers.
+- **TLP.** `tlp_articles`, `tlp_geofeed` and `tlp_executive` under `reports:` in `config/default.yaml` set the label on
+  each PDF. Files for peers are only written at `CLEAR`, `GREEN` or `AMBER`. Organizational Awareness output is not marked.
 
 ## Configuration Files
 Core:

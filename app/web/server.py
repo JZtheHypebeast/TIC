@@ -26,7 +26,7 @@ if TYPE_CHECKING:
 
 MAX_PREVIEW_BYTES = 2 * 1024 * 1024
 MAX_PDF_BYTES = 20 * 1024 * 1024
-ALLOWED_TEXT_SUFFIXES = {".json", ".md", ".txt", ".csv", ".yaml", ".yml", ".log"}
+ALLOWED_TEXT_SUFFIXES = {".json", ".ndjson", ".md", ".txt", ".csv", ".yaml", ".yml", ".log"}
 ASSETS_DIR = Path(__file__).parent / "assets"
 ASSET_TYPES = {".svg": "image/svg+xml", ".png": "image/png"}
 # Every open page polls /api/status every 10 seconds, so an address quiet for longer has closed TIC.
@@ -527,17 +527,23 @@ def _result_runs(root: Path) -> list[dict[str, Any]]:
                     continue
                 path = f"{category.name}/{day.name}/{run.name}"
                 try:
-                    with os.scandir(run.path) as listing:
-                        files = [
-                            {"name": item.name, "path": f"{path}/{item.name}", "size": item.stat().st_size}
-                            for item in sorted(listing, key=lambda item: os.path.normcase(item.name))
-                            if item.is_file(follow_symlinks=False)
-                        ]
+                    files = _run_files(run.path, path)
                 except OSError:
                     continue
                 runs.append({"category": category.name, "date": day.name, "time": run.name, "path": path, "files": files})
     runs.sort(key=lambda item: (item["date"], item["time"], item["category"]), reverse=True)
     return runs
+
+
+def _run_files(folder: str, path: str, prefix: str = "") -> list[dict[str, Any]]:
+    """A run's files, top-level ones first; those in a subfolder (the IOC package) are named by their relative path."""
+    with os.scandir(folder) as listing:
+        entries = sorted(listing, key=lambda item: os.path.normcase(item.name))
+    files = [{"name": f"{prefix}{item.name}", "path": f"{path}/{prefix}{item.name}", "size": item.stat().st_size} for item in entries if item.is_file(follow_symlinks=False)]
+    for item in entries:
+        if item.is_dir(follow_symlinks=False):
+            files += _run_files(item.path, path, f"{prefix}{item.name}/")
+    return files
 
 
 def _subfolders(folder: str) -> list[os.DirEntry[str]]:

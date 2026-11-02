@@ -1,0 +1,14 @@
+# Values TIC must never put on a blocklist or send to peer banks. Copy this file to
+# config/ioc_never_block.txt, which Git ignores because it names your own infrastructure.
+#
+# One value per line:
+#   example.org            a domain, including all its subdomains, URLs and email addresses
+#   198.51.100.0/24        an address range
+#   198.51.100.7           one address
+#   evil-looking-file.exe  any other exact value, such as a confirmed false positive
+#
+# A value that matches stays in for_soc/iocs.csv with use = review, so the SOC can see that a report named it.
+# It is left out of the PDF, the load files, the blocklist and everything prepared for peer banks.
+#
+# Add: the bank's own domains and public address ranges, payment and banking partners, national ISPs,
+# and anything confirmed as a false positive.

@@ -20,6 +20,12 @@ pipelines:
 reports:
   # Shown on the executive report's cover and footer.
   organization_name: Centrale Bank van Aruba
+  # Traffic Light Protocol level on each report: CLEAR, GREEN, AMBER, AMBER+STRICT or RED.
+  # Articles come from public reports. GeoFeed and the executive report assess risk to the bank itself.
+  # Files for peer banks are only prepared at CLEAR, GREEN or AMBER.
+  tlp_articles: GREEN
+  tlp_geofeed: AMBER+STRICT
+  tlp_executive: AMBER+STRICT
   include_placeholder_details: true
   llm_executive_narrative_enabled: true
   llm_executive_narrative_required: true

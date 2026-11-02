@@ -33,6 +33,7 @@ htmlcov/
 .env.local
 config/user.json
 config/user.json.tmp
+config/ioc_never_block.txt
 
 # Logs and runtime output
 logs/

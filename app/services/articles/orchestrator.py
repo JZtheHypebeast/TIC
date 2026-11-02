@@ -35,6 +35,7 @@ from app.services.articles.dedupe import dedupe_records
 from app.services.articles.ioc_evidence import IocScreen
 from app.services.articles.rss_client import FeedEntry, fetch_entries
 from app.services.articles.ttp import extract_techniques, merge_techniques, repeated_lines
+from app.services.articles.ioc_memory import ExpiryPolicy, remember_iocs, run_folder_date
 from app.storage.repository import Repository
 from app.storage.run_windows import collection_window_hours
 from app.utils.healthcare_relevance import compute_financial_relevance, compute_healthcare_relevance
@@ -321,6 +322,14 @@ def collect(
         progress={"processed": len(processed_records), "total": len(processed_records)},
     )
     final_payload["sources"]["feed_health"] = feed_health
+    if repository is not None:
+        final_payload["ioc_memory"] = remember_iocs(
+            final_payload["items"],
+            repository.results_root,
+            today=run_folder_date(run_dir) or end.astimezone().date(),
+            exclude_dir=run_dir,
+            policy=ExpiryPolicy(cfg.ioc_expiry_days, cfg.ioc_hash_expiry_days),
+        )
     progress_bar(0, 100, prefix="Articles", status="writing outputs")
     _write_partial_snapshot(run_dir=run_dir, repository=repository, payload=final_payload)
     progress_bar(100, 100, prefix="Articles", status="done")

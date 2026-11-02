@@ -9,7 +9,7 @@ from pathlib import Path
 from typing import Any
 
 from app.models.results import PipelineResult
-from app.reporting.builders.pdf_layout import organization_name
+from app.reporting.builders.pdf_layout import organization_name, report_marking
 from app.services.export.elastic_exporter import export_to_elastic
 from app.services.export.json_exporter import export_json
 from app.services.export.markdown_exporter import export_markdown
@@ -46,7 +46,7 @@ def run_pipeline(
                 repository=repository,
             )
             markdown = markdown_builder(payload) if markdown_builder is not None else ""
-            document = pdf_builder(payload, organization=organization_name(config)) if pdf_builder is not None else None
+            document = pdf_builder(payload, organization=organization_name(config), marking=report_marking(config, category)) if pdf_builder is not None else None
         except Exception:
             # The web UI only shows the exception message; keep the traceback in the run log.
             logger.exception("Pipeline category=%s failed", category)

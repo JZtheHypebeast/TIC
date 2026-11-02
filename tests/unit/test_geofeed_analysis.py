@@ -327,7 +327,7 @@ class ReportPdfTest(unittest.TestCase):
         ]
         payload = {"window": {"hours": 24, "start": "2026-10-27T00:00:00+00:00", "end": "2026-10-27T16:00:00+00:00"}, "summary": {"fetched": 100, "filtered": 10, "deduped": 3, "llm_enriched": 3}, "items": reports}
         text = pdf_text(articles_pdf.build_pdf(payload, organization="Centrale Bank van Aruba", generated=datetime(2026, 10, 27, 18, 0)))
-        for heading in ("Priority reports", "Report mix", "Most common attack types", "Threat actors named", "Top MITRE ATT&CK techniques", "Vulnerabilities in the news", "Reports", "Sources and method", "Report 0", "Report 2", "203.0.113.7", "4 more indicators", "Attack stages seen", "ATT&CK TECHNIQUES", "The loader ran an encoded PowerShell command.", "C2"):
+        for heading in ("Priority reports", "Report mix", "Most common attack types", "Threat actors named", "Top MITRE ATT&CK techniques", "Vulnerabilities in the news", "Reports", "Sources and method", "Report 0", "Report 2", "203[.]0[.]113[.]7", "4 more indicators", "Attack stages seen", "ATT&CK TECHNIQUES", "The loader ran an encoded PowerShell command.", "C2"):
             self.assertIn(heading, text)
 
     def test_letters_outside_winansi_get_a_lookalike(self) -> None:

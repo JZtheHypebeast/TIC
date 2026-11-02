@@ -18,6 +18,7 @@ from app.reporting.builders.pdf_layout import (
     day_label,
     percent,
 )
+from app.services.articles.ioc_memory import IOC_LABELS, defang
 from app.services.articles.ttp import TACTIC_ORDER
 from app.reporting.executive_stats import (
     CLASSIFICATION_LABELS,
@@ -31,28 +32,14 @@ from app.reporting.executive_stats import (
 TITLE = "Threat Article Report"
 PRIORITY_COLORS = {"critical": SEVERITY_COLORS["Critical"], "high": SEVERITY_COLORS["High"], "medium": SEVERITY_COLORS["Medium"], "low": SEVERITY_COLORS["Low"]}
 SEVERITY_ORDER = ("Critical", "High", "Medium", "Low")
-IOC_LIMIT = 12  # indicators drawn per report; the JSON output keeps all of them
-TTP_LIMIT = 10  # techniques drawn per report, likewise
-_IOC_LABELS = {
-    "ip": "IP address",
-    "cidr": "IP range",
-    "domain": "Domain",
-    "url": "URL",
-    "hash": "File hash",
-    "email": "Email",
-    "filetype": "File name",
-    "path": "File path",
-    "registry_key": "Registry key",
-    "package": "Package",
-    "wallet": "Crypto wallet",
-    "mutex": "Mutex",
-}
+IOC_LIMIT = 12  # indicators drawn per report; the run's indicator files keep all of them
+TTP_LIMIT = 10  # techniques drawn per report; the JSON output keeps all of them
 _TECHNIQUE_BASIS = {"stated": "Named in the report"}
 
 
-def build_pdf(data: dict[str, Any], *, organization: str, generated: datetime | None = None) -> bytes:
+def build_pdf(data: dict[str, Any], *, organization: str, generated: datetime | None = None, marking: str = "") -> bytes:
     """Render one articles run's payload."""
-    return _Report(data, organization, generated or datetime.now()).build()
+    return _Report(data, organization, generated or datetime.now(), marking).build()
 
 
 def period_label(data: dict[str, Any]) -> str:
@@ -71,8 +58,8 @@ def period_label(data: dict[str, Any]) -> str:
 
 
 class _Report(ReportLayout):
-    def __init__(self, data: dict[str, Any], organization: str, generated: datetime) -> None:
-        super().__init__(title=TITLE, period=period_label(data), organization=organization, generated=generated, footer_label="TIC threat article report")
+    def __init__(self, data: dict[str, Any], organization: str, generated: datetime, marking: str = "") -> None:
+        super().__init__(title=TITLE, period=period_label(data), organization=organization, generated=generated, footer_label="TIC threat article report", marking=marking)
         self.data = data
         raw = data.get("items") if isinstance(data.get("items"), list) else []
         self.items = sorted((item for item in raw if isinstance(item, dict) and not _is_placeholder(item)), key=_priority_order)
@@ -104,6 +91,8 @@ class _Report(ReportLayout):
         indicators = _unique_indicators(self.items)
         with_indicators = sum(1 for item in self.items if _indicators(item))
         fetched = int((self.data.get("summary") or {}).get("fetched") or 0)
+        memory = _memory(self.data)
+        new = f"{int(memory['new'])} new, " if memory else ""
         self.eyebrow(MARGIN, self.y + 6, "At a glance")
         self.y += 14
         self.kpi_tiles(
@@ -111,7 +100,7 @@ class _Report(ReportLayout):
                 ("Reports analysed", f"{len(self.items):,}", f"from {fetched:,} feed entries" if fetched else "after de-duplication", INK_2),
                 ("Active exploitation", f"{classes.get('active_exploitation', 0):,}", f"{classes.get('malware_campaign', 0)} malware campaigns", INK_2),
                 ("High or critical priority", f"{priorities.get('high', 0) + priorities.get('critical', 0):,}", f"{priorities.get('critical', 0)} critical", INK_2),
-                ("Indicators of compromise", f"{indicators:,}", f"from {with_indicators} reports", INK_2),
+                ("Indicators of compromise", f"{indicators:,}", f"{new}from {with_indicators} reports", INK_2),
             ]
         )
 
@@ -261,10 +250,10 @@ class _Report(ReportLayout):
             self.y += 10
             self.table(
                 [("Type", 72, "left"), ("Indicator", 300, "left"), ("Context", 143.28, "left")],
-                [[_IOC_LABELS.get(str(ioc.get("type")), str(ioc.get("type") or "")), {"text": str(ioc.get("value") or ""), "max_lines": 2}, {"text": _ioc_context(ioc) or "–", "color": INK_2}] for ioc in indicators[:IOC_LIMIT]],
+                [[IOC_LABELS.get(str(ioc.get("type")), str(ioc.get("type") or "")), {"text": defang(str(ioc.get("type")), str(ioc.get("value") or "")), "max_lines": 2}, {"text": _ioc_context(ioc) or "–", "color": INK_2}] for ioc in indicators[:IOC_LIMIT]],
             )
             if len(indicators) > IOC_LIMIT:
-                self.y += self.paragraph(MARGIN + 12, self.y - 2, WIDTH - 12, f"{len(indicators) - IOC_LIMIT} more indicators in the run's JSON results.", size=7.5, color=MUTED) + 6
+                self.y += self.paragraph(MARGIN + 12, self.y - 2, WIDTH - 12, f"{len(indicators) - IOC_LIMIT} more indicators in the run's indicator files.", size=7.5, color=MUTED) + 6
         techniques = _techniques(item)
         if techniques:
             self.need(60)
@@ -282,7 +271,7 @@ class _Report(ReportLayout):
                 ],
             )
             if len(techniques) > TTP_LIMIT:
-                self.y += self.paragraph(MARGIN + 12, self.y - 2, WIDTH - 12, f"{len(techniques) - TTP_LIMIT} more techniques in the run's JSON results.", size=7.5, color=MUTED) + 6
+                self.y += self.paragraph(MARGIN + 12, self.y - 2, WIDTH - 12, f"{len(techniques) - TTP_LIMIT} more techniques not shown.", size=7.5, color=MUTED) + 6
         detections = [row for row in item.get("detection_artifacts") or [] if isinstance(row, dict) and (row.get("name") or row.get("idea"))][:3]
         if detections:
             self.need(40)
@@ -314,6 +303,11 @@ class _Report(ReportLayout):
                 f" {int(summary.get('iocs') or 0):,} indicators were kept and {int(summary['iocs_rejected']):,} look-alike values were rejected for lack of evidence; "
                 "the JSON results list each rejected value with the reason."
             )
+        memory = _memory(self.data)
+        if memory:
+            collection += f" {int(memory['new']):,} indicators are new to TIC and {int(memory['seen_before']):,} were named in earlier runs."
+            if memory.get("expired_since_last_run"):
+                collection += f" {int(memory['expired_since_last_run']):,} went stale since the last run: no report has named them for {int(memory['expiry_days'])} days ({int(memory['hash_expiry_days'])} for file hashes)."
         if (self.data.get("window") or {}).get("caught_up"):
             collection += f" The window was extended to {self.hours} hours to cover the time since the previous run."
         if failed:
@@ -324,7 +318,8 @@ class _Report(ReportLayout):
             "Method: reports are collected from security news and vendor research feeds, filtered for threat intelligence content and "
             "de-duplicated. TIC's local language model writes the summary and technical analysis; actors are kept only when they match the "
             "threat actor catalogue. Indicators come from the report and the vendor reports it cites, and are listed only with evidence that "
-            "they belong to the attacker: the author defanged them, they are in an indicator section, or the sentence says so. Common services, "
+            "they belong to the attacker: the author defanged them, they are in an indicator section, or the sentence says so. They are defanged "
+            "here so they cannot be clicked; the run's indicator files hold every value in full. Common services, "
             "system programs, documentation links and version numbers are excluded. Techniques are listed only when the report names them or "
             "a sentence shows the attacker doing it; that sentence is given as evidence. Priority reflects exploitation and impact as described "
             "in the report, not confirmed activity against the organisation."
@@ -376,8 +371,12 @@ def _meta(item: dict[str, Any]) -> str:
 
 def _indicators(item: dict[str, Any]) -> list[dict[str, Any]]:
     """The report's own indicators first, then those from reports it cites."""
-    iocs = [ioc for ioc in item.get("iocs") or [] if isinstance(ioc, dict) and ioc.get("type") in INDICATOR_TYPES and ioc.get("value")]
+    iocs = [ioc for ioc in item.get("iocs") or [] if isinstance(ioc, dict) and ioc.get("type") in INDICATOR_TYPES and ioc.get("value") and ioc.get("use") != "review"]
     return sorted(iocs, key=lambda ioc: bool(ioc.get("source")))
+
+
+def _memory(data: dict[str, Any]) -> dict[str, Any]:
+    return data["ioc_memory"] if isinstance(data.get("ioc_memory"), dict) else {}
 
 
 def _techniques(item: dict[str, Any]) -> list[dict[str, Any]]:
@@ -398,7 +397,7 @@ def _unique_indicators(items: list[dict[str, Any]]) -> int:
 
 
 def _ioc_context(ioc: dict[str, Any]) -> str:
-    parts: list[str] = [str(ioc.get("role") or "")]
+    parts: list[str] = [_ioc_history(ioc), str(ioc.get("role") or "")]
     if ioc.get("type") == "hash":
         parts.append(str(ioc.get("algorithm") or "").upper())
         context = " ".join(str(ioc.get("context") or "").split())
@@ -409,6 +408,17 @@ def _ioc_context(ioc: dict[str, Any]) -> str:
     if ioc.get("source"):
         parts.append(f"cited: {(urlparse(str(ioc['source'])).hostname or '').removeprefix('www.')}")
     return "; ".join(part for part in parts if part)
+
+
+def _ioc_history(ioc: dict[str, Any]) -> str:
+    """'New', or since when and in how many reports TIC has seen it."""
+    if ioc.get("status") == "new":
+        return "New"
+    if ioc.get("status") != "seen_before":
+        return ""
+    since = day_label(date.fromisoformat(str(ioc["first_seen"])))
+    count = int(ioc.get("report_count") or 0)
+    return f"Seen since {since}, {count} report{'' if count == 1 else 's'}"
 
 
 def _number(value: Any) -> float | None:

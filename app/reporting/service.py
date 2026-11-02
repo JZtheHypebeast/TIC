@@ -17,6 +17,7 @@ from app.reporting.builders import (
 from app.reporting.builders import articles_pdf, geofeed_pdf
 from app.reporting.builders.executive_pdf import build_pdf
 from app.reporting.builders.pdf_layout import organization_name
+from app.reporting.builders.pdf_layout import report_marking
 from app.reporting.executive_stats import compute_executive_stats, deterministic_brief, report_facts, risk_level
 from app.services.llm.client import LLMClient
 from app.services.llm.prompts.reporting import build_executive_summary_prompt
@@ -79,7 +80,7 @@ class ReportingService:
             builder = self._category_builder(category)
             markdown = builder(payload)
             designed = DESIGNED_PDFS.get(category)
-            document = designed(payload, organization=self._organization()) if designed else None
+            document = designed(payload, organization=self._organization(), marking=report_marking(self.config, category)) if designed else None
             result = self._write_report_artifacts(report_name=category, markdown=markdown, document=document)
             self.logger.info(
                 "Reporting: category report success category=%s markdown=%s pdf=%s",
@@ -108,7 +109,7 @@ class ReportingService:
             run_info = self.repository.create_run_dir("reporting")
             pdf_path = self.repository.write_bytes(
                 run_info.run_dir / "executive_summary.pdf",
-                build_pdf(stats, brief, organization=organization, generated=generated),
+                build_pdf(stats, brief, organization=organization, generated=generated, marking=report_marking(self.config, "executive")),
             )
             md_path = export_markdown(self.repository, run_info.run_dir / "executive_summary.md", markdown)
             data_path = self.repository.write_json(run_info.run_dir / "executive_summary.json", {"stats": stats, "brief": brief})

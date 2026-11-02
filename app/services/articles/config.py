@@ -104,6 +104,8 @@ class ArticlesConfig:
     cited_report_sources: tuple[str, ...] = tuple(DEFAULT_CITED_REPORT_SOURCES)
     max_cited_reports: int = 2
     catch_up_max_hours: int = 168
+    ioc_expiry_days: int = 90
+    ioc_hash_expiry_days: int = 365
 
     @classmethod
     def from_app_config(cls, app_config: dict[str, Any]) -> "ArticlesConfig":
@@ -130,6 +132,8 @@ class ArticlesConfig:
             ),
             max_cited_reports=max(0, int(block.get("max_cited_reports", 2))),
             catch_up_max_hours=int(block.get("catch_up_max_hours", 168)),
+            ioc_expiry_days=int(block.get("ioc_expiry_days", 90)),
+            ioc_hash_expiry_days=int(block.get("ioc_hash_expiry_days", 365)),
         )
 
 

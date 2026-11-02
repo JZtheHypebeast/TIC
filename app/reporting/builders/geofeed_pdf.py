@@ -39,9 +39,9 @@ _SIGNAL_NOUNS = {
 _TIER_PHRASES = {0: "on Aruba", 1: "in the Dutch Caribbean", 2: "in Venezuela and Colombia", 3: "in the wider Caribbean"}
 
 
-def build_pdf(data: dict[str, Any], *, organization: str, generated: datetime | None = None) -> bytes:
+def build_pdf(data: dict[str, Any], *, organization: str, generated: datetime | None = None, marking: str = "") -> bytes:
     """Render one GeoFeed run's payload."""
-    return _Report(data, organization, generated or datetime.now()).build()
+    return _Report(data, organization, generated or datetime.now(), marking).build()
 
 
 def period_label(data: dict[str, Any]) -> str:
@@ -66,8 +66,8 @@ def short_name(organization: str) -> str:
 
 
 class _Report(ReportLayout):
-    def __init__(self, data: dict[str, Any], organization: str, generated: datetime) -> None:
-        super().__init__(title=TITLE, period=period_label(data), organization=organization, generated=generated, footer_label="TIC GeoFeed situation report")
+    def __init__(self, data: dict[str, Any], organization: str, generated: datetime, marking: str = "") -> None:
+        super().__init__(title=TITLE, period=period_label(data), organization=organization, generated=generated, footer_label="TIC GeoFeed situation report", marking=marking)
         self.data = data
         raw = data.get("items") if isinstance(data.get("items"), list) else []
         self.items = sorted((backfill(item) for item in raw if isinstance(item, dict) and not _is_placeholder(item)), key=sort_key)

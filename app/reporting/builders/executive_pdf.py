@@ -29,9 +29,9 @@ from app.services.export.pdf_canvas import text_width, truncate
 TITLE = "Threat Intelligence Executive Report"
 
 
-def build_pdf(stats: dict[str, Any], brief: dict[str, Any], *, organization: str, generated: datetime | None = None) -> bytes:
+def build_pdf(stats: dict[str, Any], brief: dict[str, Any], *, organization: str, generated: datetime | None = None, marking: str = "") -> bytes:
     """Render the report; `brief` holds executive_summary, risk_posture and recommended_actions."""
-    return _Report(stats, brief, organization, generated or datetime.now()).build()
+    return _Report(stats, brief, organization, generated or datetime.now(), marking).build()
 
 
 def period_label(stats: dict[str, Any]) -> str:
@@ -45,8 +45,8 @@ def period_label(stats: dict[str, Any]) -> str:
 
 
 class _Report(ReportLayout):
-    def __init__(self, stats: dict[str, Any], brief: dict[str, Any], organization: str, generated: datetime) -> None:
-        super().__init__(title=TITLE, period=period_label(stats), organization=organization, generated=generated, footer_label="TIC executive report")
+    def __init__(self, stats: dict[str, Any], brief: dict[str, Any], organization: str, generated: datetime, marking: str = "") -> None:
+        super().__init__(title=TITLE, period=period_label(stats), organization=organization, generated=generated, footer_label="TIC executive report", marking=marking)
         self.stats = stats
         self.brief = brief
         self.days = int(stats["window"]["days"])
