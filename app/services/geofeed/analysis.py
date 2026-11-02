@@ -17,7 +17,7 @@ import re
 import unicodedata
 from collections import Counter
 from datetime import datetime
-from typing import Any
+from typing import Any, Iterable
 
 from app.services.geofeed.region import TIERS, Location, canonical_country, locate
 
@@ -74,7 +74,13 @@ _SIGNAL_RULES: dict[str, re.Pattern[str]] = {
         r"fighter jets?|fighter (?:aircraft|planes?)|bombers?|warplanes?|military (?:aircraft|drones?)|reaper drones?|gevechtsvliegtuig\w*|"
         r"F-(?:35|16|15|18|22)s?|F/A-18s?|B-(?:52|1B?|2)s?|MQ-9s?|Su-(?:27|30|35)s?"
     ),
-    "strike": re.compile(r"\b(?:air ?strikes?|missile (?:strikes?|attacks?)|drone (?:strikes?|attacks?)|boat strikes?|strikes? on|bomb(?:ing|ings|ed)|shell(?:ing|ed)|opened fire|armed attack|luchtaanval\w*)\b", re.IGNORECASE),
+    "strike": re.compile(
+        r"\b(?:air ?strikes?|missile (?:strikes?|attacks?)|drone (?:strikes?|attacks?)|boat strikes?|(?:military|army|naval|armed|rebel|guerrilla|militia|terrorist|bomb|explosives?) attacks?|"
+        r"attack(?:s|ed)? (?:on|against) (?:an? |the )?(?:[\w-]+ ){0,3}(?:camps?|bases?|barracks|convoys?|patrols?|outposts?|vessels?|tankers?|ships?|refiner(?:y|ies)|pipelines?|platforms?)|"
+        r"(?<!hunger )(?<!general )(?<!labor )strikes? (?:on|against) (?:an? |the )?(?:[\w-]+ ){0,3}(?:camps?|bases?|targets?|vessels?|tankers?|ships?|boats?|ports?|refiner(?:y|ies))|"
+        r"attacks? (?:that|which) (?:killed|left)|hit [\w' -]{0,40} with (?:an? )?(?:missiles?|drones?|rockets?)|bomb(?:s|ing|ings|ed)|car bombs?|shell(?:ing|ed)|opened fire|ambush(?:ed)?|hit by (?:an? )?(?:projectile|missile|drone|rocket|shell|limpet)|limpet mines?|luchtaanval\w*)\b",
+        re.IGNORECASE,
+    ),
     "ground": re.compile(
         _forces_moving(r"troops|soldiers|infantry|ground forces|special forces|paratroopers|battalions?|brigades?|militias?|marines").pattern
         + r"|\b(?:invasion|invad(?:e|es|ed|ing)|incursions?)\b",
@@ -92,6 +98,18 @@ _SIGNAL_VOCABULARY: dict[str, re.Pattern[str]] = {
     "blockade": re.compile(r"\b(?:blockad\w*|seiz\w*|interdict\w*|board\w*|detain\w*|captur\w*|quarantine|embargo|mines?|blocked)\b", re.IGNORECASE),
     "airspace": re.compile(r"\b(?:airspace|no-fly|notams?|flights?|airports?|luchtruim)\b", re.IGNORECASE),
 }
+# Reports about the past are not current war signals, however violent their words.
+_HISTORICAL = re.compile(r"\b(?:wwii|ww2|world war|anniversary|decades? ago|years? ago|in 19\d\d|historic|museum|wreck|memorial|veterans?)\b", re.IGNORECASE)
+# Troops moving is a build-up; only fighting makes it armed conflict, unless it happens next door to Aruba.
+_FIGHTING = re.compile(r"\b(?:fight\w*|clash\w*|battl\w*|invad\w*|invasion|incursions?|attack\w*|assault\w*|killed|firefights?|offensive|raids?|ambush\w*|shots?|opened fire)\b", re.IGNORECASE)
+# Forces leaving the region reduce the risk around Aruba, even though they read like a deployment.
+_DEPARTURE = re.compile(
+    r"\b(?:mov(?:e|es|ed|ing)|redeploy\w*|withdraw\w*|leav(?:e|es|ing)|depart\w*|pull(?:s|ed|ing)? out|shift(?:s|ed|ing)?)\b[^.]{0,70}\bfrom (?:the )?(?:caribbean|venezuela|aruba|cura[cç]ao|bonaire|colombia|puerto rico|southern command)\b",
+    re.IGNORECASE,
+)
+NEIGHBOURHOOD_TIERS = 3  # Aruba, the Dutch Caribbean, Venezuela and Colombia
+# Headlines that mention an attack without reporting one: court cases, debate and worries about the future.
+_NOT_AN_ATTACK_REPORT = re.compile(r"\b(?:judges?|courts?|lawsuits?|sues?|hearings?|congress|senate|bills?|fears?|warns?|could|may|might|opinion|analysis|what we know)\b", re.IGNORECASE)
 _EXERCISE = re.compile(r"\b(?:exercises?|drills?|training|wargames?|war games|manoeuvres|maneuvers|oefening\w*)\b", re.IGNORECASE)
 _ESCALATION = re.compile(
     r"\b(?:escalat(?:e|es|ed|ing|ion)|intensif\w*|build-?up|mobili[sz]\w*|ultimatums?|retaliat\w*|threat(?:en|ens|ened|ening)|new sanctions|"
@@ -129,14 +147,14 @@ CHANNELS: tuple[dict[str, Any], ...] = (
         "label": "Sanctions and compliance",
         "focus_only": False,
         "meaning": "Sanctions changes, especially on Venezuela, change what supervised Aruban institutions may process, and the bank must check them against its own correspondent relationships.",
-        "pattern": re.compile(r"\b(?:sanction\w*|sancties|ofac|embargo\w*|asset freezes?|designat(?:ed|ion|ions)|general licen[cs]e|licen[cs]es? authori[sz]\w*|export controls?|treasury)\b", re.IGNORECASE),
+        "pattern": re.compile(r"\b(?:sanction\w*|sancties|ofac|embargo\w*|asset freezes?|general licen[cs]e|licen[cs]es? authori[sz]\w*|export controls?|(?:us|u\.s\.) treasury|treasury (?:department|secretary|sanctions)|designated (?:as|by))\b", re.IGNORECASE),
     },
     {
         "id": "tourism",
         "label": "Tourism and air travel",
         "focus_only": True,
         "meaning": "Flight disruption, airspace closures or travel warnings hit tourism, Aruba's main source of foreign exchange.",
-        "pattern": re.compile(r"\b(?:airspace|luchtruim|notams?|no-fly|flights? (?:cancel\w*|suspend\w*|divert\w*|halt\w*|grounded)|airports? (?:closed|closure|shut)|travel (?:advisory|advisories|warning|warnings|ban)|cruise\w*|touris\w*|toeris\w*|airlines? (?:suspend\w*|cancel\w*|halt\w*))\b", re.IGNORECASE),
+        "pattern": re.compile(r"\b(?:airspace|luchtruim|notams?|no-fly|flights? (?:cancel\w*|suspend\w*|divert\w*|halt\w*|grounded)|airports? (?:closed|closure|shut)|travel (?:advisory|advisories|warning|warnings|ban)|cruises?|cruise (?:ships?|lines?)|cruiseschip\w*|touris\w*|toeris\w*|airlines? (?:suspend\w*|cancel\w*|halt\w*))\b", re.IGNORECASE),
     },
     {
         "id": "shipping",
@@ -164,7 +182,7 @@ CHANNELS: tuple[dict[str, Any], ...] = (
         "label": "Dollar funding and payments",
         "focus_only": False,
         "meaning": "The florin is pegged to the US dollar, so pressure on dollar funding, correspondent banking or payments reaches the bank's reserves directly.",
-        "pattern": re.compile(r"\b(?:central banks?|banks?|banking|correspondent|payments?|swift|remittances?|dollar|federal reserve|interest rates?|capital flows|currenc(?:y|ies)|imf|credit rating|default\w*)\b", re.IGNORECASE),
+        "pattern": re.compile(r"\b(?:central banks?|(?<!west )banks?|banking|correspondent|payments?|swift|remittances?|dollar|federal reserve|interest rates?|capital flows|currenc(?:y|ies)|imf|credit rating|default\w*)\b", re.IGNORECASE),
     },
 )
 CHANNEL_LABELS = {channel["id"]: channel["label"] for channel in CHANNELS}
@@ -212,28 +230,39 @@ def headline_key(title: str) -> str:
     return " ".join(re.sub(r"[^a-z0-9]+", " ", value).split())
 
 
-def analyze(title: str, text: str, llm: dict[str, Any] | None) -> dict[str, Any]:
-    """Grounded analysis of one item from its text and (optionally) the LLM's proposal."""
+def analyze(title: str, text: str, llm: dict[str, Any] | None, *, headlines: Iterable[str] = ()) -> dict[str, Any]:
+    """Grounded analysis of one item from its text and (optionally) the LLM's proposal.
+
+    `headlines` are other outlets' headlines for the same story; `text` should already include them.
+    """
     full = f"{title}\n{text}".strip()
     location = locate(full)
     proposal = llm if isinstance(llm, dict) else None
+    # Only the report's own words make something an exercise: the model also labels real troop moves that way.
     exercise = bool(_EXERCISE.search(full))
     if proposal:
         proposed_event = str(proposal.get("event") or "").strip().lower()
         # A signal the model attaches to what it calls economic, political or other news contradicts itself.
         military = proposed_event in {"", "conflict", "military_activity", "military_exercise"}
         signals = _verified_signals(proposal.get("war_signals"), full) if military else []
-        exercise = exercise or proposed_event == "military_exercise"
+        # The model files bomb attacks under "disaster", and a missed attack is the worst error here, so a
+        # headline naming an attack counts whatever it says. Other signal types are too easy to misread.
+        signals = _with_headline_attacks(signals, [title, *headlines])
     else:
         signals = _keyword_signals(full)
+    # Only forces leaving count: tankers moving from Venezuela to a new trade route are not a de-escalation.
+    departing = bool(signals and _DEPARTURE.search(full))
     trend, trend_evidence = _trend(proposal, full)
+    if departing:
+        trend, trend_evidence = "De-escalating", _DEPARTURE.search(full).group(0)
     aggressor = _named_in(proposal.get("aggressor") if proposal else "", full)
     target = _named_in(proposal.get("target") if proposal else "", full)
     if aggressor != NOT_SPECIFIED and aggressor.lower() == target.lower():
         target = NOT_SPECIFIED
     event = str(proposal.get("event") or "").strip().lower() if proposal else ""
     event = event if event in EVENTS else ("military_exercise" if exercise and signals else "")
-    risk = _risk(signals, exercise, trend, full, proposal)
+    event = _corrected_event(event, signals, exercise)
+    risk = _risk(signals, exercise, trend, full, proposal, location, departing)
     channels = _channels(full, location, signals, event)
     relevance = _relevance(location, signals, exercise, channels, risk, trend)
     summary = _grounded(_clean(proposal.get("summary")), full) if proposal else ""
@@ -411,6 +440,27 @@ def _keyword_signals(text: str) -> list[dict[str, str]]:
     return _ordered(signals)
 
 
+def _with_headline_attacks(signals: list[dict[str, str]], headlines: list[str]) -> list[dict[str, str]]:
+    """Verified LLM signals, plus a strike when a current headline names an attack the model did not list."""
+    if any(signal["type"] == "strike" for signal in signals):
+        return signals
+    for headline in headlines:
+        match = _SIGNAL_RULES["strike"].search(headline)
+        if match and not _HISTORICAL.search(headline) and not _NOT_AN_ATTACK_REPORT.search(headline):
+            return _ordered([*signals, {"type": "strike", "label": SIGNAL_TYPES["strike"], "evidence": match.group(0)}])
+    return signals
+
+
+def _corrected_event(event: str, signals: list[dict[str, str]], exercise: bool) -> str:
+    """Where the checked evidence contradicts the model's label, the evidence decides."""
+    military = {"conflict", "military_activity", "military_exercise"}
+    if event == "military_exercise" and not exercise:
+        event = "military_activity" if signals else "other"
+    if signals and event not in military:
+        return "military_exercise" if exercise else "conflict" if {signal["type"] for signal in signals} & set(HOSTILE_SIGNALS) else "military_activity"
+    return event
+
+
 def _ordered(signals: list[dict[str, str]]) -> list[dict[str, str]]:
     order = list(SIGNAL_TYPES)
     return sorted(signals, key=lambda signal: order.index(signal["type"]))
@@ -477,10 +527,13 @@ def _active_signals(item: dict[str, Any]) -> bool:
     return bool(item.get("war_signals")) and not item.get("military_exercise")
 
 
-def _risk(signals: list[dict[str, str]], exercise: bool, trend: str, text: str, proposal: dict[str, Any] | None) -> str:
-    """Severity of the event itself; the LLM may rate it higher, never lower, than the evidence."""
+def _risk(signals: list[dict[str, str]], exercise: bool, trend: str, text: str, proposal: dict[str, Any] | None, location: Location, departing: bool = False) -> str:
+    """Severity of the event itself; without checked signals the LLM may rate it one step higher."""
     types = {signal["type"] for signal in signals}
-    if types & set(HOSTILE_SIGNALS) and not exercise:
+    hostile = types & {"strike", "blockade"} or ("ground" in types and (location.tier < NEIGHBOURHOOD_TIERS or _FIGHTING.search(text)))
+    if departing and types and not hostile:
+        return "Moderate"
+    if hostile and not exercise:
         level = "High"
     elif types and not exercise:
         level = "Elevated"
@@ -489,7 +542,7 @@ def _risk(signals: list[dict[str, str]], exercise: bool, trend: str, text: str, 
     else:
         level = "Low"
     proposed = str((proposal or {}).get("risk_level") or "").strip().title()
-    if proposed in RISK_LEVELS and RISK_LEVELS.index(proposed) > RISK_LEVELS.index(level):
+    if not types and proposed in RISK_LEVELS and RISK_LEVELS.index(proposed) > RISK_LEVELS.index(level):
         # One step above the evidence at most: the model tends to inflate headlines.
         level = RISK_LEVELS[min(RISK_LEVELS.index(level) + 1, RISK_LEVELS.index(proposed))]
     return level
@@ -512,12 +565,17 @@ def _relevance(location: Location, signals: list[dict[str, str]], exercise: bool
     """High, Medium or Low relevance to the bank, with the score behind it (for ordering)."""
     score = (3.0, 2.5, 1.5, 1.0, 0.0)[location.tier]
     if signals:
-        score += (0.5 if exercise else 2.0) if location.in_focus else (0.0 if exercise else 0.5)
+        # Force used next door to Aruba reaches the bank directly; further away it takes a channel to do so.
+        active = 2.0 if location.tier < NEIGHBOURHOOD_TIERS else 1.0
+        score += (0.5 if exercise else active) if location.in_focus else (0.0 if exercise else 0.5)
     score += min(1.5, 0.5 * len([channel for channel in channels if channel != "regional_security"]))
     score += {"High": 1.0, "Elevated": 0.75, "Moderate": 0.5}.get(risk, 0.0)
     if trend == "Escalating" and location.in_focus:
-        score += 1.0
+        score += 1.0 if location.tier < NEIGHBOURHOOD_TIERS else 0.25
     level = "High" if score >= 3.5 else "Medium" if score >= 2.0 else "Low"
+    # Being on Aruba is not enough: a medical evacuation or a legal-aid story is no threat to the bank.
+    if level == "High" and risk == "Low" and not signals and trend != "Escalating":
+        level = "Medium"
     return level, round(score, 2)
 
 

@@ -18,6 +18,7 @@ from app.reporting.builders.pdf_layout import (
     day_label,
     percent,
 )
+from app.services.articles.ttp import TACTIC_ORDER
 from app.reporting.executive_stats import (
     CLASSIFICATION_LABELS,
     INDICATOR_TYPES,
@@ -30,8 +31,23 @@ from app.reporting.executive_stats import (
 TITLE = "Threat Article Report"
 PRIORITY_COLORS = {"critical": SEVERITY_COLORS["Critical"], "high": SEVERITY_COLORS["High"], "medium": SEVERITY_COLORS["Medium"], "low": SEVERITY_COLORS["Low"]}
 SEVERITY_ORDER = ("Critical", "High", "Medium", "Low")
-IOC_LIMIT = 8  # indicators drawn per report; the JSON output keeps all of them
-_IOC_LABELS = {"ip": "IP address", "cidr": "IP range", "domain": "Domain", "url": "URL", "hash": "File hash", "email": "Email"}
+IOC_LIMIT = 12  # indicators drawn per report; the JSON output keeps all of them
+TTP_LIMIT = 10  # techniques drawn per report, likewise
+_IOC_LABELS = {
+    "ip": "IP address",
+    "cidr": "IP range",
+    "domain": "Domain",
+    "url": "URL",
+    "hash": "File hash",
+    "email": "Email",
+    "filetype": "File name",
+    "path": "File path",
+    "registry_key": "Registry key",
+    "package": "Package",
+    "wallet": "Crypto wallet",
+    "mutex": "Mutex",
+}
+_TECHNIQUE_BASIS = {"stated": "Named in the report"}
 
 
 def build_pdf(data: dict[str, Any], *, organization: str, generated: datetime | None = None) -> bytes:
@@ -73,6 +89,7 @@ class _Report(ReportLayout):
         self.attack_types()
         self.threat_actors()
         self.techniques()
+        self.tactics()
         self.vulnerabilities()
         self.reports()
         self.coverage()
@@ -159,6 +176,13 @@ class _Report(ReportLayout):
         self.section("Top MITRE ATT&CK techniques", "Techniques named most often across this run's reports.", keep=50)
         self.bars([(f"{row['id']}  {row['name']}", row["articles"]) for row in rows], label_width=210, unit="report")
 
+    def tactics(self) -> None:
+        counts = Counter(name for item in self.items for name in {str(t.get("tactic")) for t in _techniques(item) if t.get("tactic")})
+        if not counts:
+            return
+        self.section("Attack stages seen", "ATT&CK tactics the reports show attackers using, in attack order.", keep=50)
+        self.bars([(name, counts[name]) for name in TACTIC_ORDER if counts.get(name)], label_width=190, unit="report")
+
     def vulnerabilities(self) -> None:
         found: dict[str, dict[str, Any]] = {}
         for item in self.items:
@@ -205,7 +229,6 @@ class _Report(ReportLayout):
         facts = [
             ("Threat actors", ", ".join(actor_names(item))),
             ("CVEs", ", ".join(dict.fromkeys(str(v.get("id")).upper() for v in item.get("vulnerabilities") or [] if isinstance(v, dict) and str(v.get("id") or "").upper().startswith("CVE-")))),
-            ("MITRE ATT&CK", ", ".join(f"{t.get('id')} {t.get('name') or ''}".strip() for t in item.get("mitre_techniques") or [] if isinstance(t, dict) and t.get("id"))),
         ]
         facts = [(label, value) for label, value in facts if value]
         head = self.measure(title, WIDTH - 12, size=10, bold=True, max_lines=3) + 20 + (self.measure(summary, WIDTH - 12, size=9, max_lines=5) if summary else 0)
@@ -242,6 +265,24 @@ class _Report(ReportLayout):
             )
             if len(indicators) > IOC_LIMIT:
                 self.y += self.paragraph(MARGIN + 12, self.y - 2, WIDTH - 12, f"{len(indicators) - IOC_LIMIT} more indicators in the run's JSON results.", size=7.5, color=MUTED) + 6
+        techniques = _techniques(item)
+        if techniques:
+            self.need(60)
+            self.eyebrow(MARGIN + 12, self.y + 6, f"ATT&CK techniques ({len(techniques)})")
+            self.y += 10
+            self.table(
+                [("Technique", 150, "left"), ("Tactic", 85, "left"), ("Evidence", 280.28, "left")],
+                [
+                    [
+                        {"text": f"{row['id']} {row.get('name') or ''}".strip(), "bold": True, "max_lines": 2},
+                        {"text": str(row.get("tactic") or "–"), "color": INK_2, "max_lines": 2},
+                        {"text": _technique_evidence(row), "color": INK_2, "max_lines": 3},
+                    ]
+                    for row in techniques[:TTP_LIMIT]
+                ],
+            )
+            if len(techniques) > TTP_LIMIT:
+                self.y += self.paragraph(MARGIN + 12, self.y - 2, WIDTH - 12, f"{len(techniques) - TTP_LIMIT} more techniques in the run's JSON results.", size=7.5, color=MUTED) + 6
         detections = [row for row in item.get("detection_artifacts") or [] if isinstance(row, dict) and (row.get("name") or row.get("idea"))][:3]
         if detections:
             self.need(40)
@@ -268,16 +309,25 @@ class _Report(ReportLayout):
             f"{int(summary.get('fetched') or 0):,} feed entries fetched, {int(summary.get('filtered') or 0):,} relevant to threat intelligence and "
             f"{len(self.items):,} reports after de-duplication, {enriched:,} ({percent(enriched, len(self.items))}) analysed by the language model."
         )
+        if summary.get("iocs_rejected"):
+            collection += (
+                f" {int(summary.get('iocs') or 0):,} indicators were kept and {int(summary['iocs_rejected']):,} look-alike values were rejected for lack of evidence; "
+                "the JSON results list each rejected value with the reason."
+            )
+        if (self.data.get("window") or {}).get("caught_up"):
+            collection += f" The window was extended to {self.hours} hours to cover the time since the previous run."
         if failed:
             collection += " Unavailable: " + "; ".join(f"{urlparse(str(row.get('url') or '')).hostname or row.get('url')} ({row.get('error') or 'unavailable'})" for row in failed) + "."
         self.section("Sources and method", keep=60)
         self.y += self.paragraph(MARGIN, self.y, WIDTH, collection, size=8.5, color=INK_2) + 8
         notes = (
             "Method: reports are collected from security news and vendor research feeds, filtered for threat intelligence content and "
-            "de-duplicated. TIC's local language model writes the summary and technical analysis and proposes actors, techniques and "
-            "indicators; actors are kept only when they match the threat actor catalogue, techniques only when they are valid MITRE ATT&CK "
-            "IDs, and indicators only when they appear in the report itself or in a report it cites. Priority reflects exploitation and "
-            "impact as described in the report, not confirmed activity against the organisation."
+            "de-duplicated. TIC's local language model writes the summary and technical analysis; actors are kept only when they match the "
+            "threat actor catalogue. Indicators come from the report and the vendor reports it cites, and are listed only with evidence that "
+            "they belong to the attacker: the author defanged them, they are in an indicator section, or the sentence says so. Common services, "
+            "system programs, documentation links and version numbers are excluded. Techniques are listed only when the report names them or "
+            "a sentence shows the attacker doing it; that sentence is given as evidence. Priority reflects exploitation and impact as described "
+            "in the report, not confirmed activity against the organisation."
         )
         self.need(self.measure(notes, WIDTH, size=7.5) + 10)
         self.y += 4
@@ -330,19 +380,32 @@ def _indicators(item: dict[str, Any]) -> list[dict[str, Any]]:
     return sorted(iocs, key=lambda ioc: bool(ioc.get("source")))
 
 
+def _techniques(item: dict[str, Any]) -> list[dict[str, Any]]:
+    return [row for row in item.get("mitre_techniques") or [] if isinstance(row, dict) and row.get("id")]
+
+
+def _technique_evidence(row: dict[str, Any]) -> str:
+    """The proving sentence, with where it came from when that is not the report's own story."""
+    evidence = " ".join(str(row.get("evidence") or "").split())
+    basis = _TECHNIQUE_BASIS.get(str(row.get("basis")), "")
+    cited = (urlparse(str(row.get("source") or "")).hostname or "").removeprefix("www.")
+    origin = "; ".join(part for part in (basis, f"cited: {cited}" if cited else "") if part)
+    return f"{evidence} ({origin})" if evidence and origin else evidence or origin or "–"
+
+
 def _unique_indicators(items: list[dict[str, Any]]) -> int:
     return len({(str(ioc["type"]), str(ioc["value"]).lower()) for item in items for ioc in _indicators(item)})
 
 
 def _ioc_context(ioc: dict[str, Any]) -> str:
-    parts: list[str] = []
-    if ioc.get("type") == "ip":
-        parts.extend(str(ioc.get(key) or "").strip() for key in ("ip_scope", "details"))
+    parts: list[str] = [str(ioc.get("role") or "")]
     if ioc.get("type") == "hash":
         parts.append(str(ioc.get("algorithm") or "").upper())
         context = " ".join(str(ioc.get("context") or "").split())
         if context and len(context) <= 60 and str(ioc.get("value")) not in context and not context.startswith("..."):
             parts.append(context)
+    if ioc.get("confidence") == "medium":
+        parts.append("named in the text")
     if ioc.get("source"):
         parts.append(f"cited: {(urlparse(str(ioc['source'])).hostname or '').removeprefix('www.')}")
     return "; ".join(part for part in parts if part)

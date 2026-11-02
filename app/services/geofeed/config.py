@@ -68,6 +68,13 @@ DEFAULT_RELEVANCE_EXCLUDE_TERMS = [
     "premier league",
     "world cup qualifier",
     "matchday",
+    "concacaf",
+    "conmebol",
+    "nations league",
+    "copa america",
+    "gold cup",
+    "olympics",
+    "super bowl",
 ]
 
 
@@ -87,6 +94,7 @@ class GeoFeedConfig:
     dampeners: dict[str, float]
     relevance_filter_enabled: bool
     relevance_exclude_terms: list[str]
+    catch_up_max_hours: int = 168
 
     @classmethod
     def from_app_config(cls, app_config: dict[str, Any]) -> "GeoFeedConfig":
@@ -108,6 +116,7 @@ class GeoFeedConfig:
                 block.get("relevance_exclude_terms_csv"),
                 DEFAULT_RELEVANCE_EXCLUDE_TERMS,
             ),
+            catch_up_max_hours=int(block.get("catch_up_max_hours", 168)),
         )
 
 

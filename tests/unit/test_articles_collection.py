@@ -60,8 +60,8 @@ class CitedReportTest(unittest.TestCase):
     def test_cited_iocs_are_tagged_and_deduplicated(self) -> None:
         base = [{"type": "domain", "value": "evil-cdn.com"}]
         with patch.object(orchestrator, "fetch_page", return_value=f"<html><body><article><p>{STORY} C2 evil-cdn[.]com and 45.12.9[.]8</p></article></body></html>"):
-            cited = orchestrator._cited_report_iocs("https://research.checkpoint.com/2026/x/", [], 30, logging.getLogger("t"))
-        merged = orchestrator._merge_cited_iocs(base, cited)
+            cited = orchestrator._read_cited_report("https://research.checkpoint.com/2026/x/", [], 30, logging.getLogger("t"))
+        merged = orchestrator._merge_cited_iocs(base, cited["iocs"])
         self.assertEqual([(item["type"], item["value"], item.get("source")) for item in merged], [
             ("domain", "evil-cdn.com", None),
             ("ip", "45.12.9.8", "https://research.checkpoint.com/2026/x/"),

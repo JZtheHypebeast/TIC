@@ -4,10 +4,10 @@ from __future__ import annotations
 
 import logging
 import json
+from dataclasses import replace
 import ipaddress
 import re
 from collections import Counter
-from functools import lru_cache
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
@@ -21,6 +21,7 @@ from app.services.llm.prompts import articles as article_prompts
 from app.services.articles.article_fetcher import fetch_page
 from app.services.articles.classifier import (
     HASH_ALGORITHMS,
+    _collect_source_domains,
     _valid_host,
     classify_article,
     compute_priority,
@@ -31,45 +32,17 @@ from app.services.articles.classifier import (
 from app.services.articles.cleaner import clean_article_text, find_article_links
 from app.services.articles.config import ArticlesConfig
 from app.services.articles.dedupe import dedupe_records
+from app.services.articles.ioc_evidence import IocScreen
 from app.services.articles.rss_client import FeedEntry, fetch_entries
+from app.services.articles.ttp import extract_techniques, merge_techniques, repeated_lines
 from app.storage.repository import Repository
+from app.storage.run_windows import collection_window_hours
 from app.utils.healthcare_relevance import compute_financial_relevance, compute_healthcare_relevance
 
 
 CATEGORY = "articles"
 _MAX_CONSECUTIVE_LLM_FAILURES = 3
-_MITRE_STOPWORDS = {
-    "attack",
-    "technique",
-    "tactic",
-    "malware",
-    "actor",
-    "group",
-    "against",
-    "using",
-    "used",
-    "from",
-    "with",
-    "that",
-    "this",
-    "their",
-}
-_MITRE_KEYWORD_HINTS: dict[str, tuple[str, ...]] = {
-    "T1204": ("user execution", "trick victims", "social engineering", "job lure", "project proposal"),
-    "T1574.001": ("dll hijacking", "dll search order hijacking", "msimg32.dll"),
-    "T1547.001": ("currentversion\\run", "run\\", "registry key"),
-    "T1053.005": ("scheduled task", "schtasks"),
-    "T1055": ("injecting", "process injection", "injected into"),
-    "T1059.001": ("powershell", "base64-encoded powershell"),
-    "T1059.006": ("pythonw.exe", "python-based", "python script", "python backdoor"),
-    "T1622": ("isdebuggerpresent", "anti-analysis checks", "debugging is detected"),
-    "T1027": ("xor key", "base64", "gzip", "obfuscated"),
-    "T1485": ("wipes all", "deletes all top-level directories", "rm -rf /", "--no-preserve-root", "destructive payload"),
-    "T1543.002": ("systemd service", "installs it as a systemd service"),
-    "T1609": ("daemonset", "kubernetes-native lateral movement"),
-    "T1021.004": ("ssh propagation", "stricthostkeychecking+no", "outbound ssh connections"),
-}
-
+_MAX_REJECTED_IOCS = 200  # per article, kept in the JSON so a run can be audited
 
 def collect(
     config: dict[str, Any],
@@ -80,10 +53,13 @@ def collect(
     """Run articles collection and enrichment using article-only source feeds."""
     cfg = ArticlesConfig.from_app_config(config)
     actor_catalog = _build_actor_alias_catalog(config)
-    mitre_catalog = _load_mitre_catalog()
     active_profile = _active_profile_name(config)
     end = datetime.now(timezone.utc)
+    requested_hours = cfg.lookback_hours
+    cfg = replace(cfg, lookback_hours=collection_window_hours(repository, CATEGORY, requested_hours, end, max_hours=cfg.catch_up_max_hours))
     start = end - timedelta(hours=cfg.lookback_hours)
+    if cfg.lookback_hours != requested_hours:
+        logger.info("Articles: window extended to %s hours to cover the time since the last finished run", cfg.lookback_hours)
     progress_bar(0, 100, prefix="Articles", status="initializing")
     progress_bar(100, 100, prefix="Articles", status="initializing done")
 
@@ -118,14 +94,16 @@ def collect(
     candidate_records: list[dict[str, Any]] = []
     fetch_start = datetime.now(timezone.utc)
 
-    def fetch_entry(entry: FeedEntry) -> tuple[str, list[tuple[str, list[dict[str, Any]] | None]]]:
-        # Network only: the article page, then IOCs from the vendor reports it cites.
+    def fetch_entry(entry: FeedEntry) -> tuple[str, list[dict[str, Any]]]:
+        # Network only: the article page, then indicators and techniques from the vendor reports it cites.
         is_listing = (entry.feed, entry.url) in listing_links
         raw_body = fetch_page(entry.url, logger) if cfg.allow_network and not is_listing else ""
-        cited: list[tuple[str, list[dict[str, Any]] | None]] = []
+        cited: list[dict[str, Any]] = []
         if raw_body and cfg.follow_cited_reports and cfg.max_cited_reports:
             for cited_url in _cited_report_urls(raw_body, entry.url, cfg.cited_report_sources, cfg.max_cited_reports):
-                cited.append((cited_url, _cited_report_iocs(cited_url, [entry.url, entry.feed], cfg.min_text_words, logger)))
+                report = _read_cited_report(cited_url, [entry.url, entry.feed], cfg.min_text_words, logger)
+                if report:
+                    cited.append(report)
         return raw_body, cited
 
     for index, (entry, (raw_body, cited)) in enumerate(zip(filtered, map_concurrently(fetch_entry, filtered)), start=1):
@@ -147,13 +125,15 @@ def collect(
         if not text:
             text = summary_text or fetched_text
 
-        iocs = extract_iocs(text, source_urls=[entry.url, entry.feed])
+        rejected: list[dict[str, str]] = []
+        iocs = extract_iocs(text, source_urls=[entry.url, entry.feed], rejected=rejected)
         cited_reports: list[str] = []
-        for cited_url, cited_iocs in cited:
-            if cited_iocs is None:
-                continue
-            cited_reports.append(cited_url)
-            iocs = _merge_cited_iocs(iocs, cited_iocs)
+        cited_techniques: list[dict[str, str]] = []
+        for report in cited:
+            cited_reports.append(report["url"])
+            iocs = _merge_cited_iocs(iocs, report["iocs"])
+            rejected.extend(report["rejected"])
+            cited_techniques.extend(report["techniques"])
         classification, class_score, class_reasons = classify_article(
             text,
             cfg.classification_weights,
@@ -173,7 +153,9 @@ def collect(
                 "classification_signals": class_reasons,
                 "priority": compute_priority(score, cfg.priority_thresholds),
                 "iocs": iocs,
+                "iocs_rejected": rejected[:_MAX_REJECTED_IOCS],
                 "cited_reports": cited_reports,
+                "cited_techniques": cited_techniques,
                 "text_preview": text[:2200] if text else "",
                 "raw_text": text[:30000] if text else "",
                 "llm_text": _build_llm_input_text(entry.title or "Untitled", text),
@@ -185,6 +167,7 @@ def collect(
     progress_bar(0, 100, prefix="Articles", status="deduplicating records")
     deduped = dedupe_records(candidate_records)
     logger.info("Articles: deduped entries=%s", len(deduped))
+    promotional_lines = repeated_lines(str(record.get("raw_text") or "") for record in deduped)
     progress_bar(100, 100, prefix="Articles", status=f"dedupe done ({len(deduped)} records)")
     processed_records: list[dict[str, Any]] = []
     _write_partial_snapshot(
@@ -245,7 +228,6 @@ def collect(
                 record["llm"] = normalized_llm
                 record["threat_actors"] = _extract_threat_actors(record, normalized_llm, actor_catalog)
                 record["vulnerabilities"] = _extract_vulnerabilities(record, normalized_llm)
-                record["mitre_techniques"] = _extract_mitre_techniques(record, normalized_llm, mitre_catalog)
                 record["nl_healthcare_relevance"] = _extract_nl_healthcare_relevance(
                     llm_payload=normalized_llm,
                     profile_name=active_profile,
@@ -254,6 +236,8 @@ def collect(
                     base_iocs=record.get("iocs", []),
                     llm_iocs=normalized_llm.get("iocs"),
                     raw_text=str(record.get("raw_text") or ""),
+                    source_urls=[str(record.get("url") or ""), str(record.get("source_feed") or "")],
+                    rejected=record.setdefault("iocs_rejected", []),
                 )
                 llm_class = _map_llm_category_to_classification(normalized_llm.get("category"))
                 if llm_class:
@@ -265,6 +249,7 @@ def collect(
                 record["priority"] = _refine_priority(record)
                 record["detection_artifacts"] = _extract_detection_artifacts(normalized_llm, record)
                 llm_enriched += 1
+            _attach_techniques(record, promotional_lines)
             _apply_profile_relevance(record, active_profile)
             processed_records.append(record)
             _append_partial_entry(run_dir=run_dir, record=record)
@@ -295,6 +280,7 @@ def collect(
         progress_bar(0, max(len(processed_records), 1), prefix="Articles", status=f"processing records 0/{len(processed_records)}")
         proc_start = datetime.now(timezone.utc)
         for index, record in enumerate(processed_records, start=1):
+            _attach_techniques(record, promotional_lines)
             _apply_profile_relevance(record, active_profile)
             _append_partial_entry(run_dir=run_dir, record=record)
             _write_partial_snapshot(
@@ -362,16 +348,27 @@ def _cited_report_urls(raw_html: str, article_url: str, sources: tuple[str, ...]
     return picked
 
 
-def _cited_report_iocs(url: str, citing_urls: list[str], min_words: int, logger: logging.Logger) -> list[dict[str, Any]] | None:
-    """Extract IOCs from a cited report; None when the page could not be read."""
+def _read_cited_report(url: str, citing_urls: list[str], min_words: int, logger: logging.Logger) -> dict[str, Any] | None:
+    """Indicators and techniques from a cited report; None when the page could not be read."""
     page = fetch_page(url, logger)
     text = clean_article_text(page, min_words=min_words) if page else ""
     if not text:
         return None
-    iocs = extract_iocs(text, source_urls=[url, *citing_urls])
+    rejected: list[dict[str, str]] = []
+    iocs = extract_iocs(text, source_urls=[url, *citing_urls], rejected=rejected)
     for ioc in iocs:
         ioc["source"] = url
-    return iocs
+    return {"url": url, "iocs": iocs, "rejected": rejected, "techniques": extract_techniques(refang(text)[0], source=url)}
+
+
+def _attach_techniques(record: dict[str, Any], promotional_lines: set[str]) -> None:
+    """The article's own techniques, then those from the reports it cites (never kept as a separate field)."""
+    own = extract_techniques(
+        refang(str(record.get("raw_text") or ""))[0],
+        classification=str(record.get("classification") or ""),
+        ignore_lines=promotional_lines,
+    )
+    record["mitre_techniques"] = merge_techniques(own, record.pop("cited_techniques", None) or [])
 
 
 def _merge_cited_iocs(base: list[dict[str, Any]], cited: list[dict[str, Any]]) -> list[dict[str, Any]]:
@@ -522,6 +519,7 @@ def _build_payload(
         "generated_at": generated_at.isoformat(timespec="seconds"),
         "window": {
             "hours": cfg.lookback_hours,
+            "caught_up": cfg.lookback_hours > 24,
             "start": start.isoformat(timespec="seconds"),
             "end": generated_at.isoformat(timespec="seconds"),
         },
@@ -538,6 +536,10 @@ def _build_payload(
             "vulnerability": sum(1 for r in items if r.get("classification") == "vulnerability"),
             "classification_counts": _classification_counts(items),
             "llm_enriched": llm_enriched,
+            "iocs": sum(len(r.get("iocs") or []) for r in items),
+            "iocs_rejected": sum(len(r.get("iocs_rejected") or []) for r in items),
+            "techniques": sum(len(r.get("mitre_techniques") or []) for r in items),
+            "reports_with_techniques": sum(1 for r in items if r.get("mitre_techniques")),
         },
         "items": items,
     }
@@ -822,104 +824,6 @@ def _actor_evidence_text(record: dict[str, Any], llm_payload: dict[str, Any]) ->
         str(llm_payload.get("technical_analysis") or ""),
     ]
     return "\n".join(part for part in parts if part).strip()
-
-
-def _extract_mitre_techniques(
-    record: dict[str, Any],
-    llm_payload: dict[str, Any],
-    mitre_catalog: dict[str, str],
-) -> list[dict[str, str]]:
-    """Collect MITRE ATT&CK techniques with strict anti-hallucination validation."""
-    raw = llm_payload.get("mitre_techniques")
-    llm_items = raw if isinstance(raw, list) else []
-
-    text = " ".join(
-        [
-            str(record.get("title") or ""),
-            str(record.get("text_preview") or ""),
-            str(record.get("raw_text") or ""),
-        ]
-    ).lower()
-    out: list[dict[str, str]] = []
-    seen: set[str] = set()
-    for item in llm_items:
-        if not isinstance(item, dict):
-            continue
-        technique_id = _normalize_mitre_id(str(item.get("id") or ""))
-        name = str(item.get("name") or "").strip()
-        tactic = str(item.get("tactic") or "").strip()
-        reason = str(item.get("reason") or "").strip()
-        confidence = _to_float(item.get("confidence"))
-
-        # Reliability guardrails:
-        # 1) Require valid ATT&CK technique/sub-technique ID.
-        # 2) Require minimum confidence.
-        # 3) Require contextual evidence in article text.
-        if not technique_id:
-            continue
-        if technique_id not in mitre_catalog:
-            continue
-        # High-precision mode: accept only IDs with explicit behavior hints
-        # (or explicit ID mention in text) to suppress weak/hallucinated mappings.
-        if technique_id.lower() not in text and technique_id not in _MITRE_KEYWORD_HINTS:
-            continue
-        if confidence is not None and confidence < 0.70:
-            continue
-        if not _mitre_has_evidence(text=text, technique_id=technique_id, name=name, reason=reason):
-            continue
-
-        key = technique_id.casefold()
-        if key in seen:
-            continue
-        seen.add(key)
-        entry: dict[str, str] = {"id": technique_id}
-        catalog_name = mitre_catalog.get(technique_id, "")
-        if catalog_name:
-            entry["name"] = catalog_name
-        elif name:
-            entry["name"] = name
-        if tactic:
-            entry["tactic"] = tactic
-        out.append(entry)
-
-    # Deterministic MITRE fallback from explicit behavior phrases in source text.
-    for technique_id in _derive_mitre_techniques_from_text(text, mitre_catalog):
-        key = technique_id.casefold()
-        if key in seen:
-            continue
-        seen.add(key)
-        entry: dict[str, str] = {"id": technique_id}
-        catalog_name = mitre_catalog.get(technique_id, "")
-        if catalog_name:
-            entry["name"] = catalog_name
-        out.append(entry)
-    return out
-
-
-@lru_cache(maxsize=1)
-def _load_mitre_catalog() -> dict[str, str]:
-    """Load MITRE ATT&CK Enterprise technique catalog as id->name map."""
-    root = Path(__file__).resolve().parents[3]
-    path = root / "config" / "mitre" / "enterprise_attack_techniques.json"
-    if not path.exists():
-        return {}
-    try:
-        payload = json.loads(path.read_text(encoding="utf-8"))
-    except (json.JSONDecodeError, OSError):
-        return {}
-    raw = payload.get("techniques")
-    if not isinstance(raw, list):
-        return {}
-    out: dict[str, str] = {}
-    for item in raw:
-        if not isinstance(item, dict):
-            continue
-        technique_id = _normalize_mitre_id(str(item.get("id") or ""))
-        name = str(item.get("name") or "").strip()
-        if not technique_id:
-            continue
-        out[technique_id] = name
-    return out
 
 
 def _extract_actor_names_from_text(text: str, actor_catalog: dict[str, str]) -> list[str]:
@@ -1282,44 +1186,6 @@ def _normalize_cve_id(value: str) -> str:
     return f"CVE-{match.group(1)}-{match.group(2)}"
 
 
-def _normalize_mitre_id(value: str) -> str:
-    """Normalize MITRE ATT&CK ID to `T####` or `T####.###`."""
-    match = re.search(r"\b(T\d{4}(?:\.\d{3})?)\b", value.strip(), flags=re.IGNORECASE)
-    if not match:
-        return ""
-    return match.group(1).upper()
-
-
-def _to_float(value: Any) -> float | None:
-    """Best-effort float parsing helper."""
-    try:
-        return float(value)
-    except (TypeError, ValueError):
-        return None
-
-
-def _mitre_has_evidence(*, text: str, technique_id: str, name: str, reason: str) -> bool:
-    """Return True when technique claim is supported by article wording."""
-    if technique_id.lower() in text:
-        return True
-    hints = _MITRE_KEYWORD_HINTS.get(technique_id, ())
-    if not hints:
-        return False
-    return any(hint in text for hint in hints)
-
-
-def _derive_mitre_techniques_from_text(text: str, mitre_catalog: dict[str, str]) -> list[str]:
-    """Infer MITRE techniques from explicit behavior terms in article text."""
-    out: list[str] = []
-    lowered = text.lower()
-    for technique_id, hints in _MITRE_KEYWORD_HINTS.items():
-        if technique_id not in mitre_catalog:
-            continue
-        if any(hint in lowered for hint in hints):
-            out.append(technique_id)
-    return out
-
-
 def _build_llm_input_text(title: str, text: str) -> str:
     """Build compact LLM input while keeping full raw text for deterministic extraction."""
     if not text:
@@ -1657,8 +1523,10 @@ def _merge_validated_llm_iocs(
     base_iocs: Any,
     llm_iocs: Any,
     raw_text: str,
+    source_urls: list[str] | None = None,
+    rejected: list[dict[str, str]] | None = None,
 ) -> list[dict[str, Any]]:
-    """Merge LLM IOC candidates only when value exists in article raw text."""
+    """Merge LLM IOC candidates that are in the article's text and pass the same evidence screen as extracted ones."""
     merged: list[dict[str, Any]] = []
     seen: set[tuple[str, str]] = set()
     if isinstance(base_iocs, list):
@@ -1669,7 +1537,7 @@ def _merge_validated_llm_iocs(
             value = str(item.get("value") or "").strip()
             if not ioc_type or not value:
                 continue
-            key = (ioc_type, value)
+            key = (ioc_type, value.casefold())
             if key in seen:
                 continue
             seen.add(key)
@@ -1678,6 +1546,7 @@ def _merge_validated_llm_iocs(
     if not isinstance(llm_iocs, list):
         return merged
 
+    screen = IocScreen(*refang(raw_text), _collect_source_domains(source_urls or []))
     for candidate in llm_iocs:
         if not isinstance(candidate, dict):
             continue
@@ -1686,14 +1555,14 @@ def _merge_validated_llm_iocs(
         if not ioc_type or not value:
             continue
 
-        normalized_type = _normalize_ioc_type(ioc_type)
+        normalized_type = _reclassify_ioc_type(_normalize_ioc_type(ioc_type), value)
         normalized_value = _normalize_ioc_value(normalized_type, value)
         if not normalized_value:
             continue
         if not _ioc_value_present_in_text(normalized_type, normalized_value, raw_text):
             continue
 
-        key = (normalized_type, normalized_value)
+        key = (normalized_type, normalized_value.casefold())
         if key in seen:
             continue
         seen.add(key)
@@ -1702,12 +1571,27 @@ def _merge_validated_llm_iocs(
             entry["algorithm"] = HASH_ALGORITHMS[len(normalized_value)]
         if normalized_type == "ip":
             entry["ip_scope"] = _ip_scope(normalized_value)
-            details = str(candidate.get("context") or "").strip()
-            if details:
-                entry["details"] = details[:140]
-        merged.append(entry)
+        kept, dropped = screen.screen([entry])
+        if rejected is not None:
+            rejected.extend(dropped)
+        if kept:
+            kept[0]["origin"] = "llm"
+            merged.append(kept[0])
 
     return merged
+
+
+def _reclassify_ioc_type(ioc_type: str, value: str) -> str:
+    """Correct the model's type where the value itself shows otherwise: a path typed as a file, an address as a domain."""
+    if ioc_type == "filetype" and re.search(r"[\\/]", value):
+        return "path"
+    if ioc_type == "domain":
+        try:
+            ipaddress.ip_address(value.strip().replace("[.]", "."))
+            return "ip"
+        except ValueError:
+            return ioc_type
+    return ioc_type
 
 
 def _normalize_ioc_type(raw_type: str) -> str:
@@ -1731,12 +1615,16 @@ def _normalize_ioc_type(raw_type: str) -> str:
         return "email"
     if alias in {"registry", "registry key", "registry_key"}:
         return "registry_key"
+    if alias in {"wallet", "wallet address", "crypto wallet", "bitcoin address", "ethereum address"}:
+        return "wallet"
     return alias.replace(" ", "_")
 
 
 def _normalize_ioc_value(ioc_type: str, value: str) -> str:
     """Normalize IOC value shape for deterministic matching."""
     out = refang(value.strip())[0].strip("[](){}<>\"'.,;:")
+    if ioc_type == "filetype":
+        return out.lower()
     if ioc_type == "hash":
         out = out.lower()
         return out if re.fullmatch(r"[0-9a-f]+", out) and len(out) in HASH_ALGORITHMS else ""
@@ -1749,7 +1637,7 @@ def _normalize_ioc_value(ioc_type: str, value: str) -> str:
             parsed = urlparse(out)
         except ValueError:
             return ""
-        if parsed.scheme not in {"http", "https"}:
+        if parsed.scheme not in {"http", "https"} or re.search(r"[<>{}]", out):
             return ""
         if not parsed.netloc or "." not in parsed.netloc:
             return ""

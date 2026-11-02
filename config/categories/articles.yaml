@@ -1,6 +1,8 @@
 articles:
   enabled: true
   lookback_hours: 24
+  # A standard 24-hour run also reaches back to the last finished run, up to this many hours (0 turns it off).
+  catch_up_max_hours: 168
   allow_network: true
   include_entries_without_date: true
   min_text_words: 30

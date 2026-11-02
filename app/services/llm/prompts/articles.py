@@ -52,12 +52,6 @@ def build_prompt_from_raw(record: dict[str, Any]) -> str:
         '    - "score": integer 0–100\n'
         '    - "label": one of ["None","Low","Medium","High","Critical"]\n'
         '    - "reason": short explanation of why this is or is not important to financial institutions\n'
-        '- "mitre_techniques": list of objects:\n'
-        '    - "id": MITRE ATT&CK ID, e.g. "T1190", or null if unknown\n'
-        '    - "name": technique name\n'
-        '    - "tactic": ATT&CK tactic, e.g. "Initial Access"\n'
-        '    - "confidence": float 0–1\n'
-        '    - "reason": short explanation based on the article text\n'
         '- "threat_actors": list of objects:\n'
         '    - "name": actor/campaign name if stated (e.g. "Scattered Spider","Lazarus"), otherwise empty string\n'
         '    - "type": e.g. "APT","Cybercrime","Ransomware group","Insider","Unknown"\n'
@@ -75,8 +69,7 @@ def build_prompt_from_raw(record: dict[str, Any]) -> str:
         '- "iocs": list of objects (indicators of compromise, ONLY if explicitly present in text):\n'
         '    - "type": e.g. "domain","ip","url","hash","email","filename","registry","other"\n'
         '    - "value": the exact IOC string as seen in the text\n'
-        '    - "context": short description of how this IOC is used (e.g. "phishing URL","payload hash","C2 domain","malicious Docker image")\n'
-        '    - "confidence": float 0–1\n'
+        '    - "context": short description of how the attacker uses it (e.g. "phishing URL","payload hash","C2 domain")\n'
         '- "cves": list of objects (must include every CVE ID explicitly mentioned in the text):\n'
         '    - "id": string CVE identifier, e.g. "CVE-2025-12345"\n'
         '    - "severity": string or null (e.g. "Critical","High","Medium","Low") if stated\n'
@@ -97,13 +90,12 @@ def build_prompt_from_raw(record: dict[str, Any]) -> str:
         '    - "reason": why this source is low/medium/high confidence\n'
         f"{profile_field_block}"
         "Guidelines:\n"
-        "- Base everything only on the article text and general MITRE ATT&CK knowledge.\n"
+        "- Base everything only on the article text.\n"
         "- If the article does not clearly state an actor/country/vendor/IOC/CVE, omit it or set low confidence and explain; do NOT invent names, values, or vendors.\n"
-        '- For MITRE, only provide an ID if the technique is clearly inferable from the described behavior. If unsure, set "id" to null or omit the technique.\n'
         "- For IOCs, ONLY extract values explicitly present in the text (domains, IPs, URLs, hashes, emails, filenames, registry keys, etc.). Do NOT fabricate or normalize beyond what is visible.\n"
         "- IOC extraction must include indicators listed in dedicated IOC/Indicators sections and tables when present. Preserve one-to-one mappings from indicator to its described role/details when the article provides them.\n"
-        '- Do NOT treat generic service/platform domains (e.g. "docker.com","hub.docker.com","chatgpt.com") as IOCs unless the article explicitly states they are used as malicious infrastructure.\n'
-        "- Empty lists for mitre_techniques, iocs, cves, detections, or recommendations are acceptable if the article does not provide that information. Do NOT guess just to fill fields.\n"
+        '- An IOC is something the attacker owns or used. Do NOT list vendor, product, news, documentation or reference links, normal Windows or Linux programs, fixed version numbers, or generic service/platform domains (e.g. "docker.com","github.com","chatgpt.com").\n'
+        "- Empty lists for iocs, cves, detections, or recommendations are acceptable if the article does not provide that information. Do NOT guess just to fill fields.\n"
         "- Priority should reflect overall threat relevance and urgency based on impact, signs of active exploitation, availability of PoC/exploit, and breadth of exposure.\n"
         '- If the article is mainly a product feature update, minor bugfix, marketing, or high-level advice, set category accordingly (e.g. "Product/Feature Update" or "Opinion/Editorial") and keep priority.score low (e.g. <= 20).\n'
         "- Financial relevance is about banks, PSPs, card data, securities, trading platforms, insurance, and related financial infrastructure. Explain your reasoning.\n"

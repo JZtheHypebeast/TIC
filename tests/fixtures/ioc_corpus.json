@@ -132,6 +132,14 @@
         [
           "domain",
           "mikoblico.xyz"
+        ],
+        [
+          "path",
+          "/tmp/.update-helper.log"
+        ],
+        [
+          "path",
+          "/tmp/.cache-update.log"
         ]
       ]
     },
@@ -303,7 +311,7 @@
     {
       "name": "synthetic: IPv6, CIDR and defanged email",
       "complete": true,
-      "text": "Scanning originated from 2a03:2880:f12f:83:face:b00c:0:25de and the 203.0.113.0/24 range, while lures were sent from billing@secure-pay[.]top.",
+      "text": "Scanning originated from 2a03:2880:f12f:83:face:b00c:0:25de and the 185.220.101.0/24 range, while lures were sent from billing@secure-pay[.]top.",
       "expected": [
         [
           "ip",
@@ -311,7 +319,7 @@
         ],
         [
           "cidr",
-          "203.0.113.0/24"
+          "185.220.101.0/24"
         ],
         [
           "email",
@@ -325,7 +333,7 @@
         ],
         [
           "ip",
-          "203.0.113.0"
+          "185.220.101.0"
         ]
       ]
     },
@@ -416,6 +424,204 @@
         [
           "package",
           "requests-darwin-lite==2.27.1"
+        ]
+      ]
+    },
+    {
+      "name": "real: two MD5s in consecutive rows are not one SHA-256",
+      "complete": true,
+      "text": "IOCs\nTools & Scripts\n09e1da2afa1216ecc55648ec8e122d2a\n805b9e4ae74c903787416800999b8418",
+      "expected": [
+        [
+          "hash",
+          "09e1da2afa1216ecc55648ec8e122d2a"
+        ],
+        [
+          "hash",
+          "805b9e4ae74c903787416800999b8418"
+        ]
+      ],
+      "forbidden": [
+        [
+          "hash",
+          "09e1da2afa1216ecc55648ec8e122d2a805b9e4ae74c903787416800999b8418"
+        ]
+      ]
+    },
+    {
+      "name": "real: UUIDs and identifiers are not MD5 hashes",
+      "complete": true,
+      "text": "Combine the split strings into a single CLSID GUID (fdb00e52-a214-4aa1-9f0c-bde7ddc21f6f). The AMO developer account was anonymous-30b17a249a34fdf5d2be64b3dfcc8494 (user id 20229996). Add-on ID {48392751-9302-4817-5621-703829164830}.",
+      "expected": [],
+      "forbidden": [
+        [
+          "hash",
+          "fdb00e52a2144aa19f0cbde7ddc21f6f"
+        ],
+        [
+          "hash",
+          "30b17a249a34fdf5d2be64b3dfcc8494"
+        ],
+        [
+          "hash",
+          "48392751930248175621703829164830"
+        ]
+      ]
+    },
+    {
+      "name": "real: hunting query names system programs, not indicators",
+      "complete": true,
+      "text": "Advanced hunting\nDeviceProcessEvents | where FileName in~ (\"QuickAssist.exe\", \"AnyDesk.exe\", \"TeamViewer.exe\") | where InitiatingProcessFileName in~ (\"powershell.exe\",\"pwsh.exe\")\nThe attacker launched cmd.exe and dumped lsass.exe using comsvcs.dll.",
+      "expected": []
+    },
+    {
+      "name": "real: documentation links and big services are not indicators",
+      "complete": true,
+      "text": "Learn more at https://learn.microsoft.com/en-us/defender-xdr/incident-queue and see pic.twitter.com/abc123. The attackers used a phishing page on chatgpt.com. Report issues to security@btcpayserver.org.",
+      "expected": []
+    },
+    {
+      "name": "real: a fixed version named in remediation is not a malicious package",
+      "complete": true,
+      "text": "Users should upgrade immediately with pip install langflow==1.13.0, which fixes the flaw. The backup builds 13.0.3.63 are the fixed builds for this authorization bypass.",
+      "expected": [],
+      "forbidden": [
+        [
+          "package",
+          "langflow==1.13.0"
+        ],
+        [
+          "ip",
+          "13.0.3.63"
+        ]
+      ]
+    },
+    {
+      "name": "real: extensions that double as TLDs read as files, not hosts",
+      "complete": true,
+      "text": "The module libphp.so was replaced, /rootfs.rw/ was remounted, and the code reads os.name and user.email from java.io.File.",
+      "expected": [],
+      "forbidden": [
+        [
+          "domain",
+          "libphp.so"
+        ],
+        [
+          "domain",
+          "rootfs.rw"
+        ],
+        [
+          "domain",
+          "os.name"
+        ],
+        [
+          "domain",
+          "user.email"
+        ],
+        [
+          "domain",
+          "java.io"
+        ]
+      ]
+    },
+    {
+      "name": "real: masquerading copy is caught by its path, not its name",
+      "complete": true,
+      "text": "Indicators of Compromise\nC2 for Windows Beacon\n185.186.245[.]144\nd726a8b4886c636f76ca6d30ef6a6ff4\nc:\\windows\\temp\\svchost.exe",
+      "expected": [
+        [
+          "ip",
+          "185.186.245.144"
+        ],
+        [
+          "hash",
+          "d726a8b4886c636f76ca6d30ef6a6ff4"
+        ],
+        [
+          "path",
+          "c:\\windows\\temp\\svchost.exe"
+        ]
+      ],
+      "forbidden": [
+        [
+          "filetype",
+          "svchost.exe"
+        ]
+      ]
+    },
+    {
+      "name": "real: advisory that names malicious IPs in Dutch",
+      "complete": false,
+      "text": "Er zijn meldingen van kwaadaardige IP-adressen die exploitatiepogingen uitvoeren, waaronder 74.82.197.86 en 38.54.50.151.",
+      "expected": [
+        [
+          "ip",
+          "74.82.197.86"
+        ],
+        [
+          "ip",
+          "38.54.50.151"
+        ]
+      ]
+    },
+    {
+      "name": "synthetic: documentation, loopback and CDN addresses are not indicators",
+      "complete": true,
+      "text": "The C2 server at 203.0.113.5 and 127.0.0.1 and 0.0.0.0, proxied behind Cloudflare at 104.18.14.219. The beacon also pings 8.8.8.8 and the 0.0.0.0/0 route.",
+      "expected": []
+    },
+    {
+      "name": "real: an Android package in an indicator table is not a domain",
+      "complete": true,
+      "text": "Indicators of Compromise\ncom.abc.nexus\nMalicious app\nmqtt.szbboys[.]com\nC2 server",
+      "expected": [
+        [
+          "domain",
+          "mqtt.szbboys.com"
+        ]
+      ],
+      "forbidden": [
+        [
+          "domain",
+          "com.abc.nexus"
+        ]
+      ]
+    },
+    {
+      "name": "real: a narrow table column breaks a SHA-1 with a space",
+      "complete": true,
+      "text": "IoCs\nFiles\nSHA-1\nFilename\nDetection\nDescription\n32D0C3300825B0BB991C 4A8F1E6244F0AD2DA989\nyinkaroj.exe\nWin64/Stealc.A\nStealc infostealer.",
+      "expected": [
+        [
+          "hash",
+          "32d0c3300825b0bb991c4a8f1e6244f0ad2da989"
+        ],
+        [
+          "filetype",
+          "yinkaroj.exe"
+        ]
+      ]
+    },
+    {
+      "name": "real: MD5, SHA-1 and SHA-256 in consecutive rows stay three hashes",
+      "complete": true,
+      "text": "File Hashes\n5318f29ef434341d989d543b14fd2a48\n6546801898d0b32f5050f49c5302f0366d630cc9\n158215c7371e868f3d0c7fd2e92f05026a8678a3635629d89bd6042ee543278a\n20dc8f1b8a313336c14e03bcb71ff6c8",
+      "expected": [
+        [
+          "hash",
+          "5318f29ef434341d989d543b14fd2a48"
+        ],
+        [
+          "hash",
+          "6546801898d0b32f5050f49c5302f0366d630cc9"
+        ],
+        [
+          "hash",
+          "158215c7371e868f3d0c7fd2e92f05026a8678a3635629d89bd6042ee543278a"
+        ],
+        [
+          "hash",
+          "20dc8f1b8a313336c14e03bcb71ff6c8"
         ]
       ]
     }

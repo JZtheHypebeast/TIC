@@ -50,7 +50,20 @@ CLASSIFICATION_LABELS = {
     "informational": "Informational",
     "other": "Other",
 }
-INDICATOR_TYPES = {"ip": "IP addresses", "cidr": "IP ranges", "domain": "Domains", "url": "URLs", "hash": "File hashes", "email": "Email addresses"}
+INDICATOR_TYPES = {
+    "ip": "IP addresses",
+    "cidr": "IP ranges",
+    "domain": "Domains",
+    "url": "URLs",
+    "hash": "File hashes",
+    "email": "Email addresses",
+    "filetype": "File names",
+    "path": "File paths",
+    "registry_key": "Registry keys",
+    "package": "Malicious packages",
+    "wallet": "Crypto wallets",
+    "mutex": "Mutexes",
+}
 SEVERITIES = ("CRITICAL", "HIGH", "MEDIUM", "LOW")
 _ATTACK_PATTERNS = [
     (name, re.compile(r"\b(?:" + "|".join(re.escape(term) for term in terms) + r")\b", re.IGNORECASE)) for name, terms in ATTACK_TYPES

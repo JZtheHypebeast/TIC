@@ -81,6 +81,7 @@ class _Report(ReportLayout):
         self.at_a_glance()
         self.overview()
         self.bank_risk()
+        self.week_comparison()
         if self.c.page_number == 1:
             self.new_page()
         self.war_signals()
@@ -107,6 +108,32 @@ class _Report(ReportLayout):
                 ("Regional conflict trend", trend["overall"], f"{trend['escalating']} escalating · {trend['de_escalating']} de-escalating", trend_color),
                 (f"High relevance to {self.bank}", f"{relevance['High']:,}", f"{relevance['Medium']} medium · {relevance['Low']} low", INK_2),
             ]
+        )
+
+    def week_comparison(self) -> None:
+        history = self.data.get("history") if isinstance(self.data.get("history"), dict) else {}
+        rows = [row for row in history.get("runs") or [] if isinstance(row, dict)]
+        current = history.get("current") if isinstance(history.get("current"), dict) else None
+        if not rows or not current:
+            return
+        self.section(
+            f"Compared with the last {history.get('days', 7)} days",
+            "Earlier runs are counted the same way as this one: one development per story.",
+            keep=90,
+        )
+        direction = str(history.get("direction") or "")
+        word = {"Rising": "is higher than", "Falling": "is lower than", "Steady": "is about the same as"}.get(direction, "compares with")
+        self.y += self.paragraph(
+            MARGIN,
+            self.y,
+            WIDTH,
+            f"Armed activity in the focus region {word} earlier this week. {_plural(int(history.get('new') or 0), 'development is', 'developments are')} new and "
+            f"{_plural(int(history.get('continuing') or 0), 'continues', 'continue')} from an earlier run.",
+            size=9.5,
+        ) + 6
+        self.table(
+            [("Run", 86, "left"), ("Developments", 72, "right"), ("In region", 54, "right"), ("Armed activity", 84, "right"), ("Action required", 90, "right"), ("Posture", 62, "left"), ("Trend", 67.28, "left")],
+            [_week_row(row, RISK_COLORS) for row in rows] + [_week_row(current, RISK_COLORS, latest=True)],
         )
 
     def overview(self) -> None:
@@ -255,13 +282,15 @@ class _Report(ReportLayout):
         top = self.y
         risk = str(item.get("risk_level") or "Low")
         self.c.rect(MARGIN, top + 3, 6, 6, RISK_COLORS.get(risk, RISK_COLORS["Low"]), radius=3)
+        seen_since = f"Continuing since {_date(item.get('first_seen'))}" if item.get("first_seen") else ""
         self.y += self.paragraph(MARGIN + 12, top, WIDTH - 12, title, size=9.5, bold=True, max_lines=2, link=str(item.get("url") or "")) + 3
         relevance = str((item.get("cba") or {}).get("level") or "Low")
         meta = " · ".join(
             part
             for part in (
-                _publisher(item),
+                _reported_by(item),
                 _date(item.get("published")),
+                seen_since,
                 f"Risk {risk}",
                 f"Trend {item.get('trend') or 'Stable'}",
                 f"Relevance to {self.bank} {relevance}",
@@ -322,13 +351,15 @@ class _Report(ReportLayout):
             collection += (
                 f"{filtering.get('fetched', 0):,} items fetched, {filtering['in_window']:,} published in the last {self.hours} hours. "
                 f"{_plural(filtering.get('duplicates', 0), 'duplicate')} and {removed} items that were not security or geopolitical news were removed, "
-                f"leaving {_plural(len(self.items), 'development')}"
+                f"and {filtering.get('same_story', 0)} further reports of the same event were merged, leaving {_plural(len(self.items), 'development')}"
             )
         else:
             collection += f"{_plural(len(self.items), 'development')} analysed"
         if "llm_enriched" in summary:
             collection += f", {summary['llm_enriched']} of them analysed by the language model"
         collection += "."
+        if (self.data.get("window") or {}).get("caught_up"):
+            collection += f" The window was extended to {self.hours} hours to cover the time since the previous run."
         if failed:
             collection += " Unavailable: " + "; ".join(f"{urlparse(str(row.get('url') or '')).hostname or row.get('url')} ({row.get('error') or 'unavailable'})" for row in failed) + "."
         self.section("Sources and method", keep=60)
@@ -338,8 +369,9 @@ class _Report(ReportLayout):
             "Saba, Sint Eustatius); Venezuela and Colombia; the wider Caribbean (the islands, the Caribbean Sea, Guyana, Suriname, French "
             "Guiana, Belize and Panama); or the rest of the world. TIC's local language model proposes the aggressor, target, war signals and "
             "trend. A war signal or trend is kept only when its evidence phrase appears in the report, and an aggressor or target only when "
-            "the report names it. Relevance to the bank combines proximity, active war signals, the escalation trend and the channels the "
-            "development touches. Most items are headlines with a short summary, so open the source before acting on one."
+            "the report names it; keyword rules also check every item, so an attack the model missed is still flagged. Reports of one event from "
+            "several outlets count as one development. Relevance to the bank combines proximity, active war signals, the escalation trend and "
+            "the channels the development touches. Most items are headlines with a short summary, so open the source before acting on one."
         )
         self.need(self.measure(notes, WIDTH, size=7.5) + 10)
         self.y += 4
@@ -357,6 +389,30 @@ def _publisher(item: dict[str, Any]) -> str:
     if "publisher" not in item and "news.google." in str(item.get("url") or ""):
         return split_publisher(str(item.get("title") or ""))[2]
     return (urlparse(str(item.get("url") or "")).hostname or "").removeprefix("www.")
+
+
+def _reported_by(item: dict[str, Any]) -> str:
+    """The outlet, and how many others carried the same story."""
+    others = int(item.get("report_count") or 1) - 1
+    publisher = _publisher(item)
+    return f"{publisher} and {_plural(others, 'other outlet')}" if others > 0 else publisher
+
+
+def _week_row(row: dict[str, Any], risk_colors: dict[str, str], *, latest: bool = False) -> list[Any]:
+    try:
+        label = day_label(date.fromisoformat(str(row.get("date"))))
+    except ValueError:
+        label = str(row.get("date") or "")
+    posture = str(row.get("posture") or "Low")
+    return [
+        {"text": f"{label} (this run)" if latest else label, "bold": latest},
+        str(row.get("developments", 0)),
+        str(row.get("focus", 0)),
+        str(row.get("hostile_focus", 0)),
+        str(row.get("action_required", 0)),
+        {"text": posture, "dot": risk_colors.get(posture, risk_colors["Low"])},
+        str(row.get("trend") or "Stable"),
+    ]
 
 
 def _actors(item: dict[str, Any]) -> str:

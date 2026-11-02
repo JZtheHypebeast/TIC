@@ -15,19 +15,32 @@ BOILERPLATE_TERMS = [
     "advert",
     "all rights reserved",
 ]
+_BOILERPLATE_MAX_WORDS = 12
 TRAILING_SECTION_MARKERS = [
     "related articles",
     "recent news",
     "hot this week",
     "topics",
+    "top stories this week",
+    "popular this week",
+    "trending news",
+    "latest news",
+    "featured resources",
+    "you might also like",
+    "recommended for you",
+    "related posts",
+    "related content",
+    "related articles more from author",
+    "more from author",
 ]
 
 
 def strip_html(raw_html: str) -> str:
     """Convert HTML into rough plain text."""
-    text = re.sub(r"(?i)</(p|div|li|br|h[1-6]|td|th|tr|table)\s*>", "\n", raw_html)
-    text = re.sub(r"<script[\s\S]*?</script>", " ", text, flags=re.IGNORECASE)
+    text = re.sub(r"<script[\s\S]*?</script>", " ", raw_html, flags=re.IGNORECASE)
     text = re.sub(r"<style[\s\S]*?</style>", " ", text, flags=re.IGNORECASE)
+    # Indicator lists are often one <pre> or a run of <br>; each entry must stay on its own line.
+    text = re.sub(r"(?i)</(p|div|li|br|h[1-6]|td|th|tr|table|pre)\s*>|<br\s*/?>", "\n", text)
     text = re.sub(r"<[^>]+>", " ", text)
     text = html.unescape(text)
     text = text.replace("\r\n", "\n").replace("\r", "\n")
@@ -51,7 +64,8 @@ def clean_article_text(raw_html_or_text: str, min_words: int = 30) -> str:
         if not line:
             continue
         low = line.lower()
-        if any(term in low for term in BOILERPLATE_TERMS):
+        # Only short lines are page furniture; "steals session cookies" in a sentence is the story.
+        if len(line.split()) <= _BOILERPLATE_MAX_WORDS and any(term in low for term in BOILERPLATE_TERMS):
             continue
         lines.append(line)
 
@@ -132,7 +146,7 @@ def _truncate_trailing_sections(text: str) -> str:
     minimum_offset = int(len(text) * 0.3)
     offset = 0
     for line in text.split("\n"):
-        heading = line.strip().lower().rstrip(":")
+        heading = re.sub(r"^\W+", "", line.strip().lower()).rstrip(":")
         if offset >= minimum_offset and heading in TRAILING_SECTION_MARKERS:
             return text[:offset].strip()
         offset += len(line) + 1

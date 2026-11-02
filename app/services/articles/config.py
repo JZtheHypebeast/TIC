@@ -103,6 +103,7 @@ class ArticlesConfig:
     follow_cited_reports: bool = True
     cited_report_sources: tuple[str, ...] = tuple(DEFAULT_CITED_REPORT_SOURCES)
     max_cited_reports: int = 2
+    catch_up_max_hours: int = 168
 
     @classmethod
     def from_app_config(cls, app_config: dict[str, Any]) -> "ArticlesConfig":
@@ -128,6 +129,7 @@ class ArticlesConfig:
                 for source in _parse_csv(block.get("cited_report_sources_csv"), DEFAULT_CITED_REPORT_SOURCES)
             ),
             max_cited_reports=max(0, int(block.get("max_cited_reports", 2))),
+            catch_up_max_hours=int(block.get("catch_up_max_hours", 168)),
         )
 
 

@@ -1,6 +1,8 @@
 geofeed:
   enabled: true
   lookback_hours: 24
+  # A standard 24-hour run also reaches back to the last finished run, up to this many hours (0 turns it off).
+  catch_up_max_hours: 168
   allow_network: true
   max_items_per_feed: 30
   compare_enabled: false
@@ -10,4 +12,4 @@ geofeed:
   amplifiers_csv: port:1,pipeline:2,refinery:2,carrier:3,task force:2
   dampeners_csv: exercise:2,drill:2,analysis:1,opinion:2
   relevance_filter_enabled: true
-  relevance_exclude_terms_csv: movie,film,box office,trailer,tv series,tv show,episode,season finale,netflix,hbo,disney+,prime video,celebrity,red carpet,oscars,grammys,billboard,concert tour,premiere,sitcom,reality show,yankees,nba,nfl,mlb,uefa,fifa,premier league,world cup qualifier,matchday
+  relevance_exclude_terms_csv: movie,film,box office,trailer,tv series,tv show,episode,season finale,netflix,hbo,disney+,prime video,celebrity,red carpet,oscars,grammys,billboard,concert tour,premiere,sitcom,reality show,yankees,nba,nfl,mlb,uefa,fifa,premier league,world cup qualifier,matchday,concacaf,conmebol,nations league,copa america,gold cup,olympics,super bowl

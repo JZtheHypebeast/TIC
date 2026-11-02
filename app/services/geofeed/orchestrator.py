@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+from dataclasses import replace
 from pathlib import Path
 import json
 from datetime import datetime, timedelta, timezone
@@ -17,14 +18,18 @@ from app.services.geofeed.analysis import NOT_SPECIFIED, analyze, assess, decisi
 from app.services.geofeed.classifier import classify_domain, escalation_score, infer_event_type, summary_metrics
 from app.services.geofeed.comparator import attach_comparison_flags, changed_count
 from app.services.geofeed.config import GeoFeedConfig
+from app.services.geofeed.history import compare_with_history
 from app.services.geofeed.rss_client import GeoFeedEntry, fetch_entries
+from app.services.geofeed.stories import group_stories
 from app.reporting.builders.pdf_layout import organization_name
 from app.storage.repository import Repository
+from app.storage.run_windows import collection_window_hours
 from app.utils.healthcare_relevance import compute_financial_relevance, compute_healthcare_relevance
 
 
 CATEGORY = "geofeed"
 _SIGNAL_DOMAINS = {"naval": "maritime", "blockade": "maritime", "air": "air", "airspace": "air", "strike": "", "ground": "land"}
+_MAX_OTHER_HEADLINES = 8  # of one story, given to the LLM as extra evidence
 
 
 def collect(
@@ -37,7 +42,11 @@ def collect(
     cfg = GeoFeedConfig.from_app_config(config)
     active_profile = _active_profile_name(config)
     end = datetime.now(timezone.utc)
+    requested_hours = cfg.lookback_hours
+    cfg = replace(cfg, lookback_hours=collection_window_hours(repository, CATEGORY, requested_hours, end, max_hours=cfg.catch_up_max_hours))
     start = end - timedelta(hours=cfg.lookback_hours)
+    if cfg.lookback_hours != requested_hours:
+        logger.info("GeoFeed: window extended to %s hours to cover the time since the last finished run", cfg.lookback_hours)
     progress_bar(0, 100, prefix="GeoFeed", status="initializing")
     progress_bar(100, 100, prefix="GeoFeed", status="initializing done")
 
@@ -78,15 +87,17 @@ def collect(
     filtered, filtering["duplicates"] = _dedupe(relevant)
     on_topic = [entry for entry in filtered if is_on_topic(_entry_text(entry))]
     filtering["off_topic"] = len(filtered) - len(on_topic)
-    filtered = on_topic
-    filtering["analysed"] = len(filtered)
+    stories = group_stories(on_topic, _headline)
+    filtering["same_story"] = len(on_topic) - len(stories)
+    filtering["analysed"] = len(stories)
     logger.info(
-        "GeoFeed: removed duplicates=%s off-topic=%s; analysing=%s",
+        "GeoFeed: removed duplicates=%s off-topic=%s; merged same-story reports=%s; analysing=%s",
         filtering["duplicates"],
         filtering["off_topic"],
-        len(filtered),
+        filtering["same_story"],
+        len(stories),
     )
-    progress_bar(100, 100, prefix="GeoFeed", status=f"relevance filter done ({len(filtered)} kept)")
+    progress_bar(100, 100, prefix="GeoFeed", status=f"relevance filter done ({len(stories)} stories)")
     organization = organization_name(config)
 
     enriched: list[dict[str, Any]] = []
@@ -109,24 +120,25 @@ def collect(
             llm_enriched=llm_enriched,
             comparison_markdown=None,
             comparison_error=None,
-            progress={"processed": 0, "total": len(filtered)},
+            progress={"processed": 0, "total": len(stories)},
             filtering=filtering,
         ),
     )
 
-    progress_bar(0, max(len(filtered), 1), prefix="GeoFeed", status=f"LLM enrichment 0/{len(filtered)}")
+    progress_bar(0, max(len(stories), 1), prefix="GeoFeed", status=f"LLM enrichment 0/{len(stories)}")
     llm_start = datetime.now(timezone.utc)
-    for index, entry in enumerate(filtered, start=1):
-        _render_entry_progress(index - 1, len(filtered), llm_start, entry.title or "Untitled")
-        text = _entry_text(entry)
+    for index, story in enumerate(stories, start=1):
+        entry = _lead_report(story)
+        _render_entry_progress(index - 1, len(stories), llm_start, entry.title or "Untitled")
+        headline, feed_summary, publisher = _report_parts(entry)
+        reports = _story_reports(story)
+        # Every outlet's headline is evidence: one names the attacker, another the place or the toll.
+        evidence = _story_text(story, headline, feed_summary)
+        text = f"{headline}\n{evidence}".strip()
         score, reasons = escalation_score(text, cfg.signal_weights, cfg.amplifiers, cfg.dampeners)
-        if "news.google." in entry.url:
-            headline, feed_summary, publisher = split_publisher(entry.title, entry.summary)
-        else:
-            headline, feed_summary, publisher = entry.title.strip(), entry.summary.strip(), ""
         prompt = geofeed_prompts.build_assessment_prompt(
             headline,
-            "\n".join(part for part in (headline, feed_summary) if part),
+            text,
             organization=organization,
             profile_context=active_profile,
         )
@@ -142,7 +154,7 @@ def collect(
             logger.warning(
                 "GeoFeed: LLM enrichment failed for entry %s/%s (%s): %s",
                 index,
-                len(filtered),
+                len(stories),
                 (entry.title or "untitled")[:120],
                 exc,
             )
@@ -151,10 +163,10 @@ def collect(
                 entry=entry,
                 error=str(exc),
                 index=index,
-                total=len(filtered),
+                total=len(stories),
             )
 
-        analysis = analyze(headline, feed_summary, llm_summary)
+        analysis = analyze(headline, evidence, llm_summary, headlines=[report["title"] for report in reports])
         actors = [name for name in (analysis["aggressor"], analysis["target"]) if name != NOT_SPECIFIED]
         signal_domains = {_SIGNAL_DOMAINS[signal["type"]] for signal in analysis["war_signals"]} - {""}
 
@@ -173,6 +185,8 @@ def collect(
             "signals": reasons,
             "publisher": publisher,
             "feed_summary": feed_summary,
+            "reports": reports,
+            "report_count": len(reports),
             "summary": analysis["summary"] or feed_summary or headline or NOT_SPECIFIED,
             "primary_actors": ", ".join(actors) or ", ".join(analysis["countries"][:3]) or NOT_SPECIFIED,
             "countries_involved": ", ".join(analysis["countries"]) or NOT_SPECIFIED,
@@ -220,11 +234,11 @@ def collect(
                 llm_enriched=llm_enriched,
                 comparison_markdown=None,
                 comparison_error=None,
-                progress={"processed": index, "total": len(filtered)},
+                progress={"processed": index, "total": len(stories)},
                 filtering=filtering,
             ),
         )
-        _render_entry_progress(index, len(filtered), llm_start, entry.title or "Untitled")
+        _render_entry_progress(index, len(stories), llm_start, entry.title or "Untitled")
     progress_bar(
         100,
         100,
@@ -236,6 +250,13 @@ def collect(
     if not compared:
         compared = [_offline_placeholder(end)]
         _append_partial_entry(run_dir=run_dir, record=compared[0])
+    history = compare_with_history(
+        compared,
+        assess(compared),
+        repository.results_root if repository is not None else None,
+        now=end,
+        exclude_dir=run_dir,
+    )
 
     comparison_markdown = None
     comparison_error = None
@@ -279,6 +300,7 @@ def collect(
         filtering=filtering,
     )
     payload["sources"]["feed_health"] = feed_health
+    payload["history"] = history
     progress_bar(0, 100, prefix="GeoFeed", status="writing outputs")
     _write_partial_snapshot(run_dir=run_dir, repository=repository, payload=payload)
     progress_bar(100, 100, prefix="GeoFeed", status="done")
@@ -289,6 +311,44 @@ def _entry_text(entry: GeoFeedEntry) -> str:
     """Build model/classifier text from normalized title and summary."""
     parts = [entry.title.strip(), entry.summary.strip()]
     return "\n".join(part for part in parts if part).strip()
+
+
+def _report_parts(entry: GeoFeedEntry) -> tuple[str, str, str]:
+    """(headline, summary, publisher); news aggregators append the publisher to the title and summary."""
+    if "news.google." in entry.url:
+        return split_publisher(entry.title, entry.summary)
+    return entry.title.strip(), entry.summary.strip(), ""
+
+
+def _headline(entry: GeoFeedEntry) -> str:
+    return _report_parts(entry)[0]
+
+
+def _lead_report(story: list[GeoFeedEntry]) -> GeoFeedEntry:
+    """The report that says most about the story, newest first among equals."""
+    return max(story, key=lambda entry: (len(_report_parts(entry)[1]), entry.published.timestamp() if entry.published else 0.0))
+
+
+def _story_text(story: list[GeoFeedEntry], headline: str, summary: str) -> str:
+    """The lead's summary and the other outlets' headlines and summaries, each said once."""
+    parts = [summary]
+    for entry in story:
+        other_headline, other_summary, _publisher = _report_parts(entry)
+        parts.extend((other_headline, other_summary))
+    unique = [part for part in dict.fromkeys(part.strip() for part in parts) if part and part != headline]
+    return "\n".join(unique[: _MAX_OTHER_HEADLINES + 1])
+
+
+def _story_reports(story: list[GeoFeedEntry]) -> list[dict[str, Any]]:
+    return [
+        {
+            "title": _report_parts(entry)[0],
+            "url": entry.url,
+            "publisher": _report_parts(entry)[2] or (urlparse(entry.url).hostname or "").removeprefix("www."),
+            "published": entry.published.isoformat() if entry.published else None,
+        }
+        for entry in story
+    ]
 
 
 def _filter_by_window(entries: list[GeoFeedEntry], cutoff: datetime) -> list[GeoFeedEntry]:
@@ -441,6 +501,7 @@ def _build_payload(
         "generated_at": generated_at.isoformat(timespec="seconds"),
         "window": {
             "hours": cfg.lookback_hours,
+            "caught_up": cfg.lookback_hours > 24,
             "start": start.isoformat(timespec="seconds"),
             "end": generated_at.isoformat(timespec="seconds"),
         },

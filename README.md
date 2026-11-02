@@ -155,11 +155,14 @@ Feeds and sources:
 
 Threat actor and ATT&CK reference data:
 - `config/actors/threat_actors.yaml`
-- `config/mitre/enterprise_attack_techniques.json`
+- `config/mitre/enterprise_attack_techniques.json`: ATT&CK Enterprise v20 with each technique's tactics. Retired
+  IDs stay in the file with `replaced_by`, so a report that cites an old ID maps to the current technique.
 
 IOC reference data:
 - `config/iana_tlds.txt`: IANA top-level domains used to validate domain IOCs. Refresh it occasionally from
   https://data.iana.org/TLD/tlds-alpha-by-domain.txt (new TLDs are otherwise not recognised).
+- `config/ioc_benign_domains.txt`: services that are never indicators, and shared platforms where only a named
+  subdomain or URL can be one. Add a domain here when a harmless one reaches the indicator lists.
 
 ## Collection Sources
 All sources work without API keys or extra dependencies.
@@ -172,18 +175,33 @@ All sources work without API keys or extra dependencies.
   - FIRST EPSS: probability of exploitation in the next 30 days.
 - Articles:
   - Security news and vendor research feeds (`config/feeds/articles.yaml`).
-  - When a news article links to a vendor research report, that report is fetched once for its indicators.
-    The sites are listed in `articles.cited_report_sources_csv`, and following can be switched off with
-    `articles.follow_cited_reports: false`.
+  - When a news article links to a vendor research report, that report is fetched once for its indicators
+    and techniques. The sites are listed in `articles.cited_report_sources_csv`, and following can be switched
+    off with `articles.follow_cited_reports: false`.
+  - A value is an indicator only with evidence that it is the attacker's: the author defanged it, it is in an
+    indicator section, it is a file hash or sits in a hash's table row, or the sentence says so
+    (`app/services/articles/ioc_evidence.py`). Non-public addresses, CDNs, major services and system programs
+    never count. Each kept indicator records `evidence` and `confidence`; each rejected value is in
+    `iocs_rejected` with its reason, so a run can be audited and the rules tuned.
+  - `mitre_techniques` lists the ATT&CK techniques a report shows the attacker using, each with the proving
+    sentence: IDs the report states, or behaviour rules read from the story (`app/services/articles/ttp.py`).
+    The LLM is not asked: it could not map techniques reliably. Advice, what a flaw could allow, and background
+    on other campaigns do not count.
 - GeoFeed:
   - News searches and regional OSINT feeds (`config/feeds/geofeed.yaml`), led by Aruba, the Dutch Caribbean
     (English and Dutch), Caribbean naval and air activity, the Caribbean islands and Venezuela.
-  - Duplicate headlines and items that are not security or geopolitical news are dropped before analysis.
+  - Duplicate headlines and items that are not security or geopolitical news are dropped before analysis, and
+    reports of one event from several outlets become one development (`app/services/geofeed/stories.py`).
   - Each development is placed by proximity to Aruba (Aruba, Dutch Caribbean, Venezuela and Colombia, wider
     Caribbean, rest of world). The LLM proposes aggressor, target, war signals (naval, combat aircraft,
     strikes, ground forces, blockades, airspace closures) and trend; each is kept only when the item's own
     text supports it (`app/services/geofeed/analysis.py`). Relevance to the bank and its risk channels (fuel
-    prices, sanctions, tourism, shipping, migration, cyber, dollar funding) are computed from these.
+    prices, sanctions, tourism, shipping, migration, cyber, dollar funding) are computed from these. A headline
+    naming an attack counts as a strike even if the LLM missed it.
+  - `history` in the results and the report compare a run with the previous seven days, counted the same way;
+    each development is marked new or continuing (`app/services/geofeed/history.py`).
+- Articles and GeoFeed: a standard 24-hour run reaches back to the last finished run, so nothing published between
+  runs is missed, up to `catch_up_max_hours` (168; 0 turns it off). A window you pick yourself is respected.
 - Every run records per-feed status in `sources.feed_health`. The web UI shows it under
   System → Source health, which can also check every source live.
 

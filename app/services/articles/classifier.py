@@ -10,6 +10,8 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import urlparse
 
+from app.services.articles.ioc_evidence import SANDBOX_HOSTS, IocScreen
+
 
 def classify_article(
     text: str,
@@ -120,8 +122,11 @@ def _touches(marks: list[int], start: int, end: int) -> bool:
     return index < len(marks) and marks[index] <= end
 
 
-def extract_iocs(text: str, source_urls: list[str] | None = None) -> list[dict[str, str]]:
-    """Extract article IOCs while suppressing source-site self references."""
+def extract_iocs(text: str, source_urls: list[str] | None = None, rejected: list[dict[str, str]] | None = None) -> list[dict[str, str]]:
+    """Extract the article's indicators of compromise; only values with evidence behind them are returned.
+
+    Values that look like indicators but were dropped are appended to `rejected` with the reason.
+    """
     if not text:
         return []
 
@@ -185,13 +190,12 @@ def extract_iocs(text: str, source_urls: list[str] | None = None) -> list[dict[s
         if _valid_host(domain) and domain not in source_domains:
             found.append({"type": "email", "value": match.group(0).lower()})
     found.extend(_extract_package_iocs(text))
-    found.extend(_extract_code_symbol_iocs(text))
     found.extend(_extract_registry_iocs(text))
     found.extend(_extract_mutex_iocs(text))
     found.extend(_extract_campaign_id_iocs(text))
     found.extend(_extract_k8s_artifacts(text))
     found.extend(_extract_path_iocs(text))
-    found.extend(_extract_command_iocs(text))
+    found.extend(_extract_wallet_iocs(text))
     hash_matches = list(_HASH_RE.finditer(text))
     for idx, match in enumerate(hash_matches):
         normalized = match.group(0).lower()
@@ -200,6 +204,10 @@ def extract_iocs(text: str, source_urls: list[str] | None = None) -> list[dict[s
                 continue
             if _is_commit_id(text, match.start()):
                 continue
+            if _is_identifier_fragment(text, match.start(), match.end()):
+                continue
+            if in_url(match.start(), match.end())[0] and not _in_sandbox_link(text, match.start()):
+                continue  # URL tokens, tracking ids and the like; only a sandbox link names a file by its hash
             next_start = hash_matches[idx + 1].start() if idx + 1 < len(hash_matches) else None
             found.append(
                 {
@@ -233,6 +241,10 @@ def extract_iocs(text: str, source_urls: list[str] | None = None) -> list[dict[s
         defanged = url_defanged or _touches(defang_marks, match.start(1), match.end(1))
         if value in KNOWN_SOFTWARE_NAMES:
             continue
+        if not inside_url and text[max(0, match.start(1) - 1) : match.start(1)] in {"/", "\\"}:
+            if _looks_like_filename(value):
+                found.append({"type": "filetype", "value": value, "context": _extract_file_context(text, value)})
+            continue  # a path component such as /rootfs.rw/ is neither a host nor, on its own, a file
         if text[match.end(1) : match.end(1) + 1] == "(":
             continue  # a call such as express.json() is code, not a file or host
         if _looks_like_filename(value):
@@ -272,7 +284,10 @@ def extract_iocs(text: str, source_urls: list[str] | None = None) -> list[dict[s
             continue
         seen.add(key)
         deduped.append(item)
-    return deduped
+    kept, dropped = IocScreen(text, defang_marks, source_domains).screen(deduped)
+    if rejected is not None:
+        rejected.extend(dropped)
+    return kept
 
 
 def ioc_boost_score(iocs: list[dict[str, Any]], boosts: dict[str, float] | None = None) -> float:
@@ -379,17 +394,31 @@ def _normalize_domain_ioc(value: str) -> str:
 
 
 def _extract_separated_hashes(text: str) -> list[tuple[str, int, int]]:
-    """Extract hashes split by whitespace/colons/hyphens, preserving offsets."""
-    pattern = re.compile(r"\b(?:[A-Fa-f0-9]{2}[\s:\-]?){16,64}\b")
+    """Extract hashes written as byte pairs (ab:cd:ef) or wrapped over two lines, preserving offsets.
+
+    Hyphens and line breaks are not separators: "8-4-4-4-12" is a UUID, and two complete hashes on
+    consecutive lines are two hashes, not one longer hash.
+    """
+    pattern = re.compile(r"\b[A-Fa-f0-9]{2}(?P<sep>[: ])[A-Fa-f0-9]{2}(?:(?P=sep)[A-Fa-f0-9]{2}){14,62}\b")
     out: list[tuple[str, int, int]] = []
     seen: set[tuple[str, int]] = set()
     for match in pattern.finditer(text):
         raw = match.group(0)
         compact = re.sub(r"[^A-Fa-f0-9]", "", raw).lower()
-        if len(compact) in {32, 40, 56, 64, 96, 128}:
+        if len(compact) in HASH_ALGORITHMS:
             key = (compact, match.start())
             if key not in seen:
                 out.append((compact, match.start(), match.end()))
+                seen.add(key)
+
+    # Narrow table columns break one hash with a space ("32D0C3300825B0BB991C 4A8F1E6244F0AD2DA989").
+    for match in re.finditer(r"(?<![A-Fa-f0-9])([A-Fa-f0-9]{8,64}) ([A-Fa-f0-9]{8,64})(?![A-Fa-f0-9])", text):
+        left, right = match.group(1), match.group(2)
+        combined = (left + right).lower()
+        if len(combined) in HASH_ALGORITHMS and len(left) not in HASH_ALGORITHMS and len(right) not in HASH_ALGORITHMS:
+            key = (combined, match.start())
+            if key not in seen:
+                out.append((combined, match.start(), match.end()))
                 seen.add(key)
 
     # Fallback for table rows where one hash is split across two wrapped lines.
@@ -423,8 +452,10 @@ def _extract_separated_hashes(text: str) -> list[tuple[str, int, int]]:
                 continue
             part2 = next_match.group(1)
             combined = (part1 + part2).lower()
-            if len(combined) not in {32, 40, 56, 64, 96, 128}:
+            if len(combined) not in HASH_ALGORITHMS:
                 continue
+            if len(part1) in HASH_ALGORITHMS and len(part2) in HASH_ALGORITHMS:
+                continue  # two complete hashes in consecutive rows
             start = offsets[idx] + match.start()
             end = offsets[idx + 1] + next_match.end(1)
             key = (combined, start)
@@ -446,12 +477,28 @@ def _is_wrapped_hash_fragment(text: str, start: int, end: int) -> bool:
         return False
     if text[end] not in {"\n", "\r"}:
         return False
-    tail = text[end + 1 : end + 80]
+    tail = text[end + 1 : end + 130]
     m = re.match(r"[A-Fa-f0-9]{8,}", tail)
     if not m:
         return False
+    if len(value) in HASH_ALGORITHMS and len(m.group(0)) in HASH_ALGORITHMS:
+        return False  # two complete hashes in consecutive rows
     combined_len = len(value) + len(m.group(0))
-    return combined_len in {32, 40, 56, 64, 96, 128}
+    return combined_len in HASH_ALGORITHMS
+
+
+def _is_identifier_fragment(text: str, start: int, end: int) -> bool:
+    """Part of a longer identifier: "anonymous-30b17a...", "5d41...-foo" or a token joined by "_"."""
+    return text[start - 1 : start] in {"-", "_"} or text[end : end + 1] in {"-", "_"}
+
+
+def _in_sandbox_link(text: str, start: int) -> bool:
+    """True when the hash at `start` is part of a link to a malware analysis service."""
+    url_start = text.rfind("http", max(0, start - 200), start)
+    if url_start < 0:
+        return False
+    host = _normalize_domain(text[url_start:start])
+    return any(host == name or host.endswith("." + name) for name in SANDBOX_HOSTS)
 
 
 FILE_EXTENSIONS = {
@@ -529,6 +576,19 @@ FILE_EXTENSIONS = {
     "dylib",
     "sys",
     "plist",
+    "so",
+    "xpi",
+    "crx",
+    "vsix",
+    "csproj",
+    "html",
+    "htm",
+    "xml",
+    "properties",
+    "config",
+    "ico",
+    "jsx",
+    "tsx",
 }
 # Well-known software whose names look like files or domains.
 KNOWN_SOFTWARE_NAMES = {
@@ -742,45 +802,19 @@ def _looks_like_false_domain_token(token: str, text: str, start: int, end: int) 
     return False
 
 
-def _extract_code_symbol_iocs(text: str) -> list[dict[str, str]]:
-    """Extract function/method style symbols as code IOC indicators."""
-    symbol_re = re.compile(r"\b([A-Za-z_][A-Za-z0-9_]*(?:\.[A-Za-z_][A-Za-z0-9_]*){1,4})\(\)")
-    out: list[dict[str, str]] = []
-    seen: set[str] = set()
-    for match in symbol_re.finditer(text):
-        value = match.group(1).strip()
-        key = value.lower()
-        if key in seen:
-            continue
-        seen.add(key)
-        out.append({"type": "code_symbol", "value": value})
-    dotted_re = re.compile(r"\b([A-Za-z_][A-Za-z0-9_]*\.(?:run|start|init|execute|spawn|connect|send|recv|load|import|eval|shell))\b")
-    for match in dotted_re.finditer(text):
-        value = match.group(1).strip()
-        key = value.lower()
-        if key in seen:
-            continue
-        seen.add(key)
-        out.append({"type": "code_symbol", "value": value})
-    return out
-
-
 def _extract_registry_iocs(text: str) -> list[dict[str, str]]:
     """Extract Windows registry key artifacts as IOC entries."""
     out: list[dict[str, str]] = []
     seen: set[str] = set()
-    patterns = [
-        re.compile(r"\b(?:HKEY_[A-Z_]+|HKLM|HKCU|HKCR|HKU|HKCC)\\[A-Za-z0-9_\\/\- .]{5,220}"),
-        re.compile(r"\bCurrentVersion\\(?:Run|RunOnce|RunServices|Policies\\Explorer\\Run)\\[A-Za-z0-9_\\/\- .]{2,120}", re.IGNORECASE),
-    ]
-    for pattern in patterns:
-        for match in pattern.finditer(text):
-            value = match.group(0).strip(" .,:;()[]{}\"'")
-            key = value.casefold()
-            if key in seen:
-                continue
-            seen.add(key)
-            out.append({"type": "registry_key", "value": value})
+    # Spaces belong to a key only when another backslash follows, so the sentence after it is not swallowed.
+    pattern = re.compile(r"\b(?:HKEY_[A-Z_]+|HKLM|HKCU|HKCR|HKU|HKCC)(?:\\{1,2}[A-Za-z0-9_.{}\-]+(?: [A-Za-z0-9_.{}\-]+){0,3}(?=\\))*\\{1,2}[A-Za-z0-9_.{}\-]+")
+    for match in pattern.finditer(text):
+        value = re.sub(r"\\{2,}", lambda _match: "\\", match.group(0)).strip(" .,:;()[]\"'")
+        key = value.casefold()
+        if key in seen:
+            continue
+        seen.add(key)
+        out.append({"type": "registry_key", "value": value})
     return out
 
 
@@ -812,8 +846,9 @@ def _extract_campaign_id_iocs(text: str) -> list[dict[str, str]]:
     """Extract explicit campaign identifiers from malware analysis text."""
     out: list[dict[str, str]] = []
     seen: set[str] = set()
+    # The value must be set off by ":" or "=" or quotes; "campaign identifiers" and "campaign name or" are prose.
     pattern = re.compile(
-        r"\bcampaign\s*(?:id|identifier|name)\s*[:=]?\s*[\"'`]?([A-Za-z0-9_.:\-]{2,64})[\"'`]?",
+        r"\bcampaign[\s_-]*(?:id|identifier|name)\b(?:\s*[:=]\s*[\"'`]?|\s+[\"'`])([A-Za-z0-9_.:\-]{2,64})",
         re.IGNORECASE,
     )
     for match in pattern.finditer(text):
@@ -836,16 +871,12 @@ def _extract_k8s_artifacts(text: str) -> list[dict[str, str]]:
     seen: set[tuple[str, str]] = set()
     patterns: list[tuple[str, re.Pattern[str]]] = [
         ("k8s_daemonset", re.compile(r"\bDaemonSet\s+named\s+[\"'`]?([A-Za-z0-9_.:-]{3,80})[\"'`]?", re.IGNORECASE)),
-        ("k8s_namespace", re.compile(r"\b(?:in|namespace)\s+[\"'`]?([a-z0-9-]{3,63})[\"'`]?\b", re.IGNORECASE)),
         ("container_name", re.compile(r"\bcontainer\s+named\s+[\"'`]?([A-Za-z0-9_.:-]{3,80})[\"'`]?", re.IGNORECASE)),
     ]
     for ioc_type, pattern in patterns:
         for match in pattern.finditer(text):
             value = str(match.group(1) or "").strip(" .,:;()[]{}\"'")
             if not value:
-                continue
-            # Keep namespace extraction tight to common malicious context.
-            if ioc_type == "k8s_namespace" and value not in {"kube-system"}:
                 continue
             key = (ioc_type, value.casefold())
             if key in seen:
@@ -855,41 +886,40 @@ def _extract_k8s_artifacts(text: str) -> list[dict[str, str]]:
     return out
 
 
+# Windows paths may hold spaces inside a folder name, never in the last segment (it would swallow the sentence).
+_WINDOWS_PATH_RE = re.compile(r"(?<![\w%])(?:[A-Za-z]:|%[A-Za-z_]+%)\\(?:[\w.$@()~-]+(?: [\w.$@()~-]+){0,3}\\)*[\w.$@()~-]+")
+# Unix paths only in the places malware writes to; other paths are usually product documentation.
+_UNIX_PATH_RE = re.compile(
+    r"(?<![\w.-])(?:/tmp|/var/tmp|/dev/shm|/etc/cron\.[a-z]+|/etc/systemd/system|/Library/Launch(?:Agents|Daemons)|~/Library/Launch(?:Agents|Daemons)|~/\.[A-Za-z0-9_-]+)(?:/[\w.@~-]+)+"
+)
+
+
 def _extract_path_iocs(text: str) -> list[dict[str, str]]:
-    """Extract suspicious filesystem path artifacts."""
+    """Extract full paths of files on disk (the location is what distinguishes a masquerading copy)."""
     out: list[dict[str, str]] = []
     seen: set[str] = set()
-    path_re = re.compile(r"\b(/[A-Za-z0-9._-]+(?:/[A-Za-z0-9._-]+){0,6})\b")
-    for match in path_re.finditer(text):
-        value = str(match.group(1) or "").strip()
-        if value in {"/", "/tmp", "/mnt"}:
-            continue
-        if not any(marker in value for marker in ("/tmp/pglog", "/mnt/host", "/kube-system")):
-            continue
-        key = value.casefold()
-        if key in seen:
-            continue
-        seen.add(key)
-        out.append({"type": "path", "value": value})
-    return out
-
-
-def _extract_command_iocs(text: str) -> list[dict[str, str]]:
-    """Extract explicit malicious command snippets as IOC-style artifacts."""
-    out: list[dict[str, str]] = []
-    seen: set[str] = set()
-    patterns = [
-        re.compile(r"\brm\s+-rf\s*/\s*(?:--no-preserve-root)?", re.IGNORECASE),
-        re.compile(r"\bStrictHostKeyChecking\+no\b", re.IGNORECASE),
-    ]
-    for pattern in patterns:
+    for pattern in (_WINDOWS_PATH_RE, _UNIX_PATH_RE):
         for match in pattern.finditer(text):
-            value = str(match.group(0) or "").strip()
+            value = match.group(0).rstrip(".,;:)")
+            if "." not in value.replace("\\", "/").rsplit("/", 1)[-1]:
+                continue  # a folder, not a file
             key = value.casefold()
             if key in seen:
                 continue
             seen.add(key)
-            out.append({"type": "command", "value": value})
+            out.append({"type": "path", "value": value})
+    return out
+
+
+def _extract_wallet_iocs(text: str) -> list[dict[str, str]]:
+    """Extract cryptocurrency addresses in the formats that cannot be mistaken for ordinary words."""
+    out: list[dict[str, str]] = []
+    seen: set[str] = set()
+    for match in re.finditer(r"(?<![\w])(?:0x[a-fA-F0-9]{40}|bc1[a-z0-9]{25,62})(?![\w])", text):
+        value = match.group(0)
+        if value not in seen:
+            seen.add(value)
+            out.append({"type": "wallet", "value": value})
     return out
 
 

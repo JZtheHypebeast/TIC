@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import unittest
 
+from app.services.llm.prompts.articles import build_prompt_from_raw
 from app.services.articles.orchestrator import (
     _ioc_value_present_in_text,
     _merge_validated_llm_iocs,
@@ -58,6 +59,10 @@ class ArticlesLlmIocValidationTest(unittest.TestCase):
         self.assertTrue(_ioc_value_present_in_text("email", "billing@secure-pay.top", raw_text))
         self.assertTrue(_ioc_value_present_in_text("url", "https://evil-cdn.com/a", raw_text))
         self.assertFalse(_ioc_value_present_in_text("ip", "45.12.9.80", raw_text))
+
+    def test_the_model_is_not_asked_for_techniques(self) -> None:
+        prompt = build_prompt_from_raw({"title": "t", "url": "https://x.example/a", "raw_text": "text"})
+        self.assertNotIn("mitre", prompt.lower())
 
     def test_rejects_domain_with_unknown_tld(self) -> None:
         self.assertEqual(_normalize_ioc_value("domain", "CL.TE"), "")
