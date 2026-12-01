@@ -1,0 +1,46 @@
+{
+  "addresses": [
+    {
+      "abuse_score": null,
+      "abuse_total_reports": null,
+      "abuse_total_reports_window_days": null,
+      "country": null,
+      "hosting_origin": "Unknown",
+      "ip": "82.109.187.230",
+      "is_tor": null,
+      "isp": null,
+      "kubernetes_signal": "Unknown",
+      "line_numbers": [
+        1
+      ],
+      "network_asn": null,
+      "network_owner": null,
+      "providers": [
+        {
+          "checked_at": "2026-10-18T20:56:01.017901+00:00",
+          "data": {},
+          "error": "AbuseIPDB API key is not configured.",
+          "provider": "abuseipdb",
+          "status": "missing_key"
+        },
+        {
+          "checked_at": "2026-10-18T20:56:01.017921+00:00",
+          "data": {},
+          "error": "VirusTotal API key is not configured.",
+          "provider": "virustotal",
+          "status": "missing_key"
+        }
+      ],
+      "proxy_signal": "Unknown",
+      "relay_signal": "Unknown (provider data does not establish whether traffic was relayed)",
+      "risk_explanation": "No usable AbuseIPDB score or VirusTotal malicious count was returned.",
+      "risk_level": "Unknown",
+      "usage_type": null,
+      "virustotal_analysis_stats": {},
+      "virustotal_reputation": null
+    }
+  ],
+  "generated_at": "2026-10-18T20:56:01.018023+00:00",
+  "input_errors": [],
+  "input_file": null
+}

@@ -1,0 +1,869 @@
+{
+  "brief": {
+    "executive_summary": "The threat landscape remains aggressive, with 60% of threat reports indicating vulnerability exploitation. The most referenced threat actor is Volt Typhoon, and 17 known exploited vulnerabilities were tracked. Notable reports include Government Linux Servers Targeted With SysGoRAT and Suspected AI-Generated Scripts and CyberStrikeAI in the wild: the use of AI in real-world attacks on organizations.\n\nThis high-risk posture poses a significant threat to our organization's security, and immediate action is required to mitigate this risk.",
+    "recommended_actions": [
+      "Within 48 hours, Vulnerability Management Team: patch or mitigate the 17 known exploited CVEs affecting monitored vendors, starting with CVE-2026-20182, CVE-2026-20127, CVE-2026-20079, and report closure status at the next risk review.",
+      "Within 7 days, Vulnerability Management Team: assess all 126 critical CVEs, beginning with Microsoft, and record a remediation decision for each.",
+      "Within 24 hours, SOC Team: load the 735 extracted indicators into blocking and detection controls and hunt for matches in the last 7 days of logs.",
+      "Within 7 days, SOC Team: confirm detection coverage for vulnerability exploitation techniques T1027, T1059.001, T1053.005 and close any gaps found.",
+      "Within 7 days, Threat Intelligence Team: brief IT and risk owners on Volt Typhoon tradecraft and confirm whether any related indicators were seen.",
+      "Within 7 days, Intelligence Lead: fix the cause of the 1 failed collection run so the next report has full coverage."
+    ],
+    "risk_posture": "High: The high number of vulnerability exploitation reports and known exploited vulnerabilities indicates a significant threat to our organization's security.",
+    "source": "llm"
+  },
+  "stats": {
+    "attack_types": {
+      "articles_without_type": 57,
+      "types": [
+        {
+          "articles": 128,
+          "high_priority": 127,
+          "name": "Vulnerability exploitation",
+          "share": 0.604,
+          "techniques": [
+            {
+              "articles": 10,
+              "id": "T1027",
+              "name": "Obfuscated Files or Information"
+            },
+            {
+              "articles": 10,
+              "id": "T1059.001",
+              "name": "PowerShell"
+            },
+            {
+              "articles": 6,
+              "id": "T1053.005",
+              "name": "Scheduled Task"
+            }
+          ]
+        },
+        {
+          "articles": 46,
+          "high_priority": 43,
+          "name": "Malware & infostealers",
+          "share": 0.217,
+          "techniques": [
+            {
+              "articles": 8,
+              "id": "T1027",
+              "name": "Obfuscated Files or Information"
+            },
+            {
+              "articles": 7,
+              "id": "T1059.001",
+              "name": "PowerShell"
+            },
+            {
+              "articles": 5,
+              "id": "T1204",
+              "name": "User Execution"
+            }
+          ]
+        },
+        {
+          "articles": 41,
+          "high_priority": 41,
+          "name": "Ransomware & extortion",
+          "share": 0.193,
+          "techniques": [
+            {
+              "articles": 6,
+              "id": "T1059.001",
+              "name": "PowerShell"
+            },
+            {
+              "articles": 3,
+              "id": "T1027",
+              "name": "Obfuscated Files or Information"
+            },
+            {
+              "articles": 3,
+              "id": "T1204",
+              "name": "User Execution"
+            }
+          ]
+        },
+        {
+          "articles": 30,
+          "high_priority": 29,
+          "name": "Phishing & social engineering",
+          "share": 0.142,
+          "techniques": [
+            {
+              "articles": 8,
+              "id": "T1204",
+              "name": "User Execution"
+            },
+            {
+              "articles": 4,
+              "id": "T1027",
+              "name": "Obfuscated Files or Information"
+            },
+            {
+              "articles": 3,
+              "id": "T1059.001",
+              "name": "PowerShell"
+            }
+          ]
+        },
+        {
+          "articles": 28,
+          "high_priority": 28,
+          "name": "Espionage & state-sponsored",
+          "share": 0.132,
+          "techniques": [
+            {
+              "articles": 4,
+              "id": "T1204",
+              "name": "User Execution"
+            },
+            {
+              "articles": 2,
+              "id": "T1027",
+              "name": "Obfuscated Files or Information"
+            },
+            {
+              "articles": 2,
+              "id": "T1055",
+              "name": "Process Injection"
+            }
+          ]
+        },
+        {
+          "articles": 19,
+          "high_priority": 19,
+          "name": "DDoS",
+          "share": 0.09,
+          "techniques": [
+            {
+              "articles": 2,
+              "id": "T1204",
+              "name": "User Execution"
+            },
+            {
+              "articles": 1,
+              "id": "T1027",
+              "name": "Obfuscated Files or Information"
+            },
+            {
+              "articles": 1,
+              "id": "T1027.002",
+              "name": "Software Packing"
+            }
+          ]
+        },
+        {
+          "articles": 17,
+          "high_priority": 14,
+          "name": "Data breach & leaks",
+          "share": 0.08,
+          "techniques": [
+            {
+              "articles": 2,
+              "id": "T1204",
+              "name": "User Execution"
+            }
+          ]
+        },
+        {
+          "articles": 12,
+          "high_priority": 7,
+          "name": "Credential theft & account takeover",
+          "share": 0.057,
+          "techniques": [
+            {
+              "articles": 2,
+              "id": "T1027",
+              "name": "Obfuscated Files or Information"
+            },
+            {
+              "articles": 1,
+              "id": "T1053.005",
+              "name": "Scheduled Task"
+            },
+            {
+              "articles": 1,
+              "id": "T1059.001",
+              "name": "PowerShell"
+            }
+          ]
+        },
+        {
+          "articles": 5,
+          "high_priority": 5,
+          "name": "Supply chain compromise",
+          "share": 0.024,
+          "techniques": [
+            {
+              "articles": 1,
+              "id": "T1055",
+              "name": "Process Injection"
+            },
+            {
+              "articles": 1,
+              "id": "T1059.001",
+              "name": "PowerShell"
+            }
+          ]
+        },
+        {
+          "articles": 4,
+          "high_priority": 4,
+          "name": "Fraud & financial crime",
+          "share": 0.019,
+          "techniques": []
+        }
+      ]
+    },
+    "classifications": [
+      {
+        "articles": 87,
+        "key": "vulnerability",
+        "label": "Vulnerability disclosure"
+      },
+      {
+        "articles": 81,
+        "key": "active_exploitation",
+        "label": "Active exploitation"
+      },
+      {
+        "articles": 13,
+        "key": "malware_campaign",
+        "label": "Malware campaign"
+      },
+      {
+        "articles": 12,
+        "key": "opinion_editorial",
+        "label": "Opinion"
+      },
+      {
+        "articles": 7,
+        "key": "product_update",
+        "label": "Product update"
+      },
+      {
+        "articles": 6,
+        "key": "research",
+        "label": "Threat research"
+      },
+      {
+        "articles": 4,
+        "key": "patch_advisory",
+        "label": "Patch or advisory"
+      },
+      {
+        "articles": 1,
+        "key": "informational",
+        "label": "Informational"
+      },
+      {
+        "articles": 1,
+        "key": "other",
+        "label": "Other"
+      }
+    ],
+    "coverage": [
+      {
+        "failed_runs": 1,
+        "incomplete_runs": 3,
+        "label": "Organizational awareness",
+        "last_run": "2026-11-02T16:31",
+        "pipeline": "organizational_awareness",
+        "runs": 8,
+        "unique_items": 1308
+      },
+      {
+        "failed_runs": 0,
+        "incomplete_runs": 0,
+        "label": "Threat articles",
+        "last_run": "2026-11-02T16:22",
+        "pipeline": "articles",
+        "runs": 4,
+        "unique_items": 212
+      },
+      {
+        "failed_runs": 0,
+        "incomplete_runs": 0,
+        "label": "GeoFeed",
+        "last_run": "2026-11-02T16:52",
+        "pipeline": "geofeed",
+        "runs": 4,
+        "unique_items": 239
+      }
+    ],
+    "daily_articles": [
+      {
+        "articles": 49,
+        "date": "2026-10-27"
+      },
+      {
+        "articles": 77,
+        "date": "2026-10-28"
+      },
+      {
+        "articles": 0,
+        "date": "2026-10-29"
+      },
+      {
+        "articles": 51,
+        "date": "2026-10-30"
+      },
+      {
+        "articles": 0,
+        "date": "2026-10-31"
+      },
+      {
+        "articles": 0,
+        "date": "2026-11-01"
+      },
+      {
+        "articles": 35,
+        "date": "2026-11-02"
+      }
+    ],
+    "geopolitical": {
+      "action_required": [
+        {
+          "countries": "Venezuela, Colombia",
+          "date": "2026-11-02",
+          "risk": "High",
+          "title": "At least 19 dead in Venezuela army attack on Colombian rebel camp",
+          "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQSUQtclJsYWx3MVdkRHVXa0RmMlFCWXhURk1La2lvc1kxd0ZNQ2RKRm5YUnZCWmdqVUV3bmtidUxrSFpWMW1jeHlNUnpxWklRS01qQWxlSGtFQTlvSkpCMGVmcE5jNEg1dDZyeGRveFZDeDdkSEtIY0s2MXNxSFRCdzBlbFgtSjRwVTF1aUgzS09icWt3RWp2cVhyRTRYQTFReG1LWlFGT1ZPRTBfX3RqVk85Q3ptRVdYcUVxTVN30gG-AUFVX3lxTFBJRC1yUmxhbHcxV2REdVdrRGYyUUJZeFRGTUtraW9zWTF3Rk1DZEpGblhSdkJaZ2pVRXdua2J1TGtIWlYxbWN4eU1SenFaSVFLTWpBbGVIa0VBOW9KSkIwZWZwTmM0SDV0NnJ4ZG94VkN4N2RIS0hjSzYxc3FIVEJ3MGVsWC1KNHBVMXVpSDNLT2Jxa3dFanZxWHJFNFhBMVF4bUtaUUZPVk9FMF9fdGpWTzlDem1FV1hxRXFNU3c?oc=5"
+        },
+        {
+          "countries": "Venezuela, Colombia",
+          "date": "2026-11-02",
+          "risk": "High",
+          "title": "19 Killed in Venezuelan Army Attack on Colombian Rebel Camp",
+          "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOTUd1NkxybFVCdHc0SzBacVctWkt0X0FjZ0VRcGFZMTA2Z1hQaEVIMVVFVjRXdjI0NzlpOUhqVHkxTmxxRG5fc1d1Tm9fZTZKSVF2enVhdGd3enBsU2pkZVgwNGh5VUVJYVJCUVByRnAwYi1qd0x5X1I1MGJtT3RILTVpcnBFbVJXbjFxSnFTU1poTEFRbE9veG1mVVRSQQ?oc=5"
+        },
+        {
+          "countries": "Venezuela, Colombia",
+          "date": "2026-11-01",
+          "risk": "High",
+          "title": "Several dead in Venezuelan army attack on Colombian leftist rebel camp",
+          "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQUnFrcldLQzUxclVZemxaWEdsUVFFY2hBWTlvX21ZT0h4Yzk5RDJFWmRTeExzdzJmUGE4d1Z4VkhYZVkwd3VsR1B5MWJWS0hneE1yQzl3WGlpVWtFV21sTEJxVDRXek1ob2hlLUtGOER2ZjVtRVdrNVo5TTc5NmVGSjA4Y1BLcUhRSkNGYndqbjAtcDBLdklyMHF0SWZvUnVKbno1Y2R1UFp4VG1Eb3NwSHNLNU83RzQ4UTJlcEJ3?oc=5"
+        },
+        {
+          "countries": "Venezuela",
+          "date": "2026-11-02",
+          "risk": "High",
+          "title": "Attack on rebel camp in Venezuela leaves 19 dead",
+          "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPdXFmWVVZYWdyQy1yV2xaWUpRUTExSUtxLTRuRlowVWp3WHBMQk9QNGs5ZExoUDlpalZRQzJhRURKaldsdk85ZVJxVnNkSlJZckExTzNnMmVaWW5FLUtnSHBiVGZiSW8zUzFKZXlySmxXZ3U3M0x5NlVhTGVmTnpURzVjR1JDbGF5TTl3TEdvZ3RPelpvb0JLSWhvMA?oc=5"
+        },
+        {
+          "countries": "El Salvador, Haiti",
+          "date": "2026-10-29",
+          "risk": "High",
+          "title": "Bukele's gang offensive goes abroad as El Salvador rushes troops to Haiti",
+          "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPSlNKcXRHam1PTFBqaExDOENsTlBKRE5lam9LZXVaVks2QlpENnlYVnZxYlZheUQyVWRLOU5LeGpRMFhxZzFxbndMYkJUWWROdUM5dU5fMzFsS3FNS0FtX2dVV0pWblNrd2pKMW80T1BYSVFUYVlqbTN6b0JHaWU4WmxBMGszUTVrOW81VWRXcDY5VUZYai0zUXhWa2cwUFZCdXlsSk5pYmdEZFZaMkUwLVo1YkRmb0R5?oc=5"
+        }
+      ],
+      "action_required_total": 9,
+      "countries": [
+        {
+          "events": 76,
+          "name": "United States"
+        },
+        {
+          "events": 43,
+          "name": "Venezuela"
+        },
+        {
+          "events": 29,
+          "name": "Iran"
+        },
+        {
+          "events": 18,
+          "name": "Russia"
+        },
+        {
+          "events": 15,
+          "name": "Colombia"
+        },
+        {
+          "events": 9,
+          "name": "Haiti"
+        }
+      ],
+      "events": 239,
+      "focus_events": 89,
+      "posture": "High",
+      "risk": {
+        "Elevated": 19,
+        "High": 13,
+        "Low": 153,
+        "Moderate": 25
+      },
+      "trend": "Stable",
+      "war_signal_focus_events": 12
+    },
+    "indicators": {
+      "articles_with_indicators": 71,
+      "by_type": [
+        {
+          "count": 335,
+          "label": "Domains",
+          "type": "domain"
+        },
+        {
+          "count": 161,
+          "label": "File hashes",
+          "type": "hash"
+        },
+        {
+          "count": 123,
+          "label": "IP addresses",
+          "type": "ip"
+        },
+        {
+          "count": 104,
+          "label": "URLs",
+          "type": "url"
+        },
+        {
+          "count": 7,
+          "label": "Email addresses",
+          "type": "email"
+        },
+        {
+          "count": 5,
+          "label": "IP ranges",
+          "type": "cidr"
+        }
+      ]
+    },
+    "key_findings": [
+      {
+        "detail": "3 reports; vulnerability exploitation, espionage & state-sponsored",
+        "label": "Most referenced threat actor",
+        "value": "Volt Typhoon"
+      },
+      {
+        "detail": "128 reports (60% of threat reporting); top technique T1027 Obfuscated Files or Information",
+        "label": "Most common attack type",
+        "value": "Vulnerability exploitation"
+      },
+      {
+        "detail": "14 reports",
+        "label": "Most observed ATT&CK technique",
+        "value": "T1027 Obfuscated Files or Information"
+      },
+      {
+        "detail": "837 CVEs, 41 critical",
+        "label": "Most affected vendor",
+        "value": "Microsoft"
+      },
+      {
+        "detail": "0 newly added to CISA KEV in this period",
+        "label": "Known exploited vulnerabilities",
+        "value": "17 KEV-listed"
+      },
+      {
+        "detail": "of 239 tracked events",
+        "label": "Geopolitical developments",
+        "value": "9 need action"
+      }
+    ],
+    "notable_reports": [
+      {
+        "actors": [],
+        "attack_types": [
+          "Vulnerability exploitation",
+          "Malware & infostealers",
+          "Espionage & state-sponsored"
+        ],
+        "date": "2026-11-02",
+        "priority": "Critical",
+        "source": "thehackernews.com",
+        "summary": "Government Linux servers targeted with SysGoRAT and suspected AI-generated scripts in a cyber espionage campaign tracked as CL-UNK-1211.",
+        "title": "Government Linux Servers Targeted With SysGoRAT and Suspected AI-Generated Scripts",
+        "url": "https://thehackernews.com/2026/11/government-linux-servers-targeted-with.html"
+      },
+      {
+        "actors": [],
+        "attack_types": [
+          "Vulnerability exploitation"
+        ],
+        "date": "2026-10-27",
+        "priority": "Critical",
+        "source": "securelist.com",
+        "summary": "A vulnerability chain in cloud infrastructure led to an isolation bypass, allowing attackers to gain full control of the cloud.",
+        "title": "An insecure neighbor: how a vulnerability chain led to an isolation bypass in cloud infrastructure",
+        "url": "https://securelist.com/cloud-infrastructure-isolation-bypass/121609/"
+      },
+      {
+        "actors": [],
+        "attack_types": [
+          "Ransomware & extortion",
+          "Vulnerability exploitation"
+        ],
+        "date": "2026-11-02",
+        "priority": "Critical",
+        "source": "securelist.com",
+        "summary": "CyberStrikeAI, an open-source framework using AI for automating penetration testing, has been used in real-world attacks on organizations. The attackers used the framework to automate actions from reconnaissance to full domain compromise, including payload execution, persistence, discovery, lateral movement, and data collection and exfiltration.",
+        "title": "CyberStrikeAI in the wild: the use of AI in real-world attacks on organizations",
+        "url": "https://securelist.com/tr/cyberstrikeai-attacks/121715/"
+      },
+      {
+        "actors": [],
+        "attack_types": [
+          "Vulnerability exploitation"
+        ],
+        "date": "2026-10-29",
+        "priority": "Critical",
+        "source": "unit42.paloaltonetworks.com",
+        "summary": "Two critical vulnerabilities, CVE-2026-109618 and CVE-2026-109619, in PHP allow remote code execution and are being actively exploited. Over 22.6 million exposed instances are potentially vulnerable.",
+        "title": "Threat Brief: Critical Vulnerabilities in PHP: CVE-2026-109618, CVE-2026-109619 (Updated October 29)",
+        "url": "https://unit42.paloaltonetworks.com/cve-2026-109618-cve-2026-109619/"
+      },
+      {
+        "actors": [],
+        "attack_types": [
+          "Ransomware & extortion",
+          "Vulnerability exploitation",
+          "Phishing & social engineering",
+          "Malware & infostealers",
+          "Espionage & state-sponsored",
+          "DDoS"
+        ],
+        "date": "2026-10-28",
+        "priority": "Critical",
+        "source": "blog.talosintelligence.com",
+        "summary": "Cisco Talos has identified a highly sophisticated APT actor, UAT-11473, who exploited CVE-2026-20127 to gain unauthorized access to Cisco SD-WAN systems. The actor installed a custom malware framework, KeyDrift, which collects sensitive keying information and provides long-term persistent access.",
+        "title": "Inside KeyDrift: Analyzing historical UAT-11473 activity on Cisco SD-WAN",
+        "url": "https://blog.talosintelligence.com/uat-11473-keydrift/"
+      }
+    ],
+    "previous_totals": {
+      "articles": 34,
+      "critical_cves": 11,
+      "cves": 128,
+      "failed_runs": 0,
+      "geo_action_required": 0,
+      "geo_events": 0,
+      "high_priority_articles": 30,
+      "indicators": 26,
+      "kev_cves": 3,
+      "new_cves": 3,
+      "runs": 7
+    },
+    "previous_window": {
+      "end": "2026-10-26",
+      "start": "2026-10-20"
+    },
+    "profile": "financial_institution",
+    "techniques": [
+      {
+        "articles": 14,
+        "id": "T1027",
+        "name": "Obfuscated Files or Information"
+      },
+      {
+        "articles": 14,
+        "id": "T1059.001",
+        "name": "PowerShell"
+      },
+      {
+        "articles": 10,
+        "id": "T1204",
+        "name": "User Execution"
+      },
+      {
+        "articles": 6,
+        "id": "T1053.005",
+        "name": "Scheduled Task"
+      },
+      {
+        "articles": 4,
+        "id": "T1055",
+        "name": "Process Injection"
+      },
+      {
+        "articles": 3,
+        "id": "T1547.001",
+        "name": "Registry Run Keys / Startup Folder"
+      },
+      {
+        "articles": 1,
+        "id": "T1027.002",
+        "name": "Software Packing"
+      },
+      {
+        "articles": 1,
+        "id": "T1036.004",
+        "name": "Masquerade Task or Service"
+      },
+      {
+        "articles": 1,
+        "id": "T1037",
+        "name": "Boot or Logon Initialization Scripts"
+      },
+      {
+        "articles": 1,
+        "id": "T1055.008",
+        "name": "Ptrace System Calls"
+      }
+    ],
+    "threat_actors": [
+      {
+        "articles": 3,
+        "attack_types": [
+          "Vulnerability exploitation",
+          "Espionage & state-sponsored",
+          "Ransomware & extortion"
+        ],
+        "first_seen": "2026-10-28",
+        "last_seen": "2026-10-30",
+        "latest_report": {
+          "title": "Hackers exploit Cisco SD-WAN flaw to deploy custom KeyDrift malware",
+          "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-cisco-sd-wan-flaw-to-deploy-custom-keydrift-malware/"
+        },
+        "name": "Volt Typhoon",
+        "techniques": []
+      },
+      {
+        "articles": 1,
+        "attack_types": [
+          "Ransomware & extortion",
+          "Malware & infostealers"
+        ],
+        "first_seen": "2026-10-28",
+        "last_seen": "2026-10-28",
+        "latest_report": {
+          "title": "Nefilim and Hive ransomware affiliate gets 70 months in prison",
+          "url": "https://www.bleepingcomputer.com/news/security/nefilim-and-hive-ransomware-affiliate-gets-70-months-in-prison/"
+        },
+        "name": "Hive",
+        "techniques": []
+      },
+      {
+        "articles": 1,
+        "attack_types": [
+          "Vulnerability exploitation",
+          "Malware & infostealers",
+          "Espionage & state-sponsored"
+        ],
+        "first_seen": "2026-10-27",
+        "last_seen": "2026-10-27",
+        "latest_report": {
+          "title": "Lazarus Abuses South Korean Security Software to Deploy Malware Using Post-Quantum Encryption",
+          "url": "https://thehackernews.com/2026/10/lazarus-abuses-south-korean-security.html"
+        },
+        "name": "Lazarus",
+        "techniques": []
+      },
+      {
+        "articles": 1,
+        "attack_types": [
+          "Vulnerability exploitation"
+        ],
+        "first_seen": "2026-10-28",
+        "last_seen": "2026-10-28",
+        "latest_report": {
+          "title": "ShinyHunters-Exploited Oracle PeopleSoft Zero-Day Turns Out to Be Three Chained Flaws",
+          "url": "https://thehackernews.com/2026/10/shinyhunters-exploited-oracle.html"
+        },
+        "name": "ShinyHunters",
+        "techniques": []
+      }
+    ],
+    "totals": {
+      "articles": 212,
+      "critical_cves": 126,
+      "cves": 1308,
+      "failed_runs": 1,
+      "geo_action_required": 9,
+      "geo_events": 239,
+      "high_priority_articles": 174,
+      "indicators": 735,
+      "kev_cves": 17,
+      "new_cves": 43,
+      "runs": 16
+    },
+    "vulnerabilities": {
+      "in_the_news": [
+        {
+          "articles": 12,
+          "id": "CVE-2026-109618",
+          "severity": "Critical",
+          "vendor": "Palo Alto Networks"
+        },
+        {
+          "articles": 12,
+          "id": "CVE-2026-109619",
+          "severity": "High",
+          "vendor": "Palo Alto Networks"
+        },
+        {
+          "articles": 6,
+          "id": "CVE-2026-111497",
+          "severity": "Critical",
+          "vendor": "Microsoft"
+        },
+        {
+          "articles": 5,
+          "id": "CVE-2026-97229",
+          "severity": null,
+          "vendor": null
+        },
+        {
+          "articles": 4,
+          "id": "CVE-2026-104935",
+          "severity": null,
+          "vendor": null
+        }
+      ],
+      "kev": 17,
+      "kev_newly_added": 0,
+      "new": 43,
+      "priority": [
+        {
+          "cvss": 10.0,
+          "description": "May 2026: This security advisory provides the details and fix information for a vulnerability that was discovered and fixed after the was disclosed in February 2026. This new advisory is for a new vulnerability in the control connection handshaking. The section of this advisory includes Show Control Connections guidance to help with system checks. A vulnerability in the peering authentication in Cisco Catalyst SD-WAN Controller, formerly SD-WAN vSmart, Cisco Catalyst SD-WAN Manager, formerly SD-WAN vManage, and Cisco Catalyst SD-WAN Validator, formerly SD-WAN vBond, could allow an unauthenticated, remote attacker to bypass authentication and obtain administrative privileges on an affected system. This vulnerability exists because the peering authentication mechanism in an affected system is not working properly. An attacker could exploit this vulnerability by sending crafted requests to the affected system. A successful exploit could allow the attacker to log in to an affected Cisco Catalyst SD-WAN Controller as an internal, high-privileged, non-root user account. Using this account, the attacker could access NETCONF, which would then allow the attacker to manipulate network configuration for the SD-WAN fabric.",
+          "epss": 0.91817,
+          "id": "CVE-2026-20182",
+          "kev": true,
+          "kev_newly_added": false,
+          "new": false,
+          "severity": "Critical",
+          "vendor": "Cisco"
+        },
+        {
+          "cvss": 10.0,
+          "description": "A vulnerability in the peering authentication in Cisco Catalyst SD-WAN Controller, formerly SD-WAN vSmart, Cisco Catalyst SD-WAN Manager, formerly SD-WAN vManage, and Cisco Catalyst SD-WAN Validator, formerly SD-WAN vBond, could allow an unauthenticated, remote attacker to bypass authentication and obtain administrative privileges on an affected system. This vulnerability exists because the peering authentication mechanism in an affected system is not working properly. An attacker could exploit this vulnerability by sending crafted requests to an affected system. A successful exploit could allow the attacker to log in to an affected Cisco Catalyst SD-WAN Controller as an internal, high-privileged, non-root user account. Using this account, the attacker could access NETCONF, which would then allow the attacker to manipulate network configuration for the SD-WAN fabric.",
+          "epss": 0.89294,
+          "id": "CVE-2026-20127",
+          "kev": true,
+          "kev_newly_added": false,
+          "new": false,
+          "severity": "Critical",
+          "vendor": "Cisco"
+        },
+        {
+          "cvss": 10.0,
+          "description": "A vulnerability in the web interface of Cisco Secure Firewall Management Center (FMC) Software could allow an unauthenticated, remote attacker to bypass authentication and execute script files on an affected device to obtain root access to the underlying operating system.",
+          "epss": 0.88658,
+          "id": "CVE-2026-20079",
+          "kev": true,
+          "kev_newly_added": false,
+          "new": false,
+          "severity": "Critical",
+          "vendor": "Cisco"
+        },
+        {
+          "cvss": 9.8,
+          "description": "PHP uses longjmp() for out-of-memory (OOM) errors to exit the current context and abort handling of the request. Some contexts may not properly account for this scenario and leave request memory in an uninitialized state before performing an allocation. The subsequent request cleanup procedure may read or branch on this memory. Multiple OOM strategies can consistently trigger this condition and lead to remote code execution (RCE).",
+          "epss": 0.99999,
+          "id": "CVE-2026-109618",
+          "kev": true,
+          "kev_newly_added": false,
+          "new": false,
+          "severity": "Critical",
+          "vendor": "Palo Alto Networks"
+        },
+        {
+          "cvss": 9.8,
+          "description": "A improper neutralization of special elements used in an os command ('os command injection') vulnerability in Fortinet FortiSandbox 4.4.0 through 4.4.8 may allow attacker to execute unauthorized code or commands.",
+          "epss": 0.93189,
+          "id": "CVE-2026-39808",
+          "kev": true,
+          "kev_newly_added": false,
+          "new": false,
+          "severity": "Critical",
+          "vendor": "Fortinet"
+        },
+        {
+          "cvss": 9.8,
+          "description": "A buffer overflow vulnerability in the Brotli decoder (c/dec/decode.c) in Google Brotli versions 1.0.3 through 1.2.0 on all platforms allows a remote unauthenticated attacker to corrupt adjacent decoder state memory, disclose sensitive memory contents, cause a denial of service, or potentially execute arbitrary code using a crafted Brotli-compressed stream. Users need to update any Brotli libraries or binaries between 1.0.3 through 1.2.0 to the latest available version: 1.0.10 or 1.1.1 or 1.2.1.",
+          "epss": 0.82641,
+          "id": "CVE-2026-111497",
+          "kev": true,
+          "kev_newly_added": false,
+          "new": false,
+          "severity": "Critical",
+          "vendor": "Microsoft"
+        },
+        {
+          "cvss": 9.8,
+          "description": "A buffer overflow vulnerability in the User-ID\u2122 Authentication Portal (aka Captive Portal) service of Palo Alto Networks PAN-OS software allows an unauthenticated attacker to execute arbitrary code with root privileges on the PA-Series and VM-Series firewalls by sending specially crafted packets. The risk of this issue is greatly reduced if you secure access to the User-ID\u2122 Authentication Portal per the best practice guidelines https://knowledgebase.paloaltonetworks.com/KCSArticleDetail by restricting access to only trusted internal IP addresses. Prisma Access, Cloud NGFW and Panorama appliances are not impacted by this vulnerability.",
+          "epss": 0.41714,
+          "id": "CVE-2026-0300",
+          "kev": true,
+          "kev_newly_added": false,
+          "new": false,
+          "severity": "Critical",
+          "vendor": "Palo Alto Networks"
+        },
+        {
+          "cvss": 9.8,
+          "description": "An improper limitation of a pathname to a restricted directory ('path traversal') vulnerability in Fortinet FortiMail may allow an unauthenticated attacker to write arbitrary files on the underlying system via crafted HTTP or HTTPS requests.",
+          "epss": 0.04573,
+          "id": "CVE-2026-104286",
+          "kev": true,
+          "kev_newly_added": false,
+          "new": false,
+          "severity": "Critical",
+          "vendor": "Fortinet"
+        }
+      ],
+      "severity": {
+        "CRITICAL": 126,
+        "HIGH": 760,
+        "LOW": 22,
+        "MEDIUM": 393,
+        "UNKNOWN": 7
+      },
+      "total": 1308,
+      "vendors": [
+        {
+          "critical": 41,
+          "cves": 837,
+          "name": "Microsoft"
+        },
+        {
+          "critical": 9,
+          "cves": 110,
+          "name": "Dell"
+        },
+        {
+          "critical": 27,
+          "cves": 98,
+          "name": "Cisco"
+        },
+        {
+          "critical": 14,
+          "cves": 49,
+          "name": "docker"
+        },
+        {
+          "critical": 11,
+          "cves": 42,
+          "name": "canonical"
+        },
+        {
+          "critical": 6,
+          "cves": 41,
+          "name": "Fortinet"
+        },
+        {
+          "critical": 2,
+          "cves": 33,
+          "name": "VMware"
+        },
+        {
+          "critical": 8,
+          "cves": 31,
+          "name": "Palo Alto Networks"
+        }
+      ]
+    },
+    "window": {
+      "days": 7,
+      "end": "2026-11-02",
+      "start": "2026-10-27"
+    }
+  }
+}

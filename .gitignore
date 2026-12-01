@@ -37,7 +37,6 @@ config/ioc_never_block.txt
 
 # Logs and runtime output
 logs/
-results/
 data/cache/
 data/temp/
 data/ip_reputation/inbox/

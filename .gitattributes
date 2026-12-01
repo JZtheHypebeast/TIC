@@ -1,0 +1,2 @@
+# Never convert line endings in PDFs: a changed byte breaks the file.
+*.pdf binary

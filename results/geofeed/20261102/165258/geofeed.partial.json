@@ -1,0 +1,3318 @@
+{
+  "assessment": {
+    "active_focus_items": 5,
+    "by_tier": [
+      {
+        "items": 0,
+        "name": "Aruba",
+        "tier": 0
+      },
+      {
+        "items": 1,
+        "name": "Dutch Caribbean",
+        "tier": 1
+      },
+      {
+        "items": 9,
+        "name": "Venezuela & Colombia",
+        "tier": 2
+      },
+      {
+        "items": 4,
+        "name": "Wider Caribbean",
+        "tier": 3
+      },
+      {
+        "items": 23,
+        "name": "Rest of world",
+        "tier": 4
+      }
+    ],
+    "channels": [
+      {
+        "focus_items": 6,
+        "id": "regional_security",
+        "items": 6,
+        "label": "Regional security",
+        "lead": {
+          "title": "At least 19 dead in Venezuela army attack on Colombian rebel camp",
+          "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQSUQtclJsYWx3MVdkRHVXa0RmMlFCWXhURk1La2lvc1kxd0ZNQ2RKRm5YUnZCWmdqVUV3bmtidUxrSFpWMW1jeHlNUnpxWklRS01qQWxlSGtFQTlvSkpCMGVmcE5jNEg1dDZyeGRveFZDeDdkSEtIY0s2MXNxSFRCdzBlbFgtSjRwVTF1aUgzS09icWt3RWp2cVhyRTRYQTFReG1LWlFGT1ZPRTBfX3RqVk85Q3ptRVdYcUVxTVN30gG-AUFVX3lxTFBJRC1yUmxhbHcxV2REdVdrRGYyUUJZeFRGTUtraW9zWTF3Rk1DZEpGblhSdkJaZ2pVRXdua2J1TGtIWlYxbWN4eU1SenFaSVFLTWpBbGVIa0VBOW9KSkIwZWZwTmM0SDV0NnJ4ZG94VkN4N2RIS0hjSzYxc3FIVEJ3MGVsWC1KNHBVMXVpSDNLT2Jxa3dFanZxWHJFNFhBMVF4bUtaUUZPVk9FMF9fdGpWTzlDem1FV1hxRXFNU3c?oc=5"
+        },
+        "meaning": "Military activity this close to Aruba raises physical, operational and business-continuity risk for the bank and the island."
+      },
+      {
+        "focus_items": 3,
+        "id": "energy",
+        "items": 9,
+        "label": "Fuel and import prices",
+        "lead": {
+          "title": "Oil Potential West of Cura\u00e7ao Remains Uncertain, New Geological Study Finds",
+          "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOYnN4T2d1VjlvaVpGNlZENWdsWDBUOEluZzZEeHR5MHRkV3piakFEajdPWWxMbGVYUUdseEhpSjJLMTBXVU5oUnVxTFFoZkVzT3l0Q2xoUldCd2gtZ2NDeXVpdXdGdGtNWm1nTXRlT3dVb3pxYlFBRGtfeFNlaU1IbVhUMUpOUUxlX3k4TmdIN1NPOTMwbFN0NDhRWi1aMDdxb0lpdU5NZV9zV29MMVZDbTI1Q1lGWVlleVE?oc=5"
+        },
+        "meaning": "Aruba imports its fuel and most of its goods, so oil price moves feed into local inflation, which the bank tracks for monetary policy."
+      },
+      {
+        "focus_items": 1,
+        "id": "sanctions",
+        "items": 3,
+        "label": "Sanctions and compliance",
+        "lead": {
+          "title": "Cuba's doctors confront medicine and supply shortages along with power outages amid ongoing U.S. sanctions",
+          "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOT0dYLXktYUJwUUJxYk1TLS1GZ0JWeFdNNVF3MTJLRkszVzNsREJkYlZBSDlGRlp1ZGp2QlU1alpTSEJ1SHppSmQ5VS1BYXFuZGdhUkI0NUtMZHFZb0RmdUdIa1Rzc0NmNHhENUN0azV4ejBjWHYxb21FSUd0RzV5cA?oc=5"
+        },
+        "meaning": "Sanctions changes, especially on Venezuela, change what supervised Aruban institutions may process, and the bank must check them against its own correspondent relationships."
+      },
+      {
+        "focus_items": 0,
+        "id": "shipping",
+        "items": 4,
+        "label": "Shipping and supply",
+        "lead": {
+          "title": "Offshore Tug Hit in Latest Attack in Strait of Hormuz",
+          "url": "https://maritime-executive.com/article/offshore-tug-hit-in-latest-attack-in-strait-of-hormuz"
+        },
+        "meaning": "Disrupted shipping raises freight and insurance costs and can delay supplies to the island."
+      },
+      {
+        "focus_items": 0,
+        "id": "financial",
+        "items": 1,
+        "label": "Dollar funding and payments",
+        "lead": {
+          "title": "Goldman Hikes Oil Forecasts on \u2018Substantial\u2019 Risks to Supply",
+          "url": "https://gcaptain.com/goldman-hikes-oil-forecasts-on-substantial-risks-to-supply/"
+        },
+        "meaning": "The florin is pegged to the US dollar, so pressure on dollar funding, correspondent banking or payments reaches the bank's reserves directly."
+      }
+    ],
+    "countries": [
+      {
+        "items": 8,
+        "name": "Iran"
+      },
+      {
+        "items": 7,
+        "name": "Venezuela"
+      },
+      {
+        "items": 7,
+        "name": "United States"
+      },
+      {
+        "items": 5,
+        "name": "Colombia"
+      },
+      {
+        "items": 2,
+        "name": "Canada"
+      },
+      {
+        "items": 2,
+        "name": "United Arab Emirates"
+      },
+      {
+        "items": 2,
+        "name": "Russia"
+      },
+      {
+        "items": 1,
+        "name": "Cura\u00e7ao"
+      },
+      {
+        "items": 1,
+        "name": "Haiti"
+      },
+      {
+        "items": 1,
+        "name": "El Salvador"
+      }
+    ],
+    "focus_items": 14,
+    "items": 37,
+    "posture": "High",
+    "posture_reason": "armed activity is reported in Aruba's immediate neighbourhood (the Dutch Caribbean, Venezuela or Colombia).",
+    "relevance": {
+      "High": 5,
+      "Low": 25,
+      "Medium": 7
+    },
+    "trend": {
+      "de_escalating": 0,
+      "escalating": 4,
+      "overall": "Escalating",
+      "stable": 10
+    },
+    "war_signal_focus_items": 5,
+    "war_signal_items": 8,
+    "war_signals": [
+      {
+        "examples": [],
+        "exercises": 0,
+        "focus": 0,
+        "label": "Naval deployment",
+        "type": "naval",
+        "world": 0
+      },
+      {
+        "examples": [
+          {
+            "title": "Saudi Forces Launch Airstrike on Port of Ras Isa, Yemen",
+            "url": "https://maritime-executive.com/article/saudi-forces-launch-airstrike-on-port-of-ras-isa-yemen"
+          }
+        ],
+        "exercises": 0,
+        "focus": 0,
+        "label": "Combat aircraft",
+        "type": "air",
+        "world": 1
+      },
+      {
+        "examples": [
+          {
+            "title": "Attack on rebel camp in Venezuela leaves 19 dead",
+            "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPdXFmWVVZYWdyQy1yV2xaWUpRUTExSUtxLTRuRlowVWp3WHBMQk9QNGs5ZExoUDlpalZRQzJhRURKaldsdk85ZVJxVnNkSlJZckExTzNnMmVaWW5FLUtnSHBiVGZiSW8zUzFKZXlySmxXZ3U3M0x5NlVhTGVmTnpURzVjR1JDbGF5TTl3TEdvZ3RPelpvb0JLSWhvMA?oc=5"
+          },
+          {
+            "title": "Pakistan LNG Cargo Attacked Near Hormuz Had Iranian Approval",
+            "url": "https://gcaptain.com/pakistan-lng-cargo-attacked-near-hormuz-had-iranian-approval/"
+          }
+        ],
+        "exercises": 0,
+        "focus": 1,
+        "label": "Strikes and attacks",
+        "type": "strike",
+        "world": 2
+      },
+      {
+        "examples": [
+          {
+            "title": "At least 19 dead in Venezuela army attack on Colombian rebel camp",
+            "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQSUQtclJsYWx3MVdkRHVXa0RmMlFCWXhURk1La2lvc1kxd0ZNQ2RKRm5YUnZCWmdqVUV3bmtidUxrSFpWMW1jeHlNUnpxWklRS01qQWxlSGtFQTlvSkpCMGVmcE5jNEg1dDZyeGRveFZDeDdkSEtIY0s2MXNxSFRCdzBlbFgtSjRwVTF1aUgzS09icWt3RWp2cVhyRTRYQTFReG1LWlFGT1ZPRTBfX3RqVk85Q3ptRVdYcUVxTVN30gG-AUFVX3lxTFBJRC1yUmxhbHcxV2REdVdrRGYyUUJZeFRGTUtraW9zWTF3Rk1DZEpGblhSdkJaZ2pVRXdua2J1TGtIWlYxbWN4eU1SenFaSVFLTWpBbGVIa0VBOW9KSkIwZWZwTmM0SDV0NnJ4ZG94VkN4N2RIS0hjSzYxc3FIVEJ3MGVsWC1KNHBVMXVpSDNLT2Jxa3dFanZxWHJFNFhBMVF4bUtaUUZPVk9FMF9fdGpWTzlDem1FV1hxRXFNU3c?oc=5"
+          },
+          {
+            "title": "19 Killed in Venezuelan Army Attack on Colombian Rebel Camp",
+            "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOTUd1NkxybFVCdHc0SzBacVctWkt0X0FjZ0VRcGFZMTA2Z1hQaEVIMVVFVjRXdjI0NzlpOUhqVHkxTmxxRG5fc1d1Tm9fZTZKSVF2enVhdGd3enBsU2pkZVgwNGh5VUVJYVJCUVByRnAwYi1qd0x5X1I1MGJtT3RILTVpcnBFbVJXbjFxSnFTU1poTEFRbE9veG1mVVRSQQ?oc=5"
+          }
+        ],
+        "exercises": 0,
+        "focus": 4,
+        "label": "Ground forces",
+        "type": "ground",
+        "world": 0
+      },
+      {
+        "examples": [],
+        "exercises": 0,
+        "focus": 0,
+        "label": "Blockade or seizure",
+        "type": "blockade",
+        "world": 0
+      },
+      {
+        "examples": [],
+        "exercises": 0,
+        "focus": 0,
+        "label": "Airspace restriction",
+        "type": "airspace",
+        "world": 0
+      }
+    ]
+  },
+  "category": "geofeed",
+  "comparison": {
+    "error": null,
+    "markdown": null,
+    "mode": "latest"
+  },
+  "generated_at": "2026-11-02T15:52:58+00:00",
+  "items": [
+    {
+      "aggressor": "Not specified",
+      "analysis_source": "llm",
+      "cba": {
+        "channels": [
+          {
+            "id": "energy",
+            "label": "Fuel and import prices"
+          }
+        ],
+        "level": "Medium",
+        "score": 3.0
+      },
+      "countries": [
+        "Cura\u00e7ao"
+      ],
+      "countries_involved": "Cura\u00e7ao",
+      "decision": "Monitor",
+      "domain": "unknown",
+      "entry_id": "47a1c32cede2f1e8ba2395b8",
+      "event": "other",
+      "event_type": "unspecified",
+      "feed_summary": "",
+      "financial_relevance": {
+        "confidence": "low",
+        "factors": {
+          "asset_criticality": 0,
+          "cascade_risk": 1,
+          "customer_assets_data": 0,
+          "financial_operations": 0,
+          "likelihood": 1,
+          "mitigation_strength": 1
+        },
+        "formula": "((L + FO + CA + AC + CR) - M) / 20 * 100",
+        "level": "low",
+        "meter": "[#-------------------]",
+        "score": 5
+      },
+      "llm": {
+        "aggressor": "Not specified",
+        "event": "other",
+        "risk_level": "Low",
+        "summary": "A new geological study has found that the oil potential west of Cura\u00e7ao remains uncertain.",
+        "target": "Not specified",
+        "trend": "Stable",
+        "trend_evidence": "",
+        "war_signals": []
+      },
+      "military_exercise": false,
+      "nl_healthcare_relevance": "",
+      "primary_actors": "Cura\u00e7ao",
+      "published": "2026-11-02T12:48:38+00:00",
+      "publisher": "Cura\u00e7ao Chronicle",
+      "region": {
+        "in_focus": true,
+        "name": "Dutch Caribbean",
+        "places": [
+          "Cura\u00e7ao"
+        ],
+        "tier": 1
+      },
+      "risk_level": "Low",
+      "score": 0.0,
+      "signals": [],
+      "source": "https://news.google.com/rss/search?q=(Aruba+OR+Curacao+OR+Bonaire+OR+%22ABC+islands%22+OR+%22Dutch+Caribbean%22)+(Venezuela+OR+military+OR+navy+OR+%22coast+guard%22+OR+security+OR+migrants+OR+smuggling+OR+airspace+OR+sanctions+OR+oil+OR+attack+OR+threat)+-HPE+-%22Aruba+Networking%22+-%22Aruba+Central%22+when:7d&hl=en-US&gl=US&ceid=US:en",
+      "source_feed": "https://news.google.com/rss/search?q=(Aruba+OR+Curacao+OR+Bonaire+OR+%22ABC+islands%22+OR+%22Dutch+Caribbean%22)+(Venezuela+OR+military+OR+navy+OR+%22coast+guard%22+OR+security+OR+migrants+OR+smuggling+OR+airspace+OR+sanctions+OR+oil+OR+attack+OR+threat)+-HPE+-%22Aruba+Networking%22+-%22Aruba+Central%22+when:7d&hl=en-US&gl=US&ceid=US:en",
+      "source_verified": true,
+      "status": "new",
+      "summary": "A new geological study has found that the oil potential west of Cura\u00e7ao remains uncertain.",
+      "target": "Not specified",
+      "title": "Oil Potential West of Cura\u00e7ao Remains Uncertain, New Geological Study Finds - Cura\u00e7ao Chronicle",
+      "trend": "Stable",
+      "trend_evidence": "",
+      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOYnN4T2d1VjlvaVpGNlZENWdsWDBUOEluZzZEeHR5MHRkV3piakFEajdPWWxMbGVYUUdseEhpSjJLMTBXVU5oUnVxTFFoZkVzT3l0Q2xoUldCd2gtZ2NDeXVpdXdGdGtNWm1nTXRlT3dVb3pxYlFBRGtfeFNlaU1IbVhUMUpOUUxlX3k4TmdIN1NPOTMwbFN0NDhRWi1aMDdxb0lpdU5NZV9zV29MMVZDbTI1Q1lGWVlleVE?oc=5",
+      "war_signals": []
+    },
+    {
+      "aggressor": "Venezuela",
+      "analysis_source": "llm",
+      "cba": {
+        "channels": [
+          {
+            "id": "regional_security",
+            "label": "Regional security"
+          }
+        ],
+        "level": "High",
+        "score": 5.5
+      },
+      "countries": [
+        "Venezuela",
+        "Colombia"
+      ],
+      "countries_involved": "Venezuela, Colombia",
+      "decision": "Action Required",
+      "domain": "land",
+      "entry_id": "073e59be74ce79f43a66c442",
+      "event": "conflict",
+      "event_type": "conflict",
+      "feed_summary": "",
+      "financial_relevance": {
+        "confidence": "low",
+        "factors": {
+          "asset_criticality": 0,
+          "cascade_risk": 1,
+          "customer_assets_data": 0,
+          "financial_operations": 0,
+          "likelihood": 1,
+          "mitigation_strength": 1
+        },
+        "formula": "((L + FO + CA + AC + CR) - M) / 20 * 100",
+        "level": "low",
+        "meter": "[#-------------------]",
+        "score": 5
+      },
+      "llm": {
+        "aggressor": "Venezuela",
+        "event": "conflict",
+        "risk_level": "High",
+        "summary": "At least 19 dead in Venezuela army attack on Colombian rebel camp",
+        "target": "Colombian rebel camp",
+        "trend": "Escalating",
+        "trend_evidence": "Venezuela army attack",
+        "war_signals": [
+          {
+            "evidence": "Venezuela army attack",
+            "type": "ground"
+          }
+        ]
+      },
+      "military_exercise": false,
+      "nl_healthcare_relevance": "",
+      "primary_actors": "Venezuela, Colombian rebel camp",
+      "published": "2026-11-02T08:58:00+00:00",
+      "publisher": "Al Arabiya English",
+      "region": {
+        "in_focus": true,
+        "name": "Venezuela & Colombia",
+        "places": [
+          "Venezuela",
+          "Colombia"
+        ],
+        "tier": 2
+      },
+      "risk_level": "High",
+      "score": 0.0,
+      "signals": [],
+      "source": "https://news.google.com/rss/search?q=Venezuela+(troops+OR+infantry+OR+%22ground+forces%22+OR+invasion+OR+airstrike+OR+%22air+strike%22+OR+attack+OR+mobilization+OR+militia)+when:7d&hl=en-US&gl=US&ceid=US:en",
+      "source_feed": "https://news.google.com/rss/search?q=Venezuela+(troops+OR+infantry+OR+%22ground+forces%22+OR+invasion+OR+airstrike+OR+%22air+strike%22+OR+attack+OR+mobilization+OR+militia)+when:7d&hl=en-US&gl=US&ceid=US:en",
+      "source_verified": true,
+      "status": "new",
+      "summary": "At least 19 dead in Venezuela army attack on Colombian rebel camp",
+      "target": "Colombian rebel camp",
+      "title": "At least 19 dead in Venezuela army attack on Colombian rebel camp - Al Arabiya English",
+      "trend": "Escalating",
+      "trend_evidence": "Venezuela army attack",
+      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQSUQtclJsYWx3MVdkRHVXa0RmMlFCWXhURk1La2lvc1kxd0ZNQ2RKRm5YUnZCWmdqVUV3bmtidUxrSFpWMW1jeHlNUnpxWklRS01qQWxlSGtFQTlvSkpCMGVmcE5jNEg1dDZyeGRveFZDeDdkSEtIY0s2MXNxSFRCdzBlbFgtSjRwVTF1aUgzS09icWt3RWp2cVhyRTRYQTFReG1LWlFGT1ZPRTBfX3RqVk85Q3ptRVdYcUVxTVN30gG-AUFVX3lxTFBJRC1yUmxhbHcxV2REdVdrRGYyUUJZeFRGTUtraW9zWTF3Rk1DZEpGblhSdkJaZ2pVRXdua2J1TGtIWlYxbWN4eU1SenFaSVFLTWpBbGVIa0VBOW9KSkIwZWZwTmM0SDV0NnJ4ZG94VkN4N2RIS0hjSzYxc3FIVEJ3MGVsWC1KNHBVMXVpSDNLT2Jxa3dFanZxWHJFNFhBMVF4bUtaUUZPVk9FMF9fdGpWTzlDem1FV1hxRXFNU3c?oc=5",
+      "war_signals": [
+        {
+          "evidence": "Venezuela army attack",
+          "label": "Ground forces",
+          "type": "ground"
+        }
+      ]
+    },
+    {
+      "aggressor": "Venezuelan Army",
+      "analysis_source": "llm",
+      "cba": {
+        "channels": [
+          {
+            "id": "regional_security",
+            "label": "Regional security"
+          }
+        ],
+        "level": "High",
+        "score": 5.5
+      },
+      "countries": [
+        "Venezuela",
+        "Colombia"
+      ],
+      "countries_involved": "Venezuela, Colombia",
+      "decision": "Action Required",
+      "domain": "land",
+      "entry_id": "9e1e76c489ccb084e39d96b7",
+      "event": "military_activity",
+      "event_type": "military_activity",
+      "feed_summary": "",
+      "financial_relevance": {
+        "confidence": "low",
+        "factors": {
+          "asset_criticality": 0,
+          "cascade_risk": 1,
+          "customer_assets_data": 0,
+          "financial_operations": 0,
+          "likelihood": 1,
+          "mitigation_strength": 1
+        },
+        "formula": "((L + FO + CA + AC + CR) - M) / 20 * 100",
+        "level": "low",
+        "meter": "[#-------------------]",
+        "score": 5
+      },
+      "llm": {
+        "aggressor": "Venezuelan Army",
+        "event": "military_activity",
+        "risk_level": "Elevated",
+        "summary": "19 people were killed in an attack by the Venezuelan Army on a Colombian rebel camp.",
+        "target": "Colombian Rebel Camp",
+        "trend": "Escalating",
+        "trend_evidence": "attack by the Venezuelan Army",
+        "war_signals": [
+          {
+            "evidence": "attack by the Venezuelan Army",
+            "type": "ground"
+          }
+        ]
+      },
+      "military_exercise": false,
+      "nl_healthcare_relevance": "",
+      "primary_actors": "Venezuelan Army, Colombian Rebel Camp",
+      "published": "2026-11-02T04:07:01+00:00",
+      "publisher": "Ratopati",
+      "region": {
+        "in_focus": true,
+        "name": "Venezuela & Colombia",
+        "places": [
+          "Venezuela",
+          "Colombia"
+        ],
+        "tier": 2
+      },
+      "risk_level": "High",
+      "score": 0.0,
+      "signals": [],
+      "source": "https://news.google.com/rss/search?q=Venezuela+(troops+OR+infantry+OR+%22ground+forces%22+OR+invasion+OR+airstrike+OR+%22air+strike%22+OR+attack+OR+mobilization+OR+militia)+when:7d&hl=en-US&gl=US&ceid=US:en",
+      "source_feed": "https://news.google.com/rss/search?q=Venezuela+(troops+OR+infantry+OR+%22ground+forces%22+OR+invasion+OR+airstrike+OR+%22air+strike%22+OR+attack+OR+mobilization+OR+militia)+when:7d&hl=en-US&gl=US&ceid=US:en",
+      "source_verified": true,
+      "status": "new",
+      "summary": "19 people were killed in an attack by the Venezuelan Army on a Colombian rebel camp.",
+      "target": "Colombian Rebel Camp",
+      "title": "19 Killed in Venezuelan Army Attack on Colombian Rebel Camp - Ratopati",
+      "trend": "Escalating",
+      "trend_evidence": "attack by the Venezuelan Army",
+      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOTUd1NkxybFVCdHc0SzBacVctWkt0X0FjZ0VRcGFZMTA2Z1hQaEVIMVVFVjRXdjI0NzlpOUhqVHkxTmxxRG5fc1d1Tm9fZTZKSVF2enVhdGd3enBsU2pkZVgwNGh5VUVJYVJCUVByRnAwYi1qd0x5X1I1MGJtT3RILTVpcnBFbVJXbjFxSnFTU1poTEFRbE9veG1mVVRSQQ?oc=5",
+      "war_signals": [
+        {
+          "evidence": "attack by the Venezuelan Army",
+          "label": "Ground forces",
+          "type": "ground"
+        }
+      ]
+    },
+    {
+      "aggressor": "Venezuelan army",
+      "analysis_source": "llm",
+      "cba": {
+        "channels": [
+          {
+            "id": "regional_security",
+            "label": "Regional security"
+          }
+        ],
+        "level": "High",
+        "score": 5.5
+      },
+      "countries": [
+        "Venezuela",
+        "Colombia"
+      ],
+      "countries_involved": "Venezuela, Colombia",
+      "decision": "Action Required",
+      "domain": "land",
+      "entry_id": "504db5c53e43d7d806786eb4",
+      "event": "military_activity",
+      "event_type": "military_activity",
+      "feed_summary": "",
+      "financial_relevance": {
+        "confidence": "low",
+        "factors": {
+          "asset_criticality": 0,
+          "cascade_risk": 1,
+          "customer_assets_data": 0,
+          "financial_operations": 0,
+          "likelihood": 1,
+          "mitigation_strength": 1
+        },
+        "formula": "((L + FO + CA + AC + CR) - M) / 20 * 100",
+        "level": "low",
+        "meter": "[#-------------------]",
+        "score": 5
+      },
+      "llm": {
+        "aggressor": "Venezuelan army",
+        "event": "military_activity",
+        "risk_level": "Elevated",
+        "summary": "Several dead in Venezuelan army attack on Colombian leftist rebel camp",
+        "target": "Colombian leftist rebel camp",
+        "trend": "Escalating",
+        "trend_evidence": "attack",
+        "war_signals": [
+          {
+            "evidence": "Venezuelan army attack",
+            "type": "ground"
+          }
+        ]
+      },
+      "military_exercise": false,
+      "nl_healthcare_relevance": "",
+      "primary_actors": "Venezuelan army, Colombian leftist rebel camp",
+      "published": "2026-11-01T18:00:00+00:00",
+      "publisher": "New Age BD",
+      "region": {
+        "in_focus": true,
+        "name": "Venezuela & Colombia",
+        "places": [
+          "Venezuela",
+          "Colombia"
+        ],
+        "tier": 2
+      },
+      "risk_level": "High",
+      "score": 0.0,
+      "signals": [],
+      "source": "https://news.google.com/rss/search?q=Venezuela+(troops+OR+infantry+OR+%22ground+forces%22+OR+invasion+OR+airstrike+OR+%22air+strike%22+OR+attack+OR+mobilization+OR+militia)+when:7d&hl=en-US&gl=US&ceid=US:en",
+      "source_feed": "https://news.google.com/rss/search?q=Venezuela+(troops+OR+infantry+OR+%22ground+forces%22+OR+invasion+OR+airstrike+OR+%22air+strike%22+OR+attack+OR+mobilization+OR+militia)+when:7d&hl=en-US&gl=US&ceid=US:en",
+      "source_verified": true,
+      "status": "new",
+      "summary": "Several dead in Venezuelan army attack on Colombian leftist rebel camp",
+      "target": "Colombian leftist rebel camp",
+      "title": "Several dead in Venezuelan army attack on Colombian leftist rebel camp - New Age BD",
+      "trend": "Escalating",
+      "trend_evidence": "attack",
+      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQUnFrcldLQzUxclVZemxaWEdsUVFFY2hBWTlvX21ZT0h4Yzk5RDJFWmRTeExzdzJmUGE4d1Z4VkhYZVkwd3VsR1B5MWJWS0hneE1yQzl3WGlpVWtFV21sTEJxVDRXek1ob2hlLUtGOER2ZjVtRVdrNVo5TTc5NmVGSjA4Y1BLcUhRSkNGYndqbjAtcDBLdklyMHF0SWZvUnVKbno1Y2R1UFp4VG1Eb3NwSHNLNU83RzQ4UTJlcEJ3?oc=5",
+      "war_signals": [
+        {
+          "evidence": "Venezuelan army attack",
+          "label": "Ground forces",
+          "type": "ground"
+        }
+      ]
+    },
+    {
+      "aggressor": "Not specified",
+      "analysis_source": "llm",
+      "cba": {
+        "channels": [
+          {
+            "id": "regional_security",
+            "label": "Regional security"
+          }
+        ],
+        "level": "High",
+        "score": 4.5
+      },
+      "countries": [
+        "Venezuela"
+      ],
+      "countries_involved": "Venezuela",
+      "decision": "Action Required",
+      "domain": "unknown",
+      "entry_id": "974068ec8a8b909af845bcc6",
+      "event": "conflict",
+      "event_type": "conflict",
+      "feed_summary": "",
+      "financial_relevance": {
+        "confidence": "low",
+        "factors": {
+          "asset_criticality": 0,
+          "cascade_risk": 1,
+          "customer_assets_data": 0,
+          "financial_operations": 0,
+          "likelihood": 1,
+          "mitigation_strength": 1
+        },
+        "formula": "((L + FO + CA + AC + CR) - M) / 20 * 100",
+        "level": "low",
+        "meter": "[#-------------------]",
+        "score": 5
+      },
+      "llm": {
+        "aggressor": "Not specified",
+        "event": "conflict",
+        "risk_level": "Low",
+        "summary": "Attack on rebel camp in Venezuela leaves 19 dead",
+        "target": "rebel camp in Venezuela",
+        "trend": "Stable",
+        "trend_evidence": "",
+        "war_signals": [
+          {
+            "evidence": "Attack on",
+            "type": "strike"
+          }
+        ]
+      },
+      "military_exercise": false,
+      "nl_healthcare_relevance": "",
+      "primary_actors": "rebel camp in Venezuela",
+      "published": "2026-11-02T09:24:39+00:00",
+      "publisher": "Ekantipur",
+      "region": {
+        "in_focus": true,
+        "name": "Venezuela & Colombia",
+        "places": [
+          "Venezuela"
+        ],
+        "tier": 2
+      },
+      "risk_level": "High",
+      "score": 0.0,
+      "signals": [],
+      "source": "https://news.google.com/rss/search?q=Venezuela+(troops+OR+infantry+OR+%22ground+forces%22+OR+invasion+OR+airstrike+OR+%22air+strike%22+OR+attack+OR+mobilization+OR+militia)+when:7d&hl=en-US&gl=US&ceid=US:en",
+      "source_feed": "https://news.google.com/rss/search?q=Venezuela+(troops+OR+infantry+OR+%22ground+forces%22+OR+invasion+OR+airstrike+OR+%22air+strike%22+OR+attack+OR+mobilization+OR+militia)+when:7d&hl=en-US&gl=US&ceid=US:en",
+      "source_verified": true,
+      "status": "new",
+      "summary": "Attack on rebel camp in Venezuela leaves 19 dead",
+      "target": "rebel camp in Venezuela",
+      "title": "Attack on rebel camp in Venezuela leaves 19 dead - Ekantipur",
+      "trend": "Stable",
+      "trend_evidence": "",
+      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPdXFmWVVZYWdyQy1yV2xaWUpRUTExSUtxLTRuRlowVWp3WHBMQk9QNGs5ZExoUDlpalZRQzJhRURKaldsdk85ZVJxVnNkSlJZckExTzNnMmVaWW5FLUtnSHBiVGZiSW8zUzFKZXlySmxXZ3U3M0x5NlVhTGVmTnpURzVjR1JDbGF5TTl3TEdvZ3RPelpvb0JLSWhvMA?oc=5",
+      "war_signals": [
+        {
+          "evidence": "Attack on",
+          "label": "Strikes and attacks",
+          "type": "strike"
+        }
+      ]
+    },
+    {
+      "aggressor": "Venezuelan military",
+      "analysis_source": "llm",
+      "cba": {
+        "channels": [
+          {
+            "id": "regional_security",
+            "label": "Regional security"
+          }
+        ],
+        "level": "Medium",
+        "score": 3.25
+      },
+      "countries": [
+        "Venezuela"
+      ],
+      "countries_involved": "Venezuela",
+      "decision": "Prepare",
+      "domain": "unknown",
+      "entry_id": "09c6ff8d82728b9b776a3e98",
+      "event": "conflict",
+      "event_type": "conflict",
+      "feed_summary": "",
+      "financial_relevance": {
+        "confidence": "low",
+        "factors": {
+          "asset_criticality": 0,
+          "cascade_risk": 1,
+          "customer_assets_data": 0,
+          "financial_operations": 0,
+          "likelihood": 1,
+          "mitigation_strength": 1
+        },
+        "formula": "((L + FO + CA + AC + CR) - M) / 20 * 100",
+        "level": "low",
+        "meter": "[#-------------------]",
+        "score": 5
+      },
+      "llm": {
+        "aggressor": "Venezuelan military",
+        "event": "conflict",
+        "risk_level": "High",
+        "summary": "Venezuelan military attack on ELN camp in Apure kills 19",
+        "target": "ELN camp",
+        "trend": "Escalating",
+        "trend_evidence": "kills 19",
+        "war_signals": [
+          {
+            "evidence": "Venezuelan military attack",
+            "type": "ground"
+          }
+        ]
+      },
+      "military_exercise": false,
+      "nl_healthcare_relevance": "",
+      "primary_actors": "Venezuelan military, ELN camp",
+      "published": "2026-11-02T04:06:51+00:00",
+      "publisher": "NewsBytes",
+      "region": {
+        "in_focus": true,
+        "name": "Venezuela & Colombia",
+        "places": [
+          "Venezuela"
+        ],
+        "tier": 2
+      },
+      "risk_level": "Elevated",
+      "score": 0.0,
+      "signals": [],
+      "source": "https://news.google.com/rss/search?q=Venezuela+(troops+OR+infantry+OR+%22ground+forces%22+OR+invasion+OR+airstrike+OR+%22air+strike%22+OR+attack+OR+mobilization+OR+militia)+when:7d&hl=en-US&gl=US&ceid=US:en",
+      "source_feed": "https://news.google.com/rss/search?q=Venezuela+(troops+OR+infantry+OR+%22ground+forces%22+OR+invasion+OR+airstrike+OR+%22air+strike%22+OR+attack+OR+mobilization+OR+militia)+when:7d&hl=en-US&gl=US&ceid=US:en",
+      "source_verified": true,
+      "status": "new",
+      "summary": "Venezuelan military attack on ELN camp in Apure kills 19",
+      "target": "ELN camp",
+      "title": "Venezuelan military attack on ELN camp in Apure kills 19 - NewsBytes",
+      "trend": "Escalating",
+      "trend_evidence": "kills 19",
+      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNUlhUTFVwdmhJQk4tOGdDTlpGNzZqZV9sUFZDcE1hRUlDNjVIQjhXeEpENGM4dWdmdEh1QjRPdVZIbHk1bkIzSnVBSlVwREdKbG9lSlhXd1VZdGNSR2RiSF8weW1XU29rWW5rVXJiblNxSzdhV2g4VmpkY2ZEd3hCR19rTXl2UERQUFpIVXBoTFdTcHFyV1gwV0VLWEtLcGxIWV9r?oc=5",
+      "war_signals": []
+    },
+    {
+      "aggressor": "Not specified",
+      "analysis_source": "llm",
+      "cba": {
+        "channels": [
+          {
+            "id": "energy",
+            "label": "Fuel and import prices"
+          }
+        ],
+        "level": "Medium",
+        "score": 2.0
+      },
+      "countries": [
+        "Canada",
+        "Venezuela"
+      ],
+      "countries_involved": "Canada, Venezuela",
+      "decision": "Monitor",
+      "domain": "unknown",
+      "entry_id": "d890a2d568dd456a4b69042f",
+      "event": "other",
+      "event_type": "unspecified",
+      "feed_summary": "INSIGHT - CANADA BEWARE - Trump\u2019s Massive Venezuela Oil Gambit is Also Another Massive Wake-Up Call for Canadian Energy EnergyNow",
+      "financial_relevance": {
+        "confidence": "low",
+        "factors": {
+          "asset_criticality": 0,
+          "cascade_risk": 1,
+          "customer_assets_data": 0,
+          "financial_operations": 0,
+          "likelihood": 1,
+          "mitigation_strength": 1
+        },
+        "formula": "((L + FO + CA + AC + CR) - M) / 20 * 100",
+        "level": "low",
+        "meter": "[#-------------------]",
+        "score": 5
+      },
+      "llm": {
+        "aggressor": "Not specified",
+        "event": "other",
+        "risk_level": "Low",
+        "summary": "Trump's Venezuela oil gambit is a wake-up call for Canadian energy.",
+        "target": "Not specified",
+        "trend": "Stable",
+        "trend_evidence": "",
+        "war_signals": []
+      },
+      "military_exercise": false,
+      "nl_healthcare_relevance": "",
+      "primary_actors": "Canada, Venezuela",
+      "published": "2026-11-02T10:30:57+00:00",
+      "publisher": "",
+      "region": {
+        "in_focus": true,
+        "name": "Venezuela & Colombia",
+        "places": [
+          "Venezuela"
+        ],
+        "tier": 2
+      },
+      "risk_level": "Low",
+      "score": 0.0,
+      "signals": [],
+      "source": "https://news.google.com/rss/search?q=(Venezuela+OR+Caribbean+Sea+OR+Gulf+of+Venezuela)+(shipping+OR+tanker+OR+shadow+fleet+OR+insurance+OR+freight+OR+port)+when:14d&hl=en-US&gl=US&ceid=US:en",
+      "source_feed": "https://news.google.com/rss/search?q=(Venezuela+OR+Caribbean+Sea+OR+Gulf+of+Venezuela)+(shipping+OR+tanker+OR+shadow+fleet+OR+insurance+OR+freight+OR+port)+when:14d&hl=en-US&gl=US&ceid=US:en",
+      "source_verified": true,
+      "status": "new",
+      "summary": "Trump's Venezuela oil gambit is a wake-up call for Canadian energy.",
+      "target": "Not specified",
+      "title": "INSIGHT - CANADA BEWARE - Trump\u2019s Massive Venezuela Oil Gambit is Also Another Massive Wake-Up Call for Canadian Energy - EnergyNow",
+      "trend": "Stable",
+      "trend_evidence": "",
+      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPaHhndEpaU1FUQnFMZF8xNktOa2RKRTRjU05TTzdqVHpmZWxncXlRQ3kxd1pQME50SEJuV0MtSG1UV0tLcEY5YlotSEpYNXpfNFFwSUdpTzZWU1NpXzFqWnZucWRhQ3FXVmlZdXlNQVBCTXpicWlLaVdsQVI3dzZtX1Z6ek5POUE0WXE1OTFiWlpVQ1ZnaG1xWkJxT3ZMTWp0aUhGanpfRm5EMi02Wjc5bkpDLVUzSVF5TXhBV1ZXcw?oc=5",
+      "war_signals": []
+    },
+    {
+      "aggressor": "Not specified",
+      "analysis_source": "llm",
+      "cba": {
+        "channels": [
+          {
+            "id": "energy",
+            "label": "Fuel and import prices"
+          }
+        ],
+        "level": "Medium",
+        "score": 2.0
+      },
+      "countries": [
+        "United States",
+        "Venezuela"
+      ],
+      "countries_involved": "United States, Venezuela",
+      "decision": "Monitor",
+      "domain": "unknown",
+      "entry_id": "5f2bd59f434303401f145c0c",
+      "event": "other",
+      "event_type": "unspecified",
+      "feed_summary": "",
+      "financial_relevance": {
+        "confidence": "low",
+        "factors": {
+          "asset_criticality": 0,
+          "cascade_risk": 1,
+          "customer_assets_data": 0,
+          "financial_operations": 0,
+          "likelihood": 1,
+          "mitigation_strength": 1
+        },
+        "formula": "((L + FO + CA + AC + CR) - M) / 20 * 100",
+        "level": "low",
+        "meter": "[#-------------------]",
+        "score": 5
+      },
+      "llm": {
+        "aggressor": "Not specified",
+        "event": "other",
+        "risk_level": "Low",
+        "summary": "The US-Venezuela agreement on oil relies on the NABEP.",
+        "target": "Not specified",
+        "trend": "Stable",
+        "trend_evidence": "",
+        "war_signals": []
+      },
+      "military_exercise": false,
+      "nl_healthcare_relevance": "",
+      "primary_actors": "United States, Venezuela",
+      "published": "2026-11-02T02:35:05+00:00",
+      "publisher": "energynews.pro",
+      "region": {
+        "in_focus": true,
+        "name": "Venezuela & Colombia",
+        "places": [
+          "Venezuela"
+        ],
+        "tier": 2
+      },
+      "risk_level": "Low",
+      "score": 0.0,
+      "signals": [],
+      "source": "https://news.google.com/rss/search?q=(Guyana+OR+Suriname+OR+Venezuela+OR+Colombia+OR+Aruba)+(offshore+OR+oil+OR+rig+OR+platform+OR+FPSO+OR+%22Stabroek+Block%22)+(attack+OR+sabotage+OR+seized+OR+naval)+-HPE+when:30d&hl=en-US&gl=US&ceid=US:en",
+      "source_feed": "https://news.google.com/rss/search?q=(Guyana+OR+Suriname+OR+Venezuela+OR+Colombia+OR+Aruba)+(offshore+OR+oil+OR+rig+OR+platform+OR+FPSO+OR+%22Stabroek+Block%22)+(attack+OR+sabotage+OR+seized+OR+naval)+-HPE+when:30d&hl=en-US&gl=US&ceid=US:en",
+      "source_verified": true,
+      "status": "new",
+      "summary": "The US-Venezuela agreement on oil relies on the NABEP.",
+      "target": "Not specified",
+      "title": "Oil: the US-Venezuela agreement rests on NABEP - energynews.pro",
+      "trend": "Stable",
+      "trend_evidence": "",
+      "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE91WHBFbnNEeWw4QlB5SzlFLW9zWXhiU0hBdWh6REw5azVUQUEwT0RTM2M1Yy1BTUpocHI2d1JwMnJwYVk1Wm4zcjNFa0lXd0lRUzhwc2tBYTZudDlQTGx2MXJBSy1CLXRXYjY5WkV5Z19zdGtPdUtjLTZkSQ?oc=5",
+      "war_signals": []
+    },
+    {
+      "aggressor": "Not specified",
+      "analysis_source": "llm",
+      "cba": {
+        "channels": [],
+        "level": "Low",
+        "score": 1.5
+      },
+      "countries": [
+        "Colombia"
+      ],
+      "countries_involved": "Colombia",
+      "decision": "Monitor",
+      "domain": "unknown",
+      "entry_id": "499b6940ee723419a9fee700",
+      "event": "disaster",
+      "event_type": "disaster",
+      "feed_summary": "",
+      "financial_relevance": {
+        "confidence": "low",
+        "factors": {
+          "asset_criticality": 0,
+          "cascade_risk": 1,
+          "customer_assets_data": 0,
+          "financial_operations": 0,
+          "likelihood": 1,
+          "mitigation_strength": 1
+        },
+        "formula": "((L + FO + CA + AC + CR) - M) / 20 * 100",
+        "level": "low",
+        "meter": "[#-------------------]",
+        "score": 5
+      },
+      "llm": {
+        "aggressor": "Not specified",
+        "event": "disaster",
+        "risk_level": "Low",
+        "summary": "At least 4 killed in bombing near military base in Colombia: Governor",
+        "target": "Not specified",
+        "trend": "Stable",
+        "trend_evidence": "",
+        "war_signals": []
+      },
+      "military_exercise": false,
+      "nl_healthcare_relevance": "",
+      "primary_actors": "Colombia",
+      "published": "2026-11-02T14:42:47+00:00",
+      "publisher": "Anadolu Ajans\u0131",
+      "region": {
+        "in_focus": true,
+        "name": "Venezuela & Colombia",
+        "places": [
+          "Colombia"
+        ],
+        "tier": 2
+      },
+      "risk_level": "Low",
+      "score": 0.0,
+      "signals": [],
+      "source": "https://news.google.com/rss/search?q=(Venezuela+OR+Guyana+OR+Suriname+OR+Colombia+OR+Aruba+OR+%22United+States%22)+(war+OR+military+OR+escalation+OR+ultimatum+OR+retaliation)+-HPE+when:7d&hl=en-US&gl=US&ceid=US:en",
+      "source_feed": "https://news.google.com/rss/search?q=(Venezuela+OR+Guyana+OR+Suriname+OR+Colombia+OR+Aruba+OR+%22United+States%22)+(war+OR+military+OR+escalation+OR+ultimatum+OR+retaliation)+-HPE+when:7d&hl=en-US&gl=US&ceid=US:en",
+      "source_verified": true,
+      "status": "new",
+      "summary": "At least 4 killed in bombing near military base in Colombia: Governor",
+      "target": "Not specified",
+      "title": "At least 4 killed in bombing near military base in Colombia: Governor - Anadolu Ajans\u0131",
+      "trend": "Stable",
+      "trend_evidence": "",
+      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPaDZfLTVUajk0TGUwejlvc0dZaE9XODA2ak9DbnlEWXVIRjJrNDlxS2hjakRPZ25rc3NRazhrT0ZEVGlMQnBCOWwyM3hHYU5jS1Mza3V1M21lWTYwOXJQRHdxUWRlTERFMElKUmtwbDRDSmk0elFkTUdQa2pHdDdSVS1ZajUtS1FmZ3BPOWYxS3oxWHMyYXdFS0V1ZHNhYjRCcXh0OFZRMTlPUQ?oc=5",
+      "war_signals": []
+    },
+    {
+      "aggressor": "Not specified",
+      "analysis_source": "llm",
+      "cba": {
+        "channels": [],
+        "level": "Low",
+        "score": 1.5
+      },
+      "countries": [
+        "Colombia"
+      ],
+      "countries_involved": "Colombia",
+      "decision": "Monitor",
+      "domain": "unknown",
+      "entry_id": "1a20d0e2f8c41e3d232e6f32",
+      "event": "disaster",
+      "event_type": "disaster",
+      "feed_summary": "",
+      "financial_relevance": {
+        "confidence": "low",
+        "factors": {
+          "asset_criticality": 0,
+          "cascade_risk": 1,
+          "customer_assets_data": 0,
+          "financial_operations": 0,
+          "likelihood": 1,
+          "mitigation_strength": 1
+        },
+        "formula": "((L + FO + CA + AC + CR) - M) / 20 * 100",
+        "level": "low",
+        "meter": "[#-------------------]",
+        "score": 5
+      },
+      "llm": {
+        "aggressor": "Not specified",
+        "event": "disaster",
+        "risk_level": "Low",
+        "summary": "Baby among four killed in bomb attack in western Colombia, official says",
+        "target": "Not specified",
+        "trend": "Stable",
+        "trend_evidence": "",
+        "war_signals": []
+      },
+      "military_exercise": false,
+      "nl_healthcare_relevance": "",
+      "primary_actors": "Colombia",
+      "published": "2026-11-02T14:16:29+00:00",
+      "publisher": "BBC",
+      "region": {
+        "in_focus": true,
+        "name": "Venezuela & Colombia",
+        "places": [
+          "Colombia"
+        ],
+        "tier": 2
+      },
+      "risk_level": "Low",
+      "score": 0.0,
+      "signals": [],
+      "source": "https://news.google.com/rss/search?q=(Venezuela+OR+Guyana+OR+Suriname+OR+Colombia+OR+Aruba+OR+%22United+States%22)+(war+OR+military+OR+escalation+OR+ultimatum+OR+retaliation)+-HPE+when:7d&hl=en-US&gl=US&ceid=US:en",
+      "source_feed": "https://news.google.com/rss/search?q=(Venezuela+OR+Guyana+OR+Suriname+OR+Colombia+OR+Aruba+OR+%22United+States%22)+(war+OR+military+OR+escalation+OR+ultimatum+OR+retaliation)+-HPE+when:7d&hl=en-US&gl=US&ceid=US:en",
+      "source_verified": true,
+      "status": "new",
+      "summary": "Baby among four killed in bomb attack in western Colombia, official says",
+      "target": "Not specified",
+      "title": "Baby among four killed in bomb attack in western Colombia, official says - BBC",
+      "trend": "Stable",
+      "trend_evidence": "",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1tS2pVdHJsUXVLaF80X004TUZVRVBLdnpjQ3hXODhReFZXLTBzZW00eHBVTklsaER2LWRwel9NTFVBQkt1Z3g1el81ZTc5NklacDdNNGlBYWNVNU0?oc=5",
+      "war_signals": []
+    },
+    {
+      "aggressor": "El Salvador",
+      "analysis_source": "llm",
+      "cba": {
+        "channels": [
+          {
+            "id": "regional_security",
+            "label": "Regional security"
+          }
+        ],
+        "level": "High",
+        "score": 4.0
+      },
+      "countries": [
+        "El Salvador",
+        "Haiti"
+      ],
+      "countries_involved": "El Salvador, Haiti",
+      "decision": "Action Required",
+      "domain": "land",
+      "entry_id": "10188c7d8d5f3934f42bbf7e",
+      "event": "military_activity",
+      "event_type": "military_activity",
+      "feed_summary": "",
+      "financial_relevance": {
+        "confidence": "low",
+        "factors": {
+          "asset_criticality": 0,
+          "cascade_risk": 1,
+          "customer_assets_data": 0,
+          "financial_operations": 0,
+          "likelihood": 1,
+          "mitigation_strength": 1
+        },
+        "formula": "((L + FO + CA + AC + CR) - M) / 20 * 100",
+        "level": "low",
+        "meter": "[#-------------------]",
+        "score": 5
+      },
+      "llm": {
+        "aggressor": "El Salvador",
+        "event": "military_activity",
+        "risk_level": "Low",
+        "summary": "El Salvador sends 2K troops to Haiti to rescue four missing soldiers",
+        "target": "Haiti",
+        "trend": "Stable",
+        "trend_evidence": "",
+        "war_signals": [
+          {
+            "evidence": "2K troops",
+            "type": "ground"
+          }
+        ]
+      },
+      "military_exercise": false,
+      "nl_healthcare_relevance": "",
+      "primary_actors": "El Salvador, Haiti",
+      "published": "2026-11-01T17:03:00+00:00",
+      "publisher": "Panay News",
+      "region": {
+        "in_focus": true,
+        "name": "Wider Caribbean",
+        "places": [
+          "Haiti"
+        ],
+        "tier": 3
+      },
+      "risk_level": "High",
+      "score": 0.0,
+      "signals": [],
+      "source": "https://news.google.com/rss/search?q=(Cuba+OR+Haiti+OR+%22Dominican+Republic%22+OR+Jamaica+OR+%22Trinidad+and+Tobago%22+OR+%22Puerto+Rico%22+OR+Barbados+OR+Bahamas+OR+Grenada+OR+%22Saint+Lucia%22+OR+Antigua)+(military+OR+troops+OR+navy+OR+attack+OR+strike+OR+blockade+OR+sanctions+OR+unrest+OR+gangs+OR+coup)+when:7d&hl=en-US&gl=US&ceid=US:en",
+      "source_feed": "https://news.google.com/rss/search?q=(Cuba+OR+Haiti+OR+%22Dominican+Republic%22+OR+Jamaica+OR+%22Trinidad+and+Tobago%22+OR+%22Puerto+Rico%22+OR+Barbados+OR+Bahamas+OR+Grenada+OR+%22Saint+Lucia%22+OR+Antigua)+(military+OR+troops+OR+navy+OR+attack+OR+strike+OR+blockade+OR+sanctions+OR+unrest+OR+gangs+OR+coup)+when:7d&hl=en-US&gl=US&ceid=US:en",
+      "source_verified": true,
+      "status": "new",
+      "summary": "El Salvador sends 2K troops to Haiti to rescue four missing soldiers",
+      "target": "Haiti",
+      "title": "El Salvador sends 2K troops to Haiti to rescue four missing soldiers - Panay News",
+      "trend": "Stable",
+      "trend_evidence": "",
+      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQY2g3VWZ6ck9FMVdmaUxLOTZQZDVIZ2d1Z3FKRTEzQ09iRFBYWU9fNGdhd1pDMDFBQy0tWlZkX3RZdklJVW5sRHEycEQ5SkJ0SkxMOGJZYVcybnM0RWVzMHZnVmpEeVk2NElkSmJaX0d0d195UFZ5TmpWZEM3X0lOUXdfeGllc0IxQk5pbU5IMWZUQTVpQlpiNDJmZw?oc=5",
+      "war_signals": [
+        {
+          "evidence": "2K troops",
+          "label": "Ground forces",
+          "type": "ground"
+        }
+      ]
+    },
+    {
+      "aggressor": "Not specified",
+      "analysis_source": "llm",
+      "cba": {
+        "channels": [
+          {
+            "id": "sanctions",
+            "label": "Sanctions and compliance"
+          }
+        ],
+        "level": "Medium",
+        "score": 2.0
+      },
+      "countries": [
+        "Cuba",
+        "United States"
+      ],
+      "countries_involved": "Cuba, United States",
+      "decision": "Monitor",
+      "domain": "unknown",
+      "entry_id": "977bc8d059700a576046c682",
+      "event": "other",
+      "event_type": "sanctions",
+      "feed_summary": "",
+      "financial_relevance": {
+        "confidence": "low",
+        "factors": {
+          "asset_criticality": 0,
+          "cascade_risk": 1,
+          "customer_assets_data": 0,
+          "financial_operations": 0,
+          "likelihood": 1,
+          "mitigation_strength": 1
+        },
+        "formula": "((L + FO + CA + AC + CR) - M) / 20 * 100",
+        "level": "low",
+        "meter": "[#-------------------]",
+        "score": 5
+      },
+      "llm": {
+        "aggressor": "Not specified",
+        "event": "other",
+        "risk_level": "Low",
+        "summary": "Cuba's doctors confront medicine and supply shortages along with power outages amid ongoing U.S. sanctions",
+        "target": "Cuba",
+        "trend": "Stable",
+        "trend_evidence": "",
+        "war_signals": []
+      },
+      "military_exercise": false,
+      "nl_healthcare_relevance": "",
+      "primary_actors": "Cuba",
+      "published": "2026-11-02T00:45:17+00:00",
+      "publisher": "CBS News",
+      "region": {
+        "in_focus": true,
+        "name": "Wider Caribbean",
+        "places": [
+          "Cuba"
+        ],
+        "tier": 3
+      },
+      "risk_level": "Moderate",
+      "score": 3.0,
+      "signals": [
+        "sanctions"
+      ],
+      "source": "https://news.google.com/rss/search?q=(Venezuela+OR+Guyana+OR+Suriname+OR+Aruba+OR+Caribbean)+(sanctions+OR+OFAC+OR+airspace+OR+NOTAM+OR+closure+OR+deployment+OR+ultimatum+OR+retaliation)+-HPE+when:7d&hl=en-US&gl=US&ceid=US:en",
+      "source_feed": "https://news.google.com/rss/search?q=(Venezuela+OR+Guyana+OR+Suriname+OR+Aruba+OR+Caribbean)+(sanctions+OR+OFAC+OR+airspace+OR+NOTAM+OR+closure+OR+deployment+OR+ultimatum+OR+retaliation)+-HPE+when:7d&hl=en-US&gl=US&ceid=US:en",
+      "source_verified": true,
+      "status": "new",
+      "summary": "Cuba's doctors confront medicine and supply shortages along with power outages amid ongoing U.S. sanctions",
+      "target": "Cuba",
+      "title": "Cuba's doctors confront medicine and supply shortages along with power outages amid ongoing U.S. sanctions - CBS News",
+      "trend": "Stable",
+      "trend_evidence": "",
+      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOT0dYLXktYUJwUUJxYk1TLS1GZ0JWeFdNNVF3MTJLRkszVzNsREJkYlZBSDlGRlp1ZGp2QlU1alpTSEJ1SHppSmQ5VS1BYXFuZGdhUkI0NUtMZHFZb0RmdUdIa1Rzc0NmNHhENUN0azV4ejBjWHYxb21FSUd0RzV5cA?oc=5",
+      "war_signals": []
+    },
+    {
+      "aggressor": "Not specified",
+      "analysis_source": "llm",
+      "cba": {
+        "channels": [],
+        "level": "Low",
+        "score": 1.0
+      },
+      "countries": [
+        "Netherlands"
+      ],
+      "countries_involved": "Netherlands",
+      "decision": "Monitor",
+      "domain": "unknown",
+      "entry_id": "8e93a5443d09fc1c906cf09a",
+      "event": "other",
+      "event_type": "unspecified",
+      "feed_summary": "",
+      "financial_relevance": {
+        "confidence": "low",
+        "factors": {
+          "asset_criticality": 0,
+          "cascade_risk": 1,
+          "customer_assets_data": 0,
+          "financial_operations": 0,
+          "likelihood": 1,
+          "mitigation_strength": 1
+        },
+        "formula": "((L + FO + CA + AC + CR) - M) / 20 * 100",
+        "level": "low",
+        "meter": "[#-------------------]",
+        "score": 5
+      },
+      "llm": {
+        "aggressor": "Not specified",
+        "event": "other",
+        "risk_level": "Low",
+        "summary": "Defensie has made permanent oversight of the Caribbean Kingdom.",
+        "target": "Not specified",
+        "trend": "Stable",
+        "trend_evidence": "",
+        "war_signals": []
+      },
+      "military_exercise": false,
+      "nl_healthcare_relevance": "",
+      "primary_actors": "Netherlands",
+      "published": "2026-11-02T10:11:43+00:00",
+      "publisher": "Amigoe Aruba",
+      "region": {
+        "in_focus": true,
+        "name": "Wider Caribbean",
+        "places": [
+          "Caribbean"
+        ],
+        "tier": 3
+      },
+      "risk_level": "Low",
+      "score": 0.0,
+      "signals": [],
+      "source": "https://news.google.com/rss/search?q=(Aruba+OR+Cura%C3%A7ao+OR+Bonaire+OR+%22Sint+Maarten%22)+(Venezuela+OR+defensie+OR+marine+OR+kustwacht+OR+militair+OR+veiligheid+OR+migranten+OR+luchtruim+OR+sancties)+when:7d&hl=nl&gl=NL&ceid=NL:nl",
+      "source_feed": "https://news.google.com/rss/search?q=(Aruba+OR+Cura%C3%A7ao+OR+Bonaire+OR+%22Sint+Maarten%22)+(Venezuela+OR+defensie+OR+marine+OR+kustwacht+OR+militair+OR+veiligheid+OR+migranten+OR+luchtruim+OR+sancties)+when:7d&hl=nl&gl=NL&ceid=NL:nl",
+      "source_verified": true,
+      "status": "new",
+      "summary": "Defensie maakt toezicht Caribisch Koninkrijk permanent",
+      "target": "Not specified",
+      "title": "Defensie maakt toezicht Caribisch Koninkrijk permanent - Amigoe Aruba",
+      "trend": "Stable",
+      "trend_evidence": "",
+      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPcmlvbDNjeUV5TkNqSWY3WUpXdjJQUC16Z0ZwRnRnVWpOQmNWQk9FLVppVEFFLThHNTJxQUhScVJfWDFjNTlPNU1PNkEzbmFuMkdvWENyVVBHMlYwc09lUEs0eEdHV0lyQi15TmstajRUQkJYcEwzNEhTcDU1R1MzaTdKMzVIQQ?oc=5",
+      "war_signals": []
+    },
+    {
+      "aggressor": "Not specified",
+      "analysis_source": "llm",
+      "cba": {
+        "channels": [],
+        "level": "Low",
+        "score": 1.0
+      },
+      "countries": [
+        "Bahamas"
+      ],
+      "countries_involved": "Bahamas",
+      "decision": "Monitor",
+      "domain": "maritime",
+      "entry_id": "922ca23e4c82e361ad809e6f",
+      "event": "disaster",
+      "event_type": "disaster",
+      "feed_summary": "A Learjet 60 crashed 1 November near West Palm Beach, Florida at approximately 17:49 UTC (12:49 local time). According to the Federal Aviation Administration, 9 people were on board the aircraft at the time of the crash. The flight was en route from Austin-Bergstrom International Airport to North Eleuthera Airport in the Bahamas. The National [\u2026] The post Learjet 60 crashes near West Palm Beach, Florida appeared first on Flightradar24 Blog .",
+      "financial_relevance": {
+        "confidence": "low",
+        "factors": {
+          "asset_criticality": 0,
+          "cascade_risk": 1,
+          "customer_assets_data": 0,
+          "financial_operations": 0,
+          "likelihood": 1,
+          "mitigation_strength": 1
+        },
+        "formula": "((L + FO + CA + AC + CR) - M) / 20 * 100",
+        "level": "low",
+        "meter": "[#-------------------]",
+        "score": 5
+      },
+      "llm": {
+        "aggressor": "Not specified",
+        "event": "disaster",
+        "risk_level": "Low",
+        "summary": "A Learjet 60 crashed near West Palm Beach, Florida, killing 9 people on board.",
+        "target": "Not specified",
+        "trend": "Stable",
+        "trend_evidence": "",
+        "war_signals": []
+      },
+      "military_exercise": false,
+      "nl_healthcare_relevance": "",
+      "primary_actors": "Bahamas",
+      "published": "2026-11-01T23:25:42+00:00",
+      "publisher": "",
+      "region": {
+        "in_focus": true,
+        "name": "Wider Caribbean",
+        "places": [
+          "Bahamas"
+        ],
+        "tier": 3
+      },
+      "risk_level": "Low",
+      "score": 0.0,
+      "signals": [],
+      "source": "https://www.flightradar24.com/blog/feed/",
+      "source_feed": "https://www.flightradar24.com/blog/feed/",
+      "source_verified": true,
+      "status": "new",
+      "summary": "A Learjet 60 crashed near West Palm Beach, Florida, killing 9 people on board.",
+      "target": "Not specified",
+      "title": "Learjet 60 crashes near West Palm Beach, Florida",
+      "trend": "Stable",
+      "trend_evidence": "",
+      "url": "https://www.flightradar24.com/blog/flight-tracking-news/major-incident/learjet-60-crashes-near-west-palm-beach-florida/",
+      "war_signals": []
+    },
+    {
+      "aggressor": "Not specified",
+      "analysis_source": "llm",
+      "cba": {
+        "channels": [
+          {
+            "id": "energy",
+            "label": "Fuel and import prices"
+          }
+        ],
+        "level": "Medium",
+        "score": 2.0
+      },
+      "countries": [
+        "Pakistan",
+        "Iran"
+      ],
+      "countries_involved": "Pakistan, Iran",
+      "decision": "Prepare",
+      "domain": "unknown",
+      "entry_id": "00bd957e4678eae2cac2488e",
+      "event": "military_activity",
+      "event_type": "military_activity",
+      "feed_summary": "By Stephen Stapczynski Nov 1, 2026 (Bloomberg) \u2013Pakistan negotiated with Iran to secure safe passage for liquefied natural gas carrier Al Mayeda before the ship was attacked near the Strait of...",
+      "financial_relevance": {
+        "confidence": "low",
+        "factors": {
+          "asset_criticality": 0,
+          "cascade_risk": 1,
+          "customer_assets_data": 0,
+          "financial_operations": 0,
+          "likelihood": 1,
+          "mitigation_strength": 1
+        },
+        "formula": "((L + FO + CA + AC + CR) - M) / 20 * 100",
+        "level": "low",
+        "meter": "[#-------------------]",
+        "score": 5
+      },
+      "llm": {
+        "aggressor": "Not specified",
+        "event": "military_activity",
+        "risk_level": "Low",
+        "summary": "Pakistan LNG Cargo Attacked Near Hormuz Had Iranian Approval",
+        "target": "Pakistan LNG Cargo (Al Mayeda)",
+        "trend": "Stable",
+        "trend_evidence": "",
+        "war_signals": [
+          {
+            "evidence": "attacked",
+            "type": "strike"
+          }
+        ]
+      },
+      "military_exercise": false,
+      "nl_healthcare_relevance": "",
+      "primary_actors": "Pakistan LNG Cargo (Al Mayeda)",
+      "published": "2026-11-02T02:57:24+00:00",
+      "publisher": "",
+      "region": {
+        "in_focus": false,
+        "name": "Rest of world",
+        "places": [],
+        "tier": 4
+      },
+      "risk_level": "High",
+      "score": 3.0,
+      "signals": [
+        "carrier"
+      ],
+      "source": "https://gcaptain.com/feed/",
+      "source_feed": "https://gcaptain.com/feed/",
+      "source_verified": true,
+      "status": "new",
+      "summary": "Pakistan LNG Cargo Attacked Near Hormuz Had Iranian Approval",
+      "target": "Pakistan LNG Cargo (Al Mayeda)",
+      "title": "Pakistan LNG Cargo Attacked Near Hormuz Had Iranian Approval",
+      "trend": "Stable",
+      "trend_evidence": "",
+      "url": "https://gcaptain.com/pakistan-lng-cargo-attacked-near-hormuz-had-iranian-approval/",
+      "war_signals": [
+        {
+          "evidence": "attacked",
+          "label": "Strikes and attacks",
+          "type": "strike"
+        }
+      ]
+    },
+    {
+      "aggressor": "Not specified",
+      "analysis_source": "llm",
+      "cba": {
+        "channels": [
+          {
+            "id": "shipping",
+            "label": "Shipping and supply"
+          }
+        ],
+        "level": "Medium",
+        "score": 2.0
+      },
+      "countries": [
+        "United Arab Emirates"
+      ],
+      "countries_involved": "United Arab Emirates",
+      "decision": "Prepare",
+      "domain": "unknown",
+      "entry_id": "fec90ef5048a6dc30235cbdb",
+      "event": "military_activity",
+      "event_type": "military_activity",
+      "feed_summary": "On Sunday evening, an Emirati-owned offshore tug was hit by a projectile in the Strait of Hormuz, somewhere northwest of the Musandam Peninsula. Secur...",
+      "financial_relevance": {
+        "confidence": "low",
+        "factors": {
+          "asset_criticality": 0,
+          "cascade_risk": 1,
+          "customer_assets_data": 0,
+          "financial_operations": 0,
+          "likelihood": 1,
+          "mitigation_strength": 1
+        },
+        "formula": "((L + FO + CA + AC + CR) - M) / 20 * 100",
+        "level": "low",
+        "meter": "[#-------------------]",
+        "score": 5
+      },
+      "llm": {
+        "aggressor": "Not specified",
+        "event": "military_activity",
+        "risk_level": "Elevated",
+        "summary": "An Emirati-owned offshore tug was hit by a projectile in the Strait of Hormuz on Sunday evening.",
+        "target": "an Emirati-owned offshore tug",
+        "trend": "Escalating",
+        "trend_evidence": "Latest Attack",
+        "war_signals": [
+          {
+            "evidence": "hit by a projectile",
+            "type": "strike"
+          }
+        ]
+      },
+      "military_exercise": false,
+      "nl_healthcare_relevance": "",
+      "primary_actors": "an Emirati-owned offshore tug",
+      "published": "2026-11-01T22:48:41+00:00",
+      "publisher": "",
+      "region": {
+        "in_focus": false,
+        "name": "Rest of world",
+        "places": [],
+        "tier": 4
+      },
+      "risk_level": "High",
+      "score": 0.0,
+      "signals": [],
+      "source": "https://maritime-executive.com/articles.rss",
+      "source_feed": "https://maritime-executive.com/articles.rss",
+      "source_verified": true,
+      "status": "new",
+      "summary": "An Emirati-owned offshore tug was hit by a projectile in the Strait of Hormuz on Sunday evening.",
+      "target": "an Emirati-owned offshore tug",
+      "title": "Offshore Tug Hit in Latest Attack in Strait of Hormuz",
+      "trend": "Escalating",
+      "trend_evidence": "Latest Attack",
+      "url": "https://maritime-executive.com/article/offshore-tug-hit-in-latest-attack-in-strait-of-hormuz",
+      "war_signals": [
+        {
+          "evidence": "hit by a projectile",
+          "label": "Strikes and attacks",
+          "type": "strike"
+        }
+      ]
+    },
+    {
+      "aggressor": "Saudi Forces",
+      "analysis_source": "llm",
+      "cba": {
+        "channels": [
+          {
+            "id": "shipping",
+            "label": "Shipping and supply"
+          }
+        ],
+        "level": "Low",
+        "score": 1.75
+      },
+      "countries": [
+        "Saudi Arabia",
+        "Yemen"
+      ],
+      "countries_involved": "Saudi Arabia, Yemen",
+      "decision": "Monitor",
+      "domain": "air",
+      "entry_id": "71d8ba08fd65e6a6ca25d1b2",
+      "event": "military_activity",
+      "event_type": "military_activity",
+      "feed_summary": "Yemen's Houthi rebels have reported a Saudi airstrike on the port at Ras Isa, a petroleum product terminal located northwest of Hodeidah and a repeat...",
+      "financial_relevance": {
+        "confidence": "low",
+        "factors": {
+          "asset_criticality": 0,
+          "cascade_risk": 1,
+          "customer_assets_data": 0,
+          "financial_operations": 0,
+          "likelihood": 1,
+          "mitigation_strength": 1
+        },
+        "formula": "((L + FO + CA + AC + CR) - M) / 20 * 100",
+        "level": "low",
+        "meter": "[#-------------------]",
+        "score": 5
+      },
+      "llm": {
+        "aggressor": "Saudi Forces",
+        "event": "military_activity",
+        "risk_level": "Elevated",
+        "summary": "Saudi Forces Launch Airstrike on Port of Ras Isa, Yemen. Yemen's Houthi rebels have reported a Saudi airstrike on the port at Ras Isa, a petroleum product terminal located northwest of Hodeidah and a repeat of a similar attack in 2018.",
+        "target": "Port of Ras Isa, Yemen",
+        "trend": "Escalating",
+        "trend_evidence": "a repeat of a similar attack in 2018",
+        "war_signals": [
+          {
+            "evidence": "Saudi Forces Launch Airstrike",
+            "type": "air"
+          }
+        ]
+      },
+      "military_exercise": false,
+      "nl_healthcare_relevance": "",
+      "primary_actors": "Saudi Forces, Port of Ras Isa, Yemen",
+      "published": "2026-11-02T04:15:00+00:00",
+      "publisher": "",
+      "region": {
+        "in_focus": false,
+        "name": "Rest of world",
+        "places": [],
+        "tier": 4
+      },
+      "risk_level": "Elevated",
+      "score": 5.0,
+      "signals": [
+        "airstrike",
+        "port"
+      ],
+      "source": "https://maritime-executive.com/articles.rss",
+      "source_feed": "https://maritime-executive.com/articles.rss",
+      "source_verified": true,
+      "status": "new",
+      "summary": "Saudi Forces Launch Airstrike on Port of Ras Isa, Yemen.",
+      "target": "Port of Ras Isa, Yemen",
+      "title": "Saudi Forces Launch Airstrike on Port of Ras Isa, Yemen",
+      "trend": "Stable",
+      "trend_evidence": "",
+      "url": "https://maritime-executive.com/article/saudi-forces-launch-airstrike-on-port-of-ras-isa-yemen",
+      "war_signals": [
+        {
+          "evidence": "Saudi Forces Launch Airstrike",
+          "label": "Combat aircraft",
+          "type": "air"
+        }
+      ]
+    },
+    {
+      "aggressor": "Not specified",
+      "analysis_source": "llm",
+      "cba": {
+        "channels": [
+          {
+            "id": "shipping",
+            "label": "Shipping and supply"
+          }
+        ],
+        "level": "Low",
+        "score": 1.25
+      },
+      "countries": [
+        "United Arab Emirates",
+        "Iran",
+        "United States",
+        "Israel"
+      ],
+      "countries_involved": "United Arab Emirates, Iran, United States, Israel",
+      "decision": "Monitor",
+      "domain": "maritime",
+      "entry_id": "d9a11b4df6db1c1804412d3c",
+      "event": "other",
+      "event_type": "unspecified",
+      "feed_summary": "The UAE will protect its energy infrastructure and invest in new export routes, storage capacity abroad and shipping fleets to be better prepared for the US-Israeli war on Iran, its energy minister said on Monday.",
+      "financial_relevance": {
+        "confidence": "low",
+        "factors": {
+          "asset_criticality": 0,
+          "cascade_risk": 1,
+          "customer_assets_data": 0,
+          "financial_operations": 0,
+          "likelihood": 1,
+          "mitigation_strength": 1
+        },
+        "formula": "((L + FO + CA + AC + CR) - M) / 20 * 100",
+        "level": "low",
+        "meter": "[#-------------------]",
+        "score": 5
+      },
+      "llm": {
+        "aggressor": "Not specified",
+        "event": "other",
+        "risk_level": "Elevated",
+        "summary": "The UAE will protect its energy infrastructure and invest in new export routes, storage capacity abroad and shipping fleets to be better prepared for the US-Israeli war on Iran, its energy minister said on Monday.",
+        "target": "Not specified",
+        "trend": "Escalating",
+        "trend_evidence": "US-Israeli war on Iran",
+        "war_signals": [
+          {
+            "evidence": "mobilising, invading or fighting",
+            "type": "ground"
+          },
+          {
+            "evidence": "shipping fleets",
+            "type": "naval"
+          }
+        ]
+      },
+      "military_exercise": false,
+      "nl_healthcare_relevance": "",
+      "primary_actors": "United Arab Emirates, Iran, United States",
+      "published": "2026-11-02T13:18:50+00:00",
+      "publisher": "",
+      "region": {
+        "in_focus": false,
+        "name": "Rest of world",
+        "places": [],
+        "tier": 4
+      },
+      "risk_level": "Elevated",
+      "score": 0.0,
+      "signals": [],
+      "source": "https://gcaptain.com/feed/",
+      "source_feed": "https://gcaptain.com/feed/",
+      "source_verified": true,
+      "status": "new",
+      "summary": "The UAE will protect its energy infrastructure and invest in new export routes, storage capacity abroad and shipping fleets to be better prepared for the US-Israeli war on Iran, its energy minister said on Monday.",
+      "target": "Not specified",
+      "title": "UAE to Protect Energy Infrastructure, Invest in New Export Routes to Prepare for Iran War, Minister Says",
+      "trend": "Escalating",
+      "trend_evidence": "US-Israeli war on Iran",
+      "url": "https://gcaptain.com/uae-to-protect-energy-infrastructure-invest-in-new-export-routes-to-prepare-for-iran-war-minister-says/",
+      "war_signals": []
+    },
+    {
+      "aggressor": "Not specified",
+      "analysis_source": "llm",
+      "cba": {
+        "channels": [
+          {
+            "id": "sanctions",
+            "label": "Sanctions and compliance"
+          }
+        ],
+        "level": "Low",
+        "score": 1.0
+      },
+      "countries": [
+        "United States"
+      ],
+      "countries_involved": "United States",
+      "decision": "Monitor",
+      "domain": "unknown",
+      "entry_id": "06dfd0fb22bb89e2b3b66182",
+      "event": "political",
+      "event_type": "political",
+      "feed_summary": "",
+      "financial_relevance": {
+        "confidence": "low",
+        "factors": {
+          "asset_criticality": 0,
+          "cascade_risk": 1,
+          "customer_assets_data": 0,
+          "financial_operations": 0,
+          "likelihood": 1,
+          "mitigation_strength": 1
+        },
+        "formula": "((L + FO + CA + AC + CR) - M) / 20 * 100",
+        "level": "low",
+        "meter": "[#-------------------]",
+        "score": 5
+      },
+      "llm": {
+        "aggressor": "Not specified",
+        "event": "political",
+        "risk_level": "Low",
+        "summary": "Washington\u2019s sanctions expose competing western policies on Kagame",
+        "target": "Not specified",
+        "trend": "Stable",
+        "trend_evidence": "",
+        "war_signals": []
+      },
+      "military_exercise": false,
+      "nl_healthcare_relevance": "",
+      "primary_actors": "United States",
+      "published": "2026-11-01T22:47:10+00:00",
+      "publisher": "Africa Confidential",
+      "region": {
+        "in_focus": false,
+        "name": "Rest of world",
+        "places": [],
+        "tier": 4
+      },
+      "risk_level": "Moderate",
+      "score": 3.0,
+      "signals": [
+        "sanctions"
+      ],
+      "source": "https://news.google.com/rss/search?q=(Venezuela+OR+Guyana+OR+Suriname+OR+Colombia+OR+Aruba+OR+%22United+States%22)+(sanctions+OR+embargo+OR+asset+freeze+OR+designation+OR+secondary+sanctions)+-HPE+when:14d&hl=en-US&gl=US&ceid=US:en",
+      "source_feed": "https://news.google.com/rss/search?q=(Venezuela+OR+Guyana+OR+Suriname+OR+Colombia+OR+Aruba+OR+%22United+States%22)+(sanctions+OR+embargo+OR+asset+freeze+OR+designation+OR+secondary+sanctions)+-HPE+when:14d&hl=en-US&gl=US&ceid=US:en",
+      "source_verified": true,
+      "status": "new",
+      "summary": "Washington\u2019s sanctions expose competing western policies on Kagame",
+      "target": "Not specified",
+      "title": "Washington\u2019s sanctions expose competing western policies on Kagame - Africa Confidential",
+      "trend": "Stable",
+      "trend_evidence": "",
+      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQd1E2c09Lbl8tcWR1dFZURm0zVFI4NVFZQkd6SnoweG1nRng2c1lULVRtdHlVQk5CNDdBcTlwQlQ0Z21oZnh0R3VBQXdNam14YkhpbElKQUVvbENuQ2xUc3lROTg2d0NaRnNhTmlNRU9YYjRjaEVxU2xWNm5aMENlSVNfQWNHQUZXZnlWUlNvTHZjdGxRMXRDLVRzTXhzVHducUczcGl0V3NLNWRkYW9qN0FzcW5XVzR0bVE?oc=5",
+      "war_signals": []
+    },
+    {
+      "aggressor": "Not specified",
+      "analysis_source": "llm",
+      "cba": {
+        "channels": [
+          {
+            "id": "energy",
+            "label": "Fuel and import prices"
+          },
+          {
+            "id": "financial",
+            "label": "Dollar funding and payments"
+          }
+        ],
+        "level": "Low",
+        "score": 1.0
+      },
+      "countries": [],
+      "countries_involved": "Not specified",
+      "decision": "Monitor",
+      "domain": "unknown",
+      "entry_id": "5f00c629a7700f9470623561",
+      "event": "other",
+      "event_type": "unspecified",
+      "feed_summary": "Goldman Sachs Group Inc. raised oil-price forecasts for the year-end and 2027 on elevated risks to supplies, joining other banks in hiking their outlooks after months of war in the Middle East.",
+      "financial_relevance": {
+        "confidence": "low",
+        "factors": {
+          "asset_criticality": 0,
+          "cascade_risk": 1,
+          "customer_assets_data": 0,
+          "financial_operations": 1,
+          "likelihood": 1,
+          "mitigation_strength": 1
+        },
+        "formula": "((L + FO + CA + AC + CR) - M) / 20 * 100",
+        "level": "low",
+        "meter": "[##------------------]",
+        "score": 10
+      },
+      "llm": {
+        "aggressor": "Not specified",
+        "event": "other",
+        "risk_level": "Low",
+        "summary": "Goldman Sachs Group Inc. raised oil-price forecasts for the year-end and 2027 on elevated risks to supplies, joining other banks in hiking their outlooks after months of war in the Middle East.",
+        "target": "Not specified",
+        "trend": "Stable",
+        "trend_evidence": "",
+        "war_signals": []
+      },
+      "military_exercise": false,
+      "nl_healthcare_relevance": "",
+      "primary_actors": "Not specified",
+      "published": "2026-11-02T13:20:51+00:00",
+      "publisher": "",
+      "region": {
+        "in_focus": false,
+        "name": "Rest of world",
+        "places": [],
+        "tier": 4
+      },
+      "risk_level": "Low",
+      "score": 0.0,
+      "signals": [],
+      "source": "https://gcaptain.com/feed/",
+      "source_feed": "https://gcaptain.com/feed/",
+      "source_verified": true,
+      "status": "new",
+      "summary": "Goldman Sachs Group Inc. raised oil-price forecasts for the year-end and 2027 on elevated risks to supplies, joining other banks in hiking their outlooks after months of war in the Middle East.",
+      "target": "Not specified",
+      "title": "Goldman Hikes Oil Forecasts on \u2018Substantial\u2019 Risks to Supply",
+      "trend": "Stable",
+      "trend_evidence": "",
+      "url": "https://gcaptain.com/goldman-hikes-oil-forecasts-on-substantial-risks-to-supply/",
+      "war_signals": []
+    },
+    {
+      "aggressor": "Not specified",
+      "analysis_source": "llm",
+      "cba": {
+        "channels": [
+          {
+            "id": "sanctions",
+            "label": "Sanctions and compliance"
+          },
+          {
+            "id": "shipping",
+            "label": "Shipping and supply"
+          }
+        ],
+        "level": "Low",
+        "score": 1.0
+      },
+      "countries": [],
+      "countries_involved": "Not specified",
+      "decision": "Monitor",
+      "domain": "maritime",
+      "entry_id": "5cbe63f11f39fb8ac3761935",
+      "event": "economic",
+      "event_type": "economic",
+      "feed_summary": "Kenya is set to lease out key port assets after its National Treasury approved a feasibility study on the privatization plan. For over a decade now, t...",
+      "financial_relevance": {
+        "confidence": "low",
+        "factors": {
+          "asset_criticality": 0,
+          "cascade_risk": 1,
+          "customer_assets_data": 0,
+          "financial_operations": 0,
+          "likelihood": 1,
+          "mitigation_strength": 1
+        },
+        "formula": "((L + FO + CA + AC + CR) - M) / 20 * 100",
+        "level": "low",
+        "meter": "[#-------------------]",
+        "score": 5
+      },
+      "llm": {
+        "aggressor": "Not specified",
+        "event": "economic",
+        "risk_level": "Low",
+        "summary": "Kenya is set to lease out key port assets after its National Treasury approved a feasibility study on the privatization plan.",
+        "target": "Not specified",
+        "trend": "Stable",
+        "trend_evidence": "",
+        "war_signals": []
+      },
+      "military_exercise": false,
+      "nl_healthcare_relevance": "",
+      "primary_actors": "Not specified",
+      "published": "2026-11-01T18:47:02+00:00",
+      "publisher": "",
+      "region": {
+        "in_focus": false,
+        "name": "Rest of world",
+        "places": [],
+        "tier": 4
+      },
+      "risk_level": "Low",
+      "score": 1.0,
+      "signals": [
+        "port"
+      ],
+      "source": "https://maritime-executive.com/articles.rss",
+      "source_feed": "https://maritime-executive.com/articles.rss",
+      "source_verified": true,
+      "status": "new",
+      "summary": "Kenya is set to lease out key port assets after its National Treasury approved a feasibility study on the privatization plan.",
+      "target": "Not specified",
+      "title": "Kenya Progresses With a Port Concession Plan Worth $1 Billion",
+      "trend": "Stable",
+      "trend_evidence": "",
+      "url": "https://maritime-executive.com/article/kenya-progresses-with-a-port-concession-plan-worth-1-billion",
+      "war_signals": []
+    },
+    {
+      "aggressor": "Not specified",
+      "analysis_source": "llm",
+      "cba": {
+        "channels": [],
+        "level": "Low",
+        "score": 0.75
+      },
+      "countries": [
+        "Iran",
+        "United States"
+      ],
+      "countries_involved": "Iran, United States",
+      "decision": "Monitor",
+      "domain": "unknown",
+      "entry_id": "8db10c25a76a83d31e55a7dd",
+      "event": "political",
+      "event_type": "political",
+      "feed_summary": "",
+      "financial_relevance": {
+        "confidence": "low",
+        "factors": {
+          "asset_criticality": 0,
+          "cascade_risk": 1,
+          "customer_assets_data": 0,
+          "financial_operations": 0,
+          "likelihood": 1,
+          "mitigation_strength": 1
+        },
+        "formula": "((L + FO + CA + AC + CR) - M) / 20 * 100",
+        "level": "low",
+        "meter": "[#-------------------]",
+        "score": 5
+      },
+      "llm": {
+        "aggressor": "Not specified",
+        "event": "political",
+        "risk_level": "Elevated",
+        "summary": "Iran warns new war with US could last longer as Trump threatens 'the hammer'",
+        "target": "Not specified",
+        "trend": "Escalating",
+        "trend_evidence": "Trump threatens 'the hammer'",
+        "war_signals": []
+      },
+      "military_exercise": false,
+      "nl_healthcare_relevance": "",
+      "primary_actors": "Iran, United States",
+      "published": "2026-11-02T05:58:52+00:00",
+      "publisher": "South China Morning Post",
+      "region": {
+        "in_focus": false,
+        "name": "Rest of world",
+        "places": [],
+        "tier": 4
+      },
+      "risk_level": "Elevated",
+      "score": 0.0,
+      "signals": [],
+      "source": "https://news.google.com/rss/search?q=(Venezuela+OR+Guyana+OR+Suriname+OR+Colombia+OR+Aruba+OR+%22United+States%22)+(war+OR+military+OR+escalation+OR+ultimatum+OR+retaliation)+-HPE+when:7d&hl=en-US&gl=US&ceid=US:en",
+      "source_feed": "https://news.google.com/rss/search?q=(Venezuela+OR+Guyana+OR+Suriname+OR+Colombia+OR+Aruba+OR+%22United+States%22)+(war+OR+military+OR+escalation+OR+ultimatum+OR+retaliation)+-HPE+when:7d&hl=en-US&gl=US&ceid=US:en",
+      "source_verified": true,
+      "status": "new",
+      "summary": "Iran warns new war with US could last longer as Trump threatens 'the hammer'",
+      "target": "Not specified",
+      "title": "Iran warns new war with US could last longer as Trump threatens \u2018the hammer\u2019 - South China Morning Post",
+      "trend": "Escalating",
+      "trend_evidence": "Trump threatens 'the hammer'",
+      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQRWx3TldNY0dlN0RBQnJMcmczbV83TFREYTNnaGhpMHhvajRtSWhBZ2d6RTBiUGk5Y0dmZ3MwTUoxQnJUcUJEc0hDaEJmbnF3SXRFWmVLYnhsVDZuLWFoWHdhcWhtYWtXUTlGeUluSU5xdjhaNzVtTUtvVEdGcmZNQVlKbW5wZVlDNnAwN1U4dkdKU3N2RWxUc2ZZQzhCa19JSWhJLWVsTVQ4cTI3UEFEVW5IMy1ZaVNrVDZCRWZrd9IBvwFBVV95cUxQeU1abndUSGk4ajlHRW1xM3lrLUVuUk1fYkc1amNtdGtSdTFSUkllNklOVUE3MkJJU0NQXzZRZ2NTRGJrR0RTVGxPX1BSVUVOeGtRbWRqX2VNZnExSUUyNGczLXpYZFNkOGVZZmh4MGtNeVRFb3BxVUF3NXBkYXBrVUJmcDE5aHJPcy0yZGwwdVNwbGFzamtQVEpSRU1saHlKUnJCTVdmcDVHZDN3U0NDd2tRc3BNWnI5TEhIc1VqWQ?oc=5",
+      "war_signals": []
+    },
+    {
+      "aggressor": "Not specified",
+      "analysis_source": "llm",
+      "cba": {
+        "channels": [],
+        "level": "Low",
+        "score": 0.5
+      },
+      "countries": [
+        "United States",
+        "Iran"
+      ],
+      "countries_involved": "United States, Iran",
+      "decision": "Monitor",
+      "domain": "unknown",
+      "entry_id": "ea58a5b5fbf6f3d79ef6934d",
+      "event": "conflict",
+      "event_type": "conflict",
+      "feed_summary": "The recent war between the United States and Iran started eight months ago and there is no end in sight. The conflict is in a stalemate. Many people e...",
+      "financial_relevance": {
+        "confidence": "low",
+        "factors": {
+          "asset_criticality": 0,
+          "cascade_risk": 1,
+          "customer_assets_data": 0,
+          "financial_operations": 0,
+          "likelihood": 1,
+          "mitigation_strength": 1
+        },
+        "formula": "((L + FO + CA + AC + CR) - M) / 20 * 100",
+        "level": "low",
+        "meter": "[#-------------------]",
+        "score": 5
+      },
+      "llm": {
+        "aggressor": "Not specified",
+        "event": "conflict",
+        "risk_level": "Moderate",
+        "summary": "The recent war between the United States and Iran started eight months ago and there is no end in sight. The conflict is in a stalemate. Many people expect a long-term stalemate.",
+        "target": "Not specified",
+        "trend": "Stable",
+        "trend_evidence": "The conflict is in a stalemate.",
+        "war_signals": []
+      },
+      "military_exercise": false,
+      "nl_healthcare_relevance": "",
+      "primary_actors": "United States, Iran",
+      "published": "2026-11-01T20:03:06+00:00",
+      "publisher": "",
+      "region": {
+        "in_focus": false,
+        "name": "Rest of world",
+        "places": [],
+        "tier": 4
+      },
+      "risk_level": "Moderate",
+      "score": 0.0,
+      "signals": [],
+      "source": "https://maritime-executive.com/articles.rss",
+      "source_feed": "https://maritime-executive.com/articles.rss",
+      "source_verified": true,
+      "status": "new",
+      "summary": "The recent war between the United States and Iran started eight months ago and there is no end in sight. The conflict is in a stalemate. Many people expect a long-term stalemate.",
+      "target": "Not specified",
+      "title": "Neither Peace Nor War",
+      "trend": "Stable",
+      "trend_evidence": "",
+      "url": "https://maritime-executive.com/article/neither-peace-nor-war",
+      "war_signals": []
+    },
+    {
+      "aggressor": "Not specified",
+      "analysis_source": "llm",
+      "cba": {
+        "channels": [
+          {
+            "id": "energy",
+            "label": "Fuel and import prices"
+          }
+        ],
+        "level": "Low",
+        "score": 0.5
+      },
+      "countries": [
+        "Argentina",
+        "United Kingdom"
+      ],
+      "countries_involved": "Argentina, United Kingdom",
+      "decision": "Monitor",
+      "domain": "unknown",
+      "entry_id": "94beb79863e93f0076d407b3",
+      "event": "political",
+      "event_type": "political",
+      "feed_summary": "The longstanding Argentina-United Kingdom Falkland Islands dispute is back in the global headlines. The UK endorsement of the offshore \u201cSea Lion\u201d proj...",
+      "financial_relevance": {
+        "confidence": "low",
+        "factors": {
+          "asset_criticality": 0,
+          "cascade_risk": 1,
+          "customer_assets_data": 0,
+          "financial_operations": 0,
+          "likelihood": 1,
+          "mitigation_strength": 1
+        },
+        "formula": "((L + FO + CA + AC + CR) - M) / 20 * 100",
+        "level": "low",
+        "meter": "[#-------------------]",
+        "score": 5
+      },
+      "llm": {
+        "aggressor": "Not specified",
+        "event": "political",
+        "risk_level": "Low",
+        "summary": "The Argentina-United Kingdom Falkland Islands dispute is back in the global headlines with Argentina's new legal dispute over the Sea Lion Oil Project.",
+        "target": "Not specified",
+        "trend": "Stable",
+        "trend_evidence": "",
+        "war_signals": []
+      },
+      "military_exercise": false,
+      "nl_healthcare_relevance": "",
+      "primary_actors": "Argentina, United Kingdom",
+      "published": "2026-11-02T02:26:18+00:00",
+      "publisher": "",
+      "region": {
+        "in_focus": false,
+        "name": "Rest of world",
+        "places": [],
+        "tier": 4
+      },
+      "risk_level": "Low",
+      "score": 0.0,
+      "signals": [],
+      "source": "https://maritime-executive.com/articles.rss",
+      "source_feed": "https://maritime-executive.com/articles.rss",
+      "source_verified": true,
+      "status": "new",
+      "summary": "The Argentina-United Kingdom Falkland Islands dispute is back in the global headlines with Argentina's new legal dispute over the Sea Lion Oil Project.",
+      "target": "Not specified",
+      "title": "Falklands: Argentina's New Legal Dispute Over the Sea Lion Oil Project",
+      "trend": "Stable",
+      "trend_evidence": "",
+      "url": "https://maritime-executive.com/article/falklands-argentina-s-new-legal-dispute-over-the-sea-lion-oil-project",
+      "war_signals": []
+    },
+    {
+      "aggressor": "Not specified",
+      "analysis_source": "llm",
+      "cba": {
+        "channels": [
+          {
+            "id": "energy",
+            "label": "Fuel and import prices"
+          }
+        ],
+        "level": "Low",
+        "score": 0.5
+      },
+      "countries": [
+        "Russia"
+      ],
+      "countries_involved": "Russia",
+      "decision": "Monitor",
+      "domain": "maritime",
+      "entry_id": "9e7aa5fbe8ac28d82ecbe028",
+      "event": "economic",
+      "event_type": "economic",
+      "feed_summary": "As part of a wider scheme to diversify its LNG market, Russia is targeting Africa for gas exports, projecting rising demand for energy on the continen...",
+      "financial_relevance": {
+        "confidence": "low",
+        "factors": {
+          "asset_criticality": 0,
+          "cascade_risk": 1,
+          "customer_assets_data": 0,
+          "financial_operations": 0,
+          "likelihood": 1,
+          "mitigation_strength": 1
+        },
+        "formula": "((L + FO + CA + AC + CR) - M) / 20 * 100",
+        "level": "low",
+        "meter": "[#-------------------]",
+        "score": 5
+      },
+      "llm": {
+        "aggressor": "Not specified",
+        "event": "economic",
+        "risk_level": "Low",
+        "summary": "Russia is targeting Africa for gas exports as part of a wider scheme to diversify its LNG market.",
+        "target": "Africa",
+        "trend": "Stable",
+        "trend_evidence": "",
+        "war_signals": []
+      },
+      "military_exercise": false,
+      "nl_healthcare_relevance": "",
+      "primary_actors": "Africa",
+      "published": "2026-11-02T00:47:11+00:00",
+      "publisher": "",
+      "region": {
+        "in_focus": false,
+        "name": "Rest of world",
+        "places": [],
+        "tier": 4
+      },
+      "risk_level": "Low",
+      "score": 0.0,
+      "signals": [],
+      "source": "https://maritime-executive.com/articles.rss",
+      "source_feed": "https://maritime-executive.com/articles.rss",
+      "source_verified": true,
+      "status": "new",
+      "summary": "Russia is targeting Africa for gas exports as part of a wider scheme to diversify its LNG market.",
+      "target": "Africa",
+      "title": "Russia Advances New LNG Supply Pivot to Africa",
+      "trend": "Stable",
+      "trend_evidence": "",
+      "url": "https://maritime-executive.com/article/russia-advances-new-lng-supply-pivot-to-africa",
+      "war_signals": []
+    },
+    {
+      "aggressor": "Not specified",
+      "analysis_source": "llm",
+      "cba": {
+        "channels": [
+          {
+            "id": "energy",
+            "label": "Fuel and import prices"
+          }
+        ],
+        "level": "Low",
+        "score": 0.5
+      },
+      "countries": [
+        "Iran",
+        "Ukraine"
+      ],
+      "countries_involved": "Iran, Ukraine",
+      "decision": "Monitor",
+      "domain": "unknown",
+      "entry_id": "5b4256cfca0abea71a3cb76e",
+      "event": "other",
+      "event_type": "unspecified",
+      "feed_summary": "",
+      "financial_relevance": {
+        "confidence": "low",
+        "factors": {
+          "asset_criticality": 0,
+          "cascade_risk": 1,
+          "customer_assets_data": 0,
+          "financial_operations": 0,
+          "likelihood": 1,
+          "mitigation_strength": 1
+        },
+        "formula": "((L + FO + CA + AC + CR) - M) / 20 * 100",
+        "level": "low",
+        "meter": "[#-------------------]",
+        "score": 5
+      },
+      "llm": {
+        "aggressor": "Not specified",
+        "event": "other",
+        "risk_level": "Low",
+        "summary": "Iran, Ukraine wars, high gas prices fuel big profits for big oil companies",
+        "target": "Not specified",
+        "trend": "Stable",
+        "trend_evidence": "",
+        "war_signals": []
+      },
+      "military_exercise": false,
+      "nl_healthcare_relevance": "",
+      "primary_actors": "Iran, Ukraine",
+      "published": "2026-11-01T18:40:00+00:00",
+      "publisher": "The Star Democrat",
+      "region": {
+        "in_focus": false,
+        "name": "Rest of world",
+        "places": [],
+        "tier": 4
+      },
+      "risk_level": "Low",
+      "score": 0.0,
+      "signals": [],
+      "source": "https://news.google.com/rss/search?q=(Guyana+OR+Suriname+OR+Venezuela+OR+Colombia+OR+Aruba)+(offshore+OR+oil+OR+rig+OR+platform+OR+FPSO+OR+%22Stabroek+Block%22)+(attack+OR+sabotage+OR+seized+OR+naval)+-HPE+when:30d&hl=en-US&gl=US&ceid=US:en",
+      "source_feed": "https://news.google.com/rss/search?q=(Guyana+OR+Suriname+OR+Venezuela+OR+Colombia+OR+Aruba)+(offshore+OR+oil+OR+rig+OR+platform+OR+FPSO+OR+%22Stabroek+Block%22)+(attack+OR+sabotage+OR+seized+OR+naval)+-HPE+when:30d&hl=en-US&gl=US&ceid=US:en",
+      "source_verified": true,
+      "status": "new",
+      "summary": "Iran, Ukraine wars, high gas prices fuel big profits for big oil companies",
+      "target": "Not specified",
+      "title": "Iran, Ukraine wars, high gas prices fuel big profits for big oil companies - The Star Democrat",
+      "trend": "Stable",
+      "trend_evidence": "",
+      "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxOdFdyaEFyTmI3WHI3RU95cENUM0o0OGhqZkVGb0lzMzc5a05ZZ3ZMdk5nSmwybnRnZGk5NlZkR19hWVMtWm8zQ3ppek1zbm92YVc4UmNoMk5pUHZYYzg5UUVIMEtJZktCUE84RzZfQWhKUEoweG5aNzJ3SmZ6RE5xcS1TXzdrSW1ZUmVmR3VmMUlFZDJlN05xRWc4dEVZTE5jLUltRExWQjh1LWJ3VGY4cmpNZlhhcFoxWDlJNnZDN3l0WGhKazg5YzI4NlVvSEloQWt3SFVWdjFfSXQ4TFZj?oc=5",
+      "war_signals": []
+    },
+    {
+      "aggressor": "Not specified",
+      "analysis_source": "llm",
+      "cba": {
+        "channels": [
+          {
+            "id": "energy",
+            "label": "Fuel and import prices"
+          }
+        ],
+        "level": "Low",
+        "score": 0.5
+      },
+      "countries": [],
+      "countries_involved": "Not specified",
+      "decision": "Monitor",
+      "domain": "unknown",
+      "entry_id": "04a097b12816f5a72885127e",
+      "event": "political",
+      "event_type": "political",
+      "feed_summary": "By Heidi Taksdal Skjeseth and Alberto Nardelli Oct 19, 2026 (Bloomberg) \u2013The European Union looks to be relaxing its opposition to oil and gas production in polar areas, while still calling...",
+      "financial_relevance": {
+        "confidence": "low",
+        "factors": {
+          "asset_criticality": 0,
+          "cascade_risk": 1,
+          "customer_assets_data": 0,
+          "financial_operations": 0,
+          "likelihood": 1,
+          "mitigation_strength": 1
+        },
+        "formula": "((L + FO + CA + AC + CR) - M) / 20 * 100",
+        "level": "low",
+        "meter": "[#-------------------]",
+        "score": 5
+      },
+      "llm": {
+        "aggressor": "Not specified",
+        "event": "political",
+        "risk_level": "Low",
+        "summary": "The European Union is relaxing its opposition to oil and gas production in polar areas, while still calling for sustainable practices.",
+        "target": "Not specified",
+        "trend": "De-escalating",
+        "trend_evidence": "still calling for sustainable practices",
+        "war_signals": []
+      },
+      "military_exercise": false,
+      "nl_healthcare_relevance": "",
+      "primary_actors": "Not specified",
+      "published": "2026-11-01T16:15:09+00:00",
+      "publisher": "",
+      "region": {
+        "in_focus": false,
+        "name": "Rest of world",
+        "places": [],
+        "tier": 4
+      },
+      "risk_level": "Low",
+      "score": 0.0,
+      "signals": [],
+      "source": "https://gcaptain.com/feed/",
+      "source_feed": "https://gcaptain.com/feed/",
+      "source_verified": true,
+      "status": "new",
+      "summary": "The European Union is relaxing its opposition to oil and gas production in polar areas, while still calling for sustainable practices.",
+      "target": "Not specified",
+      "title": "EU Retreats From Arctic Oil Ban Language In Strategy Draft",
+      "trend": "Stable",
+      "trend_evidence": "",
+      "url": "https://gcaptain.com/eu-retreats-from-arctic-oil-ban-language-in-strategy-draft/",
+      "war_signals": []
+    },
+    {
+      "aggressor": "Not specified",
+      "analysis_source": "llm",
+      "cba": {
+        "channels": [],
+        "level": "Low",
+        "score": 0.0
+      },
+      "countries": [
+        "Philippines"
+      ],
+      "countries_involved": "Philippines",
+      "decision": "Monitor",
+      "domain": "unknown",
+      "entry_id": "bcec74fec4951e849f57fa00",
+      "event": "military_exercise",
+      "event_type": "military_exercise",
+      "feed_summary": "Marine Rotational Force-Southeast Asia is now on its second continuous rotation to the Philippines, the service announced last week. MRF-SEA held a rotation turnover on Oct. 26. MRF-SEA originally began as a six-month rotational force that deployed to the region from October to March but its mission was extended in April. The force is now providing a continuous presence in the Philippines at the invitation of the country\u2019s government to continue cooperation with its military. MRF-SEA is one of two rotational forces operating under the aegis of I Marine Expeditionary Force, with the other being Marine Rotational Force-Darwin. Unlike MRF-D,",
+      "financial_relevance": {
+        "confidence": "low",
+        "factors": {
+          "asset_criticality": 0,
+          "cascade_risk": 1,
+          "customer_assets_data": 0,
+          "financial_operations": 0,
+          "likelihood": 1,
+          "mitigation_strength": 1
+        },
+        "formula": "((L + FO + CA + AC + CR) - M) / 20 * 100",
+        "level": "low",
+        "meter": "[#-------------------]",
+        "score": 5
+      },
+      "llm": {
+        "aggressor": "Not specified",
+        "event": "military_exercise",
+        "risk_level": "Low",
+        "summary": "Marine Force-Southeast Asia is now on its second continuous rotation to the Philippines, providing a continuous presence at the invitation of the country's government.",
+        "target": "Not specified",
+        "trend": "Stable",
+        "trend_evidence": "",
+        "war_signals": [
+          {
+            "evidence": "deploying to the region from October to March",
+            "type": "ground"
+          }
+        ]
+      },
+      "military_exercise": true,
+      "nl_healthcare_relevance": "",
+      "primary_actors": "Philippines",
+      "published": "2026-11-02T15:26:10+00:00",
+      "publisher": "",
+      "region": {
+        "in_focus": false,
+        "name": "Rest of world",
+        "places": [],
+        "tier": 4
+      },
+      "risk_level": "Low",
+      "score": 0.0,
+      "signals": [],
+      "source": "https://news.usni.org/feed",
+      "source_feed": "https://news.usni.org/feed",
+      "source_verified": true,
+      "status": "new",
+      "summary": "Marine Force-Southeast Asia is now on its second continuous rotation to the Philippines, providing a continuous presence at the invitation of the country's government.",
+      "target": "Not specified",
+      "title": "Marine Force-Southeast Asia Will Maintain Continuous Presence in the Philippines",
+      "trend": "Stable",
+      "trend_evidence": "",
+      "url": "https://news.usni.org/2026/11/02/marine-force-southeast-asia-will-maintain-continuous-presence-in-the-philippines",
+      "war_signals": []
+    },
+    {
+      "aggressor": "Not specified",
+      "analysis_source": "llm",
+      "cba": {
+        "channels": [],
+        "level": "Low",
+        "score": 0.0
+      },
+      "countries": [
+        "Brazil"
+      ],
+      "countries_involved": "Brazil",
+      "decision": "Monitor",
+      "domain": "multi",
+      "entry_id": "8fe41f9b3acbfb0ec0be7114",
+      "event": "military_exercise",
+      "event_type": "military_exercise",
+      "feed_summary": "The Hellenic Air Force has placed a firm order for three KC-390 Millennium aircraft from Brazilian manufacturer Embraer, to be delivered from 2027, with options for three more also included in the deal. Greece will join the growing list of countries operating Embraer\u2019s jet-powered medium airlifter following a finalized deal signed in Athens on Nov. [\u2026]",
+      "financial_relevance": {
+        "confidence": "low",
+        "factors": {
+          "asset_criticality": 0,
+          "cascade_risk": 1,
+          "customer_assets_data": 0,
+          "financial_operations": 0,
+          "likelihood": 1,
+          "mitigation_strength": 1
+        },
+        "formula": "((L + FO + CA + AC + CR) - M) / 20 * 100",
+        "level": "low",
+        "meter": "[#-------------------]",
+        "score": 5
+      },
+      "llm": {
+        "aggressor": "Not specified",
+        "event": "military_exercise",
+        "risk_level": "Low",
+        "summary": "Greece has placed a firm order for three Embraer KC-390 Millennium aircraft, with options for three more, to be delivered from 2027.",
+        "target": "Not specified",
+        "trend": "Stable",
+        "trend_evidence": "",
+        "war_signals": [
+          {
+            "evidence": "Greece will join the growing list of countries operating Embraer\u2019s jet-powered medium airlifter",
+            "type": "ground"
+          }
+        ]
+      },
+      "military_exercise": true,
+      "nl_healthcare_relevance": "",
+      "primary_actors": "Brazil",
+      "published": "2026-11-02T15:06:22+00:00",
+      "publisher": "",
+      "region": {
+        "in_focus": false,
+        "name": "Rest of world",
+        "places": [],
+        "tier": 4
+      },
+      "risk_level": "Low",
+      "score": 0.0,
+      "signals": [],
+      "source": "https://theaviationist.com/feed/",
+      "source_feed": "https://theaviationist.com/feed/",
+      "source_verified": true,
+      "status": "new",
+      "summary": "Greece has placed a firm order for three Embraer KC-390 Millennium aircraft, with options for three more, to be delivered from 2027.",
+      "target": "Not specified",
+      "title": "Greece Signs for up to Six Embraer KC-390 Millennium Multi-Role Transports",
+      "trend": "Stable",
+      "trend_evidence": "",
+      "url": "https://theaviationist.com/2026/11/02/greece-orders-kc390-millennium/",
+      "war_signals": []
+    },
+    {
+      "aggressor": "Not specified",
+      "analysis_source": "llm",
+      "cba": {
+        "channels": [],
+        "level": "Low",
+        "score": 0.0
+      },
+      "countries": [],
+      "countries_involved": "Not specified",
+      "decision": "Monitor",
+      "domain": "maritime",
+      "entry_id": "e5c5eaa8bf240c650ce6ecd9",
+      "event": "other",
+      "event_type": "military_activity",
+      "feed_summary": "",
+      "financial_relevance": {
+        "confidence": "low",
+        "factors": {
+          "asset_criticality": 0,
+          "cascade_risk": 1,
+          "customer_assets_data": 0,
+          "financial_operations": 0,
+          "likelihood": 1,
+          "mitigation_strength": 1
+        },
+        "formula": "((L + FO + CA + AC + CR) - M) / 20 * 100",
+        "level": "low",
+        "meter": "[#-------------------]",
+        "score": 5
+      },
+      "llm": {
+        "aggressor": "Not specified",
+        "event": "other",
+        "risk_level": "Low",
+        "summary": "Navy veteran John Picco, president of Military Affairs Committee, Key West",
+        "target": "Not specified",
+        "trend": "Not specified",
+        "trend_evidence": "",
+        "war_signals": []
+      },
+      "military_exercise": false,
+      "nl_healthcare_relevance": "",
+      "primary_actors": "Not specified",
+      "published": "2026-11-02T12:00:00+00:00",
+      "publisher": "keysnews.com",
+      "region": {
+        "in_focus": false,
+        "name": "Rest of world",
+        "places": [],
+        "tier": 4
+      },
+      "risk_level": "Low",
+      "score": 0.0,
+      "signals": [],
+      "source": "https://news.google.com/rss/search?q=(Venezuela+OR+Guyana+OR+Suriname+OR+Colombia+OR+Aruba+OR+%22United+States%22)+(airspace+OR+NOTAM+OR+no-fly+OR+intercept+OR+fighter+OR+drone)+-HPE+when:14d&hl=en-US&gl=US&ceid=US:en",
+      "source_feed": "https://news.google.com/rss/search?q=(Venezuela+OR+Guyana+OR+Suriname+OR+Colombia+OR+Aruba+OR+%22United+States%22)+(airspace+OR+NOTAM+OR+no-fly+OR+intercept+OR+fighter+OR+drone)+-HPE+when:14d&hl=en-US&gl=US&ceid=US:en",
+      "source_verified": true,
+      "status": "new",
+      "summary": "Navy veteran John Picco, president of Military Affairs Committee, Key West",
+      "target": "Not specified",
+      "title": "Navy veteran John Picco, president of Military Affairs Committee, Key West - keysnews.com",
+      "trend": "Stable",
+      "trend_evidence": "",
+      "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxPZjB2V2k4aGxwZ0h0TkEzemluVk5waFFuV2NqSllsaXJZc0prWWFfRjk4RnRBOGx0Ujd1bEhKX1lWRDZhMWxVYXNITGVOdlY1cXpRbnpmZEY2NTJlTUUwQWxHR3lJbzJpRHo1SFlTVGYwQmFLMC1WazFFMWU5dWZZdVlMR1JsdkhFdHFEX1R6ZklzQUZWc183VHFrNnFhd1hfMXo4dXBYYXlCMkx0Y0lzTHNCem43cnB1SHN5MEkzR3N4YnpGTVdHS1lvOFNUVjBXdjVNYVlrSmJQd2tNcGNfY2h0WWpsbXVqaW1HMFhKUQ?oc=5",
+      "war_signals": []
+    },
+    {
+      "aggressor": "Not specified",
+      "analysis_source": "llm",
+      "cba": {
+        "channels": [],
+        "level": "Low",
+        "score": 0.0
+      },
+      "countries": [
+        "United States"
+      ],
+      "countries_involved": "United States",
+      "decision": "Monitor",
+      "domain": "unknown",
+      "entry_id": "fcaf38a8a8c9956120437c68",
+      "event": "other",
+      "event_type": "territorial_dispute",
+      "feed_summary": "What happens when the military depends on technologies it doesn\u2019t own? Sharon Weinberger, the new editor-in-chief of the Bulletin of the Atomic Scientists, stops by the studio to discuss her book, Valley of Death: How Big Tech Is Fueling the Future of War. She delves into the Pentagon\u2019s disputes with SpaceX and Anthropic, why the tech industry\u2019s split from the military was about money more than ideology, and how a new generation of firms could become the next primes. Image: Petty Officer 1st Class Alexander Kubitza via DVIDS. The post The Pentagon-Silicon Complex and the Rise of the Neo-Primes appeared first on War on the Rocks .",
+      "financial_relevance": {
+        "confidence": "low",
+        "factors": {
+          "asset_criticality": 0,
+          "cascade_risk": 1,
+          "customer_assets_data": 0,
+          "financial_operations": 0,
+          "likelihood": 1,
+          "mitigation_strength": 1
+        },
+        "formula": "((L + FO + CA + AC + CR) - M) / 20 * 100",
+        "level": "low",
+        "meter": "[#-------------------]",
+        "score": 5
+      },
+      "llm": {
+        "aggressor": "Not specified",
+        "event": "other",
+        "risk_level": "Low",
+        "summary": "The Pentagon is in disputes with SpaceX and Anthropic over technologies.",
+        "target": "Not specified",
+        "trend": "Stable",
+        "trend_evidence": "",
+        "war_signals": []
+      },
+      "military_exercise": false,
+      "nl_healthcare_relevance": "",
+      "primary_actors": "United States",
+      "published": "2026-11-02T09:00:45+00:00",
+      "publisher": "",
+      "region": {
+        "in_focus": false,
+        "name": "Rest of world",
+        "places": [],
+        "tier": 4
+      },
+      "risk_level": "Low",
+      "score": 0.0,
+      "signals": [],
+      "source": "https://warontherocks.com/feed/",
+      "source_feed": "https://warontherocks.com/feed/",
+      "source_verified": true,
+      "status": "new",
+      "summary": "The Pentagon is in disputes with SpaceX and Anthropic over technologies.",
+      "target": "Not specified",
+      "title": "The Pentagon-Silicon Complex and the Rise of the Neo-Primes",
+      "trend": "Stable",
+      "trend_evidence": "",
+      "url": "https://warontherocks.com/cogs-of-war/the-pentagon-silicon-complex-and-the-rise-of-the-neo-primes/",
+      "war_signals": []
+    },
+    {
+      "aggressor": "Not specified",
+      "analysis_source": "llm",
+      "cba": {
+        "channels": [],
+        "level": "Low",
+        "score": 0.0
+      },
+      "countries": [
+        "Russia"
+      ],
+      "countries_involved": "Russia",
+      "decision": "Monitor",
+      "domain": "maritime",
+      "entry_id": "5f4b12045c9fbc0b8ffebaad",
+      "event": "other",
+      "event_type": "military_activity",
+      "feed_summary": "The Russian Navy's nuclear-powered cruiser Pyotr Velikiy may be headed into retirement soon, according to Russian state outlet TASS. The aging ship is...",
+      "financial_relevance": {
+        "confidence": "low",
+        "factors": {
+          "asset_criticality": 0,
+          "cascade_risk": 1,
+          "customer_assets_data": 0,
+          "financial_operations": 0,
+          "likelihood": 1,
+          "mitigation_strength": 1
+        },
+        "formula": "((L + FO + CA + AC + CR) - M) / 20 * 100",
+        "level": "low",
+        "meter": "[#-------------------]",
+        "score": 5
+      },
+      "llm": {
+        "aggressor": "Not specified",
+        "event": "other",
+        "risk_level": "Low",
+        "summary": "The Russian Navy's nuclear-powered cruiser Pyotr Velikiy may be headed into retirement soon.",
+        "target": "Not specified",
+        "trend": "Stable",
+        "trend_evidence": "",
+        "war_signals": [
+          {
+            "evidence": "headed into retirement",
+            "type": "ground"
+          }
+        ]
+      },
+      "military_exercise": false,
+      "nl_healthcare_relevance": "",
+      "primary_actors": "Russia",
+      "published": "2026-11-02T03:55:24+00:00",
+      "publisher": "",
+      "region": {
+        "in_focus": false,
+        "name": "Rest of world",
+        "places": [],
+        "tier": 4
+      },
+      "risk_level": "Low",
+      "score": 0.0,
+      "signals": [],
+      "source": "https://maritime-executive.com/articles.rss",
+      "source_feed": "https://maritime-executive.com/articles.rss",
+      "source_verified": true,
+      "status": "new",
+      "summary": "The Russian Navy's nuclear-powered cruiser Pyotr Velikiy may be headed into retirement soon.",
+      "target": "Not specified",
+      "title": "Russian Navy May Modernize Only One of its Giant \"Battlecruisers\"",
+      "trend": "Stable",
+      "trend_evidence": "",
+      "url": "https://maritime-executive.com/article/russian-navy-may-modernize-only-one-of-its-giant-battlecruisers",
+      "war_signals": []
+    },
+    {
+      "aggressor": "pirates",
+      "analysis_source": "llm",
+      "cba": {
+        "channels": [],
+        "level": "Low",
+        "score": 0.0
+      },
+      "countries": [
+        "Iran"
+      ],
+      "countries_involved": "Iran",
+      "decision": "Monitor",
+      "domain": "maritime",
+      "entry_id": "9cfad6b429143856b0e344a6",
+      "event": "crime",
+      "event_type": "crime",
+      "feed_summary": "Pirates have hijacked an Iranian fishing vessel at a position off the northeastern coast of Somalia, according to EUNAVFOR's Maritime Security Centre...",
+      "financial_relevance": {
+        "confidence": "low",
+        "factors": {
+          "asset_criticality": 0,
+          "cascade_risk": 1,
+          "customer_assets_data": 0,
+          "financial_operations": 0,
+          "likelihood": 1,
+          "mitigation_strength": 1
+        },
+        "formula": "((L + FO + CA + AC + CR) - M) / 20 * 100",
+        "level": "low",
+        "meter": "[#-------------------]",
+        "score": 5
+      },
+      "llm": {
+        "aggressor": "pirates",
+        "event": "crime",
+        "risk_level": "Low",
+        "summary": "Pirates have hijacked an Iranian fishing vessel at a position off the northeastern coast of Somalia, according to EUNAVFOR's Maritime Security Centre",
+        "target": "an Iranian fishing vessel",
+        "trend": "Stable",
+        "trend_evidence": "",
+        "war_signals": [
+          {
+            "evidence": "hijacked an Iranian fishing vessel",
+            "type": "naval"
+          }
+        ]
+      },
+      "military_exercise": false,
+      "nl_healthcare_relevance": "",
+      "primary_actors": "pirates, an Iranian fishing vessel",
+      "published": "2026-11-02T03:39:54+00:00",
+      "publisher": "",
+      "region": {
+        "in_focus": false,
+        "name": "Rest of world",
+        "places": [],
+        "tier": 4
+      },
+      "risk_level": "Low",
+      "score": 0.0,
+      "signals": [],
+      "source": "https://maritime-executive.com/articles.rss",
+      "source_feed": "https://maritime-executive.com/articles.rss",
+      "source_verified": true,
+      "status": "new",
+      "summary": "Pirates have hijacked an Iranian fishing vessel at a position off the northeastern coast of Somalia, according to EUNAVFOR's Maritime Security Centre",
+      "target": "an Iranian fishing vessel",
+      "title": "Pirates Hijack Iranian Fishing Vessel off Somalia",
+      "trend": "Stable",
+      "trend_evidence": "",
+      "url": "https://maritime-executive.com/article/pirates-hijack-iranian-fishing-vessel-off-somalia",
+      "war_signals": []
+    },
+    {
+      "aggressor": "Not specified",
+      "analysis_source": "llm",
+      "cba": {
+        "channels": [],
+        "level": "Low",
+        "score": 0.0
+      },
+      "countries": [
+        "Iran"
+      ],
+      "countries_involved": "Iran",
+      "decision": "Monitor",
+      "domain": "unknown",
+      "entry_id": "3c566dab9ef87931d404735d",
+      "event": "political",
+      "event_type": "political",
+      "feed_summary": "",
+      "financial_relevance": {
+        "confidence": "low",
+        "factors": {
+          "asset_criticality": 0,
+          "cascade_risk": 1,
+          "customer_assets_data": 0,
+          "financial_operations": 0,
+          "likelihood": 1,
+          "mitigation_strength": 1
+        },
+        "formula": "((L + FO + CA + AC + CR) - M) / 20 * 100",
+        "level": "low",
+        "meter": "[#-------------------]",
+        "score": 5
+      },
+      "llm": {
+        "aggressor": "Not specified",
+        "event": "political",
+        "risk_level": "Low",
+        "summary": "Iran's president says it's time to end the war in a position of strength.",
+        "target": "Not specified",
+        "trend": "Stable",
+        "trend_evidence": "",
+        "war_signals": []
+      },
+      "military_exercise": false,
+      "nl_healthcare_relevance": "",
+      "primary_actors": "Iran",
+      "published": "2026-11-01T22:09:15+00:00",
+      "publisher": "DW.com",
+      "region": {
+        "in_focus": false,
+        "name": "Rest of world",
+        "places": [],
+        "tier": 4
+      },
+      "risk_level": "Low",
+      "score": 0.0,
+      "signals": [],
+      "source": "https://news.google.com/rss/search?q=(Venezuela+OR+Guyana+OR+Suriname+OR+Colombia+OR+Aruba+OR+%22United+States%22)+(navy+OR+warship+OR+destroyer+OR+%22carrier+strike+group%22+OR+deployment+OR+military+posture)+-HPE+when:14d&hl=en-US&gl=US&ceid=US:en",
+      "source_feed": "https://news.google.com/rss/search?q=(Venezuela+OR+Guyana+OR+Suriname+OR+Colombia+OR+Aruba+OR+%22United+States%22)+(navy+OR+warship+OR+destroyer+OR+%22carrier+strike+group%22+OR+deployment+OR+military+posture)+-HPE+when:14d&hl=en-US&gl=US&ceid=US:en",
+      "source_verified": true,
+      "status": "new",
+      "summary": "Iran's president says it's time to end the war in a position of strength.",
+      "target": "Not specified",
+      "title": "Iran's president: Time to end war in 'position of strength' - DW.com",
+      "trend": "Stable",
+      "trend_evidence": "",
+      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOMkJSOWJZTDJuazNiRTBrR0JzYm9mekllOUxGZTJXLVNLQ3BGODB1UzNkOHpFeXVBQ1JpYXh5cE53SVMweFlxaDh4LXhjZmpIWkJnQTNmakhWZl9OcjNXaHN6SEs4U2NNWWN4SnhUblZEOXBBOHM5dnJIN2FFN2tXSm9CMXhaSWU2X09sOFVWalhOQdIBkgFBVV95cUxONmdHRkowQkRTclFBR1A0d21YY1FXeUk1c0VybUFGUHBHdTNrTG4yZm5WeW9tQXFrZkZnUFRGSy00ZC1uTFVBR1lidDZHaTFHNUVOLWhrbi0xbUZ2NHNyNVRMaU5JWlBIUzM3aXZzbU5zR25iV1dWMTdNSUp3NnpGaFJUS2VrRHZkcXFNNWVYRjBjUQ?oc=5",
+      "war_signals": []
+    },
+    {
+      "aggressor": "Not specified",
+      "analysis_source": "llm",
+      "cba": {
+        "channels": [],
+        "level": "Low",
+        "score": 0.0
+      },
+      "countries": [
+        "Iran"
+      ],
+      "countries_involved": "Iran",
+      "decision": "Monitor",
+      "domain": "unknown",
+      "entry_id": "9e22c00f740c657ad674e614",
+      "event": "other",
+      "event_type": "unspecified",
+      "feed_summary": "A painstaking investigation by Reuters has uncovered a vast network of accounts and companies used by Iran\u2019s Islamic Revolutionary Guard Corps (IRGC)...",
+      "financial_relevance": {
+        "confidence": "low",
+        "factors": {
+          "asset_criticality": 0,
+          "cascade_risk": 1,
+          "customer_assets_data": 1,
+          "financial_operations": 0,
+          "likelihood": 1,
+          "mitigation_strength": 1
+        },
+        "formula": "((L + FO + CA + AC + CR) - M) / 20 * 100",
+        "level": "low",
+        "meter": "[##------------------]",
+        "score": 10
+      },
+      "llm": {
+        "aggressor": "Not specified",
+        "event": "other",
+        "risk_level": "Low",
+        "summary": "A Reuters investigation uncovered a network of Iranian accounts and companies used by the IRGC for smuggling.",
+        "target": "Not specified",
+        "trend": "Stable",
+        "trend_evidence": "",
+        "war_signals": []
+      },
+      "military_exercise": false,
+      "nl_healthcare_relevance": "",
+      "primary_actors": "Iran",
+      "published": "2026-11-01T20:18:16+00:00",
+      "publisher": "",
+      "region": {
+        "in_focus": false,
+        "name": "Rest of world",
+        "places": [],
+        "tier": 4
+      },
+      "risk_level": "Low",
+      "score": 0.0,
+      "signals": [],
+      "source": "https://maritime-executive.com/articles.rss",
+      "source_feed": "https://maritime-executive.com/articles.rss",
+      "source_verified": true,
+      "status": "new",
+      "summary": "A Reuters investigation uncovered a network of Iranian accounts and companies used by the IRGC for smuggling.",
+      "target": "Not specified",
+      "title": "New Investigation Uncovers Iranian Smuggling Network",
+      "trend": "Stable",
+      "trend_evidence": "",
+      "url": "https://maritime-executive.com/article/new-investigation-uncovers-iranian-smuggling-network",
+      "war_signals": []
+    },
+    {
+      "aggressor": "Not specified",
+      "analysis_source": "llm",
+      "cba": {
+        "channels": [],
+        "level": "Low",
+        "score": 0.0
+      },
+      "countries": [
+        "Canada",
+        "Germany"
+      ],
+      "countries_involved": "Canada, Germany",
+      "decision": "Monitor",
+      "domain": "unknown",
+      "entry_id": "4d5d4ee985349a12a7a51922",
+      "event": "other",
+      "event_type": "unspecified",
+      "feed_summary": "The wreck of a Canadian steam merchant ship sunk by a German submarine during World War II has been discovered in the Gulf of Maine, nearly 82 years a...",
+      "financial_relevance": {
+        "confidence": "low",
+        "factors": {
+          "asset_criticality": 0,
+          "cascade_risk": 1,
+          "customer_assets_data": 0,
+          "financial_operations": 0,
+          "likelihood": 1,
+          "mitigation_strength": 1
+        },
+        "formula": "((L + FO + CA + AC + CR) - M) / 20 * 100",
+        "level": "low",
+        "meter": "[#-------------------]",
+        "score": 5
+      },
+      "llm": {
+        "aggressor": "Not specified",
+        "event": "other",
+        "risk_level": "Low",
+        "summary": "Divers Find Wreck of WWII Steamship SS Cornwallis, The wreck of a Canadian steam merchant ship sunk by a German submarine during World War II has been discovered in the Gulf of Maine, nearly 82 years after it was lost.",
+        "target": "Not specified",
+        "trend": "Stable",
+        "trend_evidence": "",
+        "war_signals": []
+      },
+      "military_exercise": false,
+      "nl_healthcare_relevance": "",
+      "primary_actors": "Canada, Germany",
+      "published": "2026-11-01T18:42:56+00:00",
+      "publisher": "",
+      "region": {
+        "in_focus": false,
+        "name": "Rest of world",
+        "places": [],
+        "tier": 4
+      },
+      "risk_level": "Low",
+      "score": 0.0,
+      "signals": [],
+      "source": "https://maritime-executive.com/articles.rss",
+      "source_feed": "https://maritime-executive.com/articles.rss",
+      "source_verified": true,
+      "status": "new",
+      "summary": "Divers Find Wreck of WWII Steamship SS Cornwallis, The wreck of a Canadian steam merchant ship sunk by a German submarine during World War II has been discovered in the Gulf of Maine, nearly 82 years after it was lost.",
+      "target": "Not specified",
+      "title": "Divers Find Wreck of WWII Steamship SS Cornwallis",
+      "trend": "Stable",
+      "trend_evidence": "",
+      "url": "https://maritime-executive.com/article/divers-find-wreck-of-wwii-steamship-ss-cornwallis",
+      "war_signals": []
+    },
+    {
+      "aggressor": "Not specified",
+      "analysis_source": "llm",
+      "cba": {
+        "channels": [],
+        "level": "Low",
+        "score": 0.0
+      },
+      "countries": [],
+      "countries_involved": "Not specified",
+      "decision": "Monitor",
+      "domain": "unknown",
+      "entry_id": "ded45d292ec28385046dd117",
+      "event": "other",
+      "event_type": "unspecified",
+      "feed_summary": "Often coated in black in earlier years, aircraft radomes frequently differed in color from the rest of the aircraft, creating visible contrasts between panels and sections. The concepts of RADAR (Radio Detection and Ranging) were developed in the late 19th and early 20th centuries, but it was during the World War II years that it [\u2026]",
+      "financial_relevance": {
+        "confidence": "low",
+        "factors": {
+          "asset_criticality": 0,
+          "cascade_risk": 1,
+          "customer_assets_data": 0,
+          "financial_operations": 0,
+          "likelihood": 1,
+          "mitigation_strength": 1
+        },
+        "formula": "((L + FO + CA + AC + CR) - M) / 20 * 100",
+        "level": "low",
+        "meter": "[#-------------------]",
+        "score": 5
+      },
+      "llm": {
+        "aggressor": "Not specified",
+        "event": "other",
+        "risk_level": "Low",
+        "summary": "Aircraft radomes were often coated in black and differed in color from the rest of the aircraft, creating visible contrasts between panels and sections.",
+        "target": "Not specified",
+        "trend": "Stable",
+        "trend_evidence": "",
+        "war_signals": []
+      },
+      "military_exercise": false,
+      "nl_healthcare_relevance": "",
+      "primary_actors": "Not specified",
+      "published": "2026-11-01T15:53:39+00:00",
+      "publisher": "",
+      "region": {
+        "in_focus": false,
+        "name": "Rest of world",
+        "places": [],
+        "tier": 4
+      },
+      "risk_level": "Low",
+      "score": 0.0,
+      "signals": [],
+      "source": "https://theaviationist.com/feed/",
+      "source_feed": "https://theaviationist.com/feed/",
+      "source_verified": true,
+      "status": "new",
+      "summary": "Aircraft radomes were often coated in black and differed in color from the rest of the aircraft, creating visible contrasts between panels and sections.",
+      "target": "Not specified",
+      "title": "Radomes: Why Their Colors Often Didn\u2019t Match The Aircraft",
+      "trend": "Stable",
+      "trend_evidence": "",
+      "url": "https://theaviationist.com/2026/11/01/radomes-why-their-colors-often-didnt-match-the-aircraft/",
+      "war_signals": []
+    }
+  ],
+  "progress": {
+    "processed": 37,
+    "total": 37
+  },
+  "sources": {
+    "feed_health": [
+      {
+        "entries": 100,
+        "error": null,
+        "ok": true,
+        "seconds": 0.5,
+        "url": "https://news.google.com/rss/search?q=(Aruba+OR+Curacao+OR+Bonaire+OR+%22ABC+islands%22+OR+%22Dutch+Caribbean%22)+(Venezuela+OR+military+OR+navy+OR+%22coast+guard%22+OR+security+OR+migrants+OR+smuggling+OR+airspace+OR+sanctions+OR+oil+OR+attack+OR+threat)+-HPE+-%22Aruba+Networking%22+-%22Aruba+Central%22+when:7d&hl=en-US&gl=US&ceid=US:en"
+      },
+      {
+        "entries": 59,
+        "error": null,
+        "ok": true,
+        "seconds": 0.4,
+        "url": "https://news.google.com/rss/search?q=(Aruba+OR+Cura%C3%A7ao+OR+Bonaire+OR+%22Sint+Maarten%22)+(Venezuela+OR+defensie+OR+marine+OR+kustwacht+OR+militair+OR+veiligheid+OR+migranten+OR+luchtruim+OR+sancties)+when:7d&hl=nl&gl=NL&ceid=NL:nl"
+      },
+      {
+        "entries": 10,
+        "error": null,
+        "ok": true,
+        "seconds": 0.4,
+        "url": "https://news.google.com/rss/search?q=Caribbean+(%22aircraft+carrier%22+OR+%22carrier+strike+group%22+OR+warship+OR+destroyer+OR+%22fighter+jets%22+OR+F-35+OR+bombers+OR+B-52+OR+amphibious+OR+submarine)+when:7d&hl=en-US&gl=US&ceid=US:en"
+      },
+      {
+        "entries": 100,
+        "error": null,
+        "ok": true,
+        "seconds": 0.8,
+        "url": "https://news.google.com/rss/search?q=(Cuba+OR+Haiti+OR+%22Dominican+Republic%22+OR+Jamaica+OR+%22Trinidad+and+Tobago%22+OR+%22Puerto+Rico%22+OR+Barbados+OR+Bahamas+OR+Grenada+OR+%22Saint+Lucia%22+OR+Antigua)+(military+OR+troops+OR+navy+OR+attack+OR+strike+OR+blockade+OR+sanctions+OR+unrest+OR+gangs+OR+coup)+when:7d&hl=en-US&gl=US&ceid=US:en"
+      },
+      {
+        "entries": 14,
+        "error": null,
+        "ok": true,
+        "seconds": 0.3,
+        "url": "https://news.google.com/rss/search?q=Venezuela+(troops+OR+infantry+OR+%22ground+forces%22+OR+invasion+OR+airstrike+OR+%22air+strike%22+OR+attack+OR+mobilization+OR+militia)+when:7d&hl=en-US&gl=US&ceid=US:en"
+      },
+      {
+        "entries": 58,
+        "error": null,
+        "ok": true,
+        "seconds": 0.5,
+        "url": "https://news.google.com/rss/search?q=(Venezuela+OR+Guyana+OR+Suriname+OR+Aruba+OR+Caribbean)+(sanctions+OR+OFAC+OR+airspace+OR+NOTAM+OR+closure+OR+deployment+OR+ultimatum+OR+retaliation)+-HPE+when:7d&hl=en-US&gl=US&ceid=US:en"
+      },
+      {
+        "entries": 28,
+        "error": null,
+        "ok": true,
+        "seconds": 0.4,
+        "url": "https://news.google.com/rss/search?q=(Venezuela+OR+Guyana+OR+Suriname+OR+Aruba+OR+Caribbean)+(sanctions+OR+OFAC+OR+treasury+OR+designation+OR+secondary+sanctions)+-HPE+when:14d&hl=en-US&gl=US&ceid=US:en"
+      },
+      {
+        "entries": 33,
+        "error": null,
+        "ok": true,
+        "seconds": 0.4,
+        "url": "https://news.google.com/rss/search?q=(Venezuela+OR+Guyana+OR+Suriname+OR+Aruba+OR+Caribbean)+(military+OR+deployment+OR+navy+OR+air+force+OR+fighter+OR+drone+OR+intercept+OR+airspace)+-HPE+when:14d&hl=en-US&gl=US&ceid=US:en"
+      },
+      {
+        "entries": 17,
+        "error": null,
+        "ok": true,
+        "seconds": 0.4,
+        "url": "https://news.google.com/rss/search?q=(Venezuela+OR+Caribbean+Sea+OR+Gulf+of+Venezuela)+(shipping+OR+tanker+OR+shadow+fleet+OR+insurance+OR+freight+OR+port)+when:14d&hl=en-US&gl=US&ceid=US:en"
+      },
+      {
+        "entries": 70,
+        "error": null,
+        "ok": true,
+        "seconds": 0.4,
+        "url": "https://news.google.com/rss/search?q=(Venezuela+OR+Caribbean)+(oil+OR+LNG+OR+refinery+OR+pipeline+OR+fuel)+(sanctions+OR+export+OR+shipping)+when:30d&hl=en-US&gl=US&ceid=US:en"
+      },
+      {
+        "entries": 100,
+        "error": null,
+        "ok": true,
+        "seconds": 0.5,
+        "url": "https://news.google.com/rss/search?q=(Maduro+OR+%22Venezuelan+president%22+OR+%22Venezuela%27s+president%22)+(captured+OR+arrested+OR+abducted+OR+extradited+OR+arraignment+OR+raid+OR+strike)+when:30d&hl=en-US&gl=US&ceid=US:en"
+      },
+      {
+        "entries": 100,
+        "error": null,
+        "ok": true,
+        "seconds": 0.6,
+        "url": "https://news.google.com/rss/search?q=(Venezuela+OR+Guyana+OR+Suriname+OR+Colombia+OR+Aruba+OR+%22United+States%22)+(war+OR+military+OR+escalation+OR+ultimatum+OR+retaliation)+-HPE+when:7d&hl=en-US&gl=US&ceid=US:en"
+      },
+      {
+        "entries": 59,
+        "error": null,
+        "ok": true,
+        "seconds": 0.4,
+        "url": "https://news.google.com/rss/search?q=(Venezuela+OR+Guyana+OR+Suriname+OR+Colombia+OR+Aruba+OR+%22United+States%22)+(sanctions+OR+embargo+OR+asset+freeze+OR+designation+OR+secondary+sanctions)+-HPE+when:14d&hl=en-US&gl=US&ceid=US:en"
+      },
+      {
+        "entries": 34,
+        "error": null,
+        "ok": true,
+        "seconds": 0.4,
+        "url": "https://news.google.com/rss/search?q=(Venezuela+OR+Guyana+OR+Suriname+OR+Colombia+OR+Aruba+OR+%22United+States%22)+(navy+OR+warship+OR+destroyer+OR+%22carrier+strike+group%22+OR+deployment+OR+military+posture)+-HPE+when:14d&hl=en-US&gl=US&ceid=US:en"
+      },
+      {
+        "entries": 30,
+        "error": null,
+        "ok": true,
+        "seconds": 0.4,
+        "url": "https://news.google.com/rss/search?q=(Venezuela+OR+Guyana+OR+Suriname+OR+Colombia+OR+Aruba+OR+%22United+States%22)+(airspace+OR+NOTAM+OR+no-fly+OR+intercept+OR+fighter+OR+drone)+-HPE+when:14d&hl=en-US&gl=US&ceid=US:en"
+      },
+      {
+        "entries": 89,
+        "error": null,
+        "ok": true,
+        "seconds": 0.5,
+        "url": "https://news.google.com/rss/search?q=(Guyana+OR+Venezuela)+(Essequibo+OR+Esequibo+OR+border+OR+incursion+OR+clash+OR+mobilization)+when:30d&hl=en-US&gl=US&ceid=US:en"
+      },
+      {
+        "entries": 64,
+        "error": null,
+        "ok": true,
+        "seconds": 0.5,
+        "url": "https://news.google.com/rss/search?q=(Guyana+OR+Suriname+OR+Venezuela+OR+Colombia+OR+Aruba)+(offshore+OR+oil+OR+rig+OR+platform+OR+FPSO+OR+%22Stabroek+Block%22)+(attack+OR+sabotage+OR+seized+OR+naval)+-HPE+when:30d&hl=en-US&gl=US&ceid=US:en"
+      },
+      {
+        "entries": 15,
+        "error": null,
+        "ok": true,
+        "seconds": 1.1,
+        "url": "https://theaviationist.com/feed/"
+      },
+      {
+        "entries": 10,
+        "error": null,
+        "ok": true,
+        "seconds": 0.1,
+        "url": "https://www.flightradar24.com/blog/feed/"
+      },
+      {
+        "entries": 30,
+        "error": null,
+        "ok": true,
+        "seconds": 0.1,
+        "url": "https://news.usni.org/feed"
+      },
+      {
+        "entries": 67,
+        "error": null,
+        "ok": true,
+        "seconds": 0.1,
+        "url": "https://maritime-executive.com/articles.rss"
+      },
+      {
+        "entries": 12,
+        "error": null,
+        "ok": true,
+        "seconds": 0.1,
+        "url": "https://gcaptain.com/feed/"
+      },
+      {
+        "entries": 25,
+        "error": null,
+        "ok": true,
+        "seconds": 0.6,
+        "url": "https://www.oryxspioenkop.com/feeds/posts/default"
+      },
+      {
+        "entries": 100,
+        "error": null,
+        "ok": true,
+        "seconds": 0.6,
+        "url": "https://warontherocks.com/feed/"
+      },
+      {
+        "entries": 10,
+        "error": null,
+        "ok": true,
+        "seconds": 0.1,
+        "url": "https://www.bellingcat.com/feed/"
+      },
+      {
+        "entries": 0,
+        "error": "HTTP 403",
+        "ok": false,
+        "seconds": 0.1,
+        "url": "https://dialogo-americas.com/feed/"
+      },
+      {
+        "entries": 10,
+        "error": null,
+        "ok": true,
+        "seconds": 6.1,
+        "url": "https://caribischnetwerk.ntr.nl/feed/"
+      }
+    ],
+    "fetched_entries": 631,
+    "filtering": {
+      "analysed": 37,
+      "duplicates": 2,
+      "excluded_terms": 0,
+      "fetched": 631,
+      "in_window": 49,
+      "off_topic": 10
+    },
+    "network_enabled": true,
+    "rss_feeds": [
+      "https://news.google.com/rss/search?q=(Aruba+OR+Curacao+OR+Bonaire+OR+%22ABC+islands%22+OR+%22Dutch+Caribbean%22)+(Venezuela+OR+military+OR+navy+OR+%22coast+guard%22+OR+security+OR+migrants+OR+smuggling+OR+airspace+OR+sanctions+OR+oil+OR+attack+OR+threat)+-HPE+-%22Aruba+Networking%22+-%22Aruba+Central%22+when:7d&hl=en-US&gl=US&ceid=US:en",
+      "https://news.google.com/rss/search?q=(Aruba+OR+Cura%C3%A7ao+OR+Bonaire+OR+%22Sint+Maarten%22)+(Venezuela+OR+defensie+OR+marine+OR+kustwacht+OR+militair+OR+veiligheid+OR+migranten+OR+luchtruim+OR+sancties)+when:7d&hl=nl&gl=NL&ceid=NL:nl",
+      "https://news.google.com/rss/search?q=Caribbean+(%22aircraft+carrier%22+OR+%22carrier+strike+group%22+OR+warship+OR+destroyer+OR+%22fighter+jets%22+OR+F-35+OR+bombers+OR+B-52+OR+amphibious+OR+submarine)+when:7d&hl=en-US&gl=US&ceid=US:en",
+      "https://news.google.com/rss/search?q=(Cuba+OR+Haiti+OR+%22Dominican+Republic%22+OR+Jamaica+OR+%22Trinidad+and+Tobago%22+OR+%22Puerto+Rico%22+OR+Barbados+OR+Bahamas+OR+Grenada+OR+%22Saint+Lucia%22+OR+Antigua)+(military+OR+troops+OR+navy+OR+attack+OR+strike+OR+blockade+OR+sanctions+OR+unrest+OR+gangs+OR+coup)+when:7d&hl=en-US&gl=US&ceid=US:en",
+      "https://news.google.com/rss/search?q=Venezuela+(troops+OR+infantry+OR+%22ground+forces%22+OR+invasion+OR+airstrike+OR+%22air+strike%22+OR+attack+OR+mobilization+OR+militia)+when:7d&hl=en-US&gl=US&ceid=US:en",
+      "https://news.google.com/rss/search?q=(Venezuela+OR+Guyana+OR+Suriname+OR+Aruba+OR+Caribbean)+(sanctions+OR+OFAC+OR+airspace+OR+NOTAM+OR+closure+OR+deployment+OR+ultimatum+OR+retaliation)+-HPE+when:7d&hl=en-US&gl=US&ceid=US:en",
+      "https://news.google.com/rss/search?q=(Venezuela+OR+Guyana+OR+Suriname+OR+Aruba+OR+Caribbean)+(sanctions+OR+OFAC+OR+treasury+OR+designation+OR+secondary+sanctions)+-HPE+when:14d&hl=en-US&gl=US&ceid=US:en",
+      "https://news.google.com/rss/search?q=(Venezuela+OR+Guyana+OR+Suriname+OR+Aruba+OR+Caribbean)+(military+OR+deployment+OR+navy+OR+air+force+OR+fighter+OR+drone+OR+intercept+OR+airspace)+-HPE+when:14d&hl=en-US&gl=US&ceid=US:en",
+      "https://news.google.com/rss/search?q=(Venezuela+OR+Caribbean+Sea+OR+Gulf+of+Venezuela)+(shipping+OR+tanker+OR+shadow+fleet+OR+insurance+OR+freight+OR+port)+when:14d&hl=en-US&gl=US&ceid=US:en",
+      "https://news.google.com/rss/search?q=(Venezuela+OR+Caribbean)+(oil+OR+LNG+OR+refinery+OR+pipeline+OR+fuel)+(sanctions+OR+export+OR+shipping)+when:30d&hl=en-US&gl=US&ceid=US:en",
+      "https://news.google.com/rss/search?q=(Maduro+OR+%22Venezuelan+president%22+OR+%22Venezuela%27s+president%22)+(captured+OR+arrested+OR+abducted+OR+extradited+OR+arraignment+OR+raid+OR+strike)+when:30d&hl=en-US&gl=US&ceid=US:en",
+      "https://news.google.com/rss/search?q=(Venezuela+OR+Guyana+OR+Suriname+OR+Colombia+OR+Aruba+OR+%22United+States%22)+(war+OR+military+OR+escalation+OR+ultimatum+OR+retaliation)+-HPE+when:7d&hl=en-US&gl=US&ceid=US:en",
+      "https://news.google.com/rss/search?q=(Venezuela+OR+Guyana+OR+Suriname+OR+Colombia+OR+Aruba+OR+%22United+States%22)+(sanctions+OR+embargo+OR+asset+freeze+OR+designation+OR+secondary+sanctions)+-HPE+when:14d&hl=en-US&gl=US&ceid=US:en",
+      "https://news.google.com/rss/search?q=(Venezuela+OR+Guyana+OR+Suriname+OR+Colombia+OR+Aruba+OR+%22United+States%22)+(navy+OR+warship+OR+destroyer+OR+%22carrier+strike+group%22+OR+deployment+OR+military+posture)+-HPE+when:14d&hl=en-US&gl=US&ceid=US:en",
+      "https://news.google.com/rss/search?q=(Venezuela+OR+Guyana+OR+Suriname+OR+Colombia+OR+Aruba+OR+%22United+States%22)+(airspace+OR+NOTAM+OR+no-fly+OR+intercept+OR+fighter+OR+drone)+-HPE+when:14d&hl=en-US&gl=US&ceid=US:en",
+      "https://news.google.com/rss/search?q=(Guyana+OR+Venezuela)+(Essequibo+OR+Esequibo+OR+border+OR+incursion+OR+clash+OR+mobilization)+when:30d&hl=en-US&gl=US&ceid=US:en",
+      "https://news.google.com/rss/search?q=(Guyana+OR+Suriname+OR+Venezuela+OR+Colombia+OR+Aruba)+(offshore+OR+oil+OR+rig+OR+platform+OR+FPSO+OR+%22Stabroek+Block%22)+(attack+OR+sabotage+OR+seized+OR+naval)+-HPE+when:30d&hl=en-US&gl=US&ceid=US:en",
+      "https://theaviationist.com/feed/",
+      "https://www.flightradar24.com/blog/feed/",
+      "https://news.usni.org/feed",
+      "https://maritime-executive.com/articles.rss",
+      "https://gcaptain.com/feed/",
+      "https://www.oryxspioenkop.com/feeds/posts/default",
+      "https://warontherocks.com/feed/",
+      "https://www.bellingcat.com/feed/",
+      "https://dialogo-americas.com/feed/",
+      "https://caribischnetwerk.ntr.nl/feed/"
+    ]
+  },
+  "summary": {
+    "action_required": 5,
+    "changed": 37,
+    "comparison_available": false,
+    "comparison_enabled": false,
+    "elevated_risk": 4,
+    "high_risk": 7,
+    "llm_enriched": 37,
+    "records_checked": 37
+  },
+  "window": {
+    "end": "2026-11-02T15:52:58+00:00",
+    "hours": 24,
+    "start": "2026-11-01T15:52:58+00:00"
+  }
+}
