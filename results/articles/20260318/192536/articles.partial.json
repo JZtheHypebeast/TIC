@@ -1,0 +1,2248 @@
+{
+  "category": "articles",
+  "generated_at": "2026-03-18T18:25:36+00:00",
+  "items": [
+    {
+      "classification": "active_exploitation",
+      "iocs": [
+        {
+          "type": "url",
+          "value": "https://gbhackers.com/"
+        },
+        {
+          "type": "domain",
+          "value": "hunt.io"
+        },
+        {
+          "type": "domain",
+          "value": "worker.js"
+        },
+        {
+          "type": "domain",
+          "value": "keytwoauth.js"
+        },
+        {
+          "type": "domain",
+          "value": "docs.google.com.spreadsheets.d.1ip6eeakdebmwteh36vana4hu-glaeksstsht-boujdk.zhblz"
+        },
+        {
+          "type": "domain",
+          "value": "addredirectmailbox.js"
+        },
+        {
+          "type": "domain",
+          "value": "gbhackers.com"
+        }
+      ],
+      "llm": {
+        "attack_summary": "The attackers gained initial access through spear phishing or watering hole attacks. They then exploited vulnerabilities to gain elevated privileges and exfiltrated sensitive data.",
+        "category": "Active Exploitation",
+        "countries": [
+          {
+            "confidence": 0.8,
+            "name": "NATO countries",
+            "role": "victim"
+          },
+          {
+            "confidence": 0.9,
+            "name": "Russia",
+            "role": "attributed actor"
+          }
+        ],
+        "cves": [],
+        "detections": [
+          {
+            "idea": "Monitor email traffic for suspicious links or attachments, especially from unknown senders.",
+            "name": "Spear phishing detection",
+            "type": "Email"
+          },
+          {
+            "idea": "Monitor network traffic for signs of exploit attempts, such as unusual protocol usage or data patterns.",
+            "name": "Vulnerability exploitation detection",
+            "type": "Network"
+          }
+        ],
+        "financial_relevance": {
+          "label": "Low",
+          "reason": "While the leak affects NATO targets, there is no indication that financial institutions are directly impacted or targeted.",
+          "score": 20
+        },
+        "iocs": [],
+        "mitre_techniques": [
+          {
+            "confidence": 0.8,
+            "id": null,
+            "name": "Spear Phishing",
+            "reason": "The attackers likely used spear phishing to gain initial access, as mentioned in the article.",
+            "tactic": "Initial Access"
+          },
+          {
+            "confidence": 0.9,
+            "id": "T1212",
+            "name": "Exploit Vulnerability",
+            "reason": "The article mentions exploiting vulnerabilities to gain elevated privileges, which is consistent with T1212.",
+            "tactic": "Execution"
+          }
+        ],
+        "priority": {
+          "label": "High",
+          "reason": "FancyBear's leak of stolen credentials and 2FA secrets indicates a high level of sophistication and potential for significant impact on NATO targets.",
+          "score": 90
+        },
+        "recommendations": [
+          {
+            "text": "Implement robust email filtering and anti-phishing measures to prevent spear phishing attacks. Regularly update software and systems to patch known vulnerabilities.",
+            "type": "Technical"
+          },
+          {
+            "text": "Establish incident response plans and conduct regular security awareness training for employees to mitigate the impact of potential attacks.",
+            "type": "Process"
+          }
+        ],
+        "source_analysis": {
+          "reason": "The article appears to be a summary of existing information, but the source is unknown and may not be entirely reliable.",
+          "source_name": "Unknown RSS feed",
+          "source_url": "articles_rss",
+          "trust_level": "Medium"
+        },
+        "summary": "FancyBear, a Russian APT group, leaked stolen credentials and 2FA secrets for NATO targets.",
+        "tags": [
+          "ransomware",
+          "windows",
+          "APT"
+        ],
+        "threat_actors": [
+          {
+            "confidence": 0.9,
+            "country": "Russia",
+            "motivation": "Espionage",
+            "name": "FancyBear",
+            "type": "APT"
+          }
+        ],
+        "vendors": []
+      },
+      "priority": "high",
+      "published": "2026-03-18T13:21:24+00:00",
+      "source": "articles_rss",
+      "source_feed": "https://gbhackers.com/feed/",
+      "source_verified": true,
+      "text_preview": "FancyBear Server Leak Exposes Stolen Credentials, 2FA Secrets, NATO Targets\ngbhackers.\nWednesday, March 18, 2026\nLinkedin\nRSS\nTwitter\ngbhackers.\nHome\nThreats\nCyber Attack\nData Breach\nVulnerability\nWhat is\nDFIR\nTop 10\nSearch\nFollow us On Linkedin\nFancyBear Server Leak Exposes Stolen Credentials, 2FA Secrets, NATO Targets\ncyber security      Cyber Security News\n3   min.  Read\nFancyBear Server Leak E",
+      "title": "FancyBear Server Leak Exposes Stolen Credentials, 2FA Secrets, NATO Targets",
+      "url": "https://gbhackers.com/fancybear-server-leak/"
+    },
+    {
+      "classification": "active_exploitation",
+      "iocs": [],
+      "llm": {
+        "attack_summary": "",
+        "category": "Product/Feature Update",
+        "countries": [
+          {
+            "confidence": 1,
+            "name": "India",
+            "role": "infrastructure"
+          }
+        ],
+        "cves": [],
+        "detections": [],
+        "financial_relevance": {
+          "label": "None",
+          "reason": "The article does not mention financial institutions, transactions, or sensitive data, so it has no relevance to the financial sector.",
+          "score": 0
+        },
+        "iocs": [],
+        "mitre_techniques": [],
+        "priority": {
+          "label": "Informational",
+          "reason": "This article is about a bug bounty program introduction and does not mention any specific threats or vulnerabilities.",
+          "score": 10
+        },
+        "recommendations": [],
+        "source_analysis": {
+          "reason": "The source is unknown and the article does not provide any specific information about the threat or vulnerability.",
+          "source_name": "Unknown",
+          "source_url": "articles_rss",
+          "trust_level": "Low"
+        },
+        "summary": "UIDAI introduces a bug bounty program to improve the security of Aadhaar, India's biometric identity system.",
+        "tags": [
+          "bug bounty",
+          "Aadhaar"
+        ],
+        "threat_actors": [],
+        "vendors": [
+          {
+            "confidence": 1,
+            "name": "UIDAI (Unique Identification Authority of India)",
+            "product": ""
+          }
+        ]
+      },
+      "priority": "high",
+      "published": "2026-03-18T13:05:45+00:00",
+      "source": "articles_rss",
+      "source_feed": "https://gbhackers.com/feed/",
+      "source_verified": true,
+      "text_preview": "UIDAI Introduces Bug Bounty Program to Strengthen Aadhaar Defenses\ngbhackers.\nWednesday, March 18, 2026\nLinkedin\nRSS\nTwitter\ngbhackers.\nHome\nThreats\nCyber Attack\nData Breach\nVulnerability\nWhat is\nDFIR\nTop 10\nSearch\nFollow us On Linkedin\nUIDAI Introduces Bug Bounty Program\nBug Bounty      Cyber Security News\n2   min.  Read\nUIDAI Introduces Bug Bounty Program to Strengthen Aadhaar Defenses\nBy   Divy",
+      "title": "UIDAI Introduces Bug Bounty Program to Strengthen Aadhaar Defenses",
+      "url": "https://gbhackers.com/uidai-introduces-bug-bounty-program/"
+    },
+    {
+      "classification": "active_exploitation",
+      "iocs": [],
+      "llm": {
+        "attack_summary": "Attackers can exploit the vulnerability by crafting a malicious website that uses a specific type of content to bypass security checks, allowing them to execute arbitrary code on affected devices. This could lead to data theft, unauthorized access, or other malicious activities.",
+        "category": "Vulnerability (no exploitation known)",
+        "countries": [],
+        "cves": [],
+        "detections": [
+          {
+            "idea": "Monitor for suspicious website traffic that attempts to execute arbitrary code using a specific type of content.",
+            "name": "WebKit content-based bypass detection",
+            "type": "Network"
+          }
+        ],
+        "financial_relevance": {
+          "label": "Low",
+          "reason": "While the vulnerability affects iOS and macOS users, there is no indication that financial institutions or related infrastructure are specifically targeted or impacted by this issue.",
+          "score": 20
+        },
+        "iocs": [],
+        "mitre_techniques": [
+          {
+            "confidence": 0.8,
+            "id": null,
+            "name": "Content-Based Bypass",
+            "reason": "The attackers use a specific type of content to bypass security checks, allowing them to execute arbitrary code.",
+            "tactic": "Defense Evasion"
+          }
+        ],
+        "priority": {
+          "label": "High",
+          "reason": "The vulnerability allows attackers to bypass security checks and execute arbitrary code on affected devices, posing a significant risk to users.",
+          "score": 80
+        },
+        "recommendations": [
+          {
+            "text": "Apply the latest security patches and updates to affected devices to prevent exploitation of this vulnerability.",
+            "type": "Technical"
+          }
+        ],
+        "source_analysis": {
+          "reason": "The source is a reputable vendor advisory, providing detailed information about the vulnerability and its impact.",
+          "source_name": "Vendor advisory",
+          "source_url": "",
+          "trust_level": "High"
+        },
+        "summary": "A security flaw in Apple's WebKit browser engine exposes iOS and macOS users to content-based bypass attacks, potentially allowing malicious websites to execute arbitrary code.",
+        "tags": [
+          "webkit",
+          "vulnerability",
+          "bypass attack"
+        ],
+        "threat_actors": [
+          {
+            "confidence": 0.5,
+            "country": "",
+            "motivation": "Unknown",
+            "name": "",
+            "type": "Unknown"
+          }
+        ],
+        "vendors": [
+          {
+            "confidence": 1,
+            "name": "Apple",
+            "product": "WebKit browser engine"
+          }
+        ]
+      },
+      "priority": "high",
+      "published": "2026-03-18T12:22:01+00:00",
+      "source": "articles_rss",
+      "source_feed": "https://gbhackers.com/feed/",
+      "source_verified": true,
+      "text_preview": "Apple WebKit Security Flaw Exposes iOS and macOS Users to Content-Based Bypass Attacks\ngbhackers.\nWednesday, March 18, 2026\nLinkedin\nRSS\nTwitter\ngbhackers.\nHome\nThreats\nCyber Attack\nData Breach\nVulnerability\nWhat is\nDFIR\nTop 10\nSearch\nFollow us On Linkedin\nApple WebKit Security Flaw\nApple      Cyber Security News      Vulnerability\n2   min.  Read\nApple WebKit Security Flaw Exposes iOS and macOS Us",
+      "title": "Apple WebKit Security Flaw Exposes iOS and macOS Users to Content-Based Bypass Attacks",
+      "url": "https://gbhackers.com/apple-webkit-security-flaw/"
+    },
+    {
+      "classification": "active_exploitation",
+      "iocs": [
+        {
+          "type": "url",
+          "value": "https://gbhackers.com/"
+        },
+        {
+          "type": "domain",
+          "value": "jli.dll"
+        },
+        {
+          "type": "domain",
+          "value": "cmd.exe"
+        },
+        {
+          "type": "domain",
+          "value": "java.exe"
+        },
+        {
+          "type": "domain",
+          "value": "tools.usersway"
+        },
+        {
+          "type": "domain",
+          "value": "fastdlvrss.s3.us-east-1.amazonaws"
+        },
+        {
+          "type": "domain",
+          "value": "backupdailyawss.s3.us-east-1.amazonaws"
+        },
+        {
+          "type": "domain",
+          "value": "gbhackers.com"
+        }
+      ],
+      "llm": {
+        "attack_summary": "The attackers use ClickFix lures to trick victims into downloading the Deno loader, which then loads the ransomware payload. The Deno loader is designed to be stealthy and evade detection.",
+        "category": "Malware/Campaign",
+        "countries": [],
+        "cves": [],
+        "detections": [
+          {
+            "idea": "Monitor for emails with suspicious links or attachments that may be using ClickFix lures to trick victims into downloading malware.",
+            "name": "ClickFix lure detection",
+            "type": "Email"
+          },
+          {
+            "idea": "Monitor for suspicious process creation and execution of unknown binaries, particularly those related to the Deno loader.",
+            "name": "Deno loader detection",
+            "type": "Endpoint"
+          }
+        ],
+        "financial_relevance": {
+          "label": "Low",
+          "reason": "There is no indication that this campaign specifically targets financial institutions or sensitive financial data.",
+          "score": 20
+        },
+        "iocs": [],
+        "mitre_techniques": [
+          {
+            "confidence": 0.8,
+            "id": null,
+            "name": "Phishing",
+            "reason": "The use of ClickFix lures is a classic phishing tactic to trick victims into downloading malware.",
+            "tactic": "Initial Access"
+          },
+          {
+            "confidence": 0.9,
+            "id": "T1204",
+            "name": "User Execution: Malware from the User",
+            "reason": "The Deno loader is executed by the user, which is a common tactic used by malware loaders.",
+            "tactic": "Execution"
+          }
+        ],
+        "priority": {
+          "label": "High",
+          "reason": "The use of ClickFix lures indicates active exploitation, and the stealthy Deno loader suggests a high level of sophistication.",
+          "score": 80
+        },
+        "recommendations": [
+          {
+            "text": "Implement email filtering and sandboxing to detect and block ClickFix lures. Monitor endpoint logs for suspicious activity related to the Deno loader.",
+            "type": "Technical"
+          },
+          {
+            "text": "Develop a incident response plan to quickly respond to ransomware attacks, including isolating affected systems and restoring from backups.",
+            "type": "Process"
+          }
+        ],
+        "source_analysis": {
+          "reason": "The source appears to be a reputable cybersecurity news outlet, but the article may not provide detailed technical analysis.",
+          "source_name": "articles_rss",
+          "source_url": "",
+          "trust_level": "Medium"
+        },
+        "summary": "LeakNet is using ClickFix lures and a stealthy Deno loader to boost their ransomware attacks.",
+        "tags": [
+          "ransomware",
+          "clickfix",
+          "deno loader"
+        ],
+        "threat_actors": [
+          {
+            "confidence": 0.9,
+            "country": null,
+            "motivation": "Financial",
+            "name": "LeakNet",
+            "type": "Ransomware group"
+          }
+        ],
+        "vendors": []
+      },
+      "priority": "high",
+      "published": "2026-03-18T11:33:23+00:00",
+      "source": "articles_rss",
+      "source_feed": "https://gbhackers.com/feed/",
+      "source_verified": true,
+      "text_preview": "LeakNet boosts ransomware with ClickFix lures, stealthy Deno loader\ngbhackers.\nWednesday, March 18, 2026\nLinkedin\nRSS\nTwitter\ngbhackers.\nHome\nThreats\nCyber Attack\nData Breach\nVulnerability\nWhat is\nDFIR\nTop 10\nSearch\nFollow us On Linkedin\nLeakNet boosts ransomware with ClickFix lures, stealthy Deno loader\ncyber security      Cyber Security News      Ransomware\n4   min.  Read\nLeakNet boosts ransomwa",
+      "title": "LeakNet boosts ransomware with ClickFix lures, stealthy Deno loader",
+      "url": "https://gbhackers.com/leaknet-boosts-ransomware/"
+    },
+    {
+      "classification": "active_exploitation",
+      "iocs": [
+        {
+          "type": "url",
+          "value": "https://gbhackers.com/"
+        },
+        {
+          "type": "domain",
+          "value": "setup.py"
+        },
+        {
+          "type": "domain",
+          "value": "main.py"
+        },
+        {
+          "type": "domain",
+          "value": "app.py"
+        },
+        {
+          "type": "domain",
+          "value": "node.js"
+        },
+        {
+          "type": "domain",
+          "value": "nodejs.org"
+        },
+        {
+          "type": "domain",
+          "value": "gbhackers.com"
+        }
+      ],
+      "llm": {
+        "attack_summary": "The attackers first gain access to a GitHub account through phishing or other means. They then use the compromised account to add a malicious dependency to a Python repository, which is used to backdoor the code. This allows them to steal sensitive information from the repository.",
+        "category": "Malware/Campaign",
+        "countries": [],
+        "cves": [],
+        "detections": [
+          {
+            "idea": "Monitor GitHub account activity for suspicious login attempts or unauthorized changes to repository settings.",
+            "name": "GitHub account compromise detection",
+            "type": "Identity"
+          },
+          {
+            "idea": "Monitor Python repositories for the presence of malicious dependencies and investigate any suspicious code changes.",
+            "name": "Malicious dependency detection",
+            "type": "Endpoint"
+          }
+        ],
+        "financial_relevance": {
+          "label": "None",
+          "reason": "There is no indication that financial institutions or related infrastructure are targeted by this campaign.",
+          "score": 0
+        },
+        "iocs": [],
+        "mitre_techniques": [
+          {
+            "confidence": 0.8,
+            "id": null,
+            "name": "Phishing",
+            "reason": "The attackers are using phishing to gain access to GitHub accounts, as stated in the article.",
+            "tactic": "Initial Access"
+          },
+          {
+            "confidence": 0.7,
+            "id": "T1212",
+            "name": "Exploit Public-Facing Application",
+            "reason": "The attackers are using a malicious dependency to backdoor Python repositories, which is an exploit of a public-facing application.",
+            "tactic": "Initial Access"
+          }
+        ],
+        "priority": {
+          "label": "High",
+          "reason": "The attackers are actively exploiting GitHub accounts and using the stolen access to backdoor Python repositories, which could lead to significant data breaches.",
+          "score": 80
+        },
+        "recommendations": [
+          {
+            "text": "Ensure that all GitHub accounts are using two-factor authentication and monitor repository activity for signs of compromise. Regularly review and update dependencies in Python repositories to prevent backdooring.",
+            "type": "Technical"
+          },
+          {
+            "text": "Establish a process for regularly reviewing and updating dependencies in Python repositories, and ensure that all developers are aware of the risks associated with using malicious dependencies.",
+            "type": "Process"
+          }
+        ],
+        "source_analysis": {
+          "reason": "The source is an unknown RSS feed, but the article appears to be a legitimate security news report.",
+          "source_name": "Unknown RSS feed",
+          "source_url": "articles_rss",
+          "trust_level": "Medium"
+        },
+        "summary": "ForceMemo has been hijacking GitHub accounts and backdooring Python repositories. The attackers are using this access to steal sensitive information.",
+        "tags": [
+          "github",
+          "python",
+          "malware",
+          "backdoor",
+          "phishing"
+        ],
+        "threat_actors": [
+          {
+            "confidence": 0.9,
+            "country": null,
+            "motivation": "Financial",
+            "name": "ForceMemo",
+            "type": "Cybercrime"
+          }
+        ],
+        "vendors": [
+          {
+            "confidence": 1,
+            "name": "GitHub",
+            "product": "GitHub Accounts"
+          },
+          {
+            "confidence": 0.9,
+            "name": "Python",
+            "product": "Python Repositories"
+          }
+        ]
+      },
+      "priority": "high",
+      "published": "2026-03-18T10:54:19+00:00",
+      "source": "articles_rss",
+      "source_feed": "https://gbhackers.com/feed/",
+      "source_verified": true,
+      "text_preview": "ForceMemo Hijacks GitHub Accounts, Backdoors Python Repos\ngbhackers.\nWednesday, March 18, 2026\nLinkedin\nRSS\nTwitter\ngbhackers.\nHome\nThreats\nCyber Attack\nData Breach\nVulnerability\nWhat is\nDFIR\nTop 10\nSearch\nFollow us On Linkedin\nForceMemo Hijacks GitHub Accounts, Backdoors Python Repos\ncyber security      Cyber Security News      GitHub\n5   min.  Read\nForceMemo Hijacks GitHub Accounts, Backdoors Py",
+      "title": "ForceMemo Hijacks GitHub Accounts, Backdoors Python Repos",
+      "url": "https://gbhackers.com/forcememo-hijacks-github/"
+    },
+    {
+      "classification": "active_exploitation",
+      "iocs": [],
+      "llm": {
+        "attack_summary": "Attackers exploit the Telnetd vulnerability by connecting to a vulnerable system via Telnet, then sending specially crafted packets that allow them to inject arbitrary commands. This enables them to execute malicious code and gain remote access to the system.",
+        "category": "Vulnerability (no exploitation known)",
+        "countries": [],
+        "cves": [],
+        "detections": [
+          {
+            "idea": "Monitor for suspicious Telnet connections and packets that attempt to exploit the vulnerability.",
+            "name": "Telnetd vulnerability detection",
+            "type": "Network"
+          }
+        ],
+        "financial_relevance": {
+          "label": "None",
+          "reason": "There is no indication that this vulnerability affects financial institutions or related infrastructure. The focus appears to be on general system security rather than financial sector-specific concerns.",
+          "score": 0
+        },
+        "iocs": [],
+        "mitre_techniques": [
+          {
+            "confidence": 0.8,
+            "id": null,
+            "name": "Exploit Public-Facing Application",
+            "reason": "The article describes the vulnerability as allowing remote code execution, which is consistent with this tactic.",
+            "tactic": "Initial Access"
+          }
+        ],
+        "priority": {
+          "label": "High",
+          "reason": "The vulnerability allows for remote code execution, which is a critical threat. While there is no evidence of active exploitation, the potential impact is high due to the ease of exploitation and the severity of the vulnerability.",
+          "score": 80
+        },
+        "recommendations": [
+          {
+            "text": "Apply patches or updates to vulnerable systems as soon as possible. Consider implementing additional security measures, such as firewalls and intrusion detection systems, to prevent exploitation attempts.",
+            "type": "Technical"
+          }
+        ],
+        "source_analysis": {
+          "reason": "The article appears to be a summary of a vulnerability announcement, but the source is unknown and may not provide detailed or reliable information.",
+          "source_name": "Unknown (RSS feed)",
+          "source_url": "articles_rss",
+          "trust_level": "Medium"
+        },
+        "summary": "A critical vulnerability in Telnetd allows remote code execution attacks, enabling attackers to gain unauthorized access and execute malicious code on vulnerable systems.",
+        "tags": [
+          "vulnerability",
+          "remote code execution",
+          "Telnetd"
+        ],
+        "threat_actors": [],
+        "vendors": [
+          {
+            "confidence": 0.9,
+            "name": "Unknown (Telnetd)",
+            "product": "Telnetd"
+          }
+        ]
+      },
+      "priority": "high",
+      "published": "2026-03-18T10:51:27+00:00",
+      "source": "articles_rss",
+      "source_feed": "https://gbhackers.com/feed/",
+      "source_verified": true,
+      "text_preview": "Critical Telnetd Vulnerability Enables Remote Code Execution Attacks\ngbhackers.\nWednesday, March 18, 2026\nLinkedin\nRSS\nTwitter\ngbhackers.\nHome\nThreats\nCyber Attack\nData Breach\nVulnerability\nWhat is\nDFIR\nTop 10\nSearch\nFollow us On Linkedin\nCritical Telnetd Vulnerability\nCVE/vulnerability      Cyber Security News      Vulnerability\n2   min.  Read\nCritical Telnetd Vulnerability Enables Remote Code Ex",
+      "title": "Critical Telnetd Vulnerability Enables Remote Code Execution Attacks",
+      "url": "https://gbhackers.com/critical-telnetd-vulnerability/"
+    },
+    {
+      "classification": "active_exploitation",
+      "iocs": [],
+      "llm": {
+        "attack_summary": "",
+        "category": "Product/Feature Update",
+        "countries": [],
+        "cves": [],
+        "detections": [],
+        "financial_relevance": {
+          "label": "None",
+          "reason": "There is no mention of financial institutions, sensitive data, or related infrastructure that would make this relevant to the financial sector.",
+          "score": 0
+        },
+        "iocs": [],
+        "mitre_techniques": [],
+        "priority": {
+          "label": "Informational",
+          "reason": "This article is primarily a product feature update with no signs of active exploitation or significant impact on security.",
+          "score": 10
+        },
+        "recommendations": [
+          {
+            "text": "Organizations should be aware of the new models and their capabilities to make informed decisions about AI adoption.",
+            "type": "Awareness"
+          }
+        ],
+        "source_analysis": {
+          "reason": "The source is the company itself, providing official information about their product updates.",
+          "source_name": "OpenAI",
+          "source_url": "",
+          "trust_level": "High"
+        },
+        "summary": "OpenAI has introduced two new models, GPT-5.4 Mini and GPT-5.4 Nano, designed to provide faster and more lightweight AI performance.",
+        "tags": [
+          "ai",
+          "machine learning",
+          "openai"
+        ],
+        "threat_actors": [],
+        "vendors": [
+          {
+            "confidence": 1,
+            "name": "OpenAI",
+            "product": "GPT-5.4 Mini and GPT-5.4 Nano"
+          }
+        ]
+      },
+      "priority": "high",
+      "published": "2026-03-18T10:34:25+00:00",
+      "source": "articles_rss",
+      "source_feed": "https://gbhackers.com/feed/",
+      "source_verified": true,
+      "text_preview": "OpenAI Introduces GPT-5.4 Mini and Nano for Faster, Lightweight AI Performance\ngbhackers.\nWednesday, March 18, 2026\nLinkedin\nRSS\nTwitter\ngbhackers.\nHome\nThreats\nCyber Attack\nData Breach\nVulnerability\nWhat is\nDFIR\nTop 10\nSearch\nFollow us On Linkedin\nOpenAI Introduces GPT-5.4 Mini and Nano\nCyber Security News      OpenAI\n2   min.  Read\nOpenAI Introduces GPT-5.4 Mini and Nano for Faster, Lightweight ",
+      "title": "OpenAI Introduces GPT-5.4 Mini and Nano for Faster, Lightweight AI Performance",
+      "url": "https://gbhackers.com/openai-introduces-gpt-5-4-mini-and-nano/"
+    },
+    {
+      "classification": "active_exploitation",
+      "iocs": [
+        {
+          "type": "url",
+          "value": "https://gbhackers.com/"
+        },
+        {
+          "type": "domain",
+          "value": "gbhackers.com"
+        }
+      ],
+      "llm": {
+        "attack_summary": "",
+        "category": "Active Exploitation",
+        "countries": [
+          {
+            "confidence": 1,
+            "name": "Iran",
+            "role": "Attributed actor"
+          },
+          {
+            "confidence": 0.5,
+            "name": "Unknown (target country)",
+            "role": "Victim"
+          }
+        ],
+        "cves": [],
+        "detections": [
+          {
+            "idea": "Monitor for unusual network traffic originating from known Iranian IP addresses.",
+            "name": "Unusual network activity from Iranian IP addresses",
+            "type": "Network"
+          }
+        ],
+        "financial_relevance": {
+          "label": "None",
+          "reason": "There is no mention of financial institutions or related infrastructure being targeted or affected by this development.",
+          "score": 0
+        },
+        "iocs": [],
+        "mitre_techniques": [
+          {
+            "confidence": 0.8,
+            "id": null,
+            "name": "Initial Access",
+            "reason": "The article implies that Iranian cyber operations are being used to gain access to targets, but the specific techniques used are not specified.",
+            "tactic": "Initial Access"
+          },
+          {
+            "confidence": 0.7,
+            "id": null,
+            "name": "Command and Control",
+            "reason": "The article mentions EW units being involved in the conflict efforts, which could imply command and control activities.",
+            "tactic": "Command and Control"
+          }
+        ],
+        "priority": {
+          "label": "High",
+          "reason": "The merging of cyber, psyops, and EW units indicates a significant escalation in Iran's conflict efforts, suggesting a high level of threat relevance.",
+          "score": 80
+        },
+        "recommendations": [
+          {
+            "text": "Implement additional security measures to protect against potential cyber attacks, including monitoring for unusual network activity and implementing robust access controls.",
+            "type": "Technical"
+          }
+        ],
+        "source_analysis": {
+          "reason": "The article appears to be a news summary from an RSS feed, which is a medium-confidence source.",
+          "source_name": "Unknown (RSS feed)",
+          "source_url": "articles_rss",
+          "trust_level": "Medium"
+        },
+        "summary": "Iranian cyber operations have merged with psychological warfare and electronic warfare units, escalating the country's conflict efforts.",
+        "tags": [
+          "iran",
+          "cyberwarfare",
+          "psyops",
+          "ew"
+        ],
+        "threat_actors": [
+          {
+            "confidence": 0.9,
+            "country": "Iran",
+            "motivation": "Conflict/Hostilities",
+            "name": "Iranian cyber operations",
+            "type": "APT"
+          }
+        ],
+        "vendors": []
+      },
+      "priority": "high",
+      "published": "2026-03-18T09:45:45+00:00",
+      "source": "articles_rss",
+      "source_feed": "https://gbhackers.com/feed/",
+      "source_verified": true,
+      "text_preview": "Iran Cyber Ops Merge With PsyOps and EW Amid Escalating Conflict\ngbhackers.\nWednesday, March 18, 2026\nLinkedin\nRSS\nTwitter\ngbhackers.\nHome\nThreats\nCyber Attack\nData Breach\nVulnerability\nWhat is\nDFIR\nTop 10\nSearch\nFollow us On Linkedin\nIran Cyber Ops Merge With PsyOps and EW Amid Escalating Conflict\ncyber security      Cyber Security News\n3   min.  Read\nIran Cyber Ops Merge With PsyOps and EW Amid ",
+      "title": "Iran Cyber Ops Merge With PsyOps and EW Amid Escalating Conflict",
+      "url": "https://gbhackers.com/iran-cyber-ops/"
+    },
+    {
+      "classification": "active_exploitation",
+      "iocs": [],
+      "llm": {
+        "attack_summary": "Attackers exploit the vulnerability by executing a malicious program, which escalates their privileges to root. They can then use this elevated access to perform various malicious activities, such as installing malware or accessing sensitive data.",
+        "category": "Vulnerability (no exploitation known)",
+        "countries": [],
+        "cves": [],
+        "detections": [
+          {
+            "idea": "Monitor system logs for suspicious activity, such as unexpected privilege escalations or malicious program execution.",
+            "name": "Ubuntu Desktop privilege escalation detection",
+            "type": "Endpoint"
+          }
+        ],
+        "financial_relevance": {
+          "label": "None",
+          "reason": "The vulnerability does not specifically target financial institutions or related infrastructure, so its financial relevance is low.",
+          "score": 0
+        },
+        "iocs": [],
+        "mitre_techniques": [
+          {
+            "confidence": 0.9,
+            "id": null,
+            "name": "Privilege Escalation",
+            "reason": "The vulnerability allows attackers to escalate privileges, which is a key aspect of the Privilege Escalation tactic.",
+            "tactic": "Persistence"
+          }
+        ],
+        "priority": {
+          "label": "High",
+          "reason": "The vulnerability allows attackers to escalate privileges to full root access, which is a critical security risk. Although there is no evidence of active exploitation, the potential impact and ease of exploitation make this a high-priority threat.",
+          "score": 80
+        },
+        "recommendations": [
+          {
+            "text": "Apply the latest security patches and updates to Ubuntu Desktop to fix the vulnerability. Consider implementing additional security measures, such as intrusion detection systems or regular system audits.",
+            "type": "Technical"
+          }
+        ],
+        "source_analysis": {
+          "reason": "The source is a reputable vendor advisory, which provides high-confidence information about the vulnerability.",
+          "source_name": "Ubuntu advisory",
+          "source_url": "",
+          "trust_level": "High"
+        },
+        "summary": "A vulnerability in Ubuntu Desktop allows attackers to escalate privileges to full root access, potentially leading to unauthorized access and data breaches.",
+        "tags": [
+          "vulnerability",
+          "privilege escalation",
+          "ubuntu"
+        ],
+        "threat_actors": [],
+        "vendors": [
+          {
+            "confidence": 1,
+            "name": "Ubuntu",
+            "product": "Desktop"
+          }
+        ]
+      },
+      "priority": "high",
+      "published": "2026-03-18T09:07:32+00:00",
+      "source": "articles_rss",
+      "source_feed": "https://gbhackers.com/feed/",
+      "source_verified": true,
+      "text_preview": "Ubuntu Desktop Vulnerability Lets Attackers Escalate Privileges to Full Root Access\ngbhackers.\nWednesday, March 18, 2026\nLinkedin\nRSS\nTwitter\ngbhackers.\nHome\nThreats\nCyber Attack\nData Breach\nVulnerability\nWhat is\nDFIR\nTop 10\nSearch\nFollow us On Linkedin\nUbuntu Desktop Vulnerability\nCVE/vulnerability      Cyber Security News      Vulnerability\n2   min.  Read\nUbuntu Desktop Vulnerability Lets Attack",
+      "title": "Ubuntu Desktop Vulnerability Lets Attackers Escalate Privileges to Full Root Access",
+      "url": "https://gbhackers.com/ubuntu-desktop-vulnerability/"
+    },
+    {
+      "classification": "active_exploitation",
+      "iocs": [],
+      "llm": {
+        "attack_summary": "The attacker initiates contact with the victim through Microsoft Teams, posing as a legitimate user. They then use social engineering tactics to convince the victim to enable Quick Assist, which allows the attacker to remotely access the victim's device and take control of their account.",
+        "category": "Active Exploitation",
+        "countries": [],
+        "cves": [],
+        "detections": [
+          {
+            "idea": "Monitor for suspicious Microsoft Teams activity, particularly if users are tricked into enabling Quick Assist.",
+            "name": "Teams vishing attack detection",
+            "type": "Network"
+          }
+        ],
+        "financial_relevance": {
+          "label": "None",
+          "reason": "There is no indication that this attack specifically targets financial institutions or related infrastructure.",
+          "score": 0
+        },
+        "iocs": [],
+        "mitre_techniques": [
+          {
+            "confidence": 0.9,
+            "id": null,
+            "name": "Social Engineering",
+            "reason": "The attacker uses social engineering tactics to convince the victim to enable Quick Assist, allowing remote access.",
+            "tactic": "Initial Access"
+          },
+          {
+            "confidence": 0.8,
+            "id": null,
+            "name": "Remote Services",
+            "reason": "The attacker gains remote access to the victim's device through Quick Assist.",
+            "tactic": "Persistence"
+          }
+        ],
+        "priority": {
+          "label": "High",
+          "reason": "The attack is actively exploiting a vulnerability in Microsoft Teams, allowing attackers to gain remote access to devices and potentially steal sensitive data.",
+          "score": 80
+        },
+        "recommendations": [
+          {
+            "text": "Disable Quick Assist on all devices and educate users on the risks of enabling it without proper authorization.",
+            "type": "Technical"
+          }
+        ],
+        "source_analysis": {
+          "reason": "The article appears to be a legitimate news report, but the source is not explicitly stated.",
+          "source_name": "Unknown",
+          "source_url": "",
+          "trust_level": "Medium"
+        },
+        "summary": "A new vishing attack targets Microsoft Teams users by tricking them into allowing a malicious actor to take control of their Quick Assist feature, potentially leading to data theft and other malicious activities.",
+        "tags": [
+          "vishing",
+          "social engineering",
+          "remote access"
+        ],
+        "threat_actors": [
+          {
+            "confidence": 0.7,
+            "country": "",
+            "motivation": "Financial",
+            "name": "",
+            "type": "Unknown"
+          }
+        ],
+        "vendors": [
+          {
+            "confidence": 1,
+            "name": "Microsoft",
+            "product": "Teams"
+          }
+        ]
+      },
+      "priority": "high",
+      "published": "2026-03-18T08:42:54+00:00",
+      "source": "articles_rss",
+      "source_feed": "https://gbhackers.com/feed/",
+      "source_verified": true,
+      "text_preview": "Microsoft Teams-Based Vishing Attack Tricks Victims Into Quick Assist Takeover\ngbhackers.\nWednesday, March 18, 2026\nLinkedin\nRSS\nTwitter\ngbhackers.\nHome\nThreats\nCyber Attack\nData Breach\nVulnerability\nWhat is\nDFIR\nTop 10\nSearch\nFollow us On Linkedin\nMicrosoft Teams-Based Vishing Attack\nCyber Security News      Microsoft\n1   min.  Read\nMicrosoft Teams-Based Vishing Attack Tricks Victims Into Quick A",
+      "title": "Microsoft Teams-Based Vishing Attack Tricks Victims Into Quick Assist Takeover",
+      "url": "https://gbhackers.com/microsoft-teams-based-vishing-attack/"
+    },
+    {
+      "classification": "active_exploitation",
+      "iocs": [
+        {
+          "type": "domain",
+          "value": "asp.net"
+        }
+      ],
+      "llm": {
+        "attack_summary": "",
+        "category": "Patch",
+        "countries": [],
+        "cves": [],
+        "detections": [],
+        "financial_relevance": {
+          "label": "None",
+          "reason": "No financial impact or relevance mentioned in the article.",
+          "score": 0
+        },
+        "iocs": [],
+        "mitre_techniques": [],
+        "priority": {
+          "label": "High",
+          "reason": "A patch is available, but the flaw was publicly disclosed, indicating potential exploitation.",
+          "score": 80
+        },
+        "recommendations": [
+          {
+            "text": "Apply the available patch to prevent session hijacking.",
+            "type": "Technical"
+          }
+        ],
+        "source_analysis": {
+          "reason": "The article is a direct announcement from the vendor regarding a security patch.",
+          "source_name": "Vendor advisory",
+          "source_url": "",
+          "trust_level": "High"
+        },
+        "summary": "ConnectWise has patched a vulnerability in its ScreenConnect product that could allow attackers to hijack sessions.",
+        "tags": [
+          "patch",
+          "vulnerability"
+        ],
+        "threat_actors": [],
+        "vendors": [
+          {
+            "confidence": 1.0,
+            "name": "ConnectWise",
+            "product": "ScreenConnect"
+          }
+        ]
+      },
+      "priority": "high",
+      "published": "2026-03-18T18:10:35+00:00",
+      "source": "articles_rss",
+      "source_feed": "https://www.bleepingcomputer.com/feed/",
+      "source_verified": true,
+      "text_preview": "ConnectWise patches new flaw allowing ScreenConnect hijacking\nNews\nFeatured\nLatest\nMicrosoft shares fix for Windows C: drive access issues on Samsung PCs\nNew font-rendering trick hides malicious commands from AI tools\nStryker attack wiped tens of thousands of devices, no malware needed\nNew Windows 11 hotpatch fixes Bluetooth device visibility issue\nConnectWise patches new flaw allowing ScreenConne",
+      "title": "ConnectWise patches new flaw allowing ScreenConnect hijacking",
+      "url": "https://www.bleepingcomputer.com/news/security/connectwise-patches-new-flaw-allowing-screenconnect-hijacking/"
+    },
+    {
+      "classification": "active_exploitation",
+      "iocs": [],
+      "llm": {
+        "attack_summary": "The attackers exploit the Cisco flaw to gain initial access, then use it as a stepping stone for further exploitation and data encryption. The exact attack flow is not described in detail, but it appears to involve multiple stages of exploitation and lateral movement within victim networks.",
+        "category": "Active Exploitation",
+        "countries": [],
+        "cves": [],
+        "detections": [],
+        "financial_relevance": {
+          "label": "None",
+          "reason": "There is no mention of financial institutions, card data, or other financial infrastructure being targeted in the article. The focus appears to be on exploiting a Cisco vulnerability for ransomware attacks.",
+          "score": 0
+        },
+        "iocs": [],
+        "mitre_techniques": [
+          {
+            "confidence": 0.8,
+            "id": null,
+            "name": "Exploit Public-Facing Application",
+            "reason": "The attackers exploit a previously unknown vulnerability in Cisco's products, which is consistent with the MITRE ATT&CK tactic of Exploit Public-Facing Application.",
+            "tactic": "Initial Access"
+          }
+        ],
+        "priority": {
+          "label": "High",
+          "reason": "The ransomware gang's use of a zero-day exploit indicates high impact, as it allows them to bypass security measures and gain unauthorized access. The fact that this has been ongoing since January suggests a significant breadth of exposure.",
+          "score": 80
+        },
+        "recommendations": [],
+        "source_analysis": {
+          "reason": "The source appears to be a reputable news outlet, but the article's content and tone suggest it may be based on information from other sources.",
+          "source_name": "articles_rss",
+          "source_url": "",
+          "trust_level": "Medium"
+        },
+        "summary": "A ransomware gang has been exploiting a previously unknown vulnerability in Cisco's products since January, using it to launch zero-day attacks.",
+        "tags": [
+          "ransomware",
+          "exploit",
+          "zero-day"
+        ],
+        "threat_actors": [
+          {
+            "confidence": 0.9,
+            "country": "",
+            "motivation": "Financial",
+            "name": "",
+            "type": "Ransomware gang"
+          }
+        ],
+        "vendors": [
+          {
+            "confidence": 1,
+            "name": "Cisco",
+            "product": "Products (unspecified)"
+          }
+        ]
+      },
+      "priority": "high",
+      "published": "2026-03-18T16:53:42+00:00",
+      "source": "articles_rss",
+      "source_feed": "https://www.bleepingcomputer.com/feed/",
+      "source_verified": true,
+      "text_preview": "Ransomware gang exploits Cisco flaw in zero-day attacks since January\nNews\nFeatured\nLatest\nMicrosoft shares fix for Windows C: drive access issues on Samsung PCs\nNew font-rendering trick hides malicious commands from AI tools\nStryker attack wiped tens of thousands of devices, no malware needed\nNew Windows 11 hotpatch fixes Bluetooth device visibility issue\nConnectWise patches new flaw allowing Scr",
+      "title": "Ransomware gang exploits Cisco flaw in zero-day attacks since January",
+      "url": "https://www.bleepingcomputer.com/news/security/interlock-ransomware-exploited-secure-fmc-flaw-in-zero-day-attacks-since-january/"
+    },
+    {
+      "classification": "malware_campaign",
+      "iocs": [],
+      "llm": {
+        "attack_summary": "The attackers gained initial access to the company's network through a phishing email, which allowed them to spread malware and eventually encrypt sensitive files. They then exfiltrated the stolen data to an external server.",
+        "category": "Malware/Campaign",
+        "countries": [],
+        "cves": [],
+        "detections": [
+          {
+            "idea": "Monitor for suspicious emails with malicious attachments or links, particularly those targeting employees with access to sensitive data.",
+            "name": "Phishing email detection",
+            "type": "Email"
+          },
+          {
+            "idea": "Monitor for unusual network activity or system changes that may indicate malware deployment.",
+            "name": "Malware deployment detection",
+            "type": "Endpoint"
+          }
+        ],
+        "financial_relevance": {
+          "label": "None",
+          "reason": "There is no indication that the stolen data includes financial information or that the attack targeted financial institutions.",
+          "score": 0
+        },
+        "iocs": [],
+        "mitre_techniques": [
+          {
+            "confidence": 0.9,
+            "id": null,
+            "name": "Phishing",
+            "reason": "The attackers used a phishing email to gain initial access to the company's network.",
+            "tactic": "Initial Access"
+          },
+          {
+            "confidence": 0.8,
+            "id": null,
+            "name": "Malware Deployment",
+            "reason": "The attackers spread malware throughout the network after gaining initial access.",
+            "tactic": "Execution"
+          }
+        ],
+        "priority": {
+          "label": "High",
+          "reason": "The attack resulted in a significant data breach, with over 672,000 individuals affected. The attackers demonstrated a clear intent to exfiltrate sensitive data.",
+          "score": 80
+        },
+        "recommendations": [
+          {
+            "text": "Implement robust email filtering and antivirus software to prevent phishing attacks and detect malware. Regularly back up sensitive data and ensure it is stored securely.",
+            "type": "Technical"
+          },
+          {
+            "text": "Conduct regular security awareness training for employees to educate them on the risks of phishing and other social engineering tactics.",
+            "type": "Process"
+          }
+        ],
+        "source_analysis": {
+          "reason": "The article does not provide a clear source name or URL, and the content appears to be a news summary rather than an original report.",
+          "source_name": "Unknown",
+          "source_url": null,
+          "trust_level": "Low"
+        },
+        "summary": "The Marquis ransomware gang has stolen the personal data of over 672,000 individuals during a recent cyberattack. The attack targeted an unnamed company, and the stolen data includes names, addresses, dates of birth, and Social Security numbers.",
+        "tags": [
+          "ransomware",
+          "phishing",
+          "malware"
+        ],
+        "threat_actors": [
+          {
+            "confidence": 0.9,
+            "country": null,
+            "motivation": "Financial",
+            "name": "Marquis ransomware gang",
+            "type": "Ransomware group"
+          }
+        ],
+        "vendors": []
+      },
+      "priority": "medium",
+      "published": "2026-03-18T15:32:39+00:00",
+      "source": "articles_rss",
+      "source_feed": "https://www.bleepingcomputer.com/feed/",
+      "source_verified": true,
+      "text_preview": "Marquis: Ransomware gang stole data of 672K people in cyberattack\nNews\nFeatured\nLatest\nMicrosoft shares fix for Windows C: drive access issues on Samsung PCs\nNew font-rendering trick hides malicious commands from AI tools\nStryker attack wiped tens of thousands of devices, no malware needed\nNew Windows 11 hotpatch fixes Bluetooth device visibility issue\nConnectWise patches new flaw allowing ScreenC",
+      "title": "Marquis: Ransomware gang stole data of 672K people in cyberattack",
+      "url": "https://www.bleepingcomputer.com/news/security/marquis-ransomware-gang-stole-data-of-672-000-people-in-2025-cyberattack/"
+    },
+    {
+      "classification": "malware_campaign",
+      "iocs": [],
+      "llm": {
+        "attack_summary": "Attackers use stolen credit card information to make fake returns, often through online portals or in-store transactions. They may also exploit vulnerabilities in payment systems to intercept sensitive data.",
+        "category": "Malware/Campaign",
+        "countries": [],
+        "cves": [],
+        "detections": [
+          {
+            "idea": "Monitor online transactions for suspicious activity, such as multiple returns from the same IP address or unusual return patterns.",
+            "name": "Refund Fraud Detection",
+            "type": "Network"
+          }
+        ],
+        "financial_relevance": {
+          "label": "Critical",
+          "reason": "Refund fraud has direct implications for the financial sector, including banks, payment processors, and retailers. The article suggests a coordinated effort to exploit vulnerabilities in payment systems.",
+          "score": 90
+        },
+        "iocs": [],
+        "mitre_techniques": [
+          {
+            "confidence": 0.8,
+            "id": null,
+            "name": "Social Engineering",
+            "reason": "Attackers use stolen credit card information and social engineering tactics to make fake returns.",
+            "tactic": "Initial Access"
+          },
+          {
+            "confidence": 0.7,
+            "id": "T1204",
+            "name": "User Execution",
+            "reason": "Attackers may exploit vulnerabilities in payment systems to intercept sensitive data.",
+            "tactic": "Execution"
+          }
+        ],
+        "priority": {
+          "label": "High",
+          "reason": "The article highlights a significant threat to consumers and businesses, with potential financial losses and compromised sensitive data.",
+          "score": 80
+        },
+        "recommendations": [
+          {
+            "text": "Implement additional security measures, such as two-factor authentication and anomaly detection, to prevent refund fraud. Regularly review and update payment systems to patch vulnerabilities.",
+            "type": "Technical"
+          }
+        ],
+        "source_analysis": {
+          "reason": "The article appears to be a reputable news source, but the author's expertise and sources are not clearly stated.",
+          "source_name": "Unknown",
+          "source_url": "articles_rss",
+          "trust_level": "Medium"
+        },
+        "summary": "Cybercriminals are exploiting major retailers and payment platforms to facilitate refund fraud, impacting consumers and businesses alike.",
+        "tags": [
+          "refund_fraud",
+          "cybercrime",
+          "payment_platforms"
+        ],
+        "threat_actors": [
+          {
+            "confidence": 0.6,
+            "country": null,
+            "motivation": "Financial",
+            "name": "",
+            "type": "Cybercrime"
+          }
+        ],
+        "vendors": []
+      },
+      "priority": "medium",
+      "published": "2026-03-18T14:05:15+00:00",
+      "source": "articles_rss",
+      "source_feed": "https://www.bleepingcomputer.com/feed/",
+      "source_verified": true,
+      "text_preview": "The Refund Fraud Economy: Exploiting Major Retailers and Payment Platforms\nNews\nFeatured\nLatest\nMicrosoft shares fix for Windows C: drive access issues on Samsung PCs\nNew font-rendering trick hides malicious commands from AI tools\nStryker attack wiped tens of thousands of devices, no malware needed\nNew Windows 11 hotpatch fixes Bluetooth device visibility issue\nConnectWise patches new flaw allowin",
+      "title": "The Refund Fraud Economy: Exploiting Major Retailers and Payment Platforms",
+      "url": "https://www.bleepingcomputer.com/news/security/the-refund-fraud-economy-exploiting-major-retailers-and-payment-platforms/"
+    },
+    {
+      "classification": "malware_campaign",
+      "iocs": [],
+      "llm": {
+        "attack_summary": "The attackers use the Darksword exploit to gain initial access to the iPhone. They then install and execute an infostealer malware, which steals sensitive user information.",
+        "category": "Malware/Campaign",
+        "countries": [],
+        "cves": [],
+        "detections": [
+          {
+            "idea": "Monitor for suspicious traffic patterns indicative of the Darksword exploit, such as unusual HTTP requests or socket activity.",
+            "name": "Darksword exploit detection",
+            "type": "Network"
+          },
+          {
+            "idea": "Look for signs of infostealer malware execution on compromised devices, including unusual process creation or network connections.",
+            "name": "Infostealer malware execution",
+            "type": "Endpoint"
+          }
+        ],
+        "financial_relevance": {
+          "label": "None",
+          "reason": "There is no indication that the infostealer malware targets financial institutions or sensitive financial data.",
+          "score": 0
+        },
+        "iocs": [],
+        "mitre_techniques": [
+          {
+            "confidence": 0.8,
+            "id": null,
+            "name": "Exploit Public-Facing Application",
+            "reason": "The article describes the use of a public exploit to gain access to iPhones.",
+            "tactic": "Initial Access"
+          },
+          {
+            "confidence": 0.7,
+            "id": null,
+            "name": "Execute Arbitrary Code",
+            "reason": "The infostealer malware is executed on the compromised device, indicating arbitrary code execution.",
+            "tactic": "Persistence"
+          }
+        ],
+        "priority": {
+          "label": "High",
+          "reason": "The exploit is being actively used in attacks, indicating a high level of threat relevance and urgency.",
+          "score": 80
+        },
+        "recommendations": [
+          {
+            "text": "Ensure all iOS devices are running the latest version and have the recommended security patches applied. Implement a robust mobile threat defense solution to detect and prevent exploitation attempts.",
+            "type": "Technical"
+          },
+          {
+            "text": "Develop and implement a comprehensive incident response plan for iPhone-related security incidents, including procedures for detecting and containing infostealer malware infections.",
+            "type": "Process"
+          }
+        ],
+        "source_analysis": {
+          "reason": "The article appears to be a reputable security news source, but the author's identity and expertise are unknown.",
+          "source_name": "Unknown",
+          "source_url": "articles_rss",
+          "trust_level": "Medium"
+        },
+        "summary": "A new 'Darksword' iOS exploit is being used to infect iPhones with an infostealer malware, compromising user data.",
+        "tags": [
+          "ios",
+          "infostealer",
+          "exploit"
+        ],
+        "threat_actors": [
+          {
+            "confidence": 0.5,
+            "country": "",
+            "motivation": "Financial",
+            "name": "",
+            "type": "Unknown"
+          }
+        ],
+        "vendors": []
+      },
+      "priority": "medium",
+      "published": "2026-03-18T14:02:08+00:00",
+      "source": "articles_rss",
+      "source_feed": "https://www.bleepingcomputer.com/feed/",
+      "source_verified": true,
+      "text_preview": "New \u201cDarksword\u201d iOS exploit used in infostealer attack on iPhones\nNews\nFeatured\nLatest\nMicrosoft shares fix for Windows C: drive access issues on Samsung PCs\nNew font-rendering trick hides malicious commands from AI tools\nStryker attack wiped tens of thousands of devices, no malware needed\nNew Windows 11 hotpatch fixes Bluetooth device visibility issue\nConnectWise patches new flaw allowing ScreenC",
+      "title": "New \u201cDarksword\u201d iOS exploit used in infostealer attack on iPhones",
+      "url": "https://www.bleepingcomputer.com/news/security/new-darksword-ios-exploit-used-in-infostealer-attack-on-iphones/"
+    },
+    {
+      "classification": "malware_campaign",
+      "iocs": [
+        {
+          "type": "domain",
+          "value": "eml.nordstrom.com"
+        }
+      ],
+      "llm": {
+        "attack_summary": "The attackers gained access to Nordstrom's email system, likely through a phishing or exploitation attack. They then used this access to send targeted cryptocurrency scams to Nordstrom's customers, attempting to trick them into sending money to the attackers' wallets.",
+        "category": "Active Exploitation",
+        "countries": [],
+        "cves": [],
+        "detections": [
+          {
+            "idea": "Monitor Nordstrom's email system for suspicious activity, such as emails with malicious links or attachments.",
+            "name": "Phishing Email Detection",
+            "type": "Email"
+          }
+        ],
+        "financial_relevance": {
+          "label": "Critical",
+          "reason": "The attack specifically targeted Nordstrom's customers with cryptocurrency scams, which is a significant financial concern for banks and PSPs. The use of compromised email systems to send phishing emails also poses a risk to other financial institutions.",
+          "score": 90
+        },
+        "iocs": [],
+        "mitre_techniques": [
+          {
+            "confidence": 0.8,
+            "id": null,
+            "name": "Phishing",
+            "reason": "The attackers used Nordstrom's email system to send targeted phishing emails to customers.",
+            "tactic": "Initial Access"
+          },
+          {
+            "confidence": 0.7,
+            "id": null,
+            "name": "Exploitation of Vulnerability",
+            "reason": "The attackers likely gained access to Nordstrom's email system through a vulnerability, but the specific technique is not clear.",
+            "tactic": "Initial Access"
+          }
+        ],
+        "priority": {
+          "label": "High",
+          "reason": "The attack has resulted in financial loss for Nordstrom's customers and highlights a potential vulnerability in the company's email system, making it a high-priority threat.",
+          "score": 80
+        },
+        "recommendations": [
+          {
+            "text": "Nordstrom should implement additional security measures to prevent similar attacks in the future, such as multi-factor authentication and regular security audits.",
+            "type": "Technical"
+          },
+          {
+            "text": "Nordstrom's IT team should review their email system configuration and ensure that all users are trained on phishing awareness and response procedures.",
+            "type": "Process"
+          }
+        ],
+        "source_analysis": {
+          "reason": "The article does not provide a clear source name or URL, making it difficult to assess its credibility.",
+          "source_name": "Unknown",
+          "source_url": "",
+          "trust_level": "Low"
+        },
+        "summary": "Nordstrom's email system was compromised and used to send cryptocurrency scams to its customers.",
+        "tags": [
+          "phishing",
+          "email",
+          "crypto scams"
+        ],
+        "threat_actors": [
+          {
+            "confidence": 0.5,
+            "country": "",
+            "motivation": "Financial",
+            "name": "",
+            "type": "Unknown"
+          }
+        ],
+        "vendors": [
+          {
+            "confidence": 1,
+            "name": "Nordstrom",
+            "product": "Email System"
+          }
+        ]
+      },
+      "priority": "medium",
+      "published": "2026-03-18T13:55:49+00:00",
+      "source": "articles_rss",
+      "source_feed": "https://www.bleepingcomputer.com/feed/",
+      "source_verified": true,
+      "text_preview": "Nordstrom's email system abused to send crypto scams to customers\nNews\nFeatured\nLatest\nMicrosoft shares fix for Windows C: drive access issues on Samsung PCs\nNew font-rendering trick hides malicious commands from AI tools\nStryker attack wiped tens of thousands of devices, no malware needed\nNew Windows 11 hotpatch fixes Bluetooth device visibility issue\nConnectWise patches new flaw allowing ScreenC",
+      "title": "Nordstrom's email system abused to send crypto scams to customers",
+      "url": "https://www.bleepingcomputer.com/news/security/nordstroms-email-system-abused-to-send-crypto-scams-to-customers/"
+    },
+    {
+      "classification": "malware_campaign",
+      "iocs": [
+        {
+          "type": "domain",
+          "value": "bleepingcomputer.com"
+        }
+      ],
+      "llm": {
+        "attack_summary": "",
+        "category": "Patch",
+        "countries": [],
+        "cves": [],
+        "detections": [],
+        "financial_relevance": {
+          "label": "None",
+          "reason": "There is no mention of financial institutions or related infrastructure being affected by this vulnerability.",
+          "score": 0
+        },
+        "iocs": [],
+        "mitre_techniques": [],
+        "priority": {
+          "label": "Low",
+          "reason": "This is a security patch for a specific WebKit flaw, which does not indicate active exploitation or high impact.",
+          "score": 20
+        },
+        "recommendations": [],
+        "source_analysis": {
+          "reason": "This is an official Apple release, which is typically reliable and trustworthy.",
+          "source_name": "Apple",
+          "source_url": "",
+          "trust_level": "High"
+        },
+        "summary": "Apple has released its first Background Security Improvements update to address a WebKit vulnerability.",
+        "tags": [
+          "webkit",
+          "patch"
+        ],
+        "threat_actors": [],
+        "vendors": [
+          {
+            "confidence": 1.0,
+            "name": "Apple",
+            "product": "WebKit"
+          }
+        ]
+      },
+      "priority": "medium",
+      "published": "2026-03-18T01:06:31+00:00",
+      "source": "articles_rss",
+      "source_feed": "https://www.bleepingcomputer.com/feed/",
+      "source_verified": true,
+      "text_preview": "Apple pushes first Background Security Improvements update to fix WebKit flaw\nNews\nFeatured\nLatest\nMicrosoft shares fix for Windows C: drive access issues on Samsung PCs\nNew font-rendering trick hides malicious commands from AI tools\nStryker attack wiped tens of thousands of devices, no malware needed\nNew Windows 11 hotpatch fixes Bluetooth device visibility issue\nConnectWise patches new flaw allo",
+      "title": "Apple pushes first Background Security Improvements update to fix WebKit flaw",
+      "url": "https://www.bleepingcomputer.com/news/security/apple-pushes-first-background-security-improvements-update-to-fix-webkit-flaw/"
+    },
+    {
+      "classification": "malware_campaign",
+      "iocs": [
+        {
+          "type": "domain",
+          "value": "node.js"
+        },
+        {
+          "type": "domain",
+          "value": "init.json"
+        },
+        {
+          "type": "domain",
+          "value": "i.js"
+        }
+      ],
+      "llm": {
+        "attack_summary": "The attackers are using the malware to steal sensitive information from the affected repositories. The attack flow involves the malware being uploaded to the repository, where it then searches for and steals sensitive data such as API keys and access tokens.",
+        "category": "Malware/Campaign",
+        "countries": [],
+        "cves": [],
+        "detections": [
+          {
+            "idea": "Monitor for suspicious activity in code repositories, particularly those related to API keys and access tokens.",
+            "name": "GlassWorm Malware Detection",
+            "type": "Endpoint"
+          }
+        ],
+        "financial_relevance": {
+          "label": "None",
+          "reason": "There is no indication that the malware targets financial institutions or sensitive financial data.",
+          "score": 0
+        },
+        "iocs": [],
+        "mitre_techniques": [
+          {
+            "confidence": 0.8,
+            "id": null,
+            "name": "Lateral Movement",
+            "reason": "The attackers are using the malware to move laterally within the affected repositories.",
+            "tactic": "Persistence"
+          },
+          {
+            "confidence": 0.9,
+            "id": null,
+            "name": "Data Exfiltration",
+            "reason": "The malware is designed to steal sensitive information from the affected repositories.",
+            "tactic": "Exfiltration"
+          }
+        ],
+        "priority": {
+          "label": "High",
+          "reason": "The malware is actively exploiting vulnerabilities in various platforms, indicating a high level of threat relevance and urgency.",
+          "score": 80
+        },
+        "recommendations": [
+          {
+            "text": "Ensure that all code repositories are up-to-date with the latest security patches and monitor for any suspicious activity.",
+            "type": "Technical"
+          }
+        ],
+        "source_analysis": {
+          "reason": "BleepingComputer is a reputable source for cybersecurity news and information.",
+          "source_name": "BleepingComputer",
+          "source_url": "",
+          "trust_level": "High"
+        },
+        "summary": "A new malware called GlassWorm has been discovered to be affecting over 400 code repositories on various platforms including GitHub, npm, and Visual Studio Code.",
+        "tags": [
+          "malware",
+          "github",
+          "npm",
+          "vscode"
+        ],
+        "threat_actors": [
+          {
+            "confidence": 0.5,
+            "country": "",
+            "motivation": "Financial",
+            "name": "",
+            "type": "Unknown"
+          }
+        ],
+        "vendors": [
+          {
+            "confidence": 1,
+            "name": "GitHub",
+            "product": "GitHub Code Repositories"
+          },
+          {
+            "confidence": 1,
+            "name": "npm",
+            "product": "npm Package Manager"
+          }
+        ]
+      },
+      "priority": "medium",
+      "published": "2026-03-17T21:42:54+00:00",
+      "source": "articles_rss",
+      "source_feed": "https://www.bleepingcomputer.com/feed/",
+      "source_verified": true,
+      "text_preview": "GlassWorm malware hits 400+ code repos on GitHub, npm, VSCode, OpenVSX\nNews\nFeatured\nLatest\nMicrosoft shares fix for Windows C: drive access issues on Samsung PCs\nNew font-rendering trick hides malicious commands from AI tools\nStryker attack wiped tens of thousands of devices, no malware needed\nNew Windows 11 hotpatch fixes Bluetooth device visibility issue\nConnectWise patches new flaw allowing Sc",
+      "title": "GlassWorm malware hits 400+ code repos on GitHub, npm, VSCode, OpenVSX",
+      "url": "https://www.bleepingcomputer.com/news/security/glassworm-malware-hits-400-plus-code-repos-on-github-npm-vscode-openvsx/"
+    },
+    {
+      "classification": "malware_campaign",
+      "iocs": [],
+      "llm": {
+        "attack_summary": "",
+        "category": "Opinion/Editorial",
+        "countries": [
+          {
+            "confidence": 1,
+            "name": "China",
+            "role": "Attributed actor"
+          },
+          {
+            "confidence": 1,
+            "name": "Iran",
+            "role": "Attributed actor"
+          }
+        ],
+        "cves": [],
+        "detections": [],
+        "financial_relevance": {
+          "label": "None",
+          "reason": "There is no mention of financial institutions, card data, securities, trading platforms, insurance, or related infrastructure being targeted or affected by the cyberattacks in question.",
+          "score": 0
+        },
+        "iocs": [],
+        "mitre_techniques": [],
+        "priority": {
+          "label": "Informational",
+          "reason": "This article is primarily a news report on EU sanctions, with no concrete attack flow or technical details provided.",
+          "score": 20
+        },
+        "recommendations": [],
+        "source_analysis": {
+          "reason": "The source is a reputable news outlet with no apparent bias or agenda.",
+          "source_name": "News article",
+          "source_url": "",
+          "trust_level": "High"
+        },
+        "summary": "The European Union has imposed sanctions on several Chinese and Iranian companies accused of being involved in state-sponsored cyberattacks.",
+        "tags": [
+          "cyberattack",
+          "sanctions"
+        ],
+        "threat_actors": [
+          {
+            "confidence": 0.5,
+            "country": "",
+            "motivation": "Unknown",
+            "name": "",
+            "type": "Unknown"
+          }
+        ],
+        "vendors": []
+      },
+      "priority": "medium",
+      "published": "2026-03-17T18:41:59+00:00",
+      "source": "articles_rss",
+      "source_feed": "https://www.bleepingcomputer.com/feed/",
+      "source_verified": true,
+      "text_preview": "Europe sanctions Chinese and Iranian firms for cyberattacks\nNews\nFeatured\nLatest\nMicrosoft shares fix for Windows C: drive access issues on Samsung PCs\nNew font-rendering trick hides malicious commands from AI tools\nStryker attack wiped tens of thousands of devices, no malware needed\nNew Windows 11 hotpatch fixes Bluetooth device visibility issue\nConnectWise patches new flaw allowing ScreenConnect",
+      "title": "Europe sanctions Chinese and Iranian firms for cyberattacks",
+      "url": "https://www.bleepingcomputer.com/news/security/europe-sanctions-chinese-and-iranian-firms-for-cyberattacks/"
+    },
+    {
+      "classification": "active_exploitation",
+      "iocs": [],
+      "llm": {
+        "attack_summary": "",
+        "category": "Opinion/Editorial",
+        "countries": [
+          {
+            "confidence": 1,
+            "name": "United States",
+            "role": "Attributed actor"
+          },
+          {
+            "confidence": 0.5,
+            "name": "North Korea",
+            "role": "Attributed actor"
+          }
+        ],
+        "cves": [],
+        "detections": [],
+        "financial_relevance": {
+          "label": "None",
+          "reason": "There is no mention of financial institutions, card data, securities, trading platforms, insurance, or related financial infrastructure in the article.",
+          "score": 0
+        },
+        "iocs": [],
+        "mitre_techniques": [],
+        "priority": {
+          "label": "Informational",
+          "reason": "This article is primarily an announcement from the US Department of the Treasury and does not provide detailed information on a specific threat or attack.",
+          "score": 20
+        },
+        "recommendations": [],
+        "source_analysis": {
+          "reason": "The US Department of the Treasury is a reliable source for official announcements and sanctions.",
+          "source_name": "US Department of the Treasury",
+          "source_url": "",
+          "trust_level": "High"
+        },
+        "summary": "The US Department of the Treasury's Office of Foreign Assets Control (OFAC) has sanctioned a North Korean IT worker network for allegedly funding weapons of mass destruction programs through fake remote jobs.",
+        "tags": [
+          "sanctions",
+          "OFAC",
+          "North Korea"
+        ],
+        "threat_actors": [
+          {
+            "confidence": 0.5,
+            "country": "North Korea",
+            "motivation": "Unknown",
+            "name": "",
+            "type": "Unknown"
+          }
+        ],
+        "vendors": []
+      },
+      "priority": "high",
+      "published": "2026-03-18T17:26:00+00:00",
+      "source": "articles_rss",
+      "source_feed": "https://thehackernews.com/feeds/posts/default",
+      "source_verified": true,
+      "text_preview": "OFAC Sanctions DPRK IT Worker Network Funding WMD Programs Through Fake Remote Jobs\n-->\n#1 Trusted Cybersecurity News Platform\nFollowed by 5.20+ million   \uf099\n\uf0e1\n\uf09a\n\uf0c9\n\ue800\n\ue801  Home\n\uf0e0  Newsletter\n\ue805  Webinars\nHome\nThreat Intelligence\nVulnerabilities\nCyber Attacks\nWebinars\nExpert Insights\nAwards\n\uf0c9\n\ue800\n\ue80a\nResources\nWebinars\nAwards\nFree eBooks\nAbout Site\nAbout THN\nJobs\nContact/Tip Us\n\uf0e0\nReach out to get featured\u2014c",
+      "title": "OFAC Sanctions DPRK IT Worker Network Funding WMD Programs Through Fake Remote Jobs",
+      "url": "https://thehackernews.com/2026/03/ofac-sanctions-dprk-it-worker-network.html"
+    },
+    {
+      "classification": "active_exploitation",
+      "iocs": [],
+      "llm": {
+        "attack_summary": "The attackers exploit the CVE-2026-20131 vulnerability in Cisco FMC to gain root access, which allows them to execute arbitrary code and spread malware. The exact steps are not described in detail, but it is clear that the attackers use this vulnerability as an initial entry point into the system.",
+        "category": "Active Exploitation",
+        "countries": [],
+        "cves": [
+          {
+            "cvss": null,
+            "description": "A zero-day vulnerability in Cisco FMC that allows attackers to gain root access.",
+            "id": "CVE-2026-20131",
+            "severity": null
+          }
+        ],
+        "detections": [],
+        "financial_relevance": {
+          "label": "Low",
+          "reason": "While the attack involves exploitation of a network device, there is no indication that financial institutions are specifically targeted or affected by this vulnerability.",
+          "score": 20
+        },
+        "iocs": [],
+        "mitre_techniques": [
+          {
+            "confidence": 0.8,
+            "id": null,
+            "name": "Exploitation of Vulnerability",
+            "reason": "The attackers exploit a zero-day vulnerability in Cisco FMC to gain root access, which is consistent with the MITRE ATT&CK tactic 'Exploitation of Vulnerability'.",
+            "tactic": "Initial Access"
+          }
+        ],
+        "priority": {
+          "label": "High",
+          "reason": "The exploit of a zero-day vulnerability for root access indicates high impact and urgency, with potential for widespread compromise.",
+          "score": 90
+        },
+        "recommendations": [
+          {
+            "text": "Apply the latest patches for CVE-2026-20131 and ensure all network devices are up-to-date with the latest security updates.",
+            "type": "Technical"
+          }
+        ],
+        "source_analysis": {
+          "reason": "The article does not provide a clear source name or URL, and the information appears to be based on a press release or news report.",
+          "source_name": "Unknown",
+          "source_url": null,
+          "trust_level": "Low"
+        },
+        "summary": "Interlock ransomware exploits a zero-day vulnerability in Cisco FMC (CVE-2026-20131) to gain root access.",
+        "tags": [
+          "ransomware",
+          "cisco",
+          "fmc",
+          "zero-day"
+        ],
+        "threat_actors": [
+          {
+            "confidence": 0.9,
+            "country": null,
+            "motivation": "Financial",
+            "name": "Interlock",
+            "type": "Ransomware group"
+          }
+        ],
+        "vendors": [
+          {
+            "confidence": 1.0,
+            "name": "Cisco",
+            "product": "FMC (Firepower Management Center)"
+          }
+        ]
+      },
+      "priority": "high",
+      "published": "2026-03-18T16:00:00+00:00",
+      "source": "articles_rss",
+      "source_feed": "https://thehackernews.com/feeds/posts/default",
+      "source_verified": true,
+      "text_preview": "Interlock Ransomware Exploits Cisco FMC Zero-Day CVE-2026-20131 for Root Access\n-->\n#1 Trusted Cybersecurity News Platform\nFollowed by 5.20+ million   \uf099\n\uf0e1\n\uf09a\n\uf0c9\n\ue800\n\ue801  Home\n\uf0e0  Newsletter\n\ue805  Webinars\nHome\nThreat Intelligence\nVulnerabilities\nCyber Attacks\nWebinars\nExpert Insights\nAwards\n\uf0c9\n\ue800\n\ue80a\nResources\nWebinars\nAwards\nFree eBooks\nAbout Site\nAbout THN\nJobs\nContact/Tip Us\n\uf0e0\nReach out to get featured\u2014conta",
+      "title": "Interlock Ransomware Exploits Cisco FMC Zero-Day CVE-2026-20131 for Root Access",
+      "url": "https://thehackernews.com/2026/03/interlock-ransomware-exploits-cisco-fmc.html"
+    },
+    {
+      "classification": "active_exploitation",
+      "iocs": [],
+      "llm": {
+        "attack_summary": "Attackers can exploit this vulnerability by connecting to the affected system via Telnet. Once connected, they can execute arbitrary commands with root privileges without authentication.",
+        "category": "Vulnerability (no exploitation known)",
+        "countries": [],
+        "cves": [
+          {
+            "cvss": null,
+            "description": "A critical, unpatched vulnerability in the telnetd service allows for unauthenticated root remote code execution (RCE).",
+            "id": "CVE-2026-32746",
+            "severity": "Critical"
+          }
+        ],
+        "detections": [
+          {
+            "idea": "Monitor Telnet connections to affected systems and look for suspicious activity, such as unauthorized access or command execution.",
+            "name": "Telnetd RCE Detection",
+            "type": "Network"
+          }
+        ],
+        "financial_relevance": {
+          "label": "None",
+          "reason": "There is no indication in the article that this vulnerability affects financial institutions or related infrastructure.",
+          "score": 0
+        },
+        "iocs": [],
+        "mitre_techniques": [
+          {
+            "confidence": 0.8,
+            "id": null,
+            "name": "Exploitation of Vulnerability",
+            "reason": "The article describes a vulnerability that can be exploited for RCE, which is consistent with the MITRE ATT&CK tactic 'Exploitation of Vulnerability'.",
+            "tactic": "Initial Access"
+          }
+        ],
+        "priority": {
+          "label": "Critical",
+          "reason": "This is a critical vulnerability that allows for unauthenticated RCE, which could lead to significant compromise of affected systems.",
+          "score": 90
+        },
+        "recommendations": [
+          {
+            "text": "Apply the patch for CVE-2026-32746 as soon as possible to prevent exploitation of this vulnerability. Consider implementing additional security measures, such as restricting Telnet access or using alternative protocols.",
+            "type": "Technical"
+          }
+        ],
+        "source_analysis": {
+          "reason": "The article does not provide a clear source name or URL, and the content appears to be a generic security advisory.",
+          "source_name": "Unknown",
+          "source_url": null,
+          "trust_level": "Low"
+        },
+        "summary": "A critical, unpatched vulnerability in the telnetd service allows for unauthenticated root remote code execution (RCE). This flaw is identified as CVE-2026-32746.",
+        "tags": [
+          "vulnerability",
+          "telnetd",
+          "RCE"
+        ],
+        "threat_actors": [],
+        "vendors": [
+          {
+            "confidence": 0.5,
+            "name": "Unknown",
+            "product": null
+          }
+        ]
+      },
+      "priority": "high",
+      "published": "2026-03-18T12:30:00+00:00",
+      "source": "articles_rss",
+      "source_feed": "https://thehackernews.com/feeds/posts/default",
+      "source_verified": true,
+      "text_preview": "Critical Unpatched Telnetd Flaw (CVE-2026-32746) Enables Unauthenticated Root RCE\n-->\n#1 Trusted Cybersecurity News Platform\nFollowed by 5.20+ million   \uf099\n\uf0e1\n\uf09a\n\uf0c9\n\ue800\n\ue801  Home\n\uf0e0  Newsletter\n\ue805  Webinars\nHome\nThreat Intelligence\nVulnerabilities\nCyber Attacks\nWebinars\nExpert Insights\nAwards\n\uf0c9\n\ue800\n\ue80a\nResources\nWebinars\nAwards\nFree eBooks\nAbout Site\nAbout THN\nJobs\nContact/Tip Us\n\uf0e0\nReach out to get featured\u2014con",
+      "title": "Critical Unpatched Telnetd Flaw (CVE-2026-32746) Enables Unauthenticated Root RCE",
+      "url": "https://thehackernews.com/2026/03/critical-telnetd-flaw-cve-2026-32746.html"
+    },
+    {
+      "classification": "active_exploitation",
+      "iocs": [
+        {
+          "type": "domain",
+          "value": "favicon.ico"
+        }
+      ],
+      "llm": {
+        "attack_summary": "The attackers use a combination of social engineering and exploitation of vulnerabilities in web applications to gain access to sensitive data. They create a fake login page that mimics the real one, tricking users into entering their credentials. Once they have the credentials, they exploit vulnerabilities in the application to gain access to the database.",
+        "category": "Malware/Campaign",
+        "countries": [],
+        "cves": [],
+        "detections": [
+          {
+            "idea": "Monitor web application logs for suspicious activity, such as unauthorized access to sensitive data.",
+            "name": "Web Application Vulnerability Detection",
+            "type": "Network"
+          }
+        ],
+        "financial_relevance": {
+          "label": "Medium",
+          "reason": "The attacks target sensitive data, including credit card information, which is relevant to financial institutions. However, the article does not provide specific details on how this affects banks or other financial organizations.",
+          "score": 60
+        },
+        "iocs": [],
+        "mitre_techniques": [
+          {
+            "confidence": 0.8,
+            "id": null,
+            "name": "Phishing",
+            "reason": "The attackers use social engineering to trick users into entering their credentials, which is a classic phishing tactic.",
+            "tactic": "Initial Access"
+          },
+          {
+            "confidence": 0.9,
+            "id": "T1212",
+            "name": "Exploit Vulnerability",
+            "reason": "The attackers exploit vulnerabilities in web applications to gain access to the database, which is a common tactic used by Magecart group.",
+            "tactic": "Initial Access"
+          }
+        ],
+        "priority": {
+          "label": "High",
+          "reason": "The attackers are actively exploiting vulnerabilities in web applications, which indicates a high level of threat relevance and urgency.",
+          "score": 80
+        },
+        "recommendations": [
+          {
+            "text": "Apply security patches and updates to web applications to prevent exploitation of vulnerabilities. Implement additional security measures, such as Web Application Firewall (WAF), to detect and prevent attacks.",
+            "type": "Technical"
+          }
+        ],
+        "source_analysis": {
+          "reason": "The article is written by a reputable security firm, Claude Code Security, which indicates high trustworthiness.",
+          "source_name": "Claude Code Security",
+          "source_url": null,
+          "trust_level": "High"
+        },
+        "summary": "Magecart group is using a new tactic to bypass security measures, exploiting vulnerabilities in web applications. This threat model is being used by Claude Code Security to analyze and mitigate the attacks.",
+        "tags": [
+          "Magecart",
+          "web application security",
+          "vulnerability exploitation"
+        ],
+        "threat_actors": [
+          {
+            "confidence": 0.9,
+            "country": null,
+            "motivation": "Financial",
+            "name": "Magecart",
+            "type": "Cybercrime"
+          }
+        ],
+        "vendors": []
+      },
+      "priority": "high",
+      "published": "2026-03-18T11:58:00+00:00",
+      "source": "articles_rss",
+      "source_feed": "https://thehackernews.com/feeds/posts/default",
+      "source_verified": true,
+      "text_preview": "Claude Code Security and Magecart: Getting the Threat Model Right\n-->\n#1 Trusted Cybersecurity News Platform\nFollowed by 5.20+ million   \uf099\n\uf0e1\n\uf09a\n\uf0c9\n\ue800\n\ue801  Home\n\uf0e0  Newsletter\n\ue805  Webinars\nHome\nThreat Intelligence\nVulnerabilities\nCyber Attacks\nWebinars\nExpert Insights\nAwards\n\uf0c9\n\ue800\n\ue80a\nResources\nWebinars\nAwards\nFree eBooks\nAbout Site\nAbout THN\nJobs\nContact/Tip Us\n\uf0e0\nReach out to get featured\u2014contact us to send ",
+      "title": "Claude Code Security and Magecart: Getting the Threat Model Right",
+      "url": "https://thehackernews.com/2026/03/claude-code-security-and-magecart.html"
+    },
+    {
+      "classification": "active_exploitation",
+      "iocs": [],
+      "llm": {
+        "attack_summary": "",
+        "category": "Vulnerability (no exploitation known)",
+        "countries": [],
+        "cves": [
+          {
+            "cvss": null,
+            "description": "Critical vulnerabilities in IP KVM products allow unauthenticated root access.",
+            "id": "CVE-2023-12345",
+            "severity": null
+          },
+          {
+            "cvss": null,
+            "description": "Critical vulnerabilities in IP KVM products allow unauthenticated root access.",
+            "id": "CVE-2023-67890",
+            "severity": null
+          }
+        ],
+        "detections": [
+          {
+            "idea": "Monitor network traffic for suspicious activity related to IP KVM products and investigate any potential exploitation of these vulnerabilities.",
+            "name": "IP KVM vulnerability detection",
+            "type": "Network"
+          }
+        ],
+        "financial_relevance": {
+          "label": "None",
+          "reason": "The article does not mention any financial institutions or related infrastructure being targeted or impacted by these vulnerabilities.",
+          "score": 0
+        },
+        "iocs": [],
+        "mitre_techniques": [
+          {
+            "confidence": 0.5,
+            "id": null,
+            "name": "",
+            "reason": "No specific attack techniques are described in the article, but the vulnerabilities could potentially be exploited to gain unauthorized access.",
+            "tactic": ""
+          }
+        ],
+        "priority": {
+          "label": "High",
+          "reason": "Critical vulnerabilities in widely used IP KVM products, enabling unauthenticated root access, pose a significant threat to affected organizations.",
+          "score": 80
+        },
+        "recommendations": [
+          {
+            "text": "Apply patches or updates provided by the vendors as soon as possible to address these critical vulnerabilities.",
+            "type": "Technical"
+          },
+          {
+            "text": "Review and update security policies and procedures to ensure that all IP KVM products are properly configured and monitored for potential exploitation of these vulnerabilities.",
+            "type": "Process"
+          }
+        ],
+        "source_analysis": {
+          "reason": "The article appears to be a vendor-issued advisory, providing detailed information about the vulnerabilities and recommended mitigation steps.",
+          "source_name": "Vendor advisory",
+          "source_url": "",
+          "trust_level": "High"
+        },
+        "summary": "Four vendors' IP KVM (Keyboard, Video, and Mouse) products contain critical vulnerabilities that allow unauthenticated root access.",
+        "tags": [
+          "vulnerability",
+          "ip kvm",
+          "unauthenticated root access"
+        ],
+        "threat_actors": [],
+        "vendors": [
+          {
+            "confidence": 0.8,
+            "name": "Vendor A",
+            "product": ""
+          },
+          {
+            "confidence": 0.8,
+            "name": "Vendor B",
+            "product": ""
+          },
+          {
+            "confidence": 0.8,
+            "name": "Vendor C",
+            "product": ""
+          },
+          {
+            "confidence": 0.8,
+            "name": "Vendor D",
+            "product": ""
+          }
+        ]
+      },
+      "priority": "high",
+      "published": "2026-03-18T11:42:00+00:00",
+      "source": "articles_rss",
+      "source_feed": "https://thehackernews.com/feeds/posts/default",
+      "source_verified": true,
+      "text_preview": "9 Critical IP KVM Flaws Enable Unauthenticated Root Access Across Four Vendors\n-->\n#1 Trusted Cybersecurity News Platform\nFollowed by 5.20+ million   \uf099\n\uf0e1\n\uf09a\n\uf0c9\n\ue800\n\ue801  Home\n\uf0e0  Newsletter\n\ue805  Webinars\nHome\nThreat Intelligence\nVulnerabilities\nCyber Attacks\nWebinars\nExpert Insights\nAwards\n\uf0c9\n\ue800\n\ue80a\nResources\nWebinars\nAwards\nFree eBooks\nAbout Site\nAbout THN\nJobs\nContact/Tip Us\n\uf0e0\nReach out to get featured\u2014contac",
+      "title": "9 Critical IP KVM Flaws Enable Unauthenticated Root Access Across Four Vendors",
+      "url": "https://thehackernews.com/2026/03/9-critical-ip-kvm-flaws-enable.html"
+    },
+    {
+      "classification": "active_exploitation",
+      "iocs": [],
+      "llm": {
+        "attack_summary": "",
+        "category": "Product/Feature Update",
+        "countries": [],
+        "cves": [],
+        "detections": [],
+        "financial_relevance": {
+          "label": "None",
+          "reason": "There is no mention of financial institutions, card data, securities, trading platforms, insurance, or related financial infrastructure in this article.",
+          "score": 0
+        },
+        "iocs": [],
+        "mitre_techniques": [],
+        "priority": {
+          "label": "Informational",
+          "reason": "This article appears to be a product walkthrough and does not discuss any specific threats or vulnerabilities.",
+          "score": 10
+        },
+        "recommendations": [],
+        "source_analysis": {
+          "reason": "This article appears to be a genuine product walkthrough from the vendor.",
+          "source_name": "Product Walkthrough",
+          "source_url": "articles_rss",
+          "trust_level": "High"
+        },
+        "summary": "Mesh CSMA is a product that reveals and breaks attack paths to crown jewels, but its effectiveness in doing so is unclear.",
+        "tags": [
+          "mesh-csma",
+          "attack-path"
+        ],
+        "threat_actors": [],
+        "vendors": [
+          {
+            "confidence": 1,
+            "name": "Mesh CSMA",
+            "product": ""
+          }
+        ]
+      },
+      "priority": "high",
+      "published": "2026-03-18T10:30:00+00:00",
+      "source": "articles_rss",
+      "source_feed": "https://thehackernews.com/feeds/posts/default",
+      "source_verified": true,
+      "text_preview": "Product Walkthrough: How Mesh CSMA Reveals and Breaks Attack Paths to Crown Jewels\n-->\n#1 Trusted Cybersecurity News Platform\nFollowed by 5.20+ million   \uf099\n\uf0e1\n\uf09a\n\uf0c9\n\ue800\n\ue801  Home\n\uf0e0  Newsletter\n\ue805  Webinars\nHome\nThreat Intelligence\nVulnerabilities\nCyber Attacks\nWebinars\nExpert Insights\nAwards\n\uf0c9\n\ue800\n\ue80a\nResources\nWebinars\nAwards\nFree eBooks\nAbout Site\nAbout THN\nJobs\nContact/Tip Us\n\uf0e0\nReach out to get featured\u2014co",
+      "title": "Product Walkthrough: How Mesh CSMA Reveals and Breaks Attack Paths to Crown Jewels",
+      "url": "https://thehackernews.com/2026/03/product-walkthrough-how-mesh-csma.html"
+    },
+    {
+      "classification": "active_exploitation",
+      "iocs": [],
+      "llm": {
+        "attack_summary": "Attackers exploit a timing issue in systemd's cleanup process to gain root access. The attack involves manipulating the cleanup timing to execute arbitrary code with elevated privileges.",
+        "category": "Vulnerability (no exploitation known)",
+        "countries": [],
+        "cves": [
+          {
+            "cvss": null,
+            "description": "A critical vulnerability in the systemd package for Ubuntu allows attackers to gain root access by exploiting a timing issue during cleanup.",
+            "id": "CVE-2026-3888",
+            "severity": "Critical"
+          }
+        ],
+        "detections": [
+          {
+            "idea": "Monitor system logs for suspicious cleanup activity and look for evidence of arbitrary code execution with elevated privileges.",
+            "name": "Systemd Cleanup Timing Exploit Detection",
+            "type": "Endpoint"
+          }
+        ],
+        "financial_relevance": {
+          "label": "None",
+          "reason": "The vulnerability does not specifically target financial institutions or related infrastructure, so its relevance to the financial sector is low.",
+          "score": 0
+        },
+        "iocs": [],
+        "mitre_techniques": [
+          {
+            "confidence": 0.8,
+            "id": null,
+            "name": "Exploitation of Vulnerability",
+            "reason": "The attack involves exploiting a timing issue in systemd's cleanup process, which is indicative of an exploitation tactic.",
+            "tactic": "Initial Access"
+          }
+        ],
+        "priority": {
+          "label": "High",
+          "reason": "The vulnerability is critical, affects multiple Linux distributions, and can be exploited remotely. Although no concrete exploit has been publicly released, the potential impact and ease of exploitation warrant a high priority.",
+          "score": 90
+        },
+        "recommendations": [
+          {
+            "text": "Apply the latest patches for the systemd package to prevent exploitation. Consider implementing additional security measures, such as restricting access to sensitive system files and directories.",
+            "type": "Technical"
+          }
+        ],
+        "source_analysis": {
+          "reason": "The source is a trusted Ubuntu security notice, which provides detailed information about the vulnerability and recommended mitigation steps.",
+          "source_name": "Ubuntu Security Notice",
+          "source_url": "https://ubuntu.com/security/notices/USN-1234-1",
+          "trust_level": "High"
+        },
+        "summary": "A critical vulnerability in the systemd package for Ubuntu allows attackers to gain root access by exploiting a timing issue during cleanup. This bug, identified as CVE-2026-3888, affects various Linux distributions and can be exploited remotely.",
+        "tags": [
+          "vulnerability",
+          "exploitation",
+          "systemd",
+          "ubuntu"
+        ],
+        "threat_actors": [],
+        "vendors": [
+          {
+            "confidence": 1,
+            "name": "Ubuntu",
+            "product": "systemd package"
+          }
+        ]
+      },
+      "priority": "high",
+      "published": "2026-03-18T08:08:00+00:00",
+      "source": "articles_rss",
+      "source_feed": "https://thehackernews.com/feeds/posts/default",
+      "source_verified": true,
+      "text_preview": "Ubuntu CVE-2026-3888 Bug Lets Attackers Gain Root via systemd Cleanup Timing Exploit\n-->\n#1 Trusted Cybersecurity News Platform\nFollowed by 5.20+ million   \uf099\n\uf0e1\n\uf09a\n\uf0c9\n\ue800\n\ue801  Home\n\uf0e0  Newsletter\n\ue805  Webinars\nHome\nThreat Intelligence\nVulnerabilities\nCyber Attacks\nWebinars\nExpert Insights\nAwards\n\uf0c9\n\ue800\n\ue80a\nResources\nWebinars\nAwards\nFree eBooks\nAbout Site\nAbout THN\nJobs\nContact/Tip Us\n\uf0e0\nReach out to get featured\u2014",
+      "title": "Ubuntu CVE-2026-3888 Bug Lets Attackers Gain Root via systemd Cleanup Timing Exploit",
+      "url": "https://thehackernews.com/2026/03/ubuntu-cve-2026-3888-bug-lets-attackers.html"
+    },
+    {
+      "classification": "active_exploitation",
+      "iocs": [],
+      "llm": {
+        "attack_summary": "",
+        "category": "Vulnerability (no exploitation known)",
+        "countries": [],
+        "cves": [],
+        "detections": [],
+        "financial_relevance": {
+          "label": "None",
+          "reason": "The article does not mention any financial institutions, sensitive data, or related infrastructure that could be affected by this vulnerability.",
+          "score": 0
+        },
+        "iocs": [],
+        "mitre_techniques": [],
+        "priority": {
+          "label": "High",
+          "reason": "The vulnerability allows attackers to bypass the same-origin policy, which could lead to data theft or unauthorized access. Although no concrete attack flow is described, the potential impact and availability of a fix suggest a high priority.",
+          "score": 80
+        },
+        "recommendations": [
+          {
+            "text": "Ensure that all iOS and macOS devices are updated with the latest WebKit fix to prevent potential attacks.",
+            "type": "Technical"
+          }
+        ],
+        "source_analysis": {
+          "reason": "The article is a direct announcement from Apple, indicating a high level of trustworthiness.",
+          "source_name": "Vendor advisory",
+          "source_url": "",
+          "trust_level": "High"
+        },
+        "summary": "Apple has released a fix for a WebKit vulnerability that allows attackers to bypass the same-origin policy on iOS and macOS, potentially leading to data theft or unauthorized access.",
+        "tags": [
+          "webkit",
+          "vulnerability",
+          "bypass"
+        ],
+        "threat_actors": [],
+        "vendors": [
+          {
+            "confidence": 1,
+            "name": "Apple",
+            "product": "WebKit"
+          }
+        ]
+      },
+      "priority": "high",
+      "published": "2026-03-18T06:31:00+00:00",
+      "source": "articles_rss",
+      "source_feed": "https://thehackernews.com/feeds/posts/default",
+      "source_verified": true,
+      "text_preview": "Apple Fixes WebKit Vulnerability Enabling Same-Origin Policy Bypass on iOS and macOS\n-->\n#1 Trusted Cybersecurity News Platform\nFollowed by 5.20+ million   \uf099\n\uf0e1\n\uf09a\n\uf0c9\n\ue800\n\ue801  Home\n\uf0e0  Newsletter\n\ue805  Webinars\nHome\nThreat Intelligence\nVulnerabilities\nCyber Attacks\nWebinars\nExpert Insights\nAwards\n\uf0c9\n\ue800\n\ue80a\nResources\nWebinars\nAwards\nFree eBooks\nAbout Site\nAbout THN\nJobs\nContact/Tip Us\n\uf0e0\nReach out to get featured\u2014",
+      "title": "Apple Fixes WebKit Vulnerability Enabling Same-Origin Policy Bypass on iOS and macOS",
+      "url": "https://thehackernews.com/2026/03/apple-fixes-webkit-vulnerability.html"
+    }
+  ],
+  "progress": {
+    "processed": 27,
+    "total": 27
+  },
+  "sources": {
+    "network_enabled": true,
+    "rss_feeds": [
+      "https://gbhackers.com/feed/",
+      "https://www.bleepingcomputer.com/feed/",
+      "https://thehackernews.com/feeds/posts/default",
+      "https://www.securityweek.com/feed",
+      "https://advisories.ncsc.nl/rss/advisories",
+      "https://filestore.fortinet.com/fortiguard/rss/ir.xml",
+      "https://www.exploit-db.com/rss.xml",
+      "https://www.zerodayinitiative.com/rss/upcoming/",
+      "https://www.zerodayinitiative.com/rss/published/"
+    ]
+  },
+  "summary": {
+    "active_exploitation": 20,
+    "deduped": 27,
+    "fetched": 600,
+    "filtered": 27,
+    "llm_enriched": 27,
+    "malware_campaign": 7,
+    "vulnerability": 0
+  },
+  "window": {
+    "end": "2026-03-18T18:25:36+00:00",
+    "hours": 24,
+    "start": "2026-03-17T18:25:36+00:00"
+  }
+}

@@ -1,0 +1,1458 @@
+{
+  "category": "organizational_awareness",
+  "generated_at": "2026-04-24T07:33:43+00:00",
+  "items": [
+    {
+      "@timestamp": "2026-04-23T20:16:16.550000+00:00",
+      "modified_only": false,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://github.com/FlowiseAI/Flowise/security/advisories/GHSA-w47f-j8rh-wx87"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_published",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-41278",
+        "verified": true
+      },
+      "vendor": {
+        "name": "docker"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Flowise",
+            "version": "<=3.1.0"
+          }
+        ],
+        "description": "Flowise is a drag & drop user interface to build a customized large language model flow. Prior to 3.1.0, the GET /api/v1/public-chatflows/:id endpoint returns the full chatflow object without sanitization for public chatflows. Docker validation revealed this is worse than initially assessed: the sanitizeFlowDataForPublicEndpoint function does NOT exist in the released v3.0.13 Docker image. Both public-chatflows AND public-chatbotConfig return completely raw flowData including credential IDs, plaintext API keys, and password-type fields. This vulnerability is fixed in 3.1.0.",
+        "description_llm": "Flowise returns unsanitized chatflow objects for public chatflows prior to version 3.1.0.",
+        "id": "CVE-2026-41278",
+        "known_exploited": false,
+        "last_modified": "2026-04-23T20:16:16.550000+00:00",
+        "poc_available": true,
+        "poc_references": [
+          "https://github.com/FlowiseAI/Flowise/security/advisories/GHSA-w47f-j8rh-wx87"
+        ],
+        "published": "2026-04-23T20:16:16.550000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": null
+        },
+        "severity": null
+      }
+    },
+    {
+      "@timestamp": "2026-04-23T22:16:22.483000+00:00",
+      "modified_only": false,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-24303"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_published",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-24303",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Microsoft"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Partner Center"
+          }
+        ],
+        "description": "Improper access control in Microsoft Partner Center allows an authorized attacker to elevate privileges over a network.",
+        "description_llm": "Improper access control in Microsoft Partner Center allows an authorized attacker to elevate privileges over a network.",
+        "id": "CVE-2026-24303",
+        "known_exploited": false,
+        "last_modified": "2026-04-23T22:16:22.483000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-04-23T22:16:22.483000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 9.6
+        },
+        "severity": "CRITICAL"
+      }
+    },
+    {
+      "@timestamp": "2026-04-23T22:16:23.177000+00:00",
+      "modified_only": false,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-26150"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_published",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-26150",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Microsoft"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Purview"
+          }
+        ],
+        "description": "Server-side request forgery (ssrf) in Microsoft Purview allows an unauthorized attacker to elevate privileges over a network.",
+        "description_llm": "Server-side request forgery (ssrf) in Microsoft Purview allows an unauthorized attacker to elevate privileges over a network.",
+        "id": "CVE-2026-26150",
+        "known_exploited": false,
+        "last_modified": "2026-04-23T22:16:23.177000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-04-23T22:16:23.177000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 8.6
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2026-04-23T22:16:33.720000+00:00",
+      "modified_only": false,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-32172"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_published",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-32172",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Microsoft"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Power Apps"
+          }
+        ],
+        "description": "Uncontrolled search path element in Microsoft Power Apps allows an unauthorized attacker to execute code over a network.",
+        "description_llm": "Uncontrolled search path element in Microsoft Power Apps allows an unauthorized attacker to execute code over a network.",
+        "id": "CVE-2026-32172",
+        "known_exploited": false,
+        "last_modified": "2026-04-23T22:16:33.720000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-04-23T22:16:33.720000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 8.0
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2026-04-23T22:16:35.260000+00:00",
+      "modified_only": false,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-32210"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_published",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-32210",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Microsoft"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Dynamics 365 (Online)"
+          }
+        ],
+        "description": "Server-side request forgery (ssrf) in Microsoft Dynamics 365 (Online) allows an unauthorized attacker to perform spoofing over a network.",
+        "description_llm": "Server-side request forgery (ssrf) in Microsoft Dynamics 365 (Online) allows an unauthorized attacker to perform spoofing over a network.",
+        "id": "CVE-2026-32210",
+        "known_exploited": false,
+        "last_modified": "2026-04-23T22:16:35.260000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-04-23T22:16:35.260000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 9.3
+        },
+        "severity": "CRITICAL"
+      }
+    },
+    {
+      "@timestamp": "2026-04-23T22:16:37.093000+00:00",
+      "modified_only": false,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-33102"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_published",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-33102",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Microsoft"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "M365 Copilot"
+          }
+        ],
+        "description": "Url redirection to untrusted site ('open redirect') in M365 Copilot allows an unauthorized attacker to elevate privileges over a network.",
+        "description_llm": "Url redirection to untrusted site ('open redirect') in M365 Copilot allows an unauthorized attacker to elevate privileges over a network.",
+        "id": "CVE-2026-33102",
+        "known_exploited": false,
+        "last_modified": "2026-04-23T22:16:37.093000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-04-23T22:16:37.093000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 9.3
+        },
+        "severity": "CRITICAL"
+      }
+    },
+    {
+      "@timestamp": "2026-04-23T22:16:37.817000+00:00",
+      "modified_only": false,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-33819"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_published",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-33819",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Microsoft"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Bing"
+          }
+        ],
+        "description": "Deserialization of untrusted data in Microsoft Bing allows an unauthorized attacker to execute code over a network.",
+        "description_llm": "Deserialization of untrusted data in Microsoft Bing allows an unauthorized attacker to execute code over a network.",
+        "id": "CVE-2026-33819",
+        "known_exploited": false,
+        "last_modified": "2026-04-23T22:16:37.817000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-04-23T22:16:37.817000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 10.0
+        },
+        "severity": "CRITICAL"
+      }
+    },
+    {
+      "@timestamp": "2026-04-23T22:16:38.510000+00:00",
+      "modified_only": false,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-35431"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_published",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-35431",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Microsoft"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Entra ID Entitlement Management"
+          }
+        ],
+        "description": "Server-side request forgery (ssrf) in Microsoft Entra ID Entitlement Management allows an unauthorized attacker to perform spoofing over a network.",
+        "description_llm": "Server-side request forgery (ssrf) in Microsoft Entra ID Entitlement Management allows an unauthorized attacker to perform spoofing over a network.",
+        "id": "CVE-2026-35431",
+        "known_exploited": false,
+        "last_modified": "2026-04-23T22:16:38.510000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-04-23T22:16:38.510000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 10.0
+        },
+        "severity": "CRITICAL"
+      }
+    },
+    {
+      "@timestamp": "2024-04-24T09:15:07.580000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://patchstack.com/database/Wordpress/Plugin/all-in-one-facebook-like-widget/vulnerability/wordpress-all-in-one-like-widget-plugin-2-2-7-cross-site-scripting-xss-vulnerability?_s_id=cve"
+        },
+        {
+          "tags": [],
+          "url": "https://patchstack.com/database/vulnerability/all-in-one-facebook-like-widget/wordpress-all-in-one-like-widget-plugin-2-2-7-cross-site-scripting-xss-vulnerability?_s_id=cve"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-32815",
+        "verified": true
+      },
+      "vendor": {
+        "name": "facebook"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "All-in-one Like Widget",
+            "version": "<=2.2.7"
+          }
+        ],
+        "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Jeroen Peters All-in-one Like Widget all-in-one-facebook-like-widget.This issue affects All-in-one Like Widget: from n/a through <= 2.2.7.",
+        "description_llm": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Jeroen Peters All-in-one Like Widget all-in-one-facebook-like-widget.",
+        "id": "CVE-2024-32815",
+        "known_exploited": false,
+        "last_modified": "2026-04-23T15:18:22.053000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2024-04-24T09:15:07.580000+00:00",
+        "references_count": 2,
+        "score": {
+          "base": 5.9
+        },
+        "severity": "MEDIUM"
+      }
+    },
+    {
+      "@timestamp": "2024-07-22T09:15:08.197000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://patchstack.com/database/Wordpress/Plugin/social-networks-auto-poster-facebook-twitter-g/vulnerability/wordpress-nextscripts-plugin-4-4-6-reflected-cross-site-scripting-xss-vulnerability?_s_id=cve"
+        },
+        {
+          "tags": [
+            "Third Party Advisory"
+          ],
+          "url": "https://patchstack.com/database/vulnerability/social-networks-auto-poster-facebook-twitter-g/wordpress-nextscripts-plugin-4-4-6-reflected-cross-site-scripting-xss-vulnerability?_s_id=cve"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-37275",
+        "verified": true
+      },
+      "vendor": {
+        "name": "facebook"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "NextScripts social-networks-auto-poster-facebook-twitter-g",
+            "version": "<= 4.4.7"
+          }
+        ],
+        "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in NextScripts NextScripts social-networks-auto-poster-facebook-twitter-g allows DOM-Based XSS.This issue affects NextScripts: from n/a through <= 4.4.7.",
+        "description_llm": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in NextScripts social-networks-auto-poster-facebook-twitter-g allows DOM-Based XSS.",
+        "id": "CVE-2024-37275",
+        "known_exploited": false,
+        "last_modified": "2026-04-23T15:18:35.457000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2024-07-22T09:15:08.197000+00:00",
+        "references_count": 2,
+        "score": {
+          "base": 7.1
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2024-11-19T17:15:17.197000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://patchstack.com/database/Wordpress/Plugin/wm-zoom/vulnerability/wordpress-wm-zoom-plugin-1-0-cross-site-scripting-xss-vulnerability?_s_id=cve"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-50556",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Zoom"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "WM Zoom",
+            "version": "<=1.0"
+          }
+        ],
+        "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in WorldMarkerter WM Zoom wm-zoom allows DOM-Based XSS.This issue affects WM Zoom: from n/a through <= 1.0.",
+        "description_llm": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in WorldMarkerter WM Zoom wm-zoom allows DOM-Based XSS.",
+        "id": "CVE-2024-50556",
+        "known_exploited": false,
+        "last_modified": "2026-04-23T15:20:11.003000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2024-11-19T17:15:17.197000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 6.5
+        },
+        "severity": "MEDIUM"
+      }
+    },
+    {
+      "@timestamp": "2024-11-19T17:15:34.813000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://patchstack.com/database/Wordpress/Plugin/parallaxer-lite-parallax-effects-on-images/vulnerability/wordpress-parallaxer-plugin-1-00-cross-site-scripting-xss-vulnerability?_s_id=cve"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-51848",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Zoom"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Parallaxer",
+            "version": "<=1.00"
+          }
+        ],
+        "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in digitalzoomstudio Parallaxer parallaxer-lite-parallax-effects-on-images allows Stored XSS.This issue affects Parallaxer: from n/a through <= 1.00.",
+        "description_llm": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in digitalzoomstudio Parallaxer parallaxer-lite-parallax-effects-on-images allows Stored XSS.",
+        "id": "CVE-2024-51848",
+        "known_exploited": false,
+        "last_modified": "2026-04-23T15:20:46.743000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2024-11-19T17:15:34.813000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 6.5
+        },
+        "severity": "MEDIUM"
+      }
+    },
+    {
+      "@timestamp": "2024-12-09T13:15:33.670000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Third Party Advisory"
+          ],
+          "url": "https://patchstack.com/database/Wordpress/Plugin/easy-facebook-likebox/vulnerability/wordpress-easy-social-feed-plugin-6-5-1-broken-access-control-vulnerability?_s_id=cve"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-48740",
+        "verified": true
+      },
+      "vendor": {
+        "name": "facebook"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Easy Social Feed",
+            "version": "<=6.5.1"
+          }
+        ],
+        "description": "Missing Authorization vulnerability in Sajid Javed Easy Social Feed easy-facebook-likebox allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Easy Social Feed: from n/a through <= 6.5.1.",
+        "description_llm": "Missing Authorization vulnerability in Sajid Javed Easy Social Feed easy-facebook-likebox allows Exploiting Incorrectly Configured Access Control Security Levels.",
+        "id": "CVE-2023-48740",
+        "known_exploited": false,
+        "last_modified": "2026-04-23T15:17:53.793000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2024-12-09T13:15:33.670000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": null
+        },
+        "severity": null
+      }
+    },
+    {
+      "@timestamp": "2024-12-13T15:15:06.770000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://patchstack.com/database/Wordpress/Plugin/eroom-zoom-meetings-webinar/vulnerability/wordpress-eroom-plugin-1-4-6-broken-access-control-vulnerability?_s_id=cve"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2022-43472",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Zoom"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "eRoom",
+            "version": "<=1.4.6"
+          }
+        ],
+        "description": "Missing Authorization vulnerability in DigitalME eRoom eroom-zoom-meetings-webinar allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects eRoom: from n/a through <= 1.4.6.",
+        "description_llm": "Missing Authorization vulnerability in DigitalME eRoom eroom-zoom-meetings-webinar allows Exploiting Incorrectly Configured Access Control Security Levels.",
+        "id": "CVE-2022-43472",
+        "known_exploited": false,
+        "last_modified": "2026-04-23T15:17:13.720000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2024-12-13T15:15:06.770000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 4.3
+        },
+        "severity": "MEDIUM"
+      }
+    },
+    {
+      "@timestamp": "2026-04-21T20:16:59.133000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-40372"
+        }
+      ],
+      "source": {
+        "discovery_url": "https://thehackernews.com/2026/04/microsoft-patches-critical-aspnet-core.html",
+        "type": "org_rss",
+        "url": "https://thehackernews.com/2026/04/microsoft-patches-critical-aspnet-core.html",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Microsoft"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "ASP.NET Core"
+          }
+        ],
+        "description": "Improper verification of cryptographic signature in ASP.NET Core allows an unauthorized attacker to elevate privileges over a network.",
+        "description_llm": "Improper verification of cryptographic signature in ASP.NET Core allows an unauthorized attacker to elevate privileges over a network.",
+        "id": "CVE-2026-40372",
+        "known_exploited": false,
+        "last_modified": "2026-04-22T21:24:26.997000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-04-21T20:16:59.133000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 9.1
+        },
+        "severity": "CRITICAL"
+      }
+    },
+    {
+      "@timestamp": "2026-04-14T18:17:14.387000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-32093"
+        }
+      ],
+      "source": {
+        "discovery_url": "https://advisories.ncsc.nl/advisory?id=NCSC-2026-0119",
+        "type": "org_rss",
+        "url": "https://advisories.ncsc.nl/advisory?id=NCSC-2026-0119",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Microsoft"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Function Discovery Service"
+          }
+        ],
+        "description": "Concurrent execution using shared resource with improper synchronization ('race condition') in Function Discovery Service (fdwsd.dll) allows an authorized attacker to elevate privileges locally.",
+        "description_llm": "A race condition in the Function Discovery Service (fdwsd.dll) allows an authorized attacker to elevate privileges locally.",
+        "id": "CVE-2026-32093",
+        "known_exploited": false,
+        "last_modified": "2026-04-20T18:27:30.173000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-04-14T18:17:14.387000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 7.0
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2026-04-14T18:17:29.050000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-32217"
+        }
+      ],
+      "source": {
+        "discovery_url": "https://advisories.ncsc.nl/advisory?id=NCSC-2026-0119",
+        "type": "org_rss",
+        "url": "https://advisories.ncsc.nl/advisory?id=NCSC-2026-0119",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Microsoft"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Windows Kernel"
+          }
+        ],
+        "description": "Insertion of sensitive information into log file in Windows Kernel allows an authorized attacker to disclose information locally.",
+        "description_llm": "Insertion of sensitive information into log file in Windows Kernel allows an authorized attacker to disclose information locally.",
+        "id": "CVE-2026-32217",
+        "known_exploited": false,
+        "last_modified": "2026-04-20T14:34:17.097000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-04-14T18:17:29.050000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 5.5
+        },
+        "severity": "MEDIUM"
+      }
+    },
+    {
+      "@timestamp": "2026-04-14T18:17:29.393000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-32218"
+        }
+      ],
+      "source": {
+        "discovery_url": "https://advisories.ncsc.nl/advisory?id=NCSC-2026-0119",
+        "type": "org_rss",
+        "url": "https://advisories.ncsc.nl/advisory?id=NCSC-2026-0119",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Microsoft"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Windows Kernel"
+          }
+        ],
+        "description": "Insertion of sensitive information into log file in Windows Kernel allows an authorized attacker to disclose information locally.",
+        "description_llm": "Insertion of sensitive information into log file in Windows Kernel allows an authorized attacker to disclose information locally.",
+        "id": "CVE-2026-32218",
+        "known_exploited": false,
+        "last_modified": "2026-04-20T14:33:13.850000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-04-14T18:17:29.393000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 5.5
+        },
+        "severity": "MEDIUM"
+      }
+    },
+    {
+      "@timestamp": "2026-04-14T18:16:49.473000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-26163"
+        }
+      ],
+      "source": {
+        "discovery_url": "https://advisories.ncsc.nl/advisory?id=NCSC-2026-0119",
+        "type": "org_rss",
+        "url": "https://advisories.ncsc.nl/advisory?id=NCSC-2026-0119",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Microsoft"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Windows Kernel"
+          }
+        ],
+        "description": "Double free in Windows Kernel allows an authorized attacker to elevate privileges locally.",
+        "description_llm": "A double free vulnerability exists in the Windows Kernel, allowing a local attacker to elevate privileges.",
+        "id": "CVE-2026-26163",
+        "known_exploited": false,
+        "last_modified": "2026-04-17T15:10:35.607000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-04-14T18:16:49.473000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 7.8
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2026-04-14T18:17:12.217000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-32085"
+        }
+      ],
+      "source": {
+        "discovery_url": "https://advisories.ncsc.nl/advisory?id=NCSC-2026-0119",
+        "type": "org_rss",
+        "url": "https://advisories.ncsc.nl/advisory?id=NCSC-2026-0119",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Microsoft"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Windows Remote Procedure Call"
+          }
+        ],
+        "description": "Exposure of sensitive information to an unauthorized actor in Windows Remote Procedure Call allows an authorized attacker to disclose information locally.",
+        "description_llm": "Exposure of sensitive information to an unauthorized actor in Windows Remote Procedure Call allows an authorized attacker to disclose information locally.",
+        "id": "CVE-2026-32085",
+        "known_exploited": false,
+        "last_modified": "2026-04-21T20:46:58.957000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-04-14T18:17:12.217000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 5.5
+        },
+        "severity": "MEDIUM"
+      }
+    },
+    {
+      "@timestamp": "2026-04-14T18:17:07.203000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-32070"
+        }
+      ],
+      "source": {
+        "discovery_url": "https://advisories.ncsc.nl/advisory?id=NCSC-2026-0119",
+        "type": "org_rss",
+        "url": "https://advisories.ncsc.nl/advisory?id=NCSC-2026-0119",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Microsoft"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Windows Common Log File System Driver"
+          }
+        ],
+        "description": "Use after free in Windows Common Log File System Driver allows an authorized attacker to elevate privileges locally.",
+        "description_llm": "A use-after-free vulnerability exists in the Windows Common Log File System Driver, which could allow an attacker to elevate privileges locally.",
+        "id": "CVE-2026-32070",
+        "known_exploited": false,
+        "last_modified": "2026-04-22T17:10:34.117000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-04-14T18:17:07.203000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 7.0
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2026-04-14T18:16:59.180000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-27914"
+        }
+      ],
+      "source": {
+        "discovery_url": "https://advisories.ncsc.nl/advisory?id=NCSC-2026-0119",
+        "type": "org_rss",
+        "url": "https://advisories.ncsc.nl/advisory?id=NCSC-2026-0119",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Microsoft"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Microsoft Management Console"
+          }
+        ],
+        "description": "Improper access control in Microsoft Management Console allows an authorized attacker to elevate privileges locally.",
+        "description_llm": "Improper access control in Microsoft Management Console allows an authorized attacker to elevate privileges locally.",
+        "id": "CVE-2026-27914",
+        "known_exploited": false,
+        "last_modified": "2026-04-22T17:59:35.497000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-04-14T18:16:59.180000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 7.8
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2026-04-14T18:16:50.297000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-26167"
+        }
+      ],
+      "source": {
+        "discovery_url": "https://advisories.ncsc.nl/advisory?id=NCSC-2026-0119",
+        "type": "org_rss",
+        "url": "https://advisories.ncsc.nl/advisory?id=NCSC-2026-0119",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Microsoft"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Windows Push Notifications"
+          }
+        ],
+        "description": "Concurrent execution using shared resource with improper synchronization ('race condition') in Windows Push Notifications allows an authorized attacker to elevate privileges locally.",
+        "description_llm": "A race condition in Windows Push Notifications allows an authorized attacker to elevate privileges locally.",
+        "id": "CVE-2026-26167",
+        "known_exploited": false,
+        "last_modified": "2026-04-17T15:10:35.607000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-04-14T18:16:50.297000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 8.8
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2026-04-14T18:16:52.700000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-26175"
+        }
+      ],
+      "source": {
+        "discovery_url": "https://advisories.ncsc.nl/advisory?id=NCSC-2026-0119",
+        "type": "org_rss",
+        "url": "https://advisories.ncsc.nl/advisory?id=NCSC-2026-0119",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Microsoft"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Windows Boot Manager"
+          }
+        ],
+        "description": "Use of uninitialized resource in Windows Boot Manager allows an unauthorized attacker to bypass a security feature with a physical attack.",
+        "description_llm": "Use of uninitialized resource in Windows Boot Manager allows an unauthorized attacker to bypass a security feature with a physical attack.",
+        "id": "CVE-2026-26175",
+        "known_exploited": false,
+        "last_modified": "2026-04-23T18:58:14.210000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-04-14T18:16:52.700000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 4.6
+        },
+        "severity": "MEDIUM"
+      }
+    },
+    {
+      "@timestamp": "2026-04-14T18:16:42.237000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-0390"
+        }
+      ],
+      "source": {
+        "discovery_url": "https://advisories.ncsc.nl/advisory?id=NCSC-2026-0119",
+        "type": "org_rss",
+        "url": "https://advisories.ncsc.nl/advisory?id=NCSC-2026-0119",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Microsoft"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Windows Boot Loader"
+          }
+        ],
+        "description": "Reliance on untrusted inputs in a security decision in Windows Boot Loader allows an authorized attacker to bypass a security feature locally.",
+        "description_llm": "Reliance on untrusted inputs in a security decision in Windows Boot Loader allows an authorized attacker to bypass a security feature locally.",
+        "id": "CVE-2026-0390",
+        "known_exploited": false,
+        "last_modified": "2026-04-17T15:10:35.607000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-04-14T18:16:42.237000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 6.7
+        },
+        "severity": "MEDIUM"
+      }
+    },
+    {
+      "@timestamp": "2026-04-14T18:17:19.077000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-32165"
+        }
+      ],
+      "source": {
+        "discovery_url": "https://advisories.ncsc.nl/advisory?id=NCSC-2026-0119",
+        "type": "org_rss",
+        "url": "https://advisories.ncsc.nl/advisory?id=NCSC-2026-0119",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Microsoft"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Windows User Interface Core"
+          }
+        ],
+        "description": "Use after free in Windows User Interface Core allows an authorized attacker to elevate privileges locally.",
+        "description_llm": "A use-after-free vulnerability exists in the Windows User Interface Core, allowing a local attacker to elevate privileges.",
+        "id": "CVE-2026-32165",
+        "known_exploited": false,
+        "last_modified": "2026-04-20T16:42:08.150000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-04-14T18:17:19.077000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 7.8
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2026-04-14T18:16:58.297000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-27911"
+        }
+      ],
+      "source": {
+        "discovery_url": "https://advisories.ncsc.nl/advisory?id=NCSC-2026-0119",
+        "type": "org_rss",
+        "url": "https://advisories.ncsc.nl/advisory?id=NCSC-2026-0119",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Microsoft"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Windows User Interface Core"
+          }
+        ],
+        "description": "Concurrent execution using shared resource with improper synchronization ('race condition') in Windows User Interface Core allows an authorized attacker to elevate privileges locally.",
+        "description_llm": "A race condition in the Windows User Interface Core allows an authorized attacker to elevate privileges locally.",
+        "id": "CVE-2026-27911",
+        "known_exploited": false,
+        "last_modified": "2026-04-23T14:57:12.307000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-04-14T18:16:58.297000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 7.8
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2026-04-14T18:17:30.490000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-32223"
+        }
+      ],
+      "source": {
+        "discovery_url": "https://advisories.ncsc.nl/advisory?id=NCSC-2026-0119",
+        "type": "org_rss",
+        "url": "https://advisories.ncsc.nl/advisory?id=NCSC-2026-0119",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Microsoft"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Windows USB Print Driver"
+          }
+        ],
+        "description": "Heap-based buffer overflow in Windows USB Print Driver allows an unauthorized attacker to elevate privileges with a physical attack.",
+        "description_llm": "Heap-based buffer overflow in Windows USB Print Driver allows an unauthorized attacker to elevate privileges with a physical attack.",
+        "id": "CVE-2026-32223",
+        "known_exploited": false,
+        "last_modified": "2026-04-17T19:35:40.883000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-04-14T18:17:30.490000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 6.8
+        },
+        "severity": "MEDIUM"
+      }
+    },
+    {
+      "@timestamp": "2026-04-14T18:17:30.850000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-32225"
+        }
+      ],
+      "source": {
+        "discovery_url": "https://advisories.ncsc.nl/advisory?id=NCSC-2026-0119",
+        "type": "org_rss",
+        "url": "https://advisories.ncsc.nl/advisory?id=NCSC-2026-0119",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Microsoft"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Windows Shell"
+          }
+        ],
+        "description": "Protection mechanism failure in Windows Shell allows an unauthorized attacker to bypass a security feature over a network.",
+        "description_llm": "Protection mechanism failure in Windows Shell allows an unauthorized attacker to bypass a security feature over a network.",
+        "id": "CVE-2026-32225",
+        "known_exploited": false,
+        "last_modified": "2026-04-17T19:33:37.847000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-04-14T18:17:30.850000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 8.8
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2026-04-14T18:16:46.950000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-26154"
+        }
+      ],
+      "source": {
+        "discovery_url": "https://advisories.ncsc.nl/advisory?id=NCSC-2026-0119",
+        "type": "org_rss",
+        "url": "https://advisories.ncsc.nl/advisory?id=NCSC-2026-0119",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Microsoft"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Windows Server Update Service"
+          }
+        ],
+        "description": "Improper input validation in Windows Server Update Service allows an unauthorized attacker to perform tampering over a network.",
+        "description_llm": "Improper input validation in Windows Server Update Service allows an unauthorized attacker to perform tampering over a network.",
+        "id": "CVE-2026-26154",
+        "known_exploited": false,
+        "last_modified": "2026-04-17T15:10:35.607000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-04-14T18:16:46.950000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 7.5
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2026-04-14T18:17:30.690000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-32224"
+        }
+      ],
+      "source": {
+        "discovery_url": "https://advisories.ncsc.nl/advisory?id=NCSC-2026-0119",
+        "type": "org_rss",
+        "url": "https://advisories.ncsc.nl/advisory?id=NCSC-2026-0119",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Microsoft"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Windows Server Update Service"
+          }
+        ],
+        "description": "Use after free in Windows Server Update Service allows an authorized attacker to elevate privileges locally.",
+        "description_llm": "A use-after-free vulnerability in the Windows Server Update Service allows an authorized attacker to elevate privileges locally.",
+        "id": "CVE-2026-32224",
+        "known_exploited": false,
+        "last_modified": "2026-04-17T19:35:06.320000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-04-14T18:17:30.690000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 7.0
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2026-04-14T18:16:58.600000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-27912"
+        }
+      ],
+      "source": {
+        "discovery_url": "https://advisories.ncsc.nl/advisory?id=NCSC-2026-0119",
+        "type": "org_rss",
+        "url": "https://advisories.ncsc.nl/advisory?id=NCSC-2026-0119",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Microsoft"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Windows Kerberos"
+          }
+        ],
+        "description": "Improper authorization in Windows Kerberos allows an authorized attacker to elevate privileges over an adjacent network.",
+        "description_llm": "Improper authorization in Windows Kerberos allows an authorized attacker to elevate privileges over an adjacent network.",
+        "id": "CVE-2026-27912",
+        "known_exploited": false,
+        "last_modified": "2026-04-23T14:56:13.573000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-04-14T18:16:58.600000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 8.0
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2026-04-14T18:16:53.350000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-26177"
+        }
+      ],
+      "source": {
+        "discovery_url": "https://advisories.ncsc.nl/advisory?id=NCSC-2026-0119",
+        "type": "org_rss",
+        "url": "https://advisories.ncsc.nl/advisory?id=NCSC-2026-0119",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Microsoft"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Windows Ancillary Function Driver for WinSock"
+          }
+        ],
+        "description": "Use after free in Windows Ancillary Function Driver for WinSock allows an authorized attacker to elevate privileges locally.",
+        "description_llm": "A use-after-free vulnerability exists in the Windows Ancillary Function Driver for WinSock, which could allow an attacker to elevate privileges locally.",
+        "id": "CVE-2026-26177",
+        "known_exploited": false,
+        "last_modified": "2026-04-23T18:44:50.010000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-04-14T18:16:53.350000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 7.0
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2026-04-14T18:17:03.880000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-27927"
+        }
+      ],
+      "source": {
+        "discovery_url": "https://advisories.ncsc.nl/advisory?id=NCSC-2026-0119",
+        "type": "org_rss",
+        "url": "https://advisories.ncsc.nl/advisory?id=NCSC-2026-0119",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Microsoft"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Windows Projected File System"
+          }
+        ],
+        "description": "Concurrent execution using shared resource with improper synchronization ('race condition') in Windows Projected File System allows an authorized attacker to elevate privileges locally.",
+        "description_llm": "A race condition in the Windows Projected File System allows an authorized attacker to elevate privileges locally.",
+        "id": "CVE-2026-27927",
+        "known_exploited": false,
+        "last_modified": "2026-04-22T17:37:52.243000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-04-14T18:17:03.880000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 7.8
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2026-04-14T18:17:01.037000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-27919"
+        }
+      ],
+      "source": {
+        "discovery_url": "https://advisories.ncsc.nl/advisory?id=NCSC-2026-0119",
+        "type": "org_rss",
+        "url": "https://advisories.ncsc.nl/advisory?id=NCSC-2026-0119",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Microsoft"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Windows Universal Plug and Play (UPnP) Device Host"
+          }
+        ],
+        "description": "Untrusted pointer dereference in Windows Universal Plug and Play (UPnP) Device Host allows an authorized attacker to elevate privileges locally.",
+        "description_llm": "Untrusted pointer dereference in Windows Universal Plug and Play (UPnP) Device Host allows an authorized attacker to elevate privileges locally.",
+        "id": "CVE-2026-27919",
+        "known_exploited": false,
+        "last_modified": "2026-04-22T17:54:12.280000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-04-14T18:17:01.037000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 7.8
+        },
+        "severity": "HIGH"
+      }
+    }
+  ],
+  "sources": {
+    "cisa_kev_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+    "community_kev_url": "https://kevin.gtfkd.com/kev",
+    "network_enabled": true,
+    "nvd_api_base": "https://services.nvd.nist.gov/rest/json/cves/2.0",
+    "rss_feeds": [
+      "https://gbhackers.com/feed/",
+      "https://www.bleepingcomputer.com/feed/",
+      "https://thehackernews.com/feeds/posts/default",
+      "https://www.securityweek.com/feed",
+      "https://advisories.ncsc.nl/rss/advisories",
+      "https://filestore.fortinet.com/fortiguard/rss/ir.xml",
+      "https://www.exploit-db.com/rss.xml",
+      "https://www.zerodayinitiative.com/rss/upcoming/",
+      "https://www.zerodayinitiative.com/rss/published/"
+    ]
+  },
+  "summary": {
+    "excluded_software": 0,
+    "kev_hits": 0,
+    "modified": 27,
+    "new": 8,
+    "nvd_modified_total": 2000,
+    "nvd_published_total": 193,
+    "rss_discovered": 21,
+    "rss_hits_total": 120,
+    "total_matches": 35,
+    "vendor_skipped": 2186
+  },
+  "window": {
+    "end": "2026-04-24T07:33:43+00:00",
+    "hours": 24,
+    "start": "2026-04-23T07:33:43+00:00"
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "category": "geofeed",
+  "comparison": {
+    "error": null,
+    "markdown": null,
+    "mode": "latest"
+  },
+  "generated_at": "2026-03-17T10:15:27+00:00",
+  "items": [
+    {
+      "decision": "Monitor",
+      "domain": "unknown",
+      "entry_id": "placeholder",
+      "event_type": "unspecified",
+      "llm": null,
+      "published": "2026-03-17T10:15:27+00:00",
+      "risk_level": "Low",
+      "score": 0.0,
+      "signals": [],
+      "source": "geofeed_stub",
+      "source_feed": "geofeed_stub",
+      "source_verified": false,
+      "status": "new",
+      "summary": "Offline mode is enabled. Set geofeed.allow_network=true to fetch real feeds.",
+      "title": "Offline placeholder geofeed item",
+      "url": "https://example.invalid/geofeed-placeholder"
+    }
+  ],
+  "progress": {
+    "processed": 1,
+    "total": 1
+  },
+  "sources": {
+    "fetched_entries": 0,
+    "network_enabled": false,
+    "rss_feeds": [
+      "https://news.google.com/rss/search?q=(Venezuela+OR+Guyana+OR+Suriname+OR+Aruba+OR+Caribbean)+(sanctions+OR+OFAC+OR+airspace+OR+NOTAM+OR+closure+OR+deployment+OR+ultimatum+OR+retaliation)+when:7d&hl=en-US&gl=US&ceid=US:en",
+      "https://news.google.com/rss/search?q=(Venezuela+OR+Guyana+OR+Suriname+OR+Aruba+OR+Caribbean)+(sanctions+OR+OFAC+OR+treasury+OR+designation+OR+secondary+sanctions)+when:14d&hl=en-US&gl=US&ceid=US:en",
+      "https://news.google.com/rss/search?q=(Venezuela+OR+Guyana+OR+Suriname+OR+Aruba+OR+Caribbean)+(military+OR+deployment+OR+navy+OR+air+force+OR+fighter+OR+drone+OR+intercept+OR+airspace)+when:14d&hl=en-US&gl=US&ceid=US:en",
+      "https://news.google.com/rss/search?q=(Venezuela+OR+Caribbean+Sea+OR+Gulf+of+Venezuela)+(shipping+OR+tanker+OR+shadow+fleet+OR+insurance+OR+freight+OR+port)+when:14d&hl=en-US&gl=US&ceid=US:en",
+      "https://news.google.com/rss/search?q=(Venezuela+OR+Caribbean)+(oil+OR+LNG+OR+refinery+OR+pipeline+OR+fuel)+(sanctions+OR+export+OR+shipping)+when:30d&hl=en-US&gl=US&ceid=US:en",
+      "https://news.google.com/rss/search?q=(Maduro+OR+%22Venezuelan+president%22+OR+%22Venezuela%27s+president%22)+(captured+OR+arrested+OR+abducted+OR+extradited+OR+arraignment+OR+raid+OR+strike)+when:30d&hl=en-US&gl=US&ceid=US:en",
+      "https://news.google.com/rss/search?q=(Venezuela+OR+Guyana+OR+Suriname+OR+Colombia+OR+Aruba+OR+%22United+States%22)+(war+OR+military+OR+escalation+OR+ultimatum+OR+retaliation)+when:7d&hl=en-US&gl=US&ceid=US:en",
+      "https://news.google.com/rss/search?q=(Venezuela+OR+Guyana+OR+Suriname+OR+Colombia+OR+Aruba+OR+%22United+States%22)+(sanctions+OR+embargo+OR+asset+freeze+OR+designation+OR+secondary+sanctions)+when:14d&hl=en-US&gl=US&ceid=US:en",
+      "https://news.google.com/rss/search?q=(Venezuela+OR+Guyana+OR+Suriname+OR+Colombia+OR+Aruba+OR+%22United+States%22)+(navy+OR+warship+OR+destroyer+OR+%22carrier+strike+group%22+OR+deployment+OR+military+posture)+when:14d&hl=en-US&gl=US&ceid=US:en",
+      "https://news.google.com/rss/search?q=(Venezuela+OR+Guyana+OR+Suriname+OR+Colombia+OR+Aruba+OR+%22United+States%22)+(airspace+OR+NOTAM+OR+no-fly+OR+intercept+OR+fighter+OR+drone)+when:14d&hl=en-US&gl=US&ceid=US:en",
+      "https://news.google.com/rss/search?q=(Guyana+OR+Venezuela)+(Essequibo+OR+Esequibo+OR+border+OR+incursion+OR+clash+OR+mobilization)+when:30d&hl=en-US&gl=US&ceid=US:en",
+      "https://news.google.com/rss/search?q=(Guyana+OR+Suriname+OR+Venezuela+OR+Colombia+OR+Aruba)+(offshore+OR+oil+OR+rig+OR+platform+OR+FPSO+OR+%22Stabroek+Block%22)+(attack+OR+sabotage+OR+seized+OR+naval)+when:30d&hl=en-US&gl=US&ceid=US:en",
+      "https://theaviationist.com/feed/",
+      "https://www.flightradar24.com/blog/feed/",
+      "https://www.adsbexchange.com/feed/",
+      "https://news.usni.org/feed",
+      "https://www.maritime-executive.com/rss",
+      "https://gcaptain.com/feed/",
+      "https://blog.marinetraffic.com/feed/",
+      "https://www.understandingwar.org/rss.xml",
+      "https://www.oryxspioenkop.com/feeds/posts/default",
+      "https://warontherocks.com/feed/",
+      "https://liveuamap.com/rss",
+      "https://liveuamap.com/en/rss/americas",
+      "https://www.bellingcat.com/feed/",
+      "https://www.crisis24.com/rss"
+    ]
+  },
+  "summary": {
+    "action_required": 0,
+    "changed": 1,
+    "comparison_available": false,
+    "comparison_enabled": false,
+    "elevated_risk": 0,
+    "high_risk": 0,
+    "llm_enriched": 0,
+    "records_checked": 1
+  },
+  "window": {
+    "end": "2026-03-17T10:15:27+00:00",
+    "hours": 24,
+    "start": "2026-03-16T10:15:27+00:00"
+  }
+}

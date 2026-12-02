@@ -1,0 +1,2453 @@
+{
+  "category": "organizational_awareness",
+  "generated_at": "2026-03-19T08:13:50+00:00",
+  "items": [
+    {
+      "@timestamp": "2026-03-18T08:16:31+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://spring.io/security/cve-2026-22729"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_published",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-22729",
+        "verified": true
+      },
+      "vendor": {
+        "name": "VMware"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Spring AI"
+          }
+        ],
+        "description": "A JSONPath injection vulnerability in Spring AI's AbstractFilterExpressionConverter allows authenticated users to bypass metadata-based access controls through crafted filter expressions. User-controlled input passed to FilterExpressionBuilder is concatenated into JSONPath queries without proper escaping, enabling attackers to inject arbitrary JSONPath logic and access unauthorized documents.\n\nThis vulnerability affects applications using vector stores that extend AbstractFilterExpressionConverter for multi-tenant isolation, role-based access control, or document filtering based on metadata.\n\nThe vulnerability occurs when user-supplied values in filter expressions are not escaped before being inserted into JSONPath queries. Special characters like\u00a0\",\u00a0||, and\u00a0&&\u00a0are passed through unescaped, allowing injection of arbitrary JSONPath logic that can alter the intended query semantics.",
+        "description_llm": "A JSONPath injection vulnerability in Spring AI's AbstractFilterExpressionConverter allows authenticated users to bypass metadata-based access controls through crafted filter expressions.",
+        "id": "CVE-2026-22729",
+        "known_exploited": false,
+        "last_modified": "2026-03-18T16:16:25.990000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-03-18T08:16:31+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 8.6
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2026-03-18T08:16:31.170000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://spring.io/security/cve-2026-22730"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_published",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-22730",
+        "verified": true
+      },
+      "vendor": {
+        "name": "VMware"
+      },
+      "vulnerability": {
+        "description": "A critical SQL injection vulnerability in Spring AI's MariaDBFilterExpressionConverter allows attackers to bypass metadata-based access controls and execute arbitrary SQL commands.\n\nThe vulnerability exists due to missing input sanitization.",
+        "description_llm": "A critical SQL injection vulnerability in Spring AI's MariaDBFilterExpressionConverter allows attackers to bypass metadata-based access controls and execute arbitrary SQL commands. The vulnerability exists due to missing input sanitization.",
+        "id": "CVE-2026-22730",
+        "known_exploited": false,
+        "last_modified": "2026-03-18T16:16:26.157000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-03-18T08:16:31.170000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 8.8
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2026-03-18T18:16:26.347000+00:00",
+      "modified_only": false,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://www.dell.com/support/kbdoc/en-us/000434533/dsa-2026-113-security-update-for-dell-idrac9-and-idrac10-vulnerabilities"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_published",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-26945",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Dell"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Integrated Dell Remote Access Controller",
+            "version": "9 prior to 7.00.00.181"
+          },
+          {
+            "product": "Integrated Dell Remote Access Controller",
+            "version": "14G prior to 7.00.00.181"
+          },
+          {
+            "product": "Integrated Dell Remote Access Controller",
+            "version": "15G prior to 7.20.10.50"
+          },
+          {
+            "product": "Integrated Dell Remote Access Controller",
+            "version": "16G prior to 7.20.10.50"
+          },
+          {
+            "product": "Integrated Dell Remote Access Controller",
+            "version": "10 prior to 1.20.25.00"
+          },
+          {
+            "product": "Integrated Dell Remote Access Controller",
+            "version": "17G prior to 1.20.25.00"
+          }
+        ],
+        "description": "Dell Integrated Dell Remote Access Controller 9, 14G versions prior to 7.00.00.181, 15G and 16G versions prior to 7.20.10.50 and Dell Integrated Dell Remote Access Controller 10, 17G versions prior to 1.20.25.00, contain a Process Control vulnerability.  A high privileged attacker with adjacent network access could potentially exploit this vulnerability, leading to code execution.",
+        "description_llm": "A high privileged attacker with adjacent network access could potentially exploit this vulnerability, leading to code execution in Dell Integrated Dell Remote Access Controller versions.",
+        "id": "CVE-2026-26945",
+        "known_exploited": false,
+        "last_modified": "2026-03-18T18:16:26.347000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-03-18T18:16:26.347000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 5.3
+        },
+        "severity": "MEDIUM"
+      }
+    },
+    {
+      "@timestamp": "2026-03-18T18:16:26.530000+00:00",
+      "modified_only": false,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://www.dell.com/support/kbdoc/en-us/000434533/dsa-2026-113-security-update-for-dell-idrac9-and-idrac10-vulnerabilities"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_published",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-26948",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Dell"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Integrated Dell Remote Access Controller",
+            "version": "9 prior to 7.00.00.174"
+          },
+          {
+            "product": "Integrated Dell Remote Access Controller",
+            "version": "14G prior to 7.00.00.174"
+          },
+          {
+            "product": "Integrated Dell Remote Access Controller",
+            "version": "15G prior to 7.10.90.00"
+          },
+          {
+            "product": "Integrated Dell Remote Access Controller",
+            "version": "16G prior to 7.10.90.00"
+          }
+        ],
+        "description": "Dell Integrated Dell Remote Access Controller 9, 14G versions prior to 7.00.00.174, 15G and 16G versions prior to 7.10.90.00, contain an Exposure of Sensitive System Information Due to Uncleared Debug Information vulnerability. A high privileged attacker with remote access could potentially exploit this vulnerability, leading to information disclosure.",
+        "description_llm": "Exposure of Sensitive System Information Due to Uncleared Debug Information vulnerability in Dell Integrated Dell Remote Access Controller.",
+        "id": "CVE-2026-26948",
+        "known_exploited": false,
+        "last_modified": "2026-03-18T18:16:26.530000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-03-18T18:16:26.530000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 4.9
+        },
+        "severity": "MEDIUM"
+      }
+    },
+    {
+      "@timestamp": "2026-03-18T19:16:03.497000+00:00",
+      "modified_only": false,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://gist.github.com/Redteam-LongwaveSpa/141f6c52ce49f9c0f49989c7d6940abd"
+        },
+        {
+          "tags": [],
+          "url": "https://microsoft.com"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_published",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-58112",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Microsoft"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Dynamics 365 Customer Engagement (on-premises)",
+            "version": "1612 (9.0.2.3034)"
+          }
+        ],
+        "description": "Microsoft Dynamics 365 Customer Engagement (on-premises) 1612 (9.0.2.3034) allows the generation of customized reports via raw SQL queries in an upload of a .rdl (Report Definition Language) file; this is then processed by the SQL Server Reporting Service. An account with the privilege Add Reporting Services Reports can upload a malicious rdl file. If the malicious rdl file is already loaded and it is executable by the user, the Add Reporting Services Reports privilege is not required. A malicious actor can trigger the generation of the report, causing the execution of arbitrary SQL commands in the underlying database. Depending on the permissions of the account running SQL Server Reporting Services, the attacker may be able to perform additional actions, such as accessing linked servers or executing operating system commands.",
+        "description_llm": "An account with the privilege Add Reporting Services Reports can upload a malicious rdl file. A malicious actor can trigger the generation of the report, causing the execution of arbitrary SQL commands in the underlying database.",
+        "id": "CVE-2025-58112",
+        "known_exploited": false,
+        "last_modified": "2026-03-18T19:16:03.497000+00:00",
+        "poc_available": true,
+        "poc_references": [
+          "https://gist.github.com/Redteam-LongwaveSpa/141f6c52ce49f9c0f49989c7d6940abd"
+        ],
+        "published": "2026-03-18T19:16:03.497000+00:00",
+        "references_count": 2,
+        "score": {
+          "base": null
+        },
+        "severity": null
+      }
+    },
+    {
+      "@timestamp": "2026-03-18T23:17:29.543000+00:00",
+      "modified_only": false,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://github.com/apostrophecms/apostrophe/security/advisories/GHSA-mwxc-m426-3f78"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_published",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-32731",
+        "verified": true
+      },
+      "vendor": {
+        "name": "canonical"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "@apostrophecms/import-export",
+            "version": "<=3.5.2"
+          }
+        ],
+        "description": "ApostropheCMS is an open-source content management framework. Prior to version 3.5.3 of `@apostrophecms/import-export`,\nThe `extract()` function in `gzip.js` constructs file-write paths using `fs.createWriteStream(path.join(exportPath, header.name))`. `path.join()` does not resolve or sanitise traversal segments such as `../`. It concatenates them as-is, meaning a tar entry named `../../evil.js` resolves to a path outside the intended extraction directory. No canonical-path check is performed before the write stream is opened. This is a textbook Zip Slip vulnerability. Any user who has been granted the Global Content Modify permission \u2014 a role routinely assigned to content editors and site managers \u2014 can upload a crafted `.tar.gz` file through the standard CMS import UI and write attacker-controlled content to any path the Node.js process can reach on the host filesystem. Version 3.5.3 of `@apostrophecms/import-export` fixes the issue.",
+        "description_llm": "ApostropheCMS is vulnerable to a Zip Slip vulnerability in prior versions of @apostrophecms/import-export, allowing attackers to write content to any path on the host filesystem.",
+        "id": "CVE-2026-32731",
+        "known_exploited": false,
+        "last_modified": "2026-03-18T23:17:29.543000+00:00",
+        "poc_available": true,
+        "poc_references": [
+          "https://github.com/apostrophecms/apostrophe/security/advisories/GHSA-mwxc-m426-3f78"
+        ],
+        "published": "2026-03-18T23:17:29.543000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 9.9
+        },
+        "severity": "CRITICAL"
+      }
+    },
+    {
+      "@timestamp": "2026-03-19T00:16:18.003000+00:00",
+      "modified_only": false,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://github.com/kanbn/kan/commit/53397d8e81dc1494d94132848c1f0416f1152bd7"
+        },
+        {
+          "tags": [],
+          "url": "https://github.com/kanbn/kan/releases/tag/v0.5.5"
+        },
+        {
+          "tags": [],
+          "url": "https://github.com/kanbn/kan/security/advisories/GHSA-qrx8-9hc6-jvqg"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_published",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-32255",
+        "verified": true
+      },
+      "vendor": {
+        "name": "cloudflare"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Kan",
+            "version": "0.5.4"
+          },
+          {
+            "product": "Kan",
+            "version": "below 0.5.5"
+          }
+        ],
+        "description": "Kan is an open-source project management tool. In versions 0.5.4 and below, the /api/download/attatchment endpoint has no authentication and no URL validation. The Attachment Download endpoint accepts a user-supplied URL query parameter and passes it directly to fetch() server-side, and returns the full response body. An unauthenticated attacker can use this to make HTTP requests from the server to internal services, cloud metadata endpoints, or private network resources. This issue has been fixed in version 0.5.5. To workaround this issue, block or restrict access to /api/download/attatchment at the reverse proxy level (nginx, Cloudflare, etc.).",
+        "description_llm": "Kan is an open-source project management tool. In versions 0.5.4 and below, the /api/download/attatchment endpoint has no authentication and no URL validation.",
+        "id": "CVE-2026-32255",
+        "known_exploited": false,
+        "last_modified": "2026-03-19T00:16:18.003000+00:00",
+        "poc_available": true,
+        "poc_references": [
+          "https://github.com/kanbn/kan/commit/53397d8e81dc1494d94132848c1f0416f1152bd7",
+          "https://github.com/kanbn/kan/releases/tag/v0.5.5",
+          "https://github.com/kanbn/kan/security/advisories/GHSA-qrx8-9hc6-jvqg"
+        ],
+        "published": "2026-03-19T00:16:18.003000+00:00",
+        "references_count": 3,
+        "score": {
+          "base": 8.6
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2026-01-13T18:16:24.260000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-20963"
+        },
+        {
+          "tags": [],
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-20963"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-20963",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Microsoft"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Office SharePoint"
+          }
+        ],
+        "description": "Deserialization of untrusted data in Microsoft Office SharePoint allows an authorized attacker to execute code over a network.",
+        "description_llm": "Deserialization of untrusted data in Microsoft Office SharePoint allows an authorized attacker to execute code over a network.",
+        "id": "CVE-2026-20963",
+        "known_exploited": true,
+        "last_modified": "2026-03-18T20:16:19.360000+00:00",
+        "poc_available": true,
+        "poc_references": [
+          "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-20963"
+        ],
+        "published": "2026-01-13T18:16:24.260000+00:00",
+        "references_count": 2,
+        "score": {
+          "base": 8.8
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2026-02-14T16:15:57.353000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Patch"
+          ],
+          "url": "https://git.kernel.org/stable/c/bd25b092a06a3e05f7e8bd6da6fa7318777d8c3d"
+        },
+        {
+          "tags": [
+            "Patch"
+          ],
+          "url": "https://git.kernel.org/stable/c/e9acda52fd2ee0cdca332f996da7a95c5fd25294"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-23171",
+        "verified": true
+      },
+      "vendor": {
+        "name": "canonical"
+      },
+      "vulnerability": {
+        "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nbonding: fix use-after-free due to enslave fail after slave array update\n\nFix a use-after-free which happens due to enslave failure after the new\nslave has been added to the array. Since the new slave can be used for Tx\nimmediately, we can use it after it has been freed by the enslave error\ncleanup path which frees the allocated slave memory. Slave update array is\nsupposed to be called last when further enslave failures are not expected.\nMove it after xdp setup to avoid any problems.\n\nIt is very easy to reproduce the problem with a simple xdp_pass prog:\n ip l add bond1 type bond mode balance-xor\n ip l set bond1 up\n ip l set dev bond1 xdp object xdp_pass.o sec xdp_pass\n ip l add dumdum type dummy\n\nThen run in parallel:\n while :; do ip l set dumdum master bond1 1>/dev/null 2>&1; done;\n mausezahn bond1 -a own -b rand -A rand -B 1.1.1.1 -c 0 -t tcp \"dp=1-1023, flags=syn\"\n\nThe crash happens almost immediately:\n [  605.602850] Oops: general protection fault, probably for non-canonical address 0xe0e6fc2460000137: 0000 [#1] SMP KASAN NOPTI\n [  605.602916] KASAN: maybe wild-memory-access in range [0x07380123000009b8-0x07380123000009bf]\n [  605.602946] CPU: 0 UID: 0 PID: 2445 Comm: mausezahn Kdump: loaded Tainted: G    B               6.19.0-rc6+ #21 PREEMPT(voluntary)\n [  605.602979] Tainted: [B]=BAD_PAGE\n [  605.602998] Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.3-debian-1.16.3-2 04/01/2014\n [  605.603032] RIP: 0010:netdev_core_pick_tx+0xcd/0x210\n [  605.603063] Code: 48 89 fa 48 c1 ea 03 80 3c 02 00 0f 85 3e 01 00 00 48 b8 00 00 00 00 00 fc ff df 4c 8b 6b 08 49 8d 7d 30 48 89 fa 48 c1 ea 03 <80> 3c 02 00 0f 85 25 01 00 00 49 8b 45 30 4c 89 e2 48 89 ee 48 89\n [  605.603111] RSP: 0018:ffff88817b9af348 EFLAGS: 00010213\n [  605.603145] RAX: dffffc0000000000 RBX: ffff88817d28b420 RCX: 0000000000000000\n [  605.603172] RDX: 00e7002460000137 RSI: 0000000000000008 RDI: 07380123000009be\n [  605.603199] RBP: ffff88817b541a00 R08: 0000000000000001 R09: fffffbfff3ed8c0c\n [  605.603226] R10: ffffffff9f6c6067 R11: 0000000000000001 R12: 0000000000000000\n [  605.603253] R13: 073801230000098e R14: ffff88817d28b448 R15: ffff88817b541a84\n [  605.603286] FS:  00007f6570ef67c0(0000) GS:ffff888221dfa000(0000) knlGS:0000000000000000\n [  605.603319] CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033\n [  605.603343] CR2: 00007f65712fae40 CR3: 000000011371b000 CR4: 0000000000350ef0\n [  605.603373] Call Trace:\n [  605.603392]  <TASK>\n [  605.603410]  __dev_queue_xmit+0x448/0x32a0\n [  605.603434]  ? __pfx_vprintk_emit+0x10/0x10\n [  605.603461]  ? __pfx_vprintk_emit+0x10/0x10\n [  605.603484]  ? __pfx___dev_queue_xmit+0x10/0x10\n [  605.603507]  ? bond_start_xmit+0xbfb/0xc20 [bonding]\n [  605.603546]  ? _printk+0xcb/0x100\n [  605.603566]  ? __pfx__printk+0x10/0x10\n [  605.603589]  ? bond_start_xmit+0xbfb/0xc20 [bonding]\n [  605.603627]  ? add_taint+0x5e/0x70\n [  605.603648]  ? add_taint+0x2a/0x70\n [  605.603670]  ? end_report.cold+0x51/0x75\n [  605.603693]  ? bond_start_xmit+0xbfb/0xc20 [bonding]\n [  605.603731]  bond_start_xmit+0x623/0xc20 [bonding]",
+        "description_llm": "A use-after-free vulnerability in the Linux kernel's bonding module allows an attacker to crash the system.",
+        "id": "CVE-2026-23171",
+        "known_exploited": false,
+        "last_modified": "2026-03-18T14:48:57.300000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-02-14T16:15:57.353000+00:00",
+        "references_count": 2,
+        "score": {
+          "base": 7.8
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2026-02-18T15:18:42.843000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Patch"
+          ],
+          "url": "https://git.kernel.org/stable/c/2687c848e57820651b9f69d30c4710f4219f7dbf"
+        },
+        {
+          "tags": [
+            "Patch"
+          ],
+          "url": "https://git.kernel.org/stable/c/2f467a92df61eb516a4ec36ee16234dd4e5ccf00"
+        },
+        {
+          "tags": [
+            "Patch"
+          ],
+          "url": "https://git.kernel.org/stable/c/feb603a69f830acb58f78d604f0c29e63cd38f87"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-23215",
+        "verified": true
+      },
+      "vendor": {
+        "name": "VMware"
+      },
+      "vulnerability": {
+        "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nx86/vmware: Fix hypercall clobbers\n\nFedora QA reported the following panic:\n\n  BUG: unable to handle page fault for address: 0000000040003e54\n  #PF: supervisor write access in kernel mode\n  #PF: error_code(0x0002) - not-present page\n  Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS edk2-20251119-3.fc43 11/19/2025\n  RIP: 0010:vmware_hypercall4.constprop.0+0x52/0x90\n  ..\n  Call Trace:\n   vmmouse_report_events+0x13e/0x1b0\n   psmouse_handle_byte+0x15/0x60\n   ps2_interrupt+0x8a/0xd0\n   ...\n\nbecause the QEMU VMware mouse emulation is buggy, and clears the top 32\nbits of %rdi that the kernel kept a pointer in.\n\nThe QEMU vmmouse driver saves and restores the register state in a\n\"uint32_t data[6];\" and as a result restores the state with the high\nbits all cleared.\n\nRDI originally contained the value of a valid kernel stack address\n(0xff5eeb3240003e54).  After the vmware hypercall it now contains\n0x40003e54, and we get a page fault as a result when it is dereferenced.\n\nThe proper fix would be in QEMU, but this works around the issue in the\nkernel to keep old setups working, when old kernels had not happened to\nkeep any state in %rdi over the hypercall.\n\nIn theory this same issue exists for all the hypercalls in the vmmouse\ndriver; in practice it has only been seen with vmware_hypercall3() and\nvmware_hypercall4().  For now, just mark RDI/RSI as clobbered for those\ntwo calls.  This should have a minimal effect on code generation overall\nas it should be rare for the compiler to want to make RDI/RSI live\nacross hypercalls.",
+        "description_llm": "A vulnerability in the Linux kernel has been resolved, specifically affecting VMware's mouse emulation. The issue causes a page fault when restoring register state due to cleared high bits.",
+        "id": "CVE-2026-23215",
+        "known_exploited": false,
+        "last_modified": "2026-03-18T20:30:20.190000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-02-18T15:18:42.843000+00:00",
+        "references_count": 3,
+        "score": {
+          "base": 5.5
+        },
+        "severity": "MEDIUM"
+      }
+    },
+    {
+      "@timestamp": "2026-03-10T18:18:14.060000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-23660"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-23660",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Microsoft"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Azure Portal Windows Admin Center"
+          }
+        ],
+        "description": "Improper access control in Azure Portal Windows Admin Center allows an authorized attacker to elevate privileges locally.",
+        "description_llm": "Improper access control in Azure Portal Windows Admin Center allows an authorized attacker to elevate privileges locally.",
+        "id": "CVE-2026-23660",
+        "known_exploited": false,
+        "last_modified": "2026-03-18T17:39:18.910000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-03-10T18:18:14.060000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 7.8
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2026-03-10T18:18:14.690000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-23665"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-23665",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Microsoft"
+      },
+      "vulnerability": {
+        "description": "Heap-based buffer overflow in Azure Linux Virtual Machines allows an authorized attacker to elevate privileges locally.",
+        "description_llm": "Heap-based buffer overflow in Azure Linux Virtual Machines allows an authorized attacker to elevate privileges locally.",
+        "id": "CVE-2026-23665",
+        "known_exploited": false,
+        "last_modified": "2026-03-18T17:16:01.663000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-03-10T18:18:14.690000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 7.8
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2026-03-10T18:18:38.090000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://fortiguard.fortinet.com/psirt/FG-IR-26-096"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-25836",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Fortinet"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "FortiSandbox Cloud",
+            "version": "5.0.4"
+          }
+        ],
+        "description": "An improper neutralization of special elements used in an os command ('os command injection') vulnerability in Fortinet FortiSandbox Cloud 5.0.4 may allow  a privileged attacker with super-admin profile and CLI access to execute unauthorized code or commands via crafted HTTP requests.",
+        "description_llm": "An improper neutralization of special elements used in an os command ('os command injection') vulnerability may allow a privileged attacker to execute unauthorized code or commands.",
+        "id": "CVE-2026-25836",
+        "known_exploited": false,
+        "last_modified": "2026-03-18T13:04:12.167000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-03-10T18:18:38.090000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 7.2
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2026-03-13T19:54:37.690000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Patch"
+          ],
+          "url": "https://github.com/dagu-org/dagu/commit/12c2e5395bd9331d49ca103593edfd0db39c4f38"
+        },
+        {
+          "tags": [
+            "Exploit",
+            "Mitigation",
+            "Vendor Advisory"
+          ],
+          "url": "https://github.com/dagu-org/dagu/security/advisories/GHSA-m4q3-457p-hh2x"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-31886",
+        "verified": true
+      },
+      "vendor": {
+        "name": "docker"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "dagu",
+            "version": "<=2.2.3"
+          }
+        ],
+        "description": "Dagu is a workflow engine with a built-in Web user interface. Prior to 2.2.4, the dagRunId request field accepted by the inline DAG execution endpoints is passed directly into filepath.Join to construct a temporary directory path without any format validation. Go's filepath.Join resolves .. segments lexically, so a caller can supply a value such as \"..\" to redirect the computed directory outside the intended /tmp/<name>/<id> path. A deferred cleanup function that calls os.RemoveAll on that directory then runs unconditionally when the HTTP handler returns, deleting whatever directory the traversal resolved to. With dagRunId set to \"..\", the resolved directory is the system temporary directory (/tmp on Linux). On non-root deployments, os.RemoveAll(\"/tmp\") removes all files in /tmp owned by the dagu process user, disrupting every concurrent dagu run that has live temp files. On root or Docker deployments, the call removes the entire contents of /tmp, causing a system-wide denial of service. This vulnerability is fixed in 2.2.4.",
+        "description_llm": "Dagu workflow engine prior to version 2.2.4 allows an attacker to delete files in /tmp or the entire contents of /tmp, causing a system-wide denial of service.",
+        "id": "CVE-2026-31886",
+        "known_exploited": false,
+        "last_modified": "2026-03-18T15:24:15.453000+00:00",
+        "poc_available": true,
+        "poc_references": [
+          "https://github.com/dagu-org/dagu/commit/12c2e5395bd9331d49ca103593edfd0db39c4f38",
+          "https://github.com/dagu-org/dagu/security/advisories/GHSA-m4q3-457p-hh2x"
+        ],
+        "published": "2026-03-13T19:54:37.690000+00:00",
+        "references_count": 2,
+        "score": {
+          "base": 9.1
+        },
+        "severity": "CRITICAL"
+      }
+    },
+    {
+      "@timestamp": "2026-03-17T18:16:14.870000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://confluence.atlassian.com/pages/viewpage.action?pageId=1721271371"
+        },
+        {
+          "tags": [],
+          "url": "https://jira.atlassian.com/browse/BAM-26342"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-21570",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Atlassian"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Bamboo Data Center",
+            "version": "9.6.0"
+          },
+          {
+            "product": "Bamboo Data Center",
+            "version": "10.0.0"
+          },
+          {
+            "product": "Bamboo Data Center",
+            "version": "10.1.0"
+          },
+          {
+            "product": "Bamboo Data Center",
+            "version": "10.2.0"
+          },
+          {
+            "product": "Bamboo Data Center",
+            "version": "11.0.0"
+          },
+          {
+            "product": "Bamboo Data Center",
+            "version": "11.1.0"
+          },
+          {
+            "product": "Bamboo Data Center",
+            "version": "12.0.0"
+          },
+          {
+            "product": "Bamboo Data Center",
+            "version": "12.1.0"
+          }
+        ],
+        "description": "This High severity RCE (Remote Code Execution)\u00a0 vulnerability was introduced in versions 9.6.0, 10.0.0, 10.1.0, 10.2.0, 11.0.0, 11.1.0, 12.0.0, and 12.1.0 of Bamboo Data Center.\r\n\r\nThis RCE (Remote Code Execution) vulnerability, with a CVSS Score of 8.6, allows an authenticated attacker to execute malicious code on the remote system.\r\n\r\nAtlassian recommends that Bamboo Data Center customers upgrade to latest version, if you are unable to do so, upgrade your instance to one of the specified supported fixed versions:\r\n Bamboo Data Center 9.6: Upgrade to a release greater than or equal to 9.6.24\r\n\r\n Bamboo Data Center 10.2: Upgrade to a release greater than or equal to 10.2.16\r\n\r\n Bamboo Data Center 12.1: Upgrade to a release greater than or equal to 12.1.3\r\n\r\nSee the release notes ([https://confluence.atlassian.com/bambooreleases/bamboo-release-notes-1189793869.html]). You can download the latest version of Bamboo Data Center from the download center ([https://www.atlassian.com/software/bamboo/download-archives]).\r\n\r\nThis vulnerability was reported via our Atlassian (Internal) program.",
+        "description_llm": "A High severity RCE vulnerability in Bamboo Data Center versions 9.6.0 to 12.1.0, allowing an authenticated attacker to execute malicious code.",
+        "id": "CVE-2026-21570",
+        "known_exploited": false,
+        "last_modified": "2026-03-18T14:52:44.227000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-03-17T18:16:14.870000+00:00",
+        "references_count": 2,
+        "score": {
+          "base": null
+        },
+        "severity": null
+      }
+    },
+    {
+      "@timestamp": "2026-03-17T19:15:57.540000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://talosintelligence.com/vulnerability_reports/TALOS-2025-2316"
+        },
+        {
+          "tags": [],
+          "url": "https://trust.canva.com/?tcuUid=1f728b0d-17f3-4c9c-97e9-6662b769eb62"
+        },
+        {
+          "tags": [],
+          "url": "https://www.talosintelligence.com/vulnerability_reports/TALOS-2025-2316"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-47873",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Cisco"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Canva Affinity"
+          }
+        ],
+        "description": "An out-of-bounds read vulnerability exists in the EMF functionality of Canva Affinity. By using a specially crafted EMF file, an attacker could exploit this vulnerability to perform an out-of-bounds read, potentially leading to the disclosure of sensitive information.",
+        "description_llm": "An out-of-bounds read vulnerability exists in the EMF functionality of Canva Affinity. By using a specially crafted EMF file, an attacker could exploit this vulnerability to perform an out-of-bounds read, potentially leading to the disclosure of sensitive information.",
+        "id": "CVE-2025-47873",
+        "known_exploited": false,
+        "last_modified": "2026-03-18T14:52:44.227000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-03-17T19:15:57.540000+00:00",
+        "references_count": 3,
+        "score": {
+          "base": 6.1
+        },
+        "severity": "MEDIUM"
+      }
+    },
+    {
+      "@timestamp": "2026-03-17T19:15:57.763000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://talosintelligence.com/vulnerability_reports/TALOS-2025-2314"
+        },
+        {
+          "tags": [],
+          "url": "https://trust.canva.com/?tcuUid=1f728b0d-17f3-4c9c-97e9-6662b769eb62"
+        },
+        {
+          "tags": [],
+          "url": "https://www.talosintelligence.com/vulnerability_reports/TALOS-2025-2314"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-58427",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Cisco"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Canva Affinity"
+          }
+        ],
+        "description": "An out-of-bounds read vulnerability exists in the EMF functionality of Canva Affinity. By using a specially crafted EMF file, an attacker could exploit this vulnerability to perform an out-of-bounds read, potentially leading to the disclosure of sensitive information.",
+        "description_llm": "An out-of-bounds read vulnerability exists in the EMF functionality of Canva Affinity. By using a specially crafted EMF file, an attacker could exploit this vulnerability to perform an out-of-bounds read, potentially leading to the disclosure of sensitive information.",
+        "id": "CVE-2025-58427",
+        "known_exploited": false,
+        "last_modified": "2026-03-18T14:52:44.227000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-03-17T19:15:57.763000+00:00",
+        "references_count": 3,
+        "score": {
+          "base": 6.1
+        },
+        "severity": "MEDIUM"
+      }
+    },
+    {
+      "@timestamp": "2026-03-17T19:15:57.927000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://talosintelligence.com/vulnerability_reports/TALOS-2025-2317"
+        },
+        {
+          "tags": [],
+          "url": "https://trust.canva.com/?tcuUid=1f728b0d-17f3-4c9c-97e9-6662b769eb62"
+        },
+        {
+          "tags": [],
+          "url": "https://www.talosintelligence.com/vulnerability_reports/TALOS-2025-2317"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-61952",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Cisco"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Canva Affinity"
+          }
+        ],
+        "description": "An out-of-bounds read vulnerability exists in the EMF functionality of Canva Affinity. By using a specially crafted EMF file, an attacker could exploit this vulnerability to perform an out-of-bounds read, potentially leading to the disclosure of sensitive information.",
+        "description_llm": "An out-of-bounds read vulnerability exists in the EMF functionality of Canva Affinity. By using a specially crafted EMF file, an attacker could exploit this vulnerability to perform an out-of-bounds read, potentially leading to the disclosure of sensitive information.",
+        "id": "CVE-2025-61952",
+        "known_exploited": false,
+        "last_modified": "2026-03-18T14:52:44.227000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-03-17T19:15:57.927000+00:00",
+        "references_count": 3,
+        "score": {
+          "base": 6.1
+        },
+        "severity": "MEDIUM"
+      }
+    },
+    {
+      "@timestamp": "2026-03-17T19:15:58.090000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://talosintelligence.com/vulnerability_reports/TALOS-2025-2299"
+        },
+        {
+          "tags": [],
+          "url": "https://trust.canva.com/?tcuUid=1f728b0d-17f3-4c9c-97e9-6662b769eb62"
+        },
+        {
+          "tags": [],
+          "url": "https://www.talosintelligence.com/vulnerability_reports/TALOS-2025-2299"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-61979",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Cisco"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Canva Affinity"
+          }
+        ],
+        "description": "An out-of-bounds read vulnerability exists in the EMF functionality of Canva Affinity. By using a specially crafted EMF file, an attacker could exploit this vulnerability to perform an out-of-bounds read, potentially leading to the disclosure of sensitive information.",
+        "description_llm": "An out-of-bounds read vulnerability exists in the EMF functionality of Canva Affinity. By using a specially crafted EMF file, an attacker could exploit this vulnerability to perform an out-of-bounds read, potentially leading to the disclosure of sensitive information.",
+        "id": "CVE-2025-61979",
+        "known_exploited": false,
+        "last_modified": "2026-03-18T14:52:44.227000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-03-17T19:15:58.090000+00:00",
+        "references_count": 3,
+        "score": {
+          "base": 6.1
+        },
+        "severity": "MEDIUM"
+      }
+    },
+    {
+      "@timestamp": "2026-03-17T19:15:58.257000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://talosintelligence.com/vulnerability_reports/TALOS-2025-2321"
+        },
+        {
+          "tags": [],
+          "url": "https://trust.canva.com/?tcuUid=1f728b0d-17f3-4c9c-97e9-6662b769eb62"
+        },
+        {
+          "tags": [],
+          "url": "https://www.talosintelligence.com/vulnerability_reports/TALOS-2025-2321"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-62403",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Cisco"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Canva Affinity"
+          }
+        ],
+        "description": "An out-of-bounds read vulnerability exists in the EMF functionality of Canva Affinity. By using a specially crafted EMF file, an attacker could exploit this vulnerability to perform an out-of-bounds read, potentially leading to the disclosure of sensitive information.",
+        "description_llm": "An out-of-bounds read vulnerability exists in the EMF functionality of Canva Affinity. By using a specially crafted EMF file, an attacker could exploit this vulnerability to perform an out-of-bounds read, potentially leading to the disclosure of sensitive information.",
+        "id": "CVE-2025-62403",
+        "known_exploited": false,
+        "last_modified": "2026-03-18T14:52:44.227000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-03-17T19:15:58.257000+00:00",
+        "references_count": 3,
+        "score": {
+          "base": 6.1
+        },
+        "severity": "MEDIUM"
+      }
+    },
+    {
+      "@timestamp": "2026-03-17T19:15:58.423000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://talosintelligence.com/vulnerability_reports/TALOS-2025-2298"
+        },
+        {
+          "tags": [],
+          "url": "https://trust.canva.com/?tcuUid=1f728b0d-17f3-4c9c-97e9-6662b769eb62"
+        },
+        {
+          "tags": [],
+          "url": "https://www.talosintelligence.com/vulnerability_reports/TALOS-2025-2298"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-62500",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Cisco"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Canva Affinity"
+          }
+        ],
+        "description": "An out-of-bounds read vulnerability exists in the EMF functionality of Canva Affinity. By using a specially crafted EMF file, an attacker could exploit this vulnerability to perform an out-of-bounds read, potentially leading to the disclosure of sensitive information.",
+        "description_llm": "An out-of-bounds read vulnerability exists in the EMF functionality of Canva Affinity. By using a specially crafted EMF file, an attacker could exploit this vulnerability to perform an out-of-bounds read, potentially leading to the disclosure of sensitive information.",
+        "id": "CVE-2025-62500",
+        "known_exploited": false,
+        "last_modified": "2026-03-18T14:52:44.227000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-03-17T19:15:58.423000+00:00",
+        "references_count": 3,
+        "score": {
+          "base": 6.1
+        },
+        "severity": "MEDIUM"
+      }
+    },
+    {
+      "@timestamp": "2026-03-17T19:15:58.587000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://talosintelligence.com/vulnerability_reports/TALOS-2025-2310"
+        },
+        {
+          "tags": [],
+          "url": "https://trust.canva.com/?tcuUid=1f728b0d-17f3-4c9c-97e9-6662b769eb62"
+        },
+        {
+          "tags": [],
+          "url": "https://www.talosintelligence.com/vulnerability_reports/TALOS-2025-2310"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-64301",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Cisco"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Canva Affinity"
+          }
+        ],
+        "description": "An out\u2011of\u2011bounds write vulnerability exists in the EMF functionality of Canva Affinity. By using a specially crafted EMF file, an attacker could exploit this vulnerability to perform an out\u2011of\u2011bounds write, potentially leading to code execution.",
+        "description_llm": "An out-of-bounds write vulnerability exists in the EMF functionality of Canva Affinity. An attacker could exploit this vulnerability to perform an out-of-bounds write, potentially leading to code execution.",
+        "id": "CVE-2025-64301",
+        "known_exploited": false,
+        "last_modified": "2026-03-18T14:52:44.227000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-03-17T19:15:58.587000+00:00",
+        "references_count": 3,
+        "score": {
+          "base": 7.8
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2026-03-17T19:15:58.757000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://talosintelligence.com/vulnerability_reports/TALOS-2025-2300"
+        },
+        {
+          "tags": [],
+          "url": "https://trust.canva.com/?tcuUid=1f728b0d-17f3-4c9c-97e9-6662b769eb62"
+        },
+        {
+          "tags": [],
+          "url": "https://www.talosintelligence.com/vulnerability_reports/TALOS-2025-2300"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-64733",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Cisco"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Canva Affinity"
+          }
+        ],
+        "description": "An out-of-bounds read vulnerability exists in the EMF functionality of Canva Affinity. By using a specially crafted EMF file, an attacker could exploit this vulnerability to perform an out-of-bounds read, potentially leading to the disclosure of sensitive information.",
+        "description_llm": "An out-of-bounds read vulnerability exists in the EMF functionality of Canva Affinity. By using a specially crafted EMF file, an attacker could exploit this vulnerability to perform an out-of-bounds read, potentially leading to the disclosure of sensitive information.",
+        "id": "CVE-2025-64733",
+        "known_exploited": false,
+        "last_modified": "2026-03-18T14:52:44.227000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-03-17T19:15:58.757000+00:00",
+        "references_count": 3,
+        "score": {
+          "base": 6.1
+        },
+        "severity": "MEDIUM"
+      }
+    },
+    {
+      "@timestamp": "2026-03-17T19:15:58.930000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://talosintelligence.com/vulnerability_reports/TALOS-2025-2312"
+        },
+        {
+          "tags": [],
+          "url": "https://trust.canva.com/?tcuUid=1f728b0d-17f3-4c9c-97e9-6662b769eb62"
+        },
+        {
+          "tags": [],
+          "url": "https://www.talosintelligence.com/vulnerability_reports/TALOS-2025-2312"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-64735",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Cisco"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Canva Affinity"
+          }
+        ],
+        "description": "An out-of-bounds read vulnerability exists in the EMF functionality of Canva Affinity. By using a specially crafted EMF file, an attacker could exploit this vulnerability to perform an out-of-bounds read, potentially leading to the disclosure of sensitive information.",
+        "description_llm": "An out-of-bounds read vulnerability exists in the EMF functionality of Canva Affinity. By using a specially crafted EMF file, an attacker could exploit this vulnerability to perform an out-of-bounds read, potentially leading to the disclosure of sensitive information.",
+        "id": "CVE-2025-64735",
+        "known_exploited": false,
+        "last_modified": "2026-03-18T14:52:44.227000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-03-17T19:15:58.930000+00:00",
+        "references_count": 3,
+        "score": {
+          "base": 6.1
+        },
+        "severity": "MEDIUM"
+      }
+    },
+    {
+      "@timestamp": "2026-03-17T19:15:59.090000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://talosintelligence.com/vulnerability_reports/TALOS-2025-2311"
+        },
+        {
+          "tags": [],
+          "url": "https://trust.canva.com/?tcuUid=1f728b0d-17f3-4c9c-97e9-6662b769eb62"
+        },
+        {
+          "tags": [],
+          "url": "https://www.talosintelligence.com/vulnerability_reports/TALOS-2025-2311"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-64776",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Cisco"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Canva Affinity"
+          }
+        ],
+        "description": "An out-of-bounds read vulnerability exists in the EMF functionality of Canva Affinity. By using a specially crafted EMF file, an attacker could exploit this vulnerability to perform an out-of-bounds read, potentially leading to the disclosure of sensitive information.",
+        "description_llm": "An out-of-bounds read vulnerability exists in the EMF functionality of Canva Affinity. By using a specially crafted EMF file, an attacker could exploit this vulnerability to perform an out-of-bounds read, potentially leading to the disclosure of sensitive information.",
+        "id": "CVE-2025-64776",
+        "known_exploited": false,
+        "last_modified": "2026-03-18T14:52:44.227000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-03-17T19:15:59.090000+00:00",
+        "references_count": 3,
+        "score": {
+          "base": 6.1
+        },
+        "severity": "MEDIUM"
+      }
+    },
+    {
+      "@timestamp": "2026-03-17T19:15:59.250000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://talosintelligence.com/vulnerability_reports/TALOS-2025-2320"
+        },
+        {
+          "tags": [],
+          "url": "https://trust.canva.com/?tcuUid=1f728b0d-17f3-4c9c-97e9-6662b769eb62"
+        },
+        {
+          "tags": [],
+          "url": "https://www.talosintelligence.com/vulnerability_reports/TALOS-2025-2320"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-65119",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Cisco"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Canva Affinity"
+          }
+        ],
+        "description": "An out-of-bounds read vulnerability exists in the EMF functionality of Canva Affinity. By using a specially crafted EMF file, an attacker could exploit this vulnerability to perform an out-of-bounds read, potentially leading to the disclosure of sensitive information.",
+        "description_llm": "An out-of-bounds read vulnerability exists in the EMF functionality of Canva Affinity. By using a specially crafted EMF file, an attacker could exploit this vulnerability to perform an out-of-bounds read, potentially leading to the disclosure of sensitive information.",
+        "id": "CVE-2025-65119",
+        "known_exploited": false,
+        "last_modified": "2026-03-18T14:52:44.227000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-03-17T19:15:59.250000+00:00",
+        "references_count": 3,
+        "score": {
+          "base": 6.1
+        },
+        "severity": "MEDIUM"
+      }
+    },
+    {
+      "@timestamp": "2026-03-17T19:15:59.417000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://talosintelligence.com/vulnerability_reports/TALOS-2025-2301"
+        },
+        {
+          "tags": [],
+          "url": "https://trust.canva.com/?tcuUid=1f728b0d-17f3-4c9c-97e9-6662b769eb62"
+        },
+        {
+          "tags": [],
+          "url": "https://www.talosintelligence.com/vulnerability_reports/TALOS-2025-2301"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-66000",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Cisco"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Canva Affinity"
+          }
+        ],
+        "description": "An out-of-bounds read vulnerability exists in the EMF functionality of Canva Affinity. By using a specially crafted EMF file, an attacker could exploit this vulnerability to perform an out-of-bounds read, potentially leading to the disclosure of sensitive information.",
+        "description_llm": "An out-of-bounds read vulnerability exists in the EMF functionality of Canva Affinity. By using a specially crafted EMF file, an attacker could exploit this vulnerability to perform an out-of-bounds read, potentially leading to the disclosure of sensitive information.",
+        "id": "CVE-2025-66000",
+        "known_exploited": false,
+        "last_modified": "2026-03-18T14:52:44.227000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-03-17T19:15:59.417000+00:00",
+        "references_count": 3,
+        "score": {
+          "base": 6.1
+        },
+        "severity": "MEDIUM"
+      }
+    },
+    {
+      "@timestamp": "2026-03-17T19:15:59.580000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://talosintelligence.com/vulnerability_reports/TALOS-2025-2319"
+        },
+        {
+          "tags": [],
+          "url": "https://trust.canva.com/?tcuUid=1f728b0d-17f3-4c9c-97e9-6662b769eb62"
+        },
+        {
+          "tags": [],
+          "url": "https://www.talosintelligence.com/vulnerability_reports/TALOS-2025-2319"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-66042",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Cisco"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Canva Affinity"
+          }
+        ],
+        "description": "An out-of-bounds read vulnerability exists in the EMF functionality of Canva Affinity. By using a specially crafted EMF file, an attacker could exploit this vulnerability to perform an out-of-bounds read, potentially leading to the disclosure of sensitive information.",
+        "description_llm": "An out-of-bounds read vulnerability exists in the EMF functionality of Canva Affinity. By using a specially crafted EMF file, an attacker could exploit this vulnerability to perform an out-of-bounds read, potentially leading to the disclosure of sensitive information.",
+        "id": "CVE-2025-66042",
+        "known_exploited": false,
+        "last_modified": "2026-03-18T14:52:44.227000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-03-17T19:15:59.580000+00:00",
+        "references_count": 3,
+        "score": {
+          "base": 6.1
+        },
+        "severity": "MEDIUM"
+      }
+    },
+    {
+      "@timestamp": "2026-03-17T19:15:59.750000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://talosintelligence.com/vulnerability_reports/TALOS-2025-2297"
+        },
+        {
+          "tags": [],
+          "url": "https://trust.canva.com/?tcuUid=1f728b0d-17f3-4c9c-97e9-6662b769eb62"
+        },
+        {
+          "tags": [],
+          "url": "https://www.talosintelligence.com/vulnerability_reports/TALOS-2025-2297"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-66342",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Cisco"
+      },
+      "vulnerability": {
+        "description": "A type confusion vulnerability exists in the EMF functionality of Canva Affinity. A specially crafted EMF file can trigger this vulnerability, which can lead to memory corruption and result in arbitrary code execution.",
+        "description_llm": "A type confusion vulnerability exists in the EMF functionality of Canva Affinity that can lead to memory corruption and arbitrary code execution.",
+        "id": "CVE-2025-66342",
+        "known_exploited": false,
+        "last_modified": "2026-03-18T14:52:44.227000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-03-17T19:15:59.750000+00:00",
+        "references_count": 3,
+        "score": {
+          "base": 7.8
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2026-03-17T19:15:59.913000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://talosintelligence.com/vulnerability_reports/TALOS-2025-2318"
+        },
+        {
+          "tags": [],
+          "url": "https://trust.canva.com/?tcuUid=1f728b0d-17f3-4c9c-97e9-6662b769eb62"
+        },
+        {
+          "tags": [],
+          "url": "https://www.talosintelligence.com/vulnerability_reports/TALOS-2025-2318"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-66503",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Cisco"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Canva Affinity"
+          }
+        ],
+        "description": "An out-of-bounds read vulnerability exists in the EMF functionality of Canva Affinity. By using a specially crafted EMF file, an attacker could exploit this vulnerability to perform an out-of-bounds read, potentially leading to the disclosure of sensitive information.",
+        "description_llm": "An out-of-bounds read vulnerability exists in the EMF functionality of Canva Affinity. By using a specially crafted EMF file, an attacker could exploit this vulnerability to perform an out-of-bounds read, potentially leading to the disclosure of sensitive information.",
+        "id": "CVE-2025-66503",
+        "known_exploited": false,
+        "last_modified": "2026-03-18T14:52:44.227000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-03-17T19:15:59.913000+00:00",
+        "references_count": 3,
+        "score": {
+          "base": 6.1
+        },
+        "severity": "MEDIUM"
+      }
+    },
+    {
+      "@timestamp": "2026-03-17T19:16:00.097000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://talosintelligence.com/vulnerability_reports/TALOS-2025-2315"
+        },
+        {
+          "tags": [],
+          "url": "https://trust.canva.com/?tcuUid=1f728b0d-17f3-4c9c-97e9-6662b769eb62"
+        },
+        {
+          "tags": [],
+          "url": "https://www.talosintelligence.com/vulnerability_reports/TALOS-2025-2315"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-66617",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Cisco"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Canva Affinity"
+          }
+        ],
+        "description": "An out-of-bounds read vulnerability exists in the EMF functionality of Canva Affinity. By using a specially crafted EMF file, an attacker could exploit this vulnerability to perform an out-of-bounds read, potentially leading to the disclosure of sensitive information.",
+        "description_llm": "An out-of-bounds read vulnerability exists in the EMF functionality of Canva Affinity. By using a specially crafted EMF file, an attacker could exploit this vulnerability to perform an out-of-bounds read, potentially leading to the disclosure of sensitive information.",
+        "id": "CVE-2025-66617",
+        "known_exploited": false,
+        "last_modified": "2026-03-18T14:52:44.227000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-03-17T19:16:00.097000+00:00",
+        "references_count": 3,
+        "score": {
+          "base": 6.1
+        },
+        "severity": "MEDIUM"
+      }
+    },
+    {
+      "@timestamp": "2026-03-17T19:16:00.270000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://talosintelligence.com/vulnerability_reports/TALOS-2025-2313"
+        },
+        {
+          "tags": [],
+          "url": "https://trust.canva.com/?tcuUid=1f728b0d-17f3-4c9c-97e9-6662b769eb62"
+        },
+        {
+          "tags": [],
+          "url": "https://www.talosintelligence.com/vulnerability_reports/TALOS-2025-2313"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-66633",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Cisco"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Canva Affinity"
+          }
+        ],
+        "description": "An out-of-bounds read vulnerability exists in the EMF functionality of Canva Affinity. By using a specially crafted EMF file, an attacker could exploit this vulnerability to perform an out-of-bounds read, potentially leading to the disclosure of sensitive information.",
+        "description_llm": "An out-of-bounds read vulnerability exists in the EMF functionality of Canva Affinity. By using a specially crafted EMF file, an attacker could exploit this vulnerability to perform an out-of-bounds read, potentially leading to the disclosure of sensitive information.",
+        "id": "CVE-2025-66633",
+        "known_exploited": false,
+        "last_modified": "2026-03-18T14:52:44.227000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-03-17T19:16:00.270000+00:00",
+        "references_count": 3,
+        "score": {
+          "base": 6.1
+        },
+        "severity": "MEDIUM"
+      }
+    },
+    {
+      "@timestamp": "2026-03-17T19:16:00.430000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://talosintelligence.com/vulnerability_reports/TALOS-2025-2324"
+        },
+        {
+          "tags": [],
+          "url": "https://trust.canva.com/?tcuUid=1f728b0d-17f3-4c9c-97e9-6662b769eb62"
+        },
+        {
+          "tags": [],
+          "url": "https://www.talosintelligence.com/vulnerability_reports/TALOS-2025-2324"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-20726",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Cisco"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Canva Affinity"
+          }
+        ],
+        "description": "An out-of-bounds read vulnerability exists in the EMF functionality of Canva Affinity. By using a specially crafted EMF file, an attacker could exploit this vulnerability to perform an out-of-bounds read, potentially leading to the disclosure of sensitive information.",
+        "description_llm": "An out-of-bounds read vulnerability exists in the EMF functionality of Canva Affinity. By using a specially crafted EMF file, an attacker could exploit this vulnerability to perform an out-of-bounds read, potentially leading to the disclosure of sensitive information.",
+        "id": "CVE-2026-20726",
+        "known_exploited": false,
+        "last_modified": "2026-03-18T14:52:44.227000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-03-17T19:16:00.430000+00:00",
+        "references_count": 3,
+        "score": {
+          "base": 6.1
+        },
+        "severity": "MEDIUM"
+      }
+    },
+    {
+      "@timestamp": "2026-03-17T19:16:00.780000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://talosintelligence.com/vulnerability_reports/TALOS-2025-2325"
+        },
+        {
+          "tags": [],
+          "url": "https://trust.canva.com/?tcuUid=1f728b0d-17f3-4c9c-97e9-6662b769eb62"
+        },
+        {
+          "tags": [],
+          "url": "https://www.talosintelligence.com/vulnerability_reports/TALOS-2025-2325"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-22882",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Cisco"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Canva Affinity"
+          }
+        ],
+        "description": "An out-of-bounds read vulnerability exists in the EMF functionality of Canva Affinity. By using a specially crafted EMF file, an attacker could exploit this vulnerability to perform an out-of-bounds read, potentially leading to the disclosure of sensitive information.",
+        "description_llm": "An out-of-bounds read vulnerability exists in the EMF functionality of Canva Affinity. By using a specially crafted EMF file, an attacker could exploit this vulnerability to perform an out-of-bounds read, potentially leading to the disclosure of sensitive information.",
+        "id": "CVE-2026-22882",
+        "known_exploited": false,
+        "last_modified": "2026-03-18T14:52:44.227000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-03-17T19:16:00.780000+00:00",
+        "references_count": 3,
+        "score": {
+          "base": 6.1
+        },
+        "severity": "MEDIUM"
+      }
+    },
+    {
+      "@timestamp": "2026-03-17T23:16:17.470000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://www.cloudfoundry.org/blog/cve-2026-22727-unprotected-internal-endpoints"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-22727",
+        "verified": true
+      },
+      "vendor": {
+        "name": "VMware"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Cloud Foundry Capi",
+            "version": "1.226.0"
+          },
+          {
+            "product": "CF Deployment",
+            "version": "v54.9.0"
+          }
+        ],
+        "description": "Unprotected internal endpoints in Cloud Foundry Capi Release 1.226.0 and below, and CF Deployment v54.9.0 and below on all platforms allows any user who has bypassed the firewall to potentially replace droplets and therefore applications allowing them to access secure application information.",
+        "description_llm": "Unprotected internal endpoints in Cloud Foundry Capi Release 1.226.0 and below, and CF Deployment v54.9.0 and below on all platforms allows any user who has bypassed the firewall to potentially replace droplets and therefore applications allowing them to access secure application information.",
+        "id": "CVE-2026-22727",
+        "known_exploited": false,
+        "last_modified": "2026-03-18T14:52:44.227000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-03-17T23:16:17.470000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 7.5
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2026-03-18T02:16:22.583000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://github.com/openclaw/openclaw/commit/104d32bb64cdf19d5e77f70553a511a2ae90ad1c"
+        },
+        {
+          "tags": [],
+          "url": "https://github.com/openclaw/openclaw/security/advisories/GHSA-3pxq-f3cp-jmxp"
+        },
+        {
+          "tags": [],
+          "url": "https://www.vulncheck.com/advisories/openclaw-path-confinement-bypass-in-browser-output-and-file-write-operations"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-22180",
+        "verified": true
+      },
+      "vendor": {
+        "name": "canonical"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "OpenClaw",
+            "version": "<=2026.3.2"
+          }
+        ],
+        "description": "OpenClaw versions prior to 2026.3.2 contain a path-confinement bypass vulnerability in browser output handling that allows writes outside intended root directories. Attackers can exploit insufficient canonical path-boundary validation in file write operations to escape root-bound restrictions and write files to arbitrary locations.",
+        "description_llm": "OpenClaw versions prior to 2026.3.2 contain a path-confinement bypass vulnerability in browser output handling that allows writes outside intended root directories.",
+        "id": "CVE-2026-22180",
+        "known_exploited": false,
+        "last_modified": "2026-03-18T14:52:44.227000+00:00",
+        "poc_available": true,
+        "poc_references": [
+          "https://github.com/openclaw/openclaw/commit/104d32bb64cdf19d5e77f70553a511a2ae90ad1c",
+          "https://github.com/openclaw/openclaw/security/advisories/GHSA-3pxq-f3cp-jmxp"
+        ],
+        "published": "2026-03-18T02:16:22.583000+00:00",
+        "references_count": 3,
+        "score": {
+          "base": 5.3
+        },
+        "severity": "MEDIUM"
+      }
+    },
+    {
+      "@timestamp": "2026-03-18T02:16:24.060000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Patch"
+          ],
+          "url": "https://github.com/vapor/leaf-kit/commit/6044b844caa858a0c5f2505ac166f5a057c990dc"
+        },
+        {
+          "tags": [
+            "Release Notes"
+          ],
+          "url": "https://github.com/vapor/leaf-kit/releases/tag/1.14.2"
+        },
+        {
+          "tags": [
+            "Exploit",
+            "Vendor Advisory"
+          ],
+          "url": "https://github.com/vapor/leaf-kit/security/advisories/GHSA-6jj5-j4j8-8473"
+        },
+        {
+          "tags": [
+            "Exploit",
+            "Vendor Advisory"
+          ],
+          "url": "https://github.com/vapor/leaf-kit/security/advisories/GHSA-6jj5-j4j8-8473"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-28499",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Swift"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "LeafKit",
+            "version": "<=1.14.2"
+          }
+        ],
+        "description": "LeafKit is a templating language with Swift-inspired syntax. Prior to version 1.14.2, HTML escaping doesn't work correctly when a template prints a collection (Array / Dictionary) via `#(value)`. This can result in XSS, allowing potentially untrusted input to be rendered unescaped. Version 1.14.2 fixes the issue.",
+        "description_llm": "LeafKit templating language has an HTML escaping vulnerability prior to version 1.14.2, allowing XSS.",
+        "id": "CVE-2026-28499",
+        "known_exploited": false,
+        "last_modified": "2026-03-18T19:48:35.087000+00:00",
+        "poc_available": true,
+        "poc_references": [
+          "https://github.com/vapor/leaf-kit/commit/6044b844caa858a0c5f2505ac166f5a057c990dc",
+          "https://github.com/vapor/leaf-kit/releases/tag/1.14.2",
+          "https://github.com/vapor/leaf-kit/security/advisories/GHSA-6jj5-j4j8-8473"
+        ],
+        "published": "2026-03-18T02:16:24.060000+00:00",
+        "references_count": 4,
+        "score": {
+          "base": 6.1
+        },
+        "severity": "MEDIUM"
+      }
+    },
+    {
+      "@timestamp": "2026-03-04T18:16:27.153000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-fmc-rce-NKhnULJh"
+        }
+      ],
+      "source": {
+        "discovery_url": "https://thehackernews.com/2026/03/interlock-ransomware-exploits-cisco-fmc.html",
+        "type": "org_rss",
+        "url": "https://thehackernews.com/2026/03/interlock-ransomware-exploits-cisco-fmc.html",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Cisco"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Cisco Secure Firewall Management Center (FMC) Software"
+          }
+        ],
+        "description": "A vulnerability in the web-based management interface of Cisco Secure Firewall Management Center (FMC) Software could allow an unauthenticated, remote attacker to execute arbitrary Java code as root on an affected device.\r\n\r This vulnerability is due to insecure deserialization of a user-supplied Java byte stream. An attacker could exploit this vulnerability by sending a crafted serialized Java object to the web-based management interface of an affected device. A successful exploit could allow the attacker to execute arbitrary code on the device and elevate privileges to root.\r\n\r Note: If the FMC management interface does not have public internet access, the attack surface that is associated with this vulnerability is reduced.",
+        "description_llm": "A vulnerability in the web-based management interface of Cisco Secure Firewall Management Center (FMC) Software could allow an unauthenticated, remote attacker to execute arbitrary Java code as root on an affected device. This vulnerability is due to insecure deserialization of a user-supplied Java byte stream.",
+        "id": "CVE-2026-20131",
+        "known_exploited": false,
+        "last_modified": "2026-03-05T19:39:11.967000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-03-04T18:16:27.153000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 10.0
+        },
+        "severity": "CRITICAL"
+      }
+    },
+    {
+      "@timestamp": "2026-03-10T18:18:42.393000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-26131"
+        }
+      ],
+      "source": {
+        "discovery_url": "https://advisories.ncsc.nl/advisory?id=NCSC-2026-0085",
+        "type": "org_rss",
+        "url": "https://advisories.ncsc.nl/advisory?id=NCSC-2026-0085",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Microsoft"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": ".NET"
+          }
+        ],
+        "description": "Incorrect default permissions in .NET allows an authorized attacker to elevate privileges locally.",
+        "description_llm": "Incorrect default permissions in .NET allows an authorized attacker to elevate privileges locally.",
+        "id": "CVE-2026-26131",
+        "known_exploited": false,
+        "last_modified": "2026-03-11T13:53:20.707000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-03-10T18:18:42.393000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 7.8
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2026-03-10T18:18:42.223000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-26130"
+        }
+      ],
+      "source": {
+        "discovery_url": "https://advisories.ncsc.nl/advisory?id=NCSC-2026-0085",
+        "type": "org_rss",
+        "url": "https://advisories.ncsc.nl/advisory?id=NCSC-2026-0085",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Microsoft"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "ASP.NET Core"
+          }
+        ],
+        "description": "Allocation of resources without limits or throttling in ASP.NET Core allows an unauthorized attacker to deny service over a network.",
+        "description_llm": "Allocation of resources without limits or throttling in ASP.NET Core allows an unauthorized attacker to deny service over a network.",
+        "id": "CVE-2026-26130",
+        "known_exploited": false,
+        "last_modified": "2026-03-11T13:53:20.707000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-03-10T18:18:42.223000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 7.5
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2026-03-10T18:18:38.820000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-26107"
+        }
+      ],
+      "source": {
+        "discovery_url": "https://advisories.ncsc.nl/advisory?id=NCSC-2026-0084",
+        "type": "org_rss",
+        "url": "https://advisories.ncsc.nl/advisory?id=NCSC-2026-0084",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Microsoft"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Office Excel"
+          }
+        ],
+        "description": "Use after free in Microsoft Office Excel allows an unauthorized attacker to execute code locally.",
+        "description_llm": "Use after free in Microsoft Office Excel allows an unauthorized attacker to execute code locally.",
+        "id": "CVE-2026-26107",
+        "known_exploited": false,
+        "last_modified": "2026-03-13T16:01:56.920000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-03-10T18:18:38.820000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 7.8
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2026-03-10T18:18:39.030000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-26108"
+        }
+      ],
+      "source": {
+        "discovery_url": "https://advisories.ncsc.nl/advisory?id=NCSC-2026-0084",
+        "type": "org_rss",
+        "url": "https://advisories.ncsc.nl/advisory?id=NCSC-2026-0084",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Microsoft"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Office Excel"
+          }
+        ],
+        "description": "Heap-based buffer overflow in Microsoft Office Excel allows an unauthorized attacker to execute code locally.",
+        "description_llm": "Heap-based buffer overflow in Microsoft Office Excel allows an unauthorized attacker to execute code locally.",
+        "id": "CVE-2026-26108",
+        "known_exploited": false,
+        "last_modified": "2026-03-13T17:01:37.080000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-03-10T18:18:39.030000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 7.8
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2026-03-10T18:18:43.110000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-26144"
+        }
+      ],
+      "source": {
+        "discovery_url": "https://advisories.ncsc.nl/advisory?id=NCSC-2026-0084",
+        "type": "org_rss",
+        "url": "https://advisories.ncsc.nl/advisory?id=NCSC-2026-0084",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Microsoft"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Office Excel"
+          }
+        ],
+        "description": "Improper neutralization of input during web page generation ('cross-site scripting') in Microsoft Office Excel allows an unauthorized attacker to disclose information over a network.",
+        "description_llm": "Improper neutralization of input during web page generation ('cross-site scripting') in Microsoft Office Excel allows an unauthorized attacker to disclose information over a network.",
+        "id": "CVE-2026-26144",
+        "known_exploited": false,
+        "last_modified": "2026-03-13T17:02:42.510000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-03-10T18:18:43.110000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 7.5
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2026-03-10T18:18:39.480000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-26110"
+        }
+      ],
+      "source": {
+        "discovery_url": "https://advisories.ncsc.nl/advisory?id=NCSC-2026-0084",
+        "type": "org_rss",
+        "url": "https://advisories.ncsc.nl/advisory?id=NCSC-2026-0084",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Microsoft"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Office"
+          }
+        ],
+        "description": "Access of resource using incompatible type ('type confusion') in Microsoft Office allows an unauthorized attacker to execute code locally.",
+        "description_llm": "An access of resource using incompatible type vulnerability in Microsoft Office allows an unauthorized attacker to execute code locally.",
+        "id": "CVE-2026-26110",
+        "known_exploited": false,
+        "last_modified": "2026-03-13T16:20:04.433000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-03-10T18:18:39.480000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 8.4
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2026-03-10T18:18:38.647000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-26106"
+        }
+      ],
+      "source": {
+        "discovery_url": "https://advisories.ncsc.nl/advisory?id=NCSC-2026-0084",
+        "type": "org_rss",
+        "url": "https://advisories.ncsc.nl/advisory?id=NCSC-2026-0084",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Microsoft"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Office SharePoint"
+          }
+        ],
+        "description": "Improper input validation in Microsoft Office SharePoint allows an authorized attacker to execute code over a network.",
+        "description_llm": "Improper input validation in Microsoft Office SharePoint allows an authorized attacker to execute code over a network.",
+        "id": "CVE-2026-26106",
+        "known_exploited": false,
+        "last_modified": "2026-03-13T16:00:14.720000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-03-10T18:18:38.647000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 8.8
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2026-03-10T18:18:43.270000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-26148"
+        }
+      ],
+      "source": {
+        "discovery_url": "https://advisories.ncsc.nl/advisory?id=NCSC-2026-0082",
+        "type": "org_rss",
+        "url": "https://advisories.ncsc.nl/advisory?id=NCSC-2026-0082",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Microsoft"
+      },
+      "vulnerability": {
+        "description": "External initialization of trusted variables or data stores in Azure Entra ID allows an unauthorized attacker to elevate privileges locally.",
+        "description_llm": "External initialization of trusted variables or data stores in Azure Entra ID allows an unauthorized attacker to elevate privileges locally.",
+        "id": "CVE-2026-26148",
+        "known_exploited": false,
+        "last_modified": "2026-03-13T17:03:19.720000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-03-10T18:18:43.270000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 8.1
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2026-03-10T18:18:14.373000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Patch",
+            "Vendor Advisory"
+          ],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-23662"
+        }
+      ],
+      "source": {
+        "discovery_url": "https://advisories.ncsc.nl/advisory?id=NCSC-2026-0082",
+        "type": "org_rss",
+        "url": "https://advisories.ncsc.nl/advisory?id=NCSC-2026-0082",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Microsoft"
+      },
+      "vulnerability": {
+        "description": "Missing authentication for critical function in Azure IoT Explorer allows an unauthorized attacker to disclose information over a network.",
+        "description_llm": "Missing authentication for critical function in Azure IoT Explorer allows an unauthorized attacker to disclose information over a network.",
+        "id": "CVE-2026-23662",
+        "known_exploited": false,
+        "last_modified": "2026-03-12T19:32:14.227000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-03-10T18:18:14.373000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 7.5
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2026-03-05T23:16:19.843000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-26122"
+        }
+      ],
+      "source": {
+        "discovery_url": "https://advisories.ncsc.nl/advisory?id=NCSC-2026-0082",
+        "type": "org_rss",
+        "url": "https://advisories.ncsc.nl/advisory?id=NCSC-2026-0082",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Microsoft"
+      },
+      "vulnerability": {
+        "description": "Initialization of a resource with an insecure default in Azure Compute Gallery allows an authorized attacker to disclose information over a network.",
+        "description_llm": "Initialization of a resource with an insecure default in Azure Compute Gallery allows an authorized attacker to disclose information over a network.",
+        "id": "CVE-2026-26122",
+        "known_exploited": false,
+        "last_modified": "2026-03-16T15:40:23.493000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-03-05T23:16:19.843000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 6.5
+        },
+        "severity": "MEDIUM"
+      }
+    },
+    {
+      "@timestamp": "2026-03-10T18:18:32.800000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-25176"
+        }
+      ],
+      "source": {
+        "discovery_url": "https://advisories.ncsc.nl/advisory?id=NCSC-2026-0080",
+        "type": "org_rss",
+        "url": "https://advisories.ncsc.nl/advisory?id=NCSC-2026-0080",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Microsoft"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Windows Ancillary Function Driver for WinSock"
+          }
+        ],
+        "description": "Improper access control in Windows Ancillary Function Driver for WinSock allows an authorized attacker to elevate privileges locally.",
+        "description_llm": "Improper access control in Windows Ancillary Function Driver for WinSock allows an authorized attacker to elevate privileges locally.",
+        "id": "CVE-2026-25176",
+        "known_exploited": false,
+        "last_modified": "2026-03-13T18:18:01.287000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-03-10T18:18:32.800000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 7.8
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2025-07-15T19:15:22.413000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/35877"
+        }
+      ],
+      "source": {
+        "discovery_url": "http://www.zerodayinitiative.com/advisories/ZDI-26-190/",
+        "type": "org_rss",
+        "url": "http://www.zerodayinitiative.com/advisories/ZDI-26-190/",
+        "verified": true
+      },
+      "vendor": {
+        "name": "VMware"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "ESXi"
+          },
+          {
+            "product": "Workstation"
+          },
+          {
+            "product": "Fusion"
+          }
+        ],
+        "description": "VMware ESXi, Workstation, and Fusion contain a heap-overflow vulnerability in the PVSCSI (Paravirtualized SCSI) controller that leads to an out of-bounds write.\u00a0A malicious actor with local administrative privileges on a virtual machine may exploit this issue to execute code as the virtual machine's VMX process running on the host. On ESXi, the exploitation is contained within the VMX sandbox and exploitable only with configurations that are unsupported. On Workstation and Fusion, this may lead to code execution on the machine where Workstation or Fusion is installed.",
+        "description_llm": "VMware ESXi, Workstation, and Fusion contain a heap-overflow vulnerability in the PVSCSI (Paravirtualized SCSI) controller that leads to an out of-bounds write.",
+        "id": "CVE-2025-41238",
+        "known_exploited": false,
+        "last_modified": "2025-07-15T20:07:28.023000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2025-07-15T19:15:22.413000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 9.3
+        },
+        "severity": "CRITICAL"
+      }
+    },
+    {
+      "@timestamp": "2026-03-10T18:18:18.370000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-24285"
+        }
+      ],
+      "source": {
+        "discovery_url": "http://www.zerodayinitiative.com/advisories/ZDI-26-182/",
+        "type": "org_rss",
+        "url": "http://www.zerodayinitiative.com/advisories/ZDI-26-182/",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Microsoft"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Windows Win32K"
+          }
+        ],
+        "description": "Use after free in Windows Win32K allows an authorized attacker to elevate privileges locally.",
+        "description_llm": "A use-after-free vulnerability exists in the Windows Win32K component, which could allow an attacker to elevate privileges locally.",
+        "id": "CVE-2026-24285",
+        "known_exploited": false,
+        "last_modified": "2026-03-13T19:25:11.460000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-03-10T18:18:18.370000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 7.0
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2026-02-27T22:16:23.160000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://github.com/docker/model-runner/security/advisories/GHSA-m456-c56c-hh5c"
+        },
+        {
+          "tags": [],
+          "url": "https://www.zerodayinitiative.com/advisories/ZDI-CAN-28379"
+        }
+      ],
+      "source": {
+        "discovery_url": "http://www.zerodayinitiative.com/advisories/ZDI-26-150/",
+        "type": "org_rss",
+        "url": "http://www.zerodayinitiative.com/advisories/ZDI-26-150/",
+        "verified": true
+      },
+      "vendor": {
+        "name": "docker"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Model Runner",
+            "version": "<=1.0.16"
+          },
+          {
+            "product": "Docker Desktop",
+            "version": "<4.61.0"
+          }
+        ],
+        "description": "Docker Model Runner (DMR) is software used to manage, run, and deploy AI models using Docker. Versions prior to 1.0.16 expose a  POST `/engines/_configure`  endpoint that accepts arbitrary runtime flags without authentication. These flags are passed directly to the underlying inference server (llama.cpp). By injecting the  --log-file  flag, an attacker with network access to the Model Runner API can write or overwrite arbitrary files accessible to the Model Runner process. When bundled with Docker Desktop (where Model Runner is enabled by default since version 4.46.0), it is reachable from any default container at  model-runner.docker.internal  without authentication. In this context, the file overwrite can target the Docker Desktop VM disk (`Docker.raw` ), resulting in the destruction of all containers, images, volumes, and build history. However, in specific configurations and with user interaction, it is possible to convert this vulnerability in a container escape. The issue is fixed in Docker Model Runner 1.0.16. Docker Desktop users should update to 4.61.0 or later, which includes the fixed Model Runner. A workaround is available. For Docker Desktop users, enabling Enhanced Container Isolation (ECI) blocks container access to Model Runner, preventing exploitation. However, if the Docker Model Runner is exposed to localhost over TCP in specific configurations, the vulnerability is still exploitable.",
+        "description_llm": "Docker Model Runner (DMR) exposes a POST /engines/_configure endpoint that accepts arbitrary runtime flags without authentication. This allows an attacker to write or overwrite files accessible to the Model Runner process.",
+        "id": "CVE-2026-28400",
+        "known_exploited": false,
+        "last_modified": "2026-03-02T20:30:10.923000+00:00",
+        "poc_available": true,
+        "poc_references": [
+          "https://github.com/docker/model-runner/security/advisories/GHSA-m456-c56c-hh5c"
+        ],
+        "published": "2026-02-27T22:16:23.160000+00:00",
+        "references_count": 2,
+        "score": {
+          "base": 7.5
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2026-02-24T10:16:03.090000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Release Notes"
+          ],
+          "url": "https://docs.docker.com/desktop/release-notes/#4620"
+        }
+      ],
+      "source": {
+        "discovery_url": "http://www.zerodayinitiative.com/advisories/ZDI-26-125/",
+        "type": "org_rss",
+        "url": "http://www.zerodayinitiative.com/advisories/ZDI-26-125/",
+        "verified": true
+      },
+      "vendor": {
+        "name": "docker"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Docker Desktop",
+            "version": "up to 4.61.0"
+          },
+          {
+            "product": "Docker Desktop",
+            "version": "4.62.0"
+          }
+        ],
+        "description": "An out of bounds read vulnerability in the grpcfuse kernel module present in the Linux VM in Docker Desktop for Windows, Linux and macOS up to version 4.61.0 could allow a local attacker to cause an unspecified impact by writing to /proc/docker entries. The issue has been fixed in\u00a0Docker Desktop 4.62.0 .",
+        "description_llm": "An out of bounds read vulnerability in the grpcfuse kernel module present in Docker Desktop for Windows, Linux and macOS up to version 4.61.0 could allow a local attacker to cause an unspecified impact by writing to /proc/docker entries.",
+        "id": "CVE-2026-2664",
+        "known_exploited": false,
+        "last_modified": "2026-02-27T17:56:12.860000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-02-24T10:16:03.090000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 7.8
+        },
+        "severity": "HIGH"
+      }
+    }
+  ],
+  "sources": {
+    "cisa_kev_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+    "community_kev_url": "https://kevin.gtfkd.com/kev",
+    "network_enabled": true,
+    "nvd_api_base": "https://services.nvd.nist.gov/rest/json/cves/2.0",
+    "rss_feeds": [
+      "https://gbhackers.com/feed/",
+      "https://www.bleepingcomputer.com/feed/",
+      "https://thehackernews.com/feeds/posts/default",
+      "https://www.securityweek.com/feed",
+      "https://advisories.ncsc.nl/rss/advisories",
+      "https://filestore.fortinet.com/fortiguard/rss/ir.xml",
+      "https://www.exploit-db.com/rss.xml",
+      "https://www.zerodayinitiative.com/rss/upcoming/",
+      "https://www.zerodayinitiative.com/rss/published/"
+    ]
+  },
+  "summary": {
+    "excluded_software": 0,
+    "kev_hits": 1,
+    "modified": 48,
+    "new": 5,
+    "nvd_modified_total": 564,
+    "nvd_published_total": 182,
+    "rss_discovered": 16,
+    "rss_hits_total": 312,
+    "total_matches": 53,
+    "vendor_skipped": 760
+  },
+  "window": {
+    "end": "2026-03-19T08:13:50+00:00",
+    "hours": 24,
+    "start": "2026-03-18T08:13:50+00:00"
+  }
+}

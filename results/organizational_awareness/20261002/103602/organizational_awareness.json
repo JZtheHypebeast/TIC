@@ -1,0 +1,3244 @@
+{
+  "category": "organizational_awareness",
+  "generated_at": "2026-10-02T08:36:02+00:00",
+  "items": [
+    {
+      "@timestamp": "2026-10-01T12:17:17.207000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://lists.apache.org/thread.html/6p7glm8jtkjrn12t7z2ybn6bplm22tns"
+        },
+        {
+          "tags": [],
+          "url": "http://www.openwall.com/lists/oss-security/2026/10/01/7"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_published",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-94269",
+        "verified": true
+      },
+      "vendor": {
+        "name": "canonical"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Apache APISIX",
+            "version": "2.14.1 through 3.18.0"
+          }
+        ],
+        "description": "Use of Non-Canonical URL paths for authorization decisions vulnerability in Apache APISIX.\n\n\n\nIn some configurations where a permissive route overlaps a protected one, a crafted encoded path can reach an upstream endpoint that the matched route's policies were never meant to cover. A\u00a0request that should have been rejected is served instead, giving unauthenticated access to a protected upstream endpoint. This issue affects Apache APISIX: from 2.14.1 through 3.18.0.\n\n\n\nUsers are recommended to upgrade to version 3.19.0, which fixes the issue.",
+        "description_llm": "Use of Non-Canonical URL paths for authorization decisions vulnerability in Apache APISIX. In some configurations where a permissive route overlaps a protected one, a crafted encoded path can reach an upstream endpoint that the matched route's policies were never meant to cover.",
+        "id": "CVE-2026-94269",
+        "known_exploited": false,
+        "last_modified": "2026-10-01T15:17:36.423000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-10-01T12:17:17.207000+00:00",
+        "references_count": 2,
+        "score": {
+          "base": null
+        },
+        "severity": null
+      }
+    },
+    {
+      "@timestamp": "2026-10-01T15:17:17.347000+00:00",
+      "modified_only": false,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://github.com/projectdiscovery/nuclei-templates/blob/main/http/vulnerabilities/other/crocus-lfi.yaml"
+        },
+        {
+          "tags": [],
+          "url": "https://pierrekim.github.io/blog/2024-06-27-sharp-mfp-17-vulnerabilities.html#pre-auth-lfi"
+        },
+        {
+          "tags": [],
+          "url": "https://www.vulncheck.com/advisories/sharp-multifunction-printers-local-file-inclusion-via-installed-emanual-down-html"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_published",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-58388",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Toshiba"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "multifunction printers"
+          }
+        ],
+        "description": "Sharp (and Toshiba Tec rebranded) multifunction printers contain an unauthenticated local file inclusion vulnerability that allows remote attackers to read arbitrary files by manipulating the path parameter in the installed_emanual_down.html endpoint. Attackers can supply directory traversal sequences such as path=/manual/../../../<path> to access files outside the intended manual directory, including /etc/passwd, coredump files containing credentials, and system configuration files. Exploitation evidence was first observed by the Shadowserver Foundation on 2024-07-30.",
+        "description_llm": "Sharp (and Toshiba Tec rebranded) multifunction printers contain an unauthenticated local file inclusion vulnerability that allows remote attackers to read arbitrary files by manipulating the path parameter in the installed_emanual_down.html endpoint.",
+        "id": "CVE-2024-58388",
+        "known_exploited": false,
+        "last_modified": "2026-10-01T15:17:17.347000+00:00",
+        "poc_available": true,
+        "poc_references": [
+          "https://github.com/projectdiscovery/nuclei-templates/blob/main/http/vulnerabilities/other/crocus-lfi.yaml"
+        ],
+        "published": "2026-10-01T15:17:17.347000+00:00",
+        "references_count": 3,
+        "score": {
+          "base": 7.5
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2026-10-01T15:17:31.623000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://www.fortra.com/security/advisories/product-security/fi-2026-015"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_published",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-79898",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Fortra"
+      },
+      "vulnerability": {
+        "description": "Fortra BoKS Manager contains a command injection vulnerability in crlserver. An authenticated user authorized to add CRL URLs through BCC, the WSI REST or SOAP API, or the cacrl command-line interface could cause shell command substitution to be processed by crlserver as root on the BoKS Master. BCC and WSI provide network-accessible administration paths and do not require a local sudo or suexec rule; non-root use of cacrl requires such a rule.",
+        "description_llm": "Fortra BoKS Manager contains a command injection vulnerability in crlserver. An authenticated user authorized to add CRL URLs through BCC, the WSI REST or SOAP API, or the cacrl command-line interface could cause shell command substitution to be processed by crlserver as root on the BoKS Master.",
+        "id": "CVE-2026-79898",
+        "known_exploited": false,
+        "last_modified": "2026-10-01T20:34:26.287000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-10-01T15:17:31.623000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 9.1
+        },
+        "severity": "CRITICAL"
+      }
+    },
+    {
+      "@timestamp": "2026-10-01T15:17:31.773000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://www.fortra.com/security/advisories/product-security/fi-2026-014"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_published",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-79899",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Fortra"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "BoKS Manager"
+          }
+        ],
+        "description": "Fortra BoKS Manager contains an insecure temporary file vulnerability in bccgethostcert. The utility creates predictable temporary files without first setting a restrictive umask. A local user on the BoKS Master who can read files under BOKS_tmp may be able to obtain CA secret or host private-key material while the utility runs, or obtain CA secret material left behind after successful certificate creation.",
+        "description_llm": "Fortra BoKS Manager contains an insecure temporary file vulnerability in bccgethostcert. A local user on the BoKS Master may be able to obtain CA secret or host private-key material.",
+        "id": "CVE-2026-79899",
+        "known_exploited": false,
+        "last_modified": "2026-10-01T20:34:26.287000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-10-01T15:17:31.773000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 7.9
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2026-10-01T16:17:40.480000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://www.fortra.com/security/advisories/product-security/fi-2026-017"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_published",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-12627",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Fortra"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Core Privileged Access Manager (BoKS)"
+          }
+        ],
+        "description": "Fortra's Core Privileged Access Manager (BoKS) contains a stack-based buffer overflow vulnerability in boks_autoregisterd. A remote attacker with network access to the autoregistration service may be able to trigger memory corruption during client response processing.",
+        "description_llm": "Fortra's Core Privileged Access Manager (BoKS) contains a stack-based buffer overflow vulnerability in boks_autoregisterd. A remote attacker with network access to the autoregistration service may be able to trigger memory corruption during client response processing.",
+        "id": "CVE-2026-12627",
+        "known_exploited": false,
+        "last_modified": "2026-10-01T20:34:26.287000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-10-01T16:17:40.480000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 9.8
+        },
+        "severity": "CRITICAL"
+      }
+    },
+    {
+      "@timestamp": "2026-10-01T16:17:59.940000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://www.fortra.com/security/advisories/product-security/fi-2026-016"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_published",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-79896",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Fortra"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "BoKS Manager"
+          }
+        ],
+        "description": "Fortra BoKS Manager contains an out-of-bounds read vulnerability in the custom TLS ClientHello parser used by boks_portmux. A remote unauthenticated attacker can submit a malformed ClientHello and terminate boks_portmux. Although the daemon is normally restarted automatically, repeated requests can sustain the service interruption.",
+        "description_llm": "Fortra BoKS Manager contains an out-of-bounds read vulnerability in the custom TLS ClientHello parser used by boks_portmux. A remote unauthenticated attacker can submit a malformed ClientHello and terminate boks_portmux.",
+        "id": "CVE-2026-79896",
+        "known_exploited": false,
+        "last_modified": "2026-10-01T20:34:26.287000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-10-01T16:17:59.940000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 7.5
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2026-10-01T16:18:09.417000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://www.fortra.com/security/advisories/product-security/fi-2026-018"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_published",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-9864",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Fortra"
+      },
+      "vulnerability": {
+        "description": "Fortra BoKS Server Agent contains a predictable password generation vulnerability in the adjoin utility. Machine-account passwords generated during Active Directory join or password renewal operations may have significantly less entropy than intended, making them more susceptible to prediction by an attacker who can estimate when the password was generated.",
+        "description_llm": "Fortra BoKS Server Agent contains a predictable password generation vulnerability in the adjoin utility. Machine-account passwords generated during Active Directory join or password renewal operations may have significantly less entropy than intended, making them more susceptible to prediction by an attacker who can estimate when the password was generated.",
+        "id": "CVE-2026-9864",
+        "known_exploited": false,
+        "last_modified": "2026-10-01T20:34:26.287000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-10-01T16:18:09.417000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 4.8
+        },
+        "severity": "MEDIUM"
+      }
+    },
+    {
+      "@timestamp": "2026-10-01T20:17:24.010000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://fortiguard.fortinet.com/psirt/FG-IR-26-175"
+        },
+        {
+          "tags": [],
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-104286"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_published",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-104286",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Fortinet"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "FortiMail",
+            "version": "8.0.0 through 8.0.1"
+          },
+          {
+            "product": "FortiMail",
+            "version": "7.6.0 through 7.6.6"
+          },
+          {
+            "product": "FortiMail",
+            "version": "7.4.0 through 7.4.8"
+          },
+          {
+            "product": "FortiMail",
+            "version": "7.2.0 through 7.2.9"
+          }
+        ],
+        "description": "An improper limitation of a pathname to a restricted directory ('path traversal') vulnerability in Fortinet FortiMail 8.0.0 through 8.0.1, FortiMail 7.6.0 through 7.6.6, FortiMail 7.4.0 through 7.4.8, FortiMail 7.2.0 through 7.2.9 may allow an unauthenticated attacker to write arbitrary files on the underlying system via crafted HTTP or HTTPS requests.",
+        "description_llm": "An improper limitation of a pathname to a restricted directory ('path traversal') vulnerability in Fortinet FortiMail versions may allow an unauthenticated attacker to write arbitrary files on the underlying system via crafted HTTP or HTTPS requests.",
+        "id": "CVE-2026-104286",
+        "known_exploited": true,
+        "last_modified": "2026-10-02T04:18:04.950000+00:00",
+        "poc_available": true,
+        "poc_references": [
+          "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-104286"
+        ],
+        "published": "2026-10-01T20:17:24.010000+00:00",
+        "references_count": 2,
+        "score": {
+          "base": 9.8
+        },
+        "severity": "CRITICAL"
+      }
+    },
+    {
+      "@timestamp": "2026-10-01T20:17:26.110000+00:00",
+      "modified_only": false,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://github.com/openrundev/openrun/commit/709da784fcf1311c85f30f3542cfa3601a78bbf0"
+        },
+        {
+          "tags": [],
+          "url": "https://github.com/openrundev/openrun/releases/tag/v0.17.7"
+        },
+        {
+          "tags": [],
+          "url": "https://github.com/openrundev/openrun/security/advisories/GHSA-h5g6-xmh4-hc37"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_published",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-55252",
+        "verified": true
+      },
+      "vendor": {
+        "name": "docker"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "openrun",
+            "version": "0.17.7"
+          }
+        ],
+        "description": "OpenRun is an open-source, self-hosted GitOps platform for deploying web apps and internal tools to Docker or Kubernetes. Prior to version 0.17.7, the restrictions on redirect URLs in openrun can be bypassed by attackers, leading to open redirect attacks. This issue has been patched in version 0.17.7.",
+        "description_llm": "Prior to version 0.17.7, the restrictions on redirect URLs in openrun can be bypassed by attackers, leading to open redirect attacks.",
+        "id": "CVE-2026-55252",
+        "known_exploited": false,
+        "last_modified": "2026-10-01T20:17:26.110000+00:00",
+        "poc_available": true,
+        "poc_references": [
+          "https://github.com/openrundev/openrun/commit/709da784fcf1311c85f30f3542cfa3601a78bbf0",
+          "https://github.com/openrundev/openrun/releases/tag/v0.17.7",
+          "https://github.com/openrundev/openrun/security/advisories/GHSA-h5g6-xmh4-hc37"
+        ],
+        "published": "2026-10-01T20:17:26.110000+00:00",
+        "references_count": 3,
+        "score": {
+          "base": null
+        },
+        "severity": null
+      }
+    },
+    {
+      "@timestamp": "2026-10-02T08:17:03.240000+00:00",
+      "modified_only": false,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://plugins.trac.wordpress.org/browser/custom-facebook-feed/tags/4.12.0/admin/addon-functions.php#L142"
+        },
+        {
+          "tags": [],
+          "url": "https://plugins.trac.wordpress.org/browser/custom-facebook-feed/tags/4.12.0/admin/builder/templates/preview/preview-components.php#L142"
+        },
+        {
+          "tags": [],
+          "url": "https://plugins.trac.wordpress.org/browser/custom-facebook-feed/tags/4.12.0/inc/Builder/CFF_Feed_Builder.php#L242"
+        },
+        {
+          "tags": [],
+          "url": "https://plugins.trac.wordpress.org/browser/custom-facebook-feed/tags/4.12.0/inc/Builder/CFF_Feed_Builder.php#L805"
+        },
+        {
+          "tags": [],
+          "url": "https://plugins.trac.wordpress.org/browser/custom-facebook-feed/tags/4.12.0/inc/Integrations/CFF_Graph_Url.php#L76"
+        },
+        {
+          "tags": [],
+          "url": "https://plugins.trac.wordpress.org/changeset/3720826/custom-facebook-feed/trunk/admin/builder/templates/preview/preview-components.php?old=3656491&old_path=custom-facebook-feed%2Ftrunk%2Fadmin%2Fbuilder%2Ftemplates%2Fpreview%2Fpreview-components.php"
+        },
+        {
+          "tags": [],
+          "url": "https://www.wordfence.com/threat-intel/vulnerabilities/id/a4a3bc4b-bc0c-47ac-9f60-e05b300311b4?source=cve"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_published",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-93756",
+        "verified": true
+      },
+      "vendor": {
+        "name": "facebook"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Smash Balloon Social Post Feed",
+            "version": "all versions up to, and including, 4.13.0"
+          }
+        ],
+        "description": "The Smash Balloon Social Post Feed \u2013 Simple Social Feeds for WordPress plugin for WordPress is vulnerable to Stored Cross-Site Scripting via Facebook Comment Message via v-html in Admin Builder Preview in all versions up to, and including, 4.13.0 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts that will execute whenever an administrator accesses the feed builder preview page. This attack requires only a Facebook account to post a comment on the connected Facebook Page, with no WordPress credentials needed; additionally, the use of v-show rather than v-if means injected HTML \u2014 including onerror handlers \u2014 is evaluated in the DOM even when the comment section is not visually displayed. When combined with the lack of URL validation in the cff_install_addon AJAX handler (admin/addon-functions.php), an injected script running in an administrator's session can trigger arbitrary plugin installation from an attacker-controlled URL, which may result in server-side code execution.",
+        "description_llm": "The Smash Balloon Social Post Feed plugin for WordPress is vulnerable to Stored Cross-Site Scripting via Facebook Comment Message in all versions up to, and including, 4.13.0 due to insufficient input sanitization and output escaping.",
+        "id": "CVE-2026-93756",
+        "known_exploited": false,
+        "last_modified": "2026-10-02T08:17:03.240000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-10-02T08:17:03.240000+00:00",
+        "references_count": 7,
+        "score": {
+          "base": 7.2
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2019-01-22T14:29:00.220000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://fortiguard.com/advisory/FG-IR-18-157"
+        },
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://fortiguard.com/advisory/FG-IR-18-157"
+        },
+        {
+          "tags": [
+            "US Government Resource"
+          ],
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2018-13374"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2018-13374",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Fortinet"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "FortiOS",
+            "version": "6.0.2"
+          },
+          {
+            "product": "FortiOS",
+            "version": "5.6.7"
+          },
+          {
+            "product": "FortiADC",
+            "version": "6.1.0"
+          },
+          {
+            "product": "FortiADC",
+            "version": "6.0.0"
+          },
+          {
+            "product": "FortiADC",
+            "version": "6.0.1"
+          },
+          {
+            "product": "FortiADC",
+            "version": "5.4.0"
+          },
+          {
+            "product": "FortiADC",
+            "version": "5.4.4"
+          }
+        ],
+        "description": "A Improper Access Control in Fortinet FortiOS 6.0.2, 5.6.7 and before, FortiADC 6.1.0, 6.0.0 to 6.0.1, 5.4.0 to 5.4.4 allows attacker to obtain the LDAP server login credentials configured in FortiGate via pointing a LDAP server connectivity test request to a rogue LDAP server instead of the configured one.",
+        "description_llm": "A Improper Access Control in Fortinet FortiOS 6.0.2, 5.6.7 and before, FortiADC 6.1.0, 6.0.0 to 6.0.1, 5.4.0 to 5.4.4 allows attacker to obtain the LDAP server login credentials configured in FortiGate via pointing a LDAP server connectivity test request to a rogue LDAP server instead of the configured one.",
+        "id": "CVE-2018-13374",
+        "known_exploited": true,
+        "last_modified": "2026-10-01T19:17:13.713000+00:00",
+        "poc_available": true,
+        "poc_references": [
+          "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2018-13374"
+        ],
+        "published": "2019-01-22T14:29:00.220000+00:00",
+        "references_count": 3,
+        "score": {
+          "base": 4.3
+        },
+        "severity": "MEDIUM"
+      }
+    },
+    {
+      "@timestamp": "2019-07-19T22:15:11.557000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Broken Link",
+            "Third Party Advisory",
+            "VDB Entry"
+          ],
+          "url": "http://www.securityfocus.com/bid/109310"
+        },
+        {
+          "tags": [
+            "Exploit",
+            "Third Party Advisory"
+          ],
+          "url": "https://devco.re/blog/2019/07/17/attacking-ssl-vpn-part-1-PreAuth-RCE-on-Palo-Alto-GlobalProtect-with-Uber-as-case-study/"
+        },
+        {
+          "tags": [
+            "Broken Link",
+            "Third Party Advisory"
+          ],
+          "url": "https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2019-0010"
+        },
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://security.paloaltonetworks.com/CVE-2019-1579"
+        },
+        {
+          "tags": [
+            "Broken Link",
+            "Third Party Advisory",
+            "VDB Entry"
+          ],
+          "url": "http://www.securityfocus.com/bid/109310"
+        },
+        {
+          "tags": [
+            "Exploit",
+            "Third Party Advisory"
+          ],
+          "url": "https://devco.re/blog/2019/07/17/attacking-ssl-vpn-part-1-PreAuth-RCE-on-Palo-Alto-GlobalProtect-with-Uber-as-case-study/"
+        },
+        {
+          "tags": [
+            "Broken Link",
+            "Third Party Advisory"
+          ],
+          "url": "https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2019-0010"
+        },
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://security.paloaltonetworks.com/CVE-2019-1579"
+        },
+        {
+          "tags": [
+            "US Government Resource"
+          ],
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2019-1579"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2019-1579",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Palo Alto Networks"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "PAN-OS",
+            "version": "7.1.18"
+          },
+          {
+            "product": "PAN-OS",
+            "version": "8.0.11-h1"
+          },
+          {
+            "product": "PAN-OS",
+            "version": "8.1.2"
+          }
+        ],
+        "description": "Remote Code Execution in PAN-OS 7.1.18 and earlier, PAN-OS 8.0.11-h1 and earlier, and PAN-OS 8.1.2 and earlier with GlobalProtect Portal or GlobalProtect Gateway Interface enabled may allow an unauthenticated remote attacker to execute arbitrary code.",
+        "description_llm": "Remote Code Execution in PAN-OS 7.1.18 and earlier, PAN-OS 8.0.11-h1 and earlier, and PAN-OS 8.1.2 and earlier with GlobalProtect Portal or GlobalProtect Gateway Interface enabled may allow an unauthenticated remote attacker to execute arbitrary code.",
+        "id": "CVE-2019-1579",
+        "known_exploited": true,
+        "last_modified": "2026-10-02T04:18:01.077000+00:00",
+        "poc_available": true,
+        "poc_references": [
+          "https://devco.re/blog/2019/07/17/attacking-ssl-vpn-part-1-PreAuth-RCE-on-Palo-Alto-GlobalProtect-with-Uber-as-case-study/",
+          "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2019-1579"
+        ],
+        "published": "2019-07-19T22:15:11.557000+00:00",
+        "references_count": 9,
+        "score": {
+          "base": 8.1
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2020-03-12T16:15:15.627000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Third Party Advisory",
+            "VDB Entry"
+          ],
+          "url": "http://packetstormsecurity.com/files/156731/CoronaBlue-SMBGhost-Microsoft-Windows-10-SMB-3.1.1-Proof-Of-Concept.html"
+        },
+        {
+          "tags": [
+            "Exploit",
+            "Third Party Advisory",
+            "VDB Entry"
+          ],
+          "url": "http://packetstormsecurity.com/files/156732/Microsoft-Windows-SMB-3.1.1-Remote-Code-Execution.html"
+        },
+        {
+          "tags": [
+            "Third Party Advisory",
+            "VDB Entry"
+          ],
+          "url": "http://packetstormsecurity.com/files/156980/Microsoft-Windows-10-SMB-3.1.1-Local-Privilege-Escalation.html"
+        },
+        {
+          "tags": [
+            "Exploit",
+            "Third Party Advisory",
+            "VDB Entry"
+          ],
+          "url": "http://packetstormsecurity.com/files/157110/SMBv3-Compression-Buffer-Overflow.html"
+        },
+        {
+          "tags": [
+            "Third Party Advisory",
+            "VDB Entry"
+          ],
+          "url": "http://packetstormsecurity.com/files/157901/Microsoft-Windows-SMBGhost-Remote-Code-Execution.html"
+        },
+        {
+          "tags": [
+            "Third Party Advisory",
+            "VDB Entry"
+          ],
+          "url": "http://packetstormsecurity.com/files/158054/SMBleed-SMBGhost-Pre-Authentication-Remote-Code-Execution-Proof-Of-Concept.html"
+        },
+        {
+          "tags": [
+            "Patch",
+            "Vendor Advisory"
+          ],
+          "url": "https://portal.msrc.microsoft.com/en-US/security-guidance/advisory/CVE-2020-0796"
+        },
+        {
+          "tags": [
+            "Third Party Advisory",
+            "VDB Entry"
+          ],
+          "url": "http://packetstormsecurity.com/files/156731/CoronaBlue-SMBGhost-Microsoft-Windows-10-SMB-3.1.1-Proof-Of-Concept.html"
+        },
+        {
+          "tags": [
+            "Exploit",
+            "Third Party Advisory",
+            "VDB Entry"
+          ],
+          "url": "http://packetstormsecurity.com/files/156732/Microsoft-Windows-SMB-3.1.1-Remote-Code-Execution.html"
+        },
+        {
+          "tags": [
+            "Third Party Advisory",
+            "VDB Entry"
+          ],
+          "url": "http://packetstormsecurity.com/files/156980/Microsoft-Windows-10-SMB-3.1.1-Local-Privilege-Escalation.html"
+        },
+        {
+          "tags": [
+            "Exploit",
+            "Third Party Advisory",
+            "VDB Entry"
+          ],
+          "url": "http://packetstormsecurity.com/files/157110/SMBv3-Compression-Buffer-Overflow.html"
+        },
+        {
+          "tags": [
+            "Third Party Advisory",
+            "VDB Entry"
+          ],
+          "url": "http://packetstormsecurity.com/files/157901/Microsoft-Windows-SMBGhost-Remote-Code-Execution.html"
+        },
+        {
+          "tags": [
+            "Third Party Advisory",
+            "VDB Entry"
+          ],
+          "url": "http://packetstormsecurity.com/files/158054/SMBleed-SMBGhost-Pre-Authentication-Remote-Code-Execution-Proof-Of-Concept.html"
+        },
+        {
+          "tags": [
+            "Patch",
+            "Vendor Advisory"
+          ],
+          "url": "https://portal.msrc.microsoft.com/en-US/security-guidance/advisory/CVE-2020-0796"
+        },
+        {
+          "tags": [
+            "US Government Resource"
+          ],
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2020-0796"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2020-0796",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Microsoft"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "SMBv3",
+            "version": "3.1.1"
+          }
+        ],
+        "description": "A remote code execution vulnerability exists in the way that the Microsoft Server Message Block 3.1.1 (SMBv3) protocol handles certain requests, aka 'Windows SMBv3 Client/Server Remote Code Execution Vulnerability'.",
+        "description_llm": "A remote code execution vulnerability exists in the way that the Microsoft Server Message Block 3.1.1 (SMBv3) protocol handles certain requests, aka 'Windows SMBv3 Client/Server Remote Code Execution Vulnerability'.",
+        "id": "CVE-2020-0796",
+        "known_exploited": true,
+        "last_modified": "2026-10-01T20:17:17.727000+00:00",
+        "poc_available": true,
+        "poc_references": [
+          "http://packetstormsecurity.com/files/156731/CoronaBlue-SMBGhost-Microsoft-Windows-10-SMB-3.1.1-Proof-Of-Concept.html",
+          "http://packetstormsecurity.com/files/156732/Microsoft-Windows-SMB-3.1.1-Remote-Code-Execution.html",
+          "http://packetstormsecurity.com/files/156980/Microsoft-Windows-10-SMB-3.1.1-Local-Privilege-Escalation.html",
+          "http://packetstormsecurity.com/files/157110/SMBv3-Compression-Buffer-Overflow.html",
+          "http://packetstormsecurity.com/files/157901/Microsoft-Windows-SMBGhost-Remote-Code-Execution.html",
+          "http://packetstormsecurity.com/files/158054/SMBleed-SMBGhost-Pre-Authentication-Remote-Code-Execution-Proof-Of-Concept.html",
+          "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2020-0796"
+        ],
+        "published": "2020-03-12T16:15:15.627000+00:00",
+        "references_count": 15,
+        "score": {
+          "base": 10.0
+        },
+        "severity": "CRITICAL"
+      }
+    },
+    {
+      "@timestamp": "2020-07-24T23:15:12.003000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://fortiguard.com/psirt/FG-IR-19-283"
+        },
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://fortiguard.com/psirt/FG-IR-19-283"
+        },
+        {
+          "tags": [
+            "US Government Resource"
+          ],
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2020-12812"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2020-12812",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Fortinet"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "FortiOS",
+            "version": "6.4.0"
+          },
+          {
+            "product": "FortiOS",
+            "version": "6.2.0"
+          },
+          {
+            "product": "FortiOS",
+            "version": "6.2.3"
+          },
+          {
+            "product": "FortiOS",
+            "version": "6.0.9"
+          }
+        ],
+        "description": "An improper authentication vulnerability in SSL VPN in FortiOS 6.4.0, 6.2.0 to 6.2.3, 6.0.9 and below may result in a user being able to log in successfully without being prompted for the second factor of authentication (FortiToken) if they changed the case of their username.",
+        "description_llm": "An improper authentication vulnerability in SSL VPN in FortiOS may result in a user being able to log in successfully without being prompted for the second factor of authentication (FortiToken) if they changed the case of their username.",
+        "id": "CVE-2020-12812",
+        "known_exploited": true,
+        "last_modified": "2026-10-01T21:17:15.577000+00:00",
+        "poc_available": true,
+        "poc_references": [
+          "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2020-12812"
+        ],
+        "published": "2020-07-24T23:15:12.003000+00:00",
+        "references_count": 3,
+        "score": {
+          "base": 9.8
+        },
+        "severity": "CRITICAL"
+      }
+    },
+    {
+      "@timestamp": "2020-10-28T18:15:12.647000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://www.qnap.com/zh-tw/security-advisory/qsa-20-01"
+        },
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://www.qnap.com/zh-tw/security-advisory/qsa-20-01"
+        },
+        {
+          "tags": [
+            "US Government Resource"
+          ],
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2018-19949"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2018-19949",
+        "verified": true
+      },
+      "vendor": {
+        "name": "qnap"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "QTS",
+            "version": "4.4.2.1231"
+          },
+          {
+            "product": "QTS",
+            "version": "4.4.1.1201"
+          },
+          {
+            "product": "QTS",
+            "version": "4.3.6.1218"
+          },
+          {
+            "product": "QTS",
+            "version": "4.3.4.1190"
+          },
+          {
+            "product": "QTS",
+            "version": "4.3.3.1161"
+          },
+          {
+            "product": "QTS",
+            "version": "4.2.6"
+          }
+        ],
+        "description": "If exploited, this command injection vulnerability could allow remote attackers to run arbitrary commands. QNAP has already fixed the issue in the following QTS versions. QTS 4.4.2.1231 on build 20200302; QTS 4.4.1.1201 on build 20200130; QTS 4.3.6.1218 on build 20200214; QTS 4.3.4.1190 on build 20200107; QTS 4.3.3.1161 on build 20200109; QTS 4.2.6 on build 20200109.",
+        "description_llm": "This CVE describes a command injection vulnerability in QNAP QTS versions, allowing remote attackers to run arbitrary commands.",
+        "id": "CVE-2018-19949",
+        "known_exploited": true,
+        "last_modified": "2026-10-02T04:17:58.520000+00:00",
+        "poc_available": true,
+        "poc_references": [
+          "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2018-19949"
+        ],
+        "published": "2020-10-28T18:15:12.647000+00:00",
+        "references_count": 3,
+        "score": {
+          "base": 9.8
+        },
+        "severity": "CRITICAL"
+      }
+    },
+    {
+      "@timestamp": "2020-10-28T18:15:12.740000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://www.qnap.com/zh-tw/security-advisory/qsa-20-01"
+        },
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://www.qnap.com/zh-tw/security-advisory/qsa-20-01"
+        },
+        {
+          "tags": [
+            "US Government Resource"
+          ],
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2018-19953"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2018-19953",
+        "verified": true
+      },
+      "vendor": {
+        "name": "qnap"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "QTS",
+            "version": "4.4.2.1231"
+          },
+          {
+            "product": "QTS",
+            "version": "4.4.1.1201"
+          },
+          {
+            "product": "QTS",
+            "version": "4.3.6.1218"
+          },
+          {
+            "product": "QTS",
+            "version": "4.3.4.1190"
+          },
+          {
+            "product": "QTS",
+            "version": "4.3.3.1161"
+          },
+          {
+            "product": "QTS",
+            "version": "4.2.6"
+          }
+        ],
+        "description": "If exploited, this cross-site scripting vulnerability could allow remote attackers to inject malicious code. QNAP has already fixed the issue in the following QTS versions. QTS 4.4.2.1231 on build 20200302; QTS 4.4.1.1201 on build 20200130; QTS 4.3.6.1218 on build 20200214; QTS 4.3.4.1190 on build 20200107; QTS 4.3.3.1161 on build 20200109; QTS 4.2.6 on build 20200109.",
+        "description_llm": "This CVE describes a cross-site scripting vulnerability that could allow remote attackers to inject malicious code. QNAP has already fixed the issue in several QTS versions.",
+        "id": "CVE-2018-19953",
+        "known_exploited": true,
+        "last_modified": "2026-10-01T20:17:17.020000+00:00",
+        "poc_available": true,
+        "poc_references": [
+          "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2018-19953"
+        ],
+        "published": "2020-10-28T18:15:12.740000+00:00",
+        "references_count": 3,
+        "score": {
+          "base": 6.1
+        },
+        "severity": "MEDIUM"
+      }
+    },
+    {
+      "@timestamp": "2021-03-03T00:15:12.227000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Patch",
+            "Vendor Advisory"
+          ],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2021-26858"
+        },
+        {
+          "tags": [
+            "Patch",
+            "Vendor Advisory"
+          ],
+          "url": "https://portal.msrc.microsoft.com/en-US/security-guidance/advisory/CVE-2021-26858"
+        },
+        {
+          "tags": [
+            "US Government Resource"
+          ],
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2021-26858"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-26858",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Microsoft"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Exchange Server"
+          }
+        ],
+        "description": "Microsoft Exchange Server Remote Code Execution Vulnerability",
+        "description_llm": "Microsoft Exchange Server Remote Code Execution Vulnerability",
+        "id": "CVE-2021-26858",
+        "known_exploited": true,
+        "last_modified": "2026-10-01T21:17:16.777000+00:00",
+        "poc_available": true,
+        "poc_references": [
+          "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2021-26858"
+        ],
+        "published": "2021-03-03T00:15:12.227000+00:00",
+        "references_count": 3,
+        "score": {
+          "base": 7.8
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2021-03-03T00:15:12.307000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Patch",
+            "Vendor Advisory"
+          ],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2021-27065"
+        },
+        {
+          "tags": [
+            "Exploit",
+            "Third Party Advisory",
+            "VDB Entry"
+          ],
+          "url": "http://packetstormsecurity.com/files/161938/Microsoft-Exchange-ProxyLogon-Remote-Code-Execution.html"
+        },
+        {
+          "tags": [
+            "Exploit",
+            "Third Party Advisory",
+            "VDB Entry"
+          ],
+          "url": "http://packetstormsecurity.com/files/162736/Microsoft-Exchange-ProxyLogon-Collector.html"
+        },
+        {
+          "tags": [
+            "Patch",
+            "Vendor Advisory"
+          ],
+          "url": "https://portal.msrc.microsoft.com/en-US/security-guidance/advisory/CVE-2021-27065"
+        },
+        {
+          "tags": [
+            "US Government Resource"
+          ],
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2021-27065"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-27065",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Microsoft"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Exchange Server"
+          }
+        ],
+        "description": "Microsoft Exchange Server Remote Code Execution Vulnerability",
+        "description_llm": "Microsoft Exchange Server Remote Code Execution Vulnerability",
+        "id": "CVE-2021-27065",
+        "known_exploited": true,
+        "last_modified": "2026-10-01T21:17:17.040000+00:00",
+        "poc_available": true,
+        "poc_references": [
+          "http://packetstormsecurity.com/files/161938/Microsoft-Exchange-ProxyLogon-Remote-Code-Execution.html",
+          "http://packetstormsecurity.com/files/162736/Microsoft-Exchange-ProxyLogon-Collector.html",
+          "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2021-27065"
+        ],
+        "published": "2021-03-03T00:15:12.307000+00:00",
+        "references_count": 5,
+        "score": {
+          "base": 7.8
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2021-03-11T16:15:13.863000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Patch",
+            "Vendor Advisory"
+          ],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2021-26411"
+        },
+        {
+          "tags": [
+            "Patch",
+            "Vendor Advisory"
+          ],
+          "url": "https://portal.msrc.microsoft.com/en-US/security-guidance/advisory/CVE-2021-26411"
+        },
+        {
+          "tags": [
+            "US Government Resource"
+          ],
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2021-26411"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-26411",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Microsoft"
+      },
+      "vulnerability": {
+        "description": "Internet Explorer Memory Corruption Vulnerability",
+        "description_llm": "Internet Explorer Memory Corruption Vulnerability",
+        "id": "CVE-2021-26411",
+        "known_exploited": true,
+        "last_modified": "2026-10-01T21:17:16.540000+00:00",
+        "poc_available": true,
+        "poc_references": [
+          "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2021-26411"
+        ],
+        "published": "2021-03-11T16:15:13.863000+00:00",
+        "references_count": 3,
+        "score": {
+          "base": 8.8
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2021-03-31T18:15:14.597000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Exploit",
+            "Third Party Advisory",
+            "VDB Entry"
+          ],
+          "url": "http://packetstormsecurity.com/files/162349/VMware-vRealize-Operations-Manager-Server-Side-Request-Forgery-Code-Execution.html"
+        },
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://www.vmware.com/security/advisories/VMSA-2021-0004.html"
+        },
+        {
+          "tags": [
+            "Exploit",
+            "Third Party Advisory",
+            "VDB Entry"
+          ],
+          "url": "http://packetstormsecurity.com/files/162349/VMware-vRealize-Operations-Manager-Server-Side-Request-Forgery-Code-Execution.html"
+        },
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://www.vmware.com/security/advisories/VMSA-2021-0004.html"
+        },
+        {
+          "tags": [
+            "US Government Resource"
+          ],
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2021-21975"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-21975",
+        "verified": true
+      },
+      "vendor": {
+        "name": "VMware"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "vRealize Operations Manager API",
+            "version": "prior to 8.4"
+          }
+        ],
+        "description": "Server Side Request Forgery in vRealize Operations Manager API (CVE-2021-21975) prior to 8.4 may allow a malicious actor with network access to the vRealize Operations Manager API can perform a Server Side Request Forgery attack to steal administrative credentials.",
+        "description_llm": "Server Side Request Forgery in vRealize Operations Manager API prior to 8.4 may allow a malicious actor to steal administrative credentials.",
+        "id": "CVE-2021-21975",
+        "known_exploited": true,
+        "last_modified": "2026-10-01T21:17:16.303000+00:00",
+        "poc_available": true,
+        "poc_references": [
+          "http://packetstormsecurity.com/files/162349/VMware-vRealize-Operations-Manager-Server-Side-Request-Forgery-Code-Execution.html",
+          "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2021-21975"
+        ],
+        "published": "2021-03-31T18:15:14.597000+00:00",
+        "references_count": 5,
+        "score": {
+          "base": 7.5
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2021-12-17T17:15:12.590000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Patch",
+            "Vendor Advisory"
+          ],
+          "url": "https://www.vmware.com/security/advisories/VMSA-2021-0029.html"
+        },
+        {
+          "tags": [
+            "Patch",
+            "Vendor Advisory"
+          ],
+          "url": "https://www.vmware.com/security/advisories/VMSA-2021-0029.html"
+        },
+        {
+          "tags": [
+            "US Government Resource"
+          ],
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2021-22054"
+        },
+        {
+          "tags": [
+            "Third Party Advisory"
+          ],
+          "url": "https://www.greynoise.io/blog/new-ssrf-exploitation-surge"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-22054",
+        "verified": true
+      },
+      "vendor": {
+        "name": "VMware"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Workspace ONE UEM console",
+            "version": "20.0.8 prior to 20.0.8.37"
+          },
+          {
+            "product": "Workspace ONE UEM console",
+            "version": "20.11.0 prior to 20.11.0.40"
+          },
+          {
+            "product": "Workspace ONE UEM console",
+            "version": "21.2.0 prior to 21.2.0.27"
+          },
+          {
+            "product": "Workspace ONE UEM console",
+            "version": "21.5.0 prior to 21.5.0.37"
+          }
+        ],
+        "description": "VMware Workspace ONE UEM console 20.0.8 prior to 20.0.8.37, 20.11.0 prior to 20.11.0.40, 21.2.0 prior to 21.2.0.27, and 21.5.0 prior to 21.5.0.37 contain an SSRF vulnerability. This issue may allow a malicious actor with network access to UEM to send their requests without authentication and to gain access to sensitive information.",
+        "description_llm": "VMware Workspace ONE UEM console contains an SSRF vulnerability. This issue may allow a malicious actor to send requests without authentication and gain access to sensitive information.",
+        "id": "CVE-2021-22054",
+        "known_exploited": true,
+        "last_modified": "2026-10-01T19:17:13.960000+00:00",
+        "poc_available": true,
+        "poc_references": [
+          "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2021-22054",
+          "https://www.greynoise.io/blog/new-ssrf-exploitation-surge"
+        ],
+        "published": "2021-12-17T17:15:12.590000+00:00",
+        "references_count": 4,
+        "score": {
+          "base": 7.5
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2025-09-03T18:15:34.177000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-imp-xss-XQgu4HSG"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-20330",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Cisco"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Unified CM IM&P"
+          }
+        ],
+        "description": "A vulnerability in the web-based management interface of Cisco Unified Communications Manager IM &amp; Presence Service (Unified CM IM&amp;P) could allow an unauthenticated, remote attacker to conduct a cross-site scripting (XSS) attack against a user of the interface.\r\n\r\nThis vulnerability exists because the web-based management interface does not properly validate user-supplied input. An attacker could exploit this vulnerability by persuading a user to click a crafted link. A successful exploit could allow the attacker to execute arbitrary script code in the context of the affected interface or access sensitive, browser-based information.",
+        "description_llm": "A vulnerability in the web-based management interface of Cisco Unified Communications Manager IM & Presence Service could allow an unauthenticated, remote attacker to conduct a cross-site scripting (XSS) attack against a user of the interface.",
+        "id": "CVE-2025-20330",
+        "known_exploited": false,
+        "last_modified": "2026-10-01T23:10:00.233000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2025-09-03T18:15:34.177000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 6.1
+        },
+        "severity": "MEDIUM"
+      }
+    },
+    {
+      "@timestamp": "2025-09-09T17:15:47.843000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2025-49692"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-49692",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Microsoft"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Azure Windows Virtual Machine Agent"
+          }
+        ],
+        "description": "Improper access control in Azure Windows Virtual Machine Agent allows an authorized attacker to elevate privileges locally.",
+        "description_llm": "Improper access control in Azure Windows Virtual Machine Agent allows an authorized attacker to elevate privileges locally.",
+        "id": "CVE-2025-49692",
+        "known_exploited": false,
+        "last_modified": "2026-10-01T16:10:00.257000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2025-09-09T17:15:47.843000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 7.8
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2025-10-13T14:15:34.533000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://discuss.elastic.co/t/elastic-cloud-enterprise-ece-3-8-2-and-4-0-2-security-update-esa-2025-21/382641"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-37729",
+        "verified": true
+      },
+      "vendor": {
+        "name": "elastic"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Elastic Cloud Enterprise (ECE)"
+          }
+        ],
+        "description": "Improper neutralization of special elements used in a template engine in Elastic Cloud Enterprise (ECE) can lead to a malicious actor with Admin access exfiltrating sensitive information and issuing commands via a specially crafted string where Jinjava variables are evaluated.",
+        "description_llm": "Improper neutralization of special elements used in a template engine in Elastic Cloud Enterprise (ECE) can lead to a malicious actor with Admin access exfiltrating sensitive information and issuing commands via a specially crafted string where Jinjava variables are evaluated.",
+        "id": "CVE-2025-37729",
+        "known_exploited": false,
+        "last_modified": "2026-10-01T16:10:00.257000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2025-10-13T14:15:34.533000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 9.1
+        },
+        "severity": "CRITICAL"
+      }
+    },
+    {
+      "@timestamp": "2025-10-16T21:15:34.687000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://support.hcl-software.com/csm?id=kb_article&sysparm_article=KB0124066"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-42192",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Microsoft"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "HCL Traveler for Microsoft Outlook (HTMO)"
+          }
+        ],
+        "description": "HCL Traveler for Microsoft Outlook (HTMO) is susceptible to a credential leakage which could allow an attacker to access other computers or applications.",
+        "description_llm": "HCL Traveler for Microsoft Outlook (HTMO) is susceptible to a credential leakage which could allow an attacker to access other computers or applications.",
+        "id": "CVE-2024-42192",
+        "known_exploited": false,
+        "last_modified": "2026-10-02T00:10:00.180000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2025-10-16T21:15:34.687000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 5.5
+        },
+        "severity": "MEDIUM"
+      }
+    },
+    {
+      "@timestamp": "2025-10-30T22:15:46.013000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Release Notes"
+          ],
+          "url": "https://www.nagios.com/changelog/nagios-xi/"
+        },
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://www.nagios.com/products/security/#nagios-xi"
+        },
+        {
+          "tags": [
+            "Third Party Advisory"
+          ],
+          "url": "https://www.vulncheck.com/advisories/nagios-xi-command-injection-via-docker-wizard"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-14005",
+        "verified": true
+      },
+      "vendor": {
+        "name": "docker"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Nagios XI",
+            "version": "prior to 2024R1.2"
+          }
+        ],
+        "description": "Nagios XI versions prior to 2024R1.2 contain a command injection vulnerability in the Docker Wizard. Insufficient validation of user-supplied input in the wizard allows an authenticated administrator to inject shell metacharacters that are incorporated into backend command invocations. Successful exploitation enables arbitrary command execution with the privileges of the Nagios XI web application user.",
+        "description_llm": "Nagios XI versions prior to 2024R1.2 contain a command injection vulnerability in the Docker Wizard.",
+        "id": "CVE-2024-14005",
+        "known_exploited": false,
+        "last_modified": "2026-10-02T00:10:00.180000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2025-10-30T22:15:46.013000+00:00",
+        "references_count": 3,
+        "score": {
+          "base": 8.8
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2025-12-09T18:15:47.590000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://fortiguard.fortinet.com/psirt/FG-IR-24-268"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-47570",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Fortinet"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "FortiOS",
+            "version": "7.4.0 through 7.4.3, 7.2.0 through 7.2.7, 7.0 all versions"
+          },
+          {
+            "product": "FortiProxy",
+            "version": "7.4.0 through 7.4.3, 7.2.0 through 7.2.11"
+          },
+          {
+            "product": "FortiPAM",
+            "version": "1.4 all versions, 1.3 all versions, 1.2 all versions, 1.1 all versions, 1.0 all versions"
+          },
+          {
+            "product": "FortiSRA",
+            "version": "1.4 all versions"
+          }
+        ],
+        "description": "An insertion of sensitive information into log file vulnerability [CWE-532] in FortiOS 7.4.0 through 7.4.3, 7.2.0 through 7.2.7, 7.0 all versions; FortiProxy 7.4.0 through 7.4.3, 7.2.0 through 7.2.11; FortiPAM 1.4 all versions, 1.3 all versions, 1.2 all versions, 1.1 all versions, 1.0 all versions and FortiSRA 1.4 all versions may allow a read-only administrator to retrieve API tokens of other administrators via observing REST API logs, if REST API logging is enabled (non-default configuration).",
+        "description_llm": "An insertion of sensitive information into log file vulnerability [CWE-532] in FortiOS and FortiProxy may allow a read-only administrator to retrieve API tokens of other administrators via observing REST API logs, if REST API logging is enabled.",
+        "id": "CVE-2024-47570",
+        "known_exploited": false,
+        "last_modified": "2026-10-02T00:10:00.180000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2025-12-09T18:15:47.590000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 6.6
+        },
+        "severity": "MEDIUM"
+      }
+    },
+    {
+      "@timestamp": "2025-12-11T15:15:46.243000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://fortiguard.fortinet.com/psirt/FG-IR-24-133"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-40593",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Fortinet"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "FortiAnalyzer",
+            "version": "7.4.0 through 7.4.2"
+          },
+          {
+            "product": "FortiAnalyzer",
+            "version": "7.2.0 through 7.2.5"
+          },
+          {
+            "product": "FortiAnalyzer",
+            "version": "7.0 all versions"
+          },
+          {
+            "product": "FortiAnalyzer",
+            "version": "6.4 all versions"
+          },
+          {
+            "product": "FortiManager",
+            "version": "7.4.0 through 7.4.2"
+          },
+          {
+            "product": "FortiManager",
+            "version": "7.2.0 through 7.2.5"
+          },
+          {
+            "product": "FortiManager",
+            "version": "7.0 all versions"
+          },
+          {
+            "product": "FortiManager",
+            "version": "6.4 all versions"
+          },
+          {
+            "product": "FortiOS",
+            "version": "7.6.0"
+          },
+          {
+            "product": "FortiOS",
+            "version": "7.4.4"
+          },
+          {
+            "product": "FortiOS",
+            "version": "7.2.7"
+          },
+          {
+            "product": "FortiOS",
+            "version": "7.0.14"
+          },
+          {
+            "product": "FortiPortal",
+            "version": "6.0 all versions"
+          }
+        ],
+        "description": "A key management errors vulnerability in Fortinet FortiAnalyzer 7.4.0 through 7.4.2, FortiAnalyzer 7.2.0 through 7.2.5, FortiAnalyzer 7.0 all versions, FortiAnalyzer 6.4 all versions, FortiManager 7.4.0 through 7.4.2, FortiManager 7.2.0 through 7.2.5, FortiManager 7.0 all versions, FortiManager 6.4 all versions, FortiOS 7.6.0, FortiOS 7.4.4, FortiOS 7.2.7, FortiOS 7.0.14, FortiPortal 6.0 all versions may allow an authenticated admin to retrieve a certificate's private key via the device's admin shell.",
+        "description_llm": "A key management errors vulnerability in multiple Fortinet products may allow an authenticated admin to retrieve a certificate's private key via the device's admin shell.",
+        "id": "CVE-2024-40593",
+        "known_exploited": false,
+        "last_modified": "2026-10-02T00:10:00.180000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2025-12-11T15:15:46.243000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 6.0
+        },
+        "severity": "MEDIUM"
+      }
+    },
+    {
+      "@timestamp": "2025-12-18T13:15:47.373000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://plugins.trac.wordpress.org/changeset/3421187/hummingbird-performance"
+        },
+        {
+          "tags": [],
+          "url": "https://www.wordfence.com/threat-intel/vulnerabilities/id/8755ab3f-ee77-44ea-8620-590f1f1cb333?source=cve"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-14437",
+        "verified": true
+      },
+      "vendor": {
+        "name": "cloudflare"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Hummingbird Performance plugin for WordPress",
+            "version": "all versions up to, and including, 3.18.0"
+          }
+        ],
+        "description": "The Hummingbird Performance plugin for WordPress is vulnerable to Sensitive Information Exposure in all versions up to, and including, 3.18.0 via the 'request' function. This makes it possible for unauthenticated attackers to extract sensitive data including Cloudflare API credentials.",
+        "description_llm": "The Hummingbird Performance plugin for WordPress is vulnerable to Sensitive Information Exposure in all versions up to, and including, 3.18.0 via the 'request' function.",
+        "id": "CVE-2025-14437",
+        "known_exploited": false,
+        "last_modified": "2026-10-01T16:10:00.257000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2025-12-18T13:15:47.373000+00:00",
+        "references_count": 2,
+        "score": {
+          "base": 7.5
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2025-12-18T22:16:01.077000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2025-64677"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-64677",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Microsoft"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Office Out-of-Box Experience"
+          }
+        ],
+        "description": "Improper neutralization of input during web page generation ('cross-site scripting') in Office Out-of-Box Experience allows an unauthorized attacker to perform spoofing over a network.",
+        "description_llm": "Improper neutralization of input during web page generation ('cross-site scripting') in Office Out-of-Box Experience allows an unauthorized attacker to perform spoofing over a network.",
+        "id": "CVE-2025-64677",
+        "known_exploited": false,
+        "last_modified": "2026-10-01T16:10:00.257000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2025-12-18T22:16:01.077000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 8.2
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2026-06-10T00:16:51.107000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://spring.io/security/cve-2026-41701"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-41701",
+        "verified": true
+      },
+      "vendor": {
+        "name": "VMware"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Spring AMQP",
+            "version": "4.0.0 through 4.0.3"
+          },
+          {
+            "product": "Spring AMQP",
+            "version": "3.2.0 through 3.2.10"
+          },
+          {
+            "product": "Spring AMQP",
+            "version": "3.1.0 through 3.1.15"
+          },
+          {
+            "product": "Spring AMQP",
+            "version": "2.4.0 through 2.4.17"
+          }
+        ],
+        "description": "Correlation IDs for replies in the RabbitTemplate.sendAndReceive() with the fixed reply queue are predictable due to internal simple counter.\n\nAffected versions:\nSpring AMQP 4.0.0 through 4.0.3; 3.2.0 through 3.2.10; 3.1.0 through 3.1.15; 2.4.0 through 2.4.17.",
+        "description_llm": "Correlation IDs for replies in the RabbitTemplate.sendAndReceive() with the fixed reply queue are predictable due to internal simple counter.",
+        "id": "CVE-2026-41701",
+        "known_exploited": false,
+        "last_modified": "2026-10-01T13:34:16.980000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-06-10T00:16:51.107000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 4.4
+        },
+        "severity": "MEDIUM"
+      }
+    },
+    {
+      "@timestamp": "2026-06-15T21:17:13.650000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://spring.io/security/cve-2026-47825"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-47825",
+        "verified": true
+      },
+      "vendor": {
+        "name": "VMware"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Spring Cloud Gateway",
+            "version": "3.1.x"
+          },
+          {
+            "product": "Spring Cloud Gateway",
+            "version": "4.1.x"
+          },
+          {
+            "product": "Spring Cloud Gateway",
+            "version": "4.2.x"
+          },
+          {
+            "product": "Spring Cloud Gateway",
+            "version": "4.3.x"
+          },
+          {
+            "product": "Spring Cloud Gateway",
+            "version": "5.0.x"
+          }
+        ],
+        "description": "Spring Cloud Gateway Server forwards the X-Forwarded-For and Forwarded headers from untrusted proxies in certain configuration scenarios. This affects both the WebMVC and WebFlux Gateway Servers.\n\nAffected versions:\nSpring Cloud Gateway 3.1.x (fix 3.1.13).\nSpring Cloud Gateway 4.1.x (fix 4.1.13).\nSpring Cloud Gateway 4.2.x (fix 4.2.9).\nSpring Cloud Gateway 4.3.x (fix 4.3.5).\nSpring Cloud Gateway 5.0.x (fix 5.0.2).",
+        "description_llm": "Spring Cloud Gateway Server forwards the X-Forwarded-For and Forwarded headers from untrusted proxies in certain configuration scenarios.",
+        "id": "CVE-2026-47825",
+        "known_exploited": false,
+        "last_modified": "2026-10-01T13:52:27.853000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-06-15T21:17:13.650000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 8.6
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2026-06-16T15:16:31.633000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://www.dell.com/support/kbdoc/en-us/000221413/dsa-2024-055-security-update-for-dell-peripheral-manager-uncontrolled-search-path-element-vulnerabilities?lang=en"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-22447",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Dell"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Dell Peripheral Manager",
+            "version": "prior to 1.7.3"
+          }
+        ],
+        "description": "Dell Peripheral Manager, versions prior to 1.7.3, contain an uncontrolled search path element vulnerability. An attacker could potentially exploit this vulnerability through preloading malicious dll., leading to arbitrary code execution.",
+        "description_llm": "Dell Peripheral Manager contains an uncontrolled search path element vulnerability. An attacker could potentially exploit this vulnerability through preloading malicious dll., leading to arbitrary code execution.",
+        "id": "CVE-2024-22447",
+        "known_exploited": false,
+        "last_modified": "2026-10-02T00:10:00.180000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-06-16T15:16:31.633000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 6.7
+        },
+        "severity": "MEDIUM"
+      }
+    },
+    {
+      "@timestamp": "2026-06-16T17:16:27.697000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://www.dell.com/support/kbdoc/en-us/000221413/dsa-2024-055-security-update-for-dell-peripheral-manager-uncontrolled-search-path-element-vulnerabilities?lang=en"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-22451",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Dell"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Dell Peripheral Manager",
+            "version": "1.5.1"
+          },
+          {
+            "product": "Dell Peripheral Manager",
+            "version": "1.7.2"
+          }
+        ],
+        "description": "Dell Peripheral Manager, versions from 1.5.1 to 1.7.2, contain an uncontrolled search path element vulnerability. An attacker could potentially exploit this vulnerability through preloading malicious executable, leading to arbitrary code execution.",
+        "description_llm": "Dell Peripheral Manager contains an uncontrolled search path element vulnerability, allowing an attacker to potentially exploit this vulnerability through preloading malicious executable, leading to arbitrary code execution.",
+        "id": "CVE-2024-22451",
+        "known_exploited": false,
+        "last_modified": "2026-10-02T00:10:00.180000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-06-16T17:16:27.697000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 6.7
+        },
+        "severity": "MEDIUM"
+      }
+    },
+    {
+      "@timestamp": "2026-06-16T17:16:28.303000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://www.dell.com/support/kbdoc/en-us/000222075/dsa-2024-084-security-update-for-dell-openmanage-integration-with-microsoft-windows-admin-center?lang=en"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-24909",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Microsoft"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Windows Admin Center"
+          }
+        ],
+        "description": "Dell OpenManage Integration with Microsoft Windows Admin Center contains a Remote Code Execution vulnerability in the gateway plugin. A remote authenticated user could potentially exploit this vulnerability to escalate privileges. The malicious user may gain the ability to run arbitrary code remotely. This is a high severity vulnerability so Dell recommends customers to upgrade at the earliest opportunity.",
+        "description_llm": "Dell OpenManage Integration with Microsoft Windows Admin Center contains a Remote Code Execution vulnerability in the gateway plugin.",
+        "id": "CVE-2024-24909",
+        "known_exploited": false,
+        "last_modified": "2026-10-02T00:10:00.180000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-06-16T17:16:28.303000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 8.8
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2026-06-17T15:16:34.873000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://www.dell.com/support/kbdoc/en-us/000477538/dsa-2026-066-security-update-for-powerflex-software-multiple-vulnerabilities"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-47477",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Dell"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "PowerFlex Manager",
+            "version": "prior to 4.5.1.1"
+          }
+        ],
+        "description": "Dell PowerFlex Manager, versions prior to 4.5.1.1, contain an improper certificate validation vulnerability. A remote unauthenticated attacker could potentially exploit this vulnerability leading to man-in-the-middle attack in tandem with DNS cache poisoning.",
+        "description_llm": "Dell PowerFlex Manager contains an improper certificate validation vulnerability. A remote unauthenticated attacker could potentially exploit this vulnerability leading to man-in-the-middle attack in tandem with DNS cache poisoning.",
+        "id": "CVE-2024-47477",
+        "known_exploited": false,
+        "last_modified": "2026-10-02T00:10:00.180000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-06-17T15:16:34.873000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 6.5
+        },
+        "severity": "MEDIUM"
+      }
+    },
+    {
+      "@timestamp": "2026-06-26T21:16:32.163000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://support.hcl-software.com/csm?id=kb_article&sysparm_article=KB0131417"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-23581",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Microsoft"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "HCL Traveler for Microsoft Outlook libraries"
+          }
+        ],
+        "description": "The HCL Traveler for Microsoft Outlook libraries are being flagged as potentially malicious software or an unrecognized application.",
+        "description_llm": "The HCL Traveler for Microsoft Outlook libraries are being flagged as potentially malicious software or an unrecognized application.",
+        "id": "CVE-2024-23581",
+        "known_exploited": false,
+        "last_modified": "2026-10-02T00:10:00.180000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-06-26T21:16:32.163000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 6.7
+        },
+        "severity": "MEDIUM"
+      }
+    },
+    {
+      "@timestamp": "2026-08-13T18:17:16.433000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://cn-sec.com/archives/2926383.html"
+        },
+        {
+          "tags": [],
+          "url": "https://www.ddpoc.com/DVB-2024-7391.html"
+        },
+        {
+          "tags": [],
+          "url": "https://www.vulncheck.com/advisories/hongjing-e-hr-unauthenticated-sql-injection-via-getsdutytree"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-58374",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Microsoft"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Hongjing e-HR"
+          }
+        ],
+        "description": "Hongjing e-HR contains an unauthenticated SQL injection vulnerability in the getSdutyTree servlet endpoint that allows remote unauthenticated attackers to access protected resources by supplying a path traversal sequence in the request URI to bypass the oauthservlet authentication filter. Attackers can inject UNION-based SQL payloads through the unsanitized codeitemid parameter into the underlying Microsoft SQL Server query to retrieve sensitive database contents including user credentials. Exploitation evidence was first observed by the Shadowserver Foundation on 2024-07-30 (UTC).",
+        "description_llm": "Hongjing e-HR contains an unauthenticated SQL injection vulnerability in the getSdutyTree servlet endpoint that allows remote unauthenticated attackers to access protected resources by supplying a path traversal sequence in the request URI to bypass the oauthservlet authentication filter.",
+        "id": "CVE-2024-58374",
+        "known_exploited": false,
+        "last_modified": "2026-10-01T23:10:00.233000+00:00",
+        "poc_available": true,
+        "poc_references": [
+          "https://www.ddpoc.com/DVB-2024-7391.html"
+        ],
+        "published": "2026-08-13T18:17:16.433000+00:00",
+        "references_count": 3,
+        "score": {
+          "base": 7.5
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2026-08-31T07:17:44.743000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://www.dell.com/support/kbdoc/en-us/000497829/dsa-2026-330-dell-powerstore-t-security-update-for-multiple-vulnerabilities"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-58574",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Dell"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "PowerStore"
+          }
+        ],
+        "description": "Dell PowerStore contains a Missing Authentication for Critical Function vulnerability. An unauthenticated attacker with network access to the restricted management interface could potentially exploit this vulnerability to read internal system information from the appliance filesystem. This is a Critical vulnerability as it could expose sensitive information and credentials which allow full administrative access to the array.",
+        "description_llm": "Dell PowerStore contains a Missing Authentication for Critical Function vulnerability. An unauthenticated attacker with network access to the restricted management interface could potentially exploit this vulnerability to read internal system information from the appliance filesystem.",
+        "id": "CVE-2026-58574",
+        "known_exploited": false,
+        "last_modified": "2026-10-01T13:34:28.347000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-08-31T07:17:44.743000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 9.8
+        },
+        "severity": "CRITICAL"
+      }
+    },
+    {
+      "@timestamp": "2026-09-08T18:17:43.797000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Patch",
+            "Vendor Advisory"
+          ],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-58599"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-58599",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Microsoft"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Microsoft Windows Codecs Library"
+          }
+        ],
+        "description": "Heap-based buffer overflow in Microsoft Windows Codecs Library allows an unauthorized attacker to execute code locally.",
+        "description_llm": "Heap-based buffer overflow in Microsoft Windows Codecs Library allows an unauthorized attacker to execute code locally.",
+        "id": "CVE-2026-58599",
+        "known_exploited": false,
+        "last_modified": "2026-10-01T16:32:47.040000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-09-08T18:17:43.797000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 7.8
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2026-09-08T18:17:43.923000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Patch",
+            "Vendor Advisory"
+          ],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-58600"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-58600",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Microsoft"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Microsoft Windows Codecs Library"
+          }
+        ],
+        "description": "Heap-based buffer overflow in Microsoft Windows Codecs Library allows an unauthorized attacker to elevate privileges locally.",
+        "description_llm": "Heap-based buffer overflow in Microsoft Windows Codecs Library allows an unauthorized attacker to elevate privileges locally.",
+        "id": "CVE-2026-58600",
+        "known_exploited": false,
+        "last_modified": "2026-10-01T16:33:41.593000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-09-08T18:17:43.923000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 7.8
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2026-09-08T18:19:19.853000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Patch",
+            "Vendor Advisory"
+          ],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-69524"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-69524",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Microsoft"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Active Directory Domain Services"
+          }
+        ],
+        "description": "Use after free in Active Directory Domain Services allows an unauthorized attacker to execute code over a network.",
+        "description_llm": "Use after free in Active Directory Domain Services allows an unauthorized attacker to execute code over a network.",
+        "id": "CVE-2026-69524",
+        "known_exploited": false,
+        "last_modified": "2026-10-01T12:37:43.357000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-09-08T18:19:19.853000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 8.1
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2026-09-08T18:19:22.437000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Patch",
+            "Vendor Advisory"
+          ],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-69541"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-69541",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Microsoft"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Virtual Hard Disk (VHD) Miniport Driver"
+          }
+        ],
+        "description": "Heap-based buffer overflow in Virtual Hard Disk (VHD) Miniport Driver allows an authorized attacker to elevate privileges locally.",
+        "description_llm": "Heap-based buffer overflow in Virtual Hard Disk (VHD) Miniport Driver allows an authorized attacker to elevate privileges locally.",
+        "id": "CVE-2026-69541",
+        "known_exploited": false,
+        "last_modified": "2026-10-01T12:47:27.050000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-09-08T18:19:22.437000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 7.8
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2026-09-08T18:19:22.927000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Patch",
+            "Vendor Advisory"
+          ],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-69546"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-69546",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Microsoft"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Active Directory Domain Services"
+          }
+        ],
+        "description": "Use after free in Active Directory Domain Services allows an unauthorized attacker to execute code over a network.",
+        "description_llm": "Use after free in Active Directory Domain Services allows an unauthorized attacker to execute code over a network.",
+        "id": "CVE-2026-69546",
+        "known_exploited": false,
+        "last_modified": "2026-10-01T12:48:17.560000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-09-08T18:19:22.927000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 8.1
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2026-09-08T18:19:23.437000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Patch",
+            "Vendor Advisory"
+          ],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-69549"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-69549",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Microsoft"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Virtual Hard Disk (VHD) Miniport Driver"
+          }
+        ],
+        "description": "Out-of-bounds read in Virtual Hard Disk (VHD) Miniport Driver allows an authorized attacker to elevate privileges locally.",
+        "description_llm": "Out-of-bounds read in Virtual Hard Disk (VHD) Miniport Driver allows an authorized attacker to elevate privileges locally.",
+        "id": "CVE-2026-69549",
+        "known_exploited": false,
+        "last_modified": "2026-10-01T12:49:08.443000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-09-08T18:19:23.437000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 7.0
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2026-09-08T18:19:27.073000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Patch",
+            "Vendor Advisory"
+          ],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-69576"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-69576",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Microsoft"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Graphic Fonts"
+          }
+        ],
+        "description": "Use after free in Graphic Fonts allows an authorized attacker to elevate privileges locally.",
+        "description_llm": "Use after free in Graphic Fonts allows an authorized attacker to elevate privileges locally.",
+        "id": "CVE-2026-69576",
+        "known_exploited": false,
+        "last_modified": "2026-10-01T12:50:03.967000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-09-08T18:19:27.073000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 7.8
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2026-09-08T18:19:29.970000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Patch",
+            "Vendor Advisory"
+          ],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-69594"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-69594",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Microsoft"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "lsasrv"
+          }
+        ],
+        "description": "Heap-based buffer overflow in Microsoft Local Security Authority Server (lsasrv) allows an authorized attacker to elevate privileges locally.",
+        "description_llm": "Heap-based buffer overflow in Microsoft Local Security Authority Server (lsasrv) allows an authorized attacker to elevate privileges locally.",
+        "id": "CVE-2026-69594",
+        "known_exploited": false,
+        "last_modified": "2026-10-01T12:50:37.567000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-09-08T18:19:29.970000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 7.8
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2026-09-09T04:17:56.480000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://www.insyde.com/security-pledge/sa-2026009/"
+        },
+        {
+          "tags": [],
+          "url": "https://www.kb.cert.org/vuls/id/553437"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-12855",
+        "verified": true
+      },
+      "vendor": {
+        "name": "HP"
+      },
+      "vulnerability": {
+        "description": "Unvalidated memory boundary could result in arbitrary code execution. The vulnerability exists in the code developed specifically for HP projects.",
+        "description_llm": "Unvalidated memory boundary could result in arbitrary code execution. The vulnerability exists in the code developed specifically for HP projects.",
+        "id": "CVE-2026-12855",
+        "known_exploited": false,
+        "last_modified": "2026-10-01T16:17:40.630000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-09-09T04:17:56.480000+00:00",
+        "references_count": 2,
+        "score": {
+          "base": 8.2
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2026-09-17T11:17:02.833000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://www.dell.com/support/kbdoc/en-us/000506586/dsa-2026-403-security-update-for-dell-openmanage-server-administrator-omsa-network-access-vulnerabilitiesv"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-81438",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Dell"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Dell OpenManage Server Administrator",
+            "version": "prior to 11.1.0.3"
+          }
+        ],
+        "description": "Dell OpenManage Server Administrator, versions prior to 11.1.0.3, contains Use of a Broken or Risky Cryptographic Algorithm vulnerability. An unauthenticated attacker with remote access could potentially exploit this vulnerability, leading to Information disclosure.",
+        "description_llm": "Dell OpenManage Server Administrator contains a Use of a Broken or Risky Cryptographic Algorithm vulnerability.",
+        "id": "CVE-2026-81438",
+        "known_exploited": false,
+        "last_modified": "2026-10-01T17:08:56.340000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-09-17T11:17:02.833000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 3.7
+        },
+        "severity": "LOW"
+      }
+    },
+    {
+      "@timestamp": "2026-09-17T11:17:02.957000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://www.dell.com/support/kbdoc/en-us/000506586/dsa-2026-403-security-update-for-dell-openmanage-server-administrator-omsa-network-access-vulnerabilitiesv"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-81439",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Dell"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Dell OpenManage Server Administrator",
+            "version": "prior to 11.1.0.3"
+          }
+        ],
+        "description": "Dell OpenManage Server Administrator, versions prior to 11.1.0.3, contains an Incorrect Authorization vulnerability. A low privileged attacker with remote access could potentially exploit this vulnerability, leading to Protection mechanism bypass.",
+        "description_llm": "Dell OpenManage Server Administrator contains an Incorrect Authorization vulnerability. A low privileged attacker with remote access could potentially exploit this vulnerability, leading to Protection mechanism bypass.",
+        "id": "CVE-2026-81439",
+        "known_exploited": false,
+        "last_modified": "2026-10-01T17:03:31.290000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-09-17T11:17:02.957000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 3.7
+        },
+        "severity": "LOW"
+      }
+    },
+    {
+      "@timestamp": "2026-09-17T11:17:03.077000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://www.dell.com/support/kbdoc/en-us/000506586/dsa-2026-403-security-update-for-dell-openmanage-server-administrator-omsa-network-access-vulnerabilitiesv"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-81474",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Dell"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Dell OpenManage Server Administrator",
+            "version": "prior to 11.1.0.3"
+          }
+        ],
+        "description": "Dell OpenManage Server Administrator, versions prior to 11.1.0.3, contains a Heap-based Buffer Overflow vulnerability. A low privileged attacker with local access could potentially exploit this vulnerability, leading to Elevation of privileges.",
+        "description_llm": "Dell OpenManage Server Administrator contains a Heap-based Buffer Overflow vulnerability. A low privileged attacker with local access could potentially exploit this vulnerability, leading to Elevation of privileges.",
+        "id": "CVE-2026-81474",
+        "known_exploited": false,
+        "last_modified": "2026-10-01T16:53:48.763000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-09-17T11:17:03.077000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 7.8
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2026-09-17T12:18:27.210000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://www.dell.com/support/kbdoc/en-us/000506586/dsa-2026-403-security-update-for-dell-openmanage-server-administrator-omsa-network-access-vulnerabilitiesv"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-81440",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Dell"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Dell OpenManage Server Administrator",
+            "version": "prior to 11.1.0.3"
+          }
+        ],
+        "description": "Dell OpenManage Server Administrator, versions prior to 11.1.0.3, contains a Use of Hard-coded Credentials vulnerability. An unauthenticated attacker with remote access could potentially exploit this vulnerability, leading to Unauthorized access.",
+        "description_llm": "Dell OpenManage Server Administrator contains a Use of Hard-coded Credentials vulnerability. An unauthenticated attacker could potentially exploit this, leading to Unauthorized access.",
+        "id": "CVE-2026-81440",
+        "known_exploited": false,
+        "last_modified": "2026-10-01T16:50:00.983000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-09-17T12:18:27.210000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 7.3
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2026-09-17T12:18:27.337000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://www.dell.com/support/kbdoc/en-us/000506586/dsa-2026-403-security-update-for-dell-openmanage-server-administrator-omsa-network-access-vulnerabilitiesv"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-81441",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Dell"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Dell OpenManage Server Administrator",
+            "version": "prior to 11.1.0.3"
+          }
+        ],
+        "description": "Dell OpenManage Server Administrator, versions prior to 11.1.0.3, contains a Missing Authentication for Critical Function vulnerability. An unauthenticated attacker with local access could potentially exploit this vulnerability, leading to Denial of service.",
+        "description_llm": "Dell OpenManage Server Administrator contains a Missing Authentication for Critical Function vulnerability. An unauthenticated attacker with local access could potentially exploit this vulnerability, leading to Denial of service.",
+        "id": "CVE-2026-81441",
+        "known_exploited": false,
+        "last_modified": "2026-10-01T16:47:36.377000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-09-17T12:18:27.337000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 4.0
+        },
+        "severity": "MEDIUM"
+      }
+    },
+    {
+      "@timestamp": "2026-09-17T12:18:27.457000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://www.dell.com/support/kbdoc/en-us/000506586/dsa-2026-403-security-update-for-dell-openmanage-server-administrator-omsa-network-access-vulnerabilitiesv"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-81475",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Dell"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Dell OpenManage Server Administrator",
+            "version": "prior to 11.1.0.3"
+          }
+        ],
+        "description": "Dell OpenManage Server Administrator, versions prior to 11.1.0.3, contains a Missing Authentication for Critical Function vulnerability. An unauthenticated attacker with remote access could potentially exploit this vulnerability, leading to Remote execution.",
+        "description_llm": "Dell OpenManage Server Administrator contains a Missing Authentication for Critical Function vulnerability. An unauthenticated attacker with remote access could potentially exploit this vulnerability, leading to Remote execution.",
+        "id": "CVE-2026-81475",
+        "known_exploited": false,
+        "last_modified": "2026-10-01T16:42:41.900000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-09-17T12:18:27.457000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 8.1
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2026-09-17T12:18:27.580000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://www.dell.com/support/kbdoc/en-us/000506586/dsa-2026-403-security-update-for-dell-openmanage-server-administrator-omsa-network-access-vulnerabilitiesv"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-81476",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Dell"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Dell OpenManage Server Administrator",
+            "version": "prior to 11.1.0.3"
+          }
+        ],
+        "description": "Dell OpenManage Server Administrator, versions prior to 11.1.0.3, contains an Improper Neutralization of Special Elements used in an OS Command ('OS Command Injection') vulnerability. An unauthenticated attacker with remote access could potentially exploit this vulnerability, leading to Remote execution.",
+        "description_llm": "Dell OpenManage Server Administrator contains an Improper Neutralization of Special Elements used in an OS Command ('OS Command Injection') vulnerability.",
+        "id": "CVE-2026-81476",
+        "known_exploited": false,
+        "last_modified": "2026-10-01T16:39:43.283000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-09-17T12:18:27.580000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 8.1
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2026-09-26T21:16:55.907000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://discuss.elastic.co/t/elasticsearch-8-19-22-9-4-7-9-5-4-security-update-esa-2026-176/390682"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-82300",
+        "verified": true
+      },
+      "vendor": {
+        "name": "elastic"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Elasticsearch"
+          }
+        ],
+        "description": "Uncontrolled Resource Consumption (CWE-400) in Elasticsearch can lead to denial of service via Excessive Allocation (CAPEC-130).",
+        "description_llm": "Uncontrolled Resource Consumption (CWE-400) in Elasticsearch can lead to denial of service via Excessive Allocation (CAPEC-130).",
+        "id": "CVE-2026-82300",
+        "known_exploited": false,
+        "last_modified": "2026-10-01T13:17:10.540000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-09-26T21:16:55.907000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 6.5
+        },
+        "severity": "MEDIUM"
+      }
+    },
+    {
+      "@timestamp": "2026-09-30T20:17:31.957000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://github.com/PaloAltoNetworks/u42-vulnerability-disclosures/commits/main/2026/PANW-2026-0002/PANW-2026-0002.md"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-103548",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Palo Alto Networks"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "MV-90 xi",
+            "version": "3.0"
+          }
+        ],
+        "description": "Improperly stored passwords in the config file in Itron MV-90 xi 3.0 allows attackers to decode the passwords and password histories to gain access to the MV-90 application as any user.",
+        "description_llm": "Improperly stored passwords in the config file in Itron MV-90 xi 3.0 allows attackers to decode the passwords and password histories to gain access to the MV-90 application as any user.",
+        "id": "CVE-2026-103548",
+        "known_exploited": false,
+        "last_modified": "2026-10-01T12:41:25.413000+00:00",
+        "poc_available": true,
+        "poc_references": [
+          "https://github.com/PaloAltoNetworks/u42-vulnerability-disclosures/commits/main/2026/PANW-2026-0002/PANW-2026-0002.md"
+        ],
+        "published": "2026-09-30T20:17:31.957000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": null
+        },
+        "severity": null
+      }
+    },
+    {
+      "@timestamp": "2026-09-30T13:17:20.247000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Mitigation",
+            "Vendor Advisory"
+          ],
+          "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-sdwan-webauth-xr8beuuU"
+        },
+        {
+          "tags": [
+            "US Government Resource"
+          ],
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-76504"
+        }
+      ],
+      "source": {
+        "discovery_url": "https://www.bleepingcomputer.com/news/security/cisco-warns-of-new-sd-wan-authentication-bypass-zero-day-exploited-in-attacks/",
+        "type": "org_rss",
+        "url": "https://www.bleepingcomputer.com/news/security/cisco-warns-of-new-sd-wan-authentication-bypass-zero-day-exploited-in-attacks/",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Cisco"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Cisco Catalyst SD-WAN Manager"
+          }
+        ],
+        "description": "A vulnerability in the API session-based authentication management of Cisco Catalyst SD-WAN Manager could allow an unauthenticated, remote attacker to access an affected system with privileges of the admin user.\r\n\r\nThis vulnerability is due to improper handling of URI encoding in an HTTP request, which allows the request to bypass an authentication rule that is intended to restrict access to a specific API endpoint. An attacker could exploit this vulnerability by sending a crafted HTTP request to the API of the affected system. A successful exploit could allow the attacker to bypass authentication and gain access to the API as the admin user.",
+        "description_llm": "A vulnerability in the API session-based authentication management of Cisco Catalyst SD-WAN Manager could allow an unauthenticated, remote attacker to access an affected system with privileges of the admin user. An attacker could exploit this vulnerability by sending a crafted HTTP request to the API of the affected system.",
+        "id": "CVE-2026-76504",
+        "known_exploited": true,
+        "last_modified": "2026-10-01T04:18:19.193000+00:00",
+        "poc_available": true,
+        "poc_references": [
+          "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-76504"
+        ],
+        "published": "2026-09-30T13:17:20.247000+00:00",
+        "references_count": 2,
+        "score": {
+          "base": 9.8
+        },
+        "severity": "CRITICAL"
+      }
+    },
+    {
+      "@timestamp": "2026-09-27T17:16:56.390000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://support.citrix.com/support-home/kbsearch/article?articleNumber=CTX697096&articleTitle=Citrix_NetScaler_ADC_and_Citrix_NetScaler_Gateway_Security_Bulletin_for_CVE_2026_88771_CVE_2026_88772_CVE_2026_88773_CVE_2026_88774_CVE_2026_88775_CVE_2026_88776_CVE_2026_88777_and_CVE_2026_88778"
+        },
+        {
+          "tags": [
+            "US Government Resource"
+          ],
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-88772"
+        }
+      ],
+      "source": {
+        "discovery_url": "https://thehackernews.com/2026/09/citrix-netscaler-cve-2026-88772-exploit.html",
+        "type": "org_rss",
+        "url": "https://thehackernews.com/2026/09/citrix-netscaler-cve-2026-88772-exploit.html",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Citrix"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "ADC",
+            "version": "before 14.1-73.37"
+          },
+          {
+            "product": "ADC",
+            "version": "before 13.1-64.23"
+          },
+          {
+            "product": "ADC",
+            "version": "before 14.1-73.37 FIPS"
+          },
+          {
+            "product": "ADC",
+            "version": "before 13.1.37.279 FIPS and NDcPP"
+          },
+          {
+            "product": "Gateway",
+            "version": "before 14.1-73.37"
+          },
+          {
+            "product": "Gateway",
+            "version": "before 13.1-64.23"
+          }
+        ],
+        "description": "Vulnerability in Citrix NetScaler ADC and Citrix NetScaler Gateway.\n\nThis issue affects ADC: before 14.1-73.37, before 13.1-64.23, before 14.1-73.37 FIPS, and before 13.1.37.279 FIPS and NDcPP; Gateway: before 14.1-73.37 and before 13.1-64.23\u00a0leading to Remote Code Execution or Denial of Service",
+        "description_llm": "Vulnerability in Citrix NetScaler ADC and Citrix NetScaler Gateway. This issue affects ADC: before 14.1-73.37, before 13.1-64.23, before 14.1-73.37 FIPS, and before 13.1.37.279 FIPS and NDcPP; Gateway: before 14.1-73.37 and before 13.1-64.23 leading to Remote Code Execution or Denial of Service",
+        "id": "CVE-2026-88772",
+        "known_exploited": true,
+        "last_modified": "2026-09-28T12:26:47.670000+00:00",
+        "poc_available": true,
+        "poc_references": [
+          "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-88772"
+        ],
+        "published": "2026-09-27T17:16:56.390000+00:00",
+        "references_count": 2,
+        "score": {
+          "base": 8.1
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2026-09-27T17:16:56.260000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://support.citrix.com/support-home/kbsearch/article?articleNumber=CTX697096"
+        },
+        {
+          "tags": [
+            "US Government Resource"
+          ],
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-88771"
+        }
+      ],
+      "source": {
+        "discovery_url": "https://thehackernews.com/2026/09/cisa-says-attackers-are-exploiting-two.html",
+        "type": "org_rss",
+        "url": "https://thehackernews.com/2026/09/cisa-says-attackers-are-exploiting-two.html",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Citrix"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "ADC",
+            "version": "before 14.1-73.37"
+          },
+          {
+            "product": "ADC",
+            "version": "before 13.1-64.23"
+          },
+          {
+            "product": "ADC",
+            "version": "before 14.1-73.37 FIPS"
+          },
+          {
+            "product": "ADC",
+            "version": "before 13.1.37.279 FIPS and NDcPP"
+          },
+          {
+            "product": "Gateway",
+            "version": "before 14.1-73.37"
+          },
+          {
+            "product": "Gateway",
+            "version": "before 13.1-64.23"
+          }
+        ],
+        "description": "Improper input validation vulnerability in Citrix NetScaler ADC and Citrix NetScaler Gateway.\n\nThis issue affects ADC: before 14.1-73.37, before 13.1-64.23, before 14.1-73.37 FIPS, and before 13.1.37.279 FIPS and NDcPP; Gateway: before 14.1-73.37 and before 13.1-64.23 leading to\u00a0an unauthenticated attacker to execute arbitrary commands.",
+        "description_llm": "Improper input validation vulnerability in Citrix NetScaler ADC and Citrix NetScaler Gateway.",
+        "id": "CVE-2026-88771",
+        "known_exploited": true,
+        "last_modified": "2026-09-29T04:18:01.603000+00:00",
+        "poc_available": true,
+        "poc_references": [
+          "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-88771"
+        ],
+        "published": "2026-09-27T17:16:56.260000+00:00",
+        "references_count": 2,
+        "score": {
+          "base": 9.8
+        },
+        "severity": "CRITICAL"
+      }
+    },
+    {
+      "@timestamp": "2026-08-11T17:18:54.080000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Patch",
+            "Vendor Advisory"
+          ],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-65660"
+        },
+        {
+          "tags": [
+            "Third Party Advisory"
+          ],
+          "url": "https://blog.previdian.com/cve-2026-65660-previdian-observes-two-stage-sharepoint-exploitation-attempts/"
+        },
+        {
+          "tags": [
+            "US Government Resource"
+          ],
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-65660"
+        }
+      ],
+      "source": {
+        "discovery_url": "https://thehackernews.com/2026/09/sharepoint-rce-and-mikrotik-routeros.html",
+        "type": "org_rss",
+        "url": "https://thehackernews.com/2026/09/sharepoint-rce-and-mikrotik-routeros.html",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Microsoft"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Office SharePoint"
+          }
+        ],
+        "description": "Improper control of generation of code ('code injection') in Microsoft Office SharePoint allows an authorized attacker to execute code over a network.",
+        "description_llm": "Improper control of generation of code ('code injection') in Microsoft Office SharePoint allows an authorized attacker to execute code over a network.",
+        "id": "CVE-2026-65660",
+        "known_exploited": true,
+        "last_modified": "2026-09-26T04:17:45.630000+00:00",
+        "poc_available": true,
+        "poc_references": [
+          "https://blog.previdian.com/cve-2026-65660-previdian-observes-two-stage-sharepoint-exploitation-attempts/",
+          "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-65660"
+        ],
+        "published": "2026-08-11T17:18:54.080000+00:00",
+        "references_count": 3,
+        "score": {
+          "base": 8.8
+        },
+        "severity": "HIGH"
+      }
+    }
+  ],
+  "sources": {
+    "cisa_kev_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+    "community_kev_url": "https://kevin.gtfkd.com/kev",
+    "network_enabled": true,
+    "nvd_api_base": "https://services.nvd.nist.gov/rest/json/cves/2.0",
+    "rss_feeds": [
+      "https://gbhackers.com/feed/",
+      "https://www.bleepingcomputer.com/feed/",
+      "https://thehackernews.com/feeds/posts/default",
+      "https://www.securityweek.com/feed",
+      "https://advisories.ncsc.nl/rss/advisories",
+      "https://filestore.fortinet.com/fortiguard/rss/ir.xml",
+      "https://www.exploit-db.com/rss.xml",
+      "https://www.zerodayinitiative.com/rss/upcoming/",
+      "https://www.zerodayinitiative.com/rss/published/"
+    ]
+  },
+  "summary": {
+    "excluded_software": 0,
+    "kev_hits": 16,
+    "modified": 58,
+    "new": 3,
+    "nvd_modified_total": 1180,
+    "nvd_published_total": 427,
+    "rss_discovered": 4,
+    "rss_hits_total": 120,
+    "total_matches": 61,
+    "vendor_skipped": 1544
+  },
+  "window": {
+    "end": "2026-10-02T08:36:02+00:00",
+    "hours": 24,
+    "start": "2026-10-01T08:36:02+00:00"
+  }
+}

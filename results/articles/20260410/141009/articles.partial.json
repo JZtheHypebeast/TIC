@@ -1,0 +1,594 @@
+{
+  "category": "articles",
+  "generated_at": "2026-04-10T12:10:09+00:00",
+  "items": [
+    {
+      "classification": "malware_campaign",
+      "classification_score": 7.0,
+      "classification_signals": [
+        "malware",
+        "campaign"
+      ],
+      "detection_artifacts": [
+        {
+          "idea": "Monitor for suspicious traffic to unverified ticketing websites, especially those with similar layouts and branding to official platforms.",
+          "name": "Unverified ticketing websites",
+          "type": "Network"
+        },
+        {
+          "idea": "Watch for links shared on social media that may lead to fake ticketing websites or phishing pages.",
+          "name": "Social media phishing",
+          "type": "Email/Cloud"
+        }
+      ],
+      "healthcare_relevance": {
+        "confidence": "low",
+        "factors": {
+          "asset_criticality": 1,
+          "cascade_risk": 1,
+          "continuity_of_care": 0,
+          "likelihood": 4,
+          "mitigation_strength": 1,
+          "patient_safety": 1
+        },
+        "formula": "((L + PS + CC + AC + CR) - M) / 20 * 100",
+        "level": "moderate",
+        "meter": "[######--------------]",
+        "score": 30
+      },
+      "iocs": [],
+      "llm": {
+        "category": "Other",
+        "countries": [
+          {
+            "confidence": 0.8,
+            "name": "Argentina",
+            "role": "victim"
+          },
+          {
+            "confidence": 0.9,
+            "name": "Brazil",
+            "role": "victim"
+          },
+          {
+            "confidence": 0.7,
+            "name": "Chile",
+            "role": "victim"
+          },
+          {
+            "confidence": 0.8,
+            "name": "Colombia",
+            "role": "victim"
+          },
+          {
+            "confidence": 0.9,
+            "name": "France",
+            "role": "victim"
+          },
+          {
+            "confidence": 0.7,
+            "name": "Mexico",
+            "role": "victim"
+          },
+          {
+            "confidence": 0.8,
+            "name": "Peru",
+            "role": "victim"
+          },
+          {
+            "confidence": 0.9,
+            "name": "Portugal",
+            "role": "victim"
+          },
+          {
+            "confidence": 0.5,
+            "name": "South Korea",
+            "role": "attributed actor"
+          },
+          {
+            "confidence": 0.8,
+            "name": "Spain",
+            "role": "victim"
+          }
+        ],
+        "cves": [],
+        "detections": [
+          {
+            "idea": "Monitor for suspicious traffic to unverified ticketing websites, especially those with similar layouts and branding to official platforms.",
+            "name": "Unverified ticketing websites",
+            "type": "Network"
+          },
+          {
+            "idea": "Watch for links shared on social media that may lead to fake ticketing websites or phishing pages.",
+            "name": "Social media phishing",
+            "type": "Email/Cloud"
+          }
+        ],
+        "financial_relevance": {
+          "label": "None",
+          "reason": "There is no mention of financial institutions or related infrastructure being targeted in the article.",
+          "score": 0
+        },
+        "iocs": [],
+        "mitre_techniques": [
+          {
+            "confidence": 0.5,
+            "id": null,
+            "name": "",
+            "reason": "The article describes a social engineering campaign, but no specific technique is clearly identifiable from the described behavior.",
+            "tactic": ""
+          }
+        ],
+        "nl_healthcare_relevance": "Not applicable",
+        "priority": {
+          "label": "Medium",
+          "reason": "The article describes a social engineering campaign exploiting fan excitement and confusion around new ticketing systems, but no concrete technical mechanism is described.",
+          "score": 30
+        },
+        "recommendations": [
+          {
+            "text": "Fans should only access official sources and be cautious of links from social media, emails, or messages when purchasing tickets.",
+            "type": "Awareness"
+          },
+          {
+            "text": "Enable transaction alerts to detect unauthorized payments early and act quickly if scammed by contacting the bank immediately and blocking or reissuing the card if needed.",
+            "type": "Technical"
+          }
+        ],
+        "source_analysis": {
+          "reason": "The article appears to be a reputable news source, but the author's expertise in cybersecurity is not explicitly stated.",
+          "source_name": "GBHackers News",
+          "source_url": "https://gbhackers.com/",
+          "trust_level": "Medium"
+        },
+        "summary": "Cybercriminals are exploiting the hype around BTS's return to the global stage by launching fake ticketing websites targeting fans worldwide.",
+        "tags": [
+          "cyber security",
+          "social engineering"
+        ],
+        "technical_analysis": "",
+        "threat_actors": [],
+        "vendors": []
+      },
+      "llm_text": "cyber security      Cyber Security News\n2   min.  Read\nFake BTS Tour Ticket Scams Target Fans Worldwide\nBy   Mayura Kathir\nApril 10, 2026\nShare\nFacebook\nTwitter\nPinterest\nWhatsApp\nCybercriminals are exploiting the massive hype around BTS\u2019s return to the global stage by launching a wave of fake ticketing websites targeting fans across multiple countries.\nThe K-pop group recently reunited after nearly four years, during which members completed mandatory military service in South Korea. Their upcoming \u201cARIRANG\u201d world tour has triggered overwhelming demand and opened the door for large-scale online scams.\nThese fake sites target fans in Argentina, Brazil, Chile, Colombia, France, Mexico, Peru, Portugal, and Spain. Most of these domains were registered in early April, just as excitement around the tour peaked.\nSecurity researchers have  identified at least 10 fraudulent domains  impersonating official BTS ticket pre-sale platforms.\nHow the scam works\nThe attackers are taking advantage of confusion around new ticketing systems introduced to prevent scalping.\nFor example, in Brazil, organizers implemented a \u201cpre-booking\u201d model in which fans reserve tickets online but pay in person. While designed to improve fairness, this system has unintentionally created an opportunity for fraud.\nScammers build websites that closely mimic official ticket portals, copying layouts, branding, and even the full purchase flow.\nThese links are mainly distributed through  social media platforms like Instagram , where fans are actively searching for ticket updates.\nOnce users land on these fake pages, they are guided through a realistic booking process. In Brazil, victims are asked to pay using PIX, a widely used instant payment system.\nSome sites also display card payment options but deliberately trigger fake errors or \u201chigh demand\u201d warnings. This pressures users into switching to PIX, where transactions are harder to reverse.\nThe funds are then transferred to mule accounts, making recovery extremely difficult.\nThis campaign is a  textbook example of social engineering . Attackers exploit urgency, excitement, and fear of missing out.\nBTS tickets are known to sell out within seconds, and scammers use this urgency to push fans into making quick, unverified payments. Combined with uncertainty around new ticketing rules, even cautious users can be deceived.\nHow to stay safe\nFans looking to purchase tickets should follow basic cybersecurity practices to avoid falling victim:\nUse only official sources. Always access ticket platforms through the official BTS tour website. Avoid clicking  links from social media , emails, or messages.\nCheck the domain name carefully. Fake sites often use subtle tricks like extra characters, unusual domain endings, or visually similar letters.\nUnderstand local ticketing rules. In Brazil, pre-sale payments are not made online. Any site requesting online payment during this phase is likely fraudulent.\nAct quickly if scammed. Contact your bank immediately and block or reissue your card if needed.\nEnable transaction alerts. Real-time notifications can help detect unauthorized payments early.\nAvoid \u201ctoo good to be true\u201d offers. Free or heavily discounted tickets are almost always scams.\nThis campaign highlights how attackers adapt quickly to major global events and fan-driven demand. As BTS returns to the spotlight, fans should stay alert and prioritize security over speed when purchasing tickets.\nFollow us on\u00a0 Google News ,\u00a0 LinkedIn , and\u00a0 X \u00a0to Get Instant Updates and Set GBH as a Preferred Source in\u00a0 Google .\nTags\ncyber security\nCyber Security News\nMayura Kathir  https://gbhackers.com/  Mayura Kathir is a cybersecurity reporter at GBHackers News, covering daily incidents including data breaches, malware attacks, cybercrime, vulnerabilities, zero-day exploits, and more.",
+      "mitre_techniques": [
+        {
+          "id": "T1204",
+          "name": "User Execution"
+        }
+      ],
+      "nl_healthcare_relevance": "Not applicable",
+      "priority": "medium",
+      "profile_context": "healthcare",
+      "published": "2026-04-10T11:17:45+00:00",
+      "raw_text": "cyber security      Cyber Security News\n2   min.  Read\nFake BTS Tour Ticket Scams Target Fans Worldwide\nBy   Mayura Kathir\nApril 10, 2026\nShare\nFacebook\nTwitter\nPinterest\nWhatsApp\nCybercriminals are exploiting the massive hype around BTS\u2019s return to the global stage by launching a wave of fake ticketing websites targeting fans across multiple countries.\nThe K-pop group recently reunited after nearly four years, during which members completed mandatory military service in South Korea. Their upcoming \u201cARIRANG\u201d world tour has triggered overwhelming demand and opened the door for large-scale online scams.\nThese fake sites target fans in Argentina, Brazil, Chile, Colombia, France, Mexico, Peru, Portugal, and Spain. Most of these domains were registered in early April, just as excitement around the tour peaked.\nSecurity researchers have  identified at least 10 fraudulent domains  impersonating official BTS ticket pre-sale platforms.\nHow the scam works\nThe attackers are taking advantage of confusion around new ticketing systems introduced to prevent scalping.\nFor example, in Brazil, organizers implemented a \u201cpre-booking\u201d model in which fans reserve tickets online but pay in person. While designed to improve fairness, this system has unintentionally created an opportunity for fraud.\nScammers build websites that closely mimic official ticket portals, copying layouts, branding, and even the full purchase flow.\nThese links are mainly distributed through  social media platforms like Instagram , where fans are actively searching for ticket updates.\nOnce users land on these fake pages, they are guided through a realistic booking process. In Brazil, victims are asked to pay using PIX, a widely used instant payment system.\nSome sites also display card payment options but deliberately trigger fake errors or \u201chigh demand\u201d warnings. This pressures users into switching to PIX, where transactions are harder to reverse.\nThe funds are then transferred to mule accounts, making recovery extremely difficult.\nThis campaign is a  textbook example of social engineering . Attackers exploit urgency, excitement, and fear of missing out.\nBTS tickets are known to sell out within seconds, and scammers use this urgency to push fans into making quick, unverified payments. Combined with uncertainty around new ticketing rules, even cautious users can be deceived.\nHow to stay safe\nFans looking to purchase tickets should follow basic cybersecurity practices to avoid falling victim:\nUse only official sources. Always access ticket platforms through the official BTS tour website. Avoid clicking  links from social media , emails, or messages.\nCheck the domain name carefully. Fake sites often use subtle tricks like extra characters, unusual domain endings, or visually similar letters.\nUnderstand local ticketing rules. In Brazil, pre-sale payments are not made online. Any site requesting online payment during this phase is likely fraudulent.\nAct quickly if scammed. Contact your bank immediately and block or reissue your card if needed.\nEnable transaction alerts. Real-time notifications can help detect unauthorized payments early.\nAvoid \u201ctoo good to be true\u201d offers. Free or heavily discounted tickets are almost always scams.\nThis campaign highlights how attackers adapt quickly to major global events and fan-driven demand. As BTS returns to the spotlight, fans should stay alert and prioritize security over speed when purchasing tickets.\nFollow us on\u00a0 Google News ,\u00a0 LinkedIn , and\u00a0 X \u00a0to Get Instant Updates and Set GBH as a Preferred Source in\u00a0 Google .\nTags\ncyber security\nCyber Security News\nMayura Kathir  https://gbhackers.com/  Mayura Kathir is a cybersecurity reporter at GBHackers News, covering daily incidents including data breaches, malware attacks, cybercrime, vulnerabilities, zero-day exploits, and more.",
+      "source": "articles_rss",
+      "source_feed": "https://gbhackers.com/feed/",
+      "source_verified": true,
+      "text_preview": "cyber security      Cyber Security News\n2   min.  Read\nFake BTS Tour Ticket Scams Target Fans Worldwide\nBy   Mayura Kathir\nApril 10, 2026\nShare\nFacebook\nTwitter\nPinterest\nWhatsApp\nCybercriminals are exploiting the massive hype around BTS\u2019s return to the global stage by launching a wave of fake ticketing websites targeting fans across multiple countries.\nThe K-pop group recently reunited after nearly four years, during which members completed mandatory military service in South Korea. Their upcoming \u201cARIRANG\u201d world tour has triggered overwhelming demand and opened the door for large-scale online scams.\nThese fake sites target fans in Argentina, Brazil, Chile, Colombia, France, Mexico, Peru, Portugal, and Spain. Most of these domains were registered in early April, just as excitement around the tour peaked.\nSecurity researchers have  identified at least 10 fraudulent domains  impersonating official BTS ticket pre-sale platforms.\nHow the scam works\nThe attackers are taking advantage of confusion around new ticketing systems introduced to prevent scalping.\nFor example, in Brazil, organizers implemented a \u201cpre-booking\u201d model in which fans reserve tickets online but pay in person. While designed to improve fairness, this system has unintentionally created an opportunity for fraud.\nScammers build websites that closely mimic official ticket portals, copying layouts, branding, and even the full purchase flow.\nThese links are mainly distributed through  social media platforms like Instagram , where fans are actively searching for ticket updates.\nOnce users land on these fake pages, they are guided through a realistic booking process. In Brazil, victims are asked to pay using PIX, a widely used instant payment system.\nSome sites also display card payment options but deliberately trigger fake errors or \u201chigh demand\u201d warnings. This pressures users into switching to PIX, where transactions are harder to reverse.\nThe funds are then transferred to mule accounts, making recovery extremely difficult.\nThis campaign is a  textbook example of social engineering . Attackers exploit urgency, excitement, and fear of missing out.\nBTS tickets are known to sell out within seconds, and sca",
+      "threat_actors": [],
+      "title": "Fake BTS Tour Ticket Scams Target Fans Worldwide",
+      "url": "https://gbhackers.com/fake-bts-tour-ticket/",
+      "vulnerabilities": []
+    },
+    {
+      "classification": "active_exploitation",
+      "classification_score": 3.0,
+      "classification_signals": [
+        "campaign"
+      ],
+      "detection_artifacts": [
+        {
+          "idea": "Monitor for suspicious activity in HR software platforms such as Workday, including manual updates to direct deposit details.",
+          "name": "General threat activity detection",
+          "type": "Endpoint"
+        },
+        {
+          "idea": "Block legacy authentication protocols and implement phishing-resistant MFA to prevent attackers from replaying stolen session tokens.",
+          "name": "Phishing-resistant MFA bypass",
+          "type": "Network"
+        }
+      ],
+      "healthcare_relevance": {
+        "confidence": "low",
+        "factors": {
+          "asset_criticality": 0,
+          "cascade_risk": 1,
+          "continuity_of_care": 0,
+          "likelihood": 1,
+          "mitigation_strength": 1,
+          "patient_safety": 1
+        },
+        "formula": "((L + PS + CC + AC + CR) - M) / 20 * 100",
+        "level": "low",
+        "meter": "[##------------------]",
+        "score": 10
+      },
+      "iocs": [],
+      "llm": {
+        "category": "Active Exploitation",
+        "countries": [
+          {
+            "confidence": 1.0,
+            "name": "Canada",
+            "role": "victim"
+          },
+          {
+            "confidence": 0.8,
+            "name": "United States",
+            "role": "victim"
+          }
+        ],
+        "cves": [],
+        "detections": [
+          {
+            "idea": "Monitor for suspicious activity in HR software platforms such as Workday, including manual updates to direct deposit details.",
+            "name": "AMOS macOS infostealer execution",
+            "type": "Endpoint"
+          },
+          {
+            "idea": "Block legacy authentication protocols and implement phishing-resistant MFA to prevent attackers from replaying stolen session tokens.",
+            "name": "Phishing-resistant MFA bypass",
+            "type": "Network"
+          }
+        ],
+        "financial_relevance": {
+          "label": "Critical",
+          "reason": "Payroll pirate attacks target businesses and individuals who regularly make wire transfers, which is a significant concern for the financial sector. The threat actor's goal is to steal salary payments, which could lead to significant financial losses.",
+          "score": 90
+        },
+        "iocs": [],
+        "mitre_techniques": [
+          {
+            "confidence": 0.9,
+            "id": "T1190",
+            "name": "Supply Chain Compromise",
+            "reason": "The attacker compromises the victim's account by hijacking their session tokens, which is a form of supply chain compromise.",
+            "tactic": "Initial Access"
+          },
+          {
+            "confidence": 0.8,
+            "id": null,
+            "name": "Business Email Compromise (BEC)",
+            "reason": "The attacker uses phishing emails to trick HR staff into updating banking information, which is a form of BEC.",
+            "tactic": "Social Engineering"
+          }
+        ],
+        "nl_healthcare_relevance": "Not applicable",
+        "priority": {
+          "label": "High",
+          "reason": "The threat actor is actively exploiting a vulnerability in Microsoft services, bypassing MFA protections and stealing salary payments from Canadian employees.",
+          "score": 80
+        },
+        "recommendations": [
+          {
+            "text": "Implement phishing-resistant MFA, block legacy authentication protocols, and revoke compromised tokens and sessions immediately if signs of compromise are detected.",
+            "type": "Technical"
+          },
+          {
+            "text": "Remove malicious inbox rules and reset MFA methods and credentials for all affected accounts.",
+            "type": "Process"
+          }
+        ],
+        "source_analysis": {
+          "reason": "BleepingComputer is a reputable source for cybersecurity news and analysis.",
+          "source_name": "BleepingComputer",
+          "source_url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-canadian-employees-targeted-in-payroll-pirate-attacks/",
+          "trust_level": "High"
+        },
+        "summary": "A financially motivated threat actor tracked as Storm-2755 is stealing Canadian employees' salary payments after hijacking their accounts in payroll pirate attacks.",
+        "tags": [
+          "ransomware",
+          "windows",
+          "cloud",
+          "phishing"
+        ],
+        "technical_analysis": "The attacker bypasses multifactor authentication (MFA) by replaying stolen session tokens, which represent a fully authenticated session. This allows them to gain access to Microsoft services without being prompted for credentials or MFA, effectively bypassing legacy MFA protections not designed to be phishing-resistant. The attacker then uses the stolen session to manually update direct deposit details in HR software platforms such as Workday.",
+        "threat_actors": [
+          {
+            "confidence": 0.9,
+            "country": null,
+            "motivation": "Financial",
+            "name": "Storm-2755",
+            "type": "Cybercrime"
+          }
+        ],
+        "vendors": [
+          {
+            "confidence": 1.0,
+            "name": "Microsoft",
+            "product": null
+          }
+        ]
+      },
+      "llm_text": "Microsoft: Canadian employees targeted in payroll pirate attacks\nBy     Sergiu Gatlan\nApril 10, 2026\n07:56 AM\n0\nA financially motivated threat actor tracked as Storm-2755 is stealing Canadian employees' salary payments after hijacking their accounts in payroll pirate attacks.\nThis allowed Storm-2755 to bypass multifactor authentication (MFA) in adversary\u2011in\u2011the\u2011middle (AiTM) attacks by replaying stolen session tokens rather than re-authenticating.\n\"Due to these tokens representing a fully authenticated session, threat actors can reuse them to gain access to Microsoft services without being prompted for credentials or MFA, effectively bypassing legacy MFA protections not designed to be phishing-resistant.\"\nStorm-2755 attack flow (Microsoft)\nAfter gaining access to an employee's account, the attacker created inbox rules that automatically moved messages from human resources staff containing the words \"direct deposit\" or \"bank\" to hidden folders, preventing the victim from seeing the correspondence.\nIn the next stage, they searched for \"payroll,\" \"HR,\" \"direct deposit,\" and \"finance,\" then sent emails to human resources staff with the subject line \"Question about direct deposit\" to trick staff into updating banking information.\n\u200bWhere social engineering failed, the attacker logged directly into HR software platforms such as Workday, using the stolen session to manually update direct deposit details.\nStorm-2755 emailing HR staff (Microsoft)\nTo harden defenses against AiTM and payroll pirate attacks, Microsoft advises defenders to block legacy authentication protocols and implement phishing-resistant MFA.\nIf any signs of compromise are detected, they should also revoke compromised tokens and sessions immediately, remove malicious inbox rules, and reset MFA methods and credentials for all affected accounts.\nIn October,  Microsoft disrupted another pirate payroll campaign  targeting Workday accounts since March 2025, in which a cybercrime gang tracked as Storm-2657 targeted university employees across the United States to hijack their salary payments.\n\u200bIn these attacks, Storm-2657 breached the targets' accounts via phishing emails and stole MFA codes using AITM tactics, which allowed the threat actors to compromise the victims' Exchange Online accounts.\nPayroll pirate attacks are a variant of  business email compromise  (BEC) scams that target businesses and individuals who regularly make wire transfers. Last year, the FBI's Internet Crime Complaint Center (IC3)  recorded  over 24,000 BEC fraud complaints, resulting in losses exceeding $3 billion, making it the second most lucrative crime type behind investment scams.\nAutomated Pentesting Covers Only 1 of 6 Surfaces.\nAutomated pentesting proves the path exists. BAS proves whether your controls stop it. Most teams run one without the other.\nThis whitepaper maps six validation surfaces, shows where coverage ends, and provides practitioners with three diagnostic questions for any tool evaluation.\nGet Your Copy Now",
+      "mitre_techniques": [
+        {
+          "id": "T1204",
+          "name": "User Execution"
+        }
+      ],
+      "nl_healthcare_relevance": "Not applicable",
+      "priority": "high",
+      "profile_context": "healthcare",
+      "published": "2026-04-10T11:56:14+00:00",
+      "raw_text": "Microsoft: Canadian employees targeted in payroll pirate attacks\nBy     Sergiu Gatlan\nApril 10, 2026\n07:56 AM\n0\nA financially motivated threat actor tracked as Storm-2755 is stealing Canadian employees' salary payments after hijacking their accounts in payroll pirate attacks.\nThis allowed Storm-2755 to bypass multifactor authentication (MFA) in adversary\u2011in\u2011the\u2011middle (AiTM) attacks by replaying stolen session tokens rather than re-authenticating.\n\"Due to these tokens representing a fully authenticated session, threat actors can reuse them to gain access to Microsoft services without being prompted for credentials or MFA, effectively bypassing legacy MFA protections not designed to be phishing-resistant.\"\nStorm-2755 attack flow (Microsoft)\nAfter gaining access to an employee's account, the attacker created inbox rules that automatically moved messages from human resources staff containing the words \"direct deposit\" or \"bank\" to hidden folders, preventing the victim from seeing the correspondence.\nIn the next stage, they searched for \"payroll,\" \"HR,\" \"direct deposit,\" and \"finance,\" then sent emails to human resources staff with the subject line \"Question about direct deposit\" to trick staff into updating banking information.\n\u200bWhere social engineering failed, the attacker logged directly into HR software platforms such as Workday, using the stolen session to manually update direct deposit details.\nStorm-2755 emailing HR staff (Microsoft)\nTo harden defenses against AiTM and payroll pirate attacks, Microsoft advises defenders to block legacy authentication protocols and implement phishing-resistant MFA.\nIf any signs of compromise are detected, they should also revoke compromised tokens and sessions immediately, remove malicious inbox rules, and reset MFA methods and credentials for all affected accounts.\nIn October,  Microsoft disrupted another pirate payroll campaign  targeting Workday accounts since March 2025, in which a cybercrime gang tracked as Storm-2657 targeted university employees across the United States to hijack their salary payments.\n\u200bIn these attacks, Storm-2657 breached the targets' accounts via phishing emails and stole MFA codes using AITM tactics, which allowed the threat actors to compromise the victims' Exchange Online accounts.\nPayroll pirate attacks are a variant of  business email compromise  (BEC) scams that target businesses and individuals who regularly make wire transfers. Last year, the FBI's Internet Crime Complaint Center (IC3)  recorded  over 24,000 BEC fraud complaints, resulting in losses exceeding $3 billion, making it the second most lucrative crime type behind investment scams.\nAutomated Pentesting Covers Only 1 of 6 Surfaces.\nAutomated pentesting proves the path exists. BAS proves whether your controls stop it. Most teams run one without the other.\nThis whitepaper maps six validation surfaces, shows where coverage ends, and provides practitioners with three diagnostic questions for any tool evaluation.\nGet Your Copy Now",
+      "source": "articles_rss",
+      "source_feed": "https://www.bleepingcomputer.com/feed/",
+      "source_verified": true,
+      "text_preview": "Microsoft: Canadian employees targeted in payroll pirate attacks\nBy     Sergiu Gatlan\nApril 10, 2026\n07:56 AM\n0\nA financially motivated threat actor tracked as Storm-2755 is stealing Canadian employees' salary payments after hijacking their accounts in payroll pirate attacks.\nThis allowed Storm-2755 to bypass multifactor authentication (MFA) in adversary\u2011in\u2011the\u2011middle (AiTM) attacks by replaying stolen session tokens rather than re-authenticating.\n\"Due to these tokens representing a fully authenticated session, threat actors can reuse them to gain access to Microsoft services without being prompted for credentials or MFA, effectively bypassing legacy MFA protections not designed to be phishing-resistant.\"\nStorm-2755 attack flow (Microsoft)\nAfter gaining access to an employee's account, the attacker created inbox rules that automatically moved messages from human resources staff containing the words \"direct deposit\" or \"bank\" to hidden folders, preventing the victim from seeing the correspondence.\nIn the next stage, they searched for \"payroll,\" \"HR,\" \"direct deposit,\" and \"finance,\" then sent emails to human resources staff with the subject line \"Question about direct deposit\" to trick staff into updating banking information.\n\u200bWhere social engineering failed, the attacker logged directly into HR software platforms such as Workday, using the stolen session to manually update direct deposit details.\nStorm-2755 emailing HR staff (Microsoft)\nTo harden defenses against AiTM and payroll pirate attacks, Microsoft advises defenders to block legacy authentication protocols and implement phishing-resistant MFA.\nIf any signs of compromise are detected, they should also revoke compromised tokens and sessions immediately, remove malicious inbox rules, and reset MFA methods and credentials for all affected accounts.\nIn October,  Microsoft disrupted another pirate payroll campaign  targeting Workday accounts since March 2025, in which a cybercrime gang tracked as Storm-2657 targeted university employees across the United States to hijack their salary payments.\n\u200bIn these attacks, Storm-2657 breached the targets' accounts via phishing emails and stole MFA codes using AITM tactics",
+      "threat_actors": [],
+      "title": "Microsoft: Canadian employees targeted in payroll pirate attacks",
+      "url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-canadian-employees-targeted-in-payroll-pirate-attacks/",
+      "vulnerabilities": []
+    },
+    {
+      "classification": "vulnerability",
+      "classification_score": 0.0,
+      "classification_signals": [],
+      "detection_artifacts": [],
+      "healthcare_relevance": {
+        "confidence": "low",
+        "factors": {
+          "asset_criticality": 0,
+          "cascade_risk": 1,
+          "continuity_of_care": 0,
+          "likelihood": 1,
+          "mitigation_strength": 3,
+          "patient_safety": 0
+        },
+        "formula": "((L + PS + CC + AC + CR) - M) / 20 * 100",
+        "level": "low",
+        "meter": "[--------------------]",
+        "score": 0
+      },
+      "iocs": [],
+      "llm": {
+        "category": "Vulnerability (no exploitation known)",
+        "countries": [
+          {
+            "confidence": 1.0,
+            "name": "Netherlands",
+            "role": "attributed actor"
+          }
+        ],
+        "cves": [],
+        "detections": [],
+        "financial_relevance": {
+          "label": "None",
+          "reason": "No financial sector impact is mentioned in the article.",
+          "score": 0
+        },
+        "iocs": [],
+        "mitre_techniques": [],
+        "nl_healthcare_relevance": "Not applicable",
+        "priority": {
+          "label": "Medium",
+          "reason": "The vulnerability can lead to full compromise of the Flexible PIC Concentrator component, but no signs of active exploitation are mentioned.",
+          "score": 30
+        },
+        "recommendations": [],
+        "source_analysis": {
+          "reason": "The NCSC is a trusted source for security advisories.",
+          "source_name": "NCSC",
+          "source_url": "https://advisories.ncsc.nl/advisory?id=NCSC-2026-0108",
+          "trust_level": "High"
+        },
+        "summary": "Juniper Networks has patched a vulnerability in their Junos OS Evolved running on PTX Series devices, which could be exploited by an attacker to escalate privileges.",
+        "tags": [
+          "vulnerability",
+          "Juniper Networks"
+        ],
+        "technical_analysis": "",
+        "threat_actors": [],
+        "vendors": [
+          {
+            "confidence": 1.0,
+            "name": "Juniper Networks",
+            "product": "Junos OS Evolved"
+          }
+        ]
+      },
+      "llm_text": "Juniper heeft een kwetsbaarheid verholpen in Junos OS Evolved draaiend op PTX Series apparaten. Een kwaadwillende kan deze kwetsbaarheid misbruiken om zijn rechten te verhogen. De kwetsbaarheid zit in de Flexible PIC Concentrators (FPC\u2019s) van Juniper Networks Junos OS Evolved op PTX-systemen. De kwetsbaarheid kan leiden tot volledige compromittering van de Flexible PIC Concentrator component. De oorzaak ligt in onvoldoende access controls binnen de Junos OS Evolved omgeving op PTX Series hardware.",
+      "mitre_techniques": [],
+      "nl_healthcare_relevance": "Not applicable",
+      "priority": "medium",
+      "profile_context": "healthcare",
+      "published": "2026-04-10T12:06:13+00:00",
+      "raw_text": "Juniper heeft een kwetsbaarheid verholpen in Junos OS Evolved draaiend op PTX Series apparaten. Een kwaadwillende kan deze kwetsbaarheid misbruiken om zijn rechten te verhogen. De kwetsbaarheid zit in de Flexible PIC Concentrators (FPC\u2019s) van Juniper Networks Junos OS Evolved op PTX-systemen. De kwetsbaarheid kan leiden tot volledige compromittering van de Flexible PIC Concentrator component. De oorzaak ligt in onvoldoende access controls binnen de Junos OS Evolved omgeving op PTX Series hardware.",
+      "source": "articles_rss",
+      "source_feed": "https://advisories.ncsc.nl/rss/advisories",
+      "source_verified": true,
+      "text_preview": "Juniper heeft een kwetsbaarheid verholpen in Junos OS Evolved draaiend op PTX Series apparaten. Een kwaadwillende kan deze kwetsbaarheid misbruiken om zijn rechten te verhogen. De kwetsbaarheid zit in de Flexible PIC Concentrators (FPC\u2019s) van Juniper Networks Junos OS Evolved op PTX-systemen. De kwetsbaarheid kan leiden tot volledige compromittering van de Flexible PIC Concentrator component. De oorzaak ligt in onvoldoende access controls binnen de Junos OS Evolved omgeving op PTX Series hardware.",
+      "threat_actors": [],
+      "title": "NCSC-2026-0108 [1.00] [M/H] Kwetsbaarheid verholpen in Juniper Networks Junos OS Evolved",
+      "url": "https://advisories.ncsc.nl/advisory?id=NCSC-2026-0108",
+      "vulnerabilities": []
+    },
+    {
+      "classification": "opinion_editorial",
+      "classification_score": 0.0,
+      "classification_signals": [],
+      "detection_artifacts": [],
+      "healthcare_relevance": {
+        "confidence": "low",
+        "factors": {
+          "asset_criticality": 0,
+          "cascade_risk": 1,
+          "continuity_of_care": 0,
+          "likelihood": 1,
+          "mitigation_strength": 1,
+          "patient_safety": 0
+        },
+        "formula": "((L + PS + CC + AC + CR) - M) / 20 * 100",
+        "level": "low",
+        "meter": "[#-------------------]",
+        "score": 5
+      },
+      "iocs": [],
+      "llm": {
+        "category": "Opinion/Editorial",
+        "countries": [],
+        "cves": [],
+        "detections": [],
+        "financial_relevance": {
+          "label": "None",
+          "reason": "",
+          "score": 0
+        },
+        "iocs": [],
+        "mitre_techniques": [],
+        "nl_healthcare_relevance": "Not applicable",
+        "priority": {
+          "label": "Informational",
+          "reason": "",
+          "score": 0
+        },
+        "recommendations": [],
+        "source_analysis": {
+          "reason": "",
+          "source_name": "IndexBox",
+          "source_url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQa1VjakxVa0E5b0x0TXZUNzR5TEgtN1luZXNMcW5EcUdaTmNHSURIVmZQdHMxbE1fbjFPNzVyblhjWWIxeTBKYkZuN1RELTh5M3lNd25idjN4aDR6T0pRWWdYZFQ1N1VXLWNYWGNndmR4VGVMbzQwcVNFMEVjUXp5V3hRWGg5NUVfM1pkdk9Dd2ROeGFyZ3VwN01Sclo1em1pMXJmcFRmcDZGajQ?oc=5",
+          "trust_level": "Low"
+        },
+        "summary": "",
+        "tags": [],
+        "technical_analysis": "",
+        "threat_actors": [],
+        "vendors": []
+      },
+      "llm_text": "Europe Surgical Wound Care Market 2026 Analysis and Forecast to 2035 \u00a0\u00a0 IndexBox",
+      "mitre_techniques": [],
+      "nl_healthcare_relevance": "Not applicable",
+      "priority": "low",
+      "profile_context": "healthcare",
+      "published": "2026-04-10T11:36:21+00:00",
+      "raw_text": "Europe Surgical Wound Care Market 2026 Analysis and Forecast to 2035 \u00a0\u00a0 IndexBox",
+      "source": "articles_rss",
+      "source_feed": "https://news.google.com/rss/search?q=(medical+device+OR+IoMT+OR+%22connected+medical+device%22)+(Europe+OR+EU+OR+European)+(vulnerability+OR+CVE+OR+advisory+OR+exploit)+when:14d&hl=en-US&gl=US&ceid=US:en",
+      "source_verified": true,
+      "text_preview": "Europe Surgical Wound Care Market 2026 Analysis and Forecast to 2035 \u00a0\u00a0 IndexBox",
+      "threat_actors": [],
+      "title": "Europe Surgical Wound Care Market 2026 Analysis and Forecast to 2035 - IndexBox",
+      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQa1VjakxVa0E5b0x0TXZUNzR5TEgtN1luZXNMcW5EcUdaTmNHSURIVmZQdHMxbE1fbjFPNzVyblhjWWIxeTBKYkZuN1RELTh5M3lNd25idjN4aDR6T0pRWWdYZFQ1N1VXLWNYWGNndmR4VGVMbzQwcVNFMEVjUXp5V3hRWGg5NUVfM1pkdk9Dd2ROeGFyZ3VwN01Sclo1em1pMXJmcFRmcDZGajQ?oc=5",
+      "vulnerabilities": []
+    },
+    {
+      "classification": "other",
+      "classification_score": 0.0,
+      "classification_signals": [],
+      "detection_artifacts": [],
+      "healthcare_relevance": {
+        "confidence": "low",
+        "factors": {
+          "asset_criticality": 0,
+          "cascade_risk": 1,
+          "continuity_of_care": 0,
+          "likelihood": 1,
+          "mitigation_strength": 1,
+          "patient_safety": 0
+        },
+        "formula": "((L + PS + CC + AC + CR) - M) / 20 * 100",
+        "level": "low",
+        "meter": "[#-------------------]",
+        "score": 5
+      },
+      "iocs": [],
+      "llm": {
+        "category": "Other",
+        "countries": [],
+        "cves": [],
+        "detections": [],
+        "financial_relevance": {
+          "label": "None",
+          "reason": "",
+          "score": 0
+        },
+        "iocs": [],
+        "mitre_techniques": [],
+        "nl_healthcare_relevance": "Not applicable",
+        "priority": {
+          "label": "Informational",
+          "reason": "",
+          "score": 0
+        },
+        "recommendations": [],
+        "source_analysis": {
+          "reason": "",
+          "source_name": "IndexBox",
+          "source_url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQRmZ6YnhkVGNwbFdxOWhjZ2IwSm1jZjMwSTEwSVhnekhKUUcyUkNLeDJEa1lpbHZYc2R5MWoydUFKbXlya3dac2NKV3VwY0xQUE9QZUY5NEhSN2NPeWpuRlVBUENUT1RMNW00T0Y1N2I1NGVGWG5sT0hYOEJSY0REZlp3TWw1Ny03X2toa1NxY09mckhwR29iaWh6bWV4Q205ZzRtT1BVa1pmd2NueDVyYmljS1RIdw?oc=5",
+          "trust_level": "Low"
+        },
+        "summary": "",
+        "tags": [],
+        "technical_analysis": "",
+        "threat_actors": [],
+        "vendors": []
+      },
+      "llm_text": "Qatar Artificial Cartilage Implant Market 2026 Analysis and Forecast to 2035 \u00a0\u00a0 IndexBox",
+      "mitre_techniques": [],
+      "nl_healthcare_relevance": "Not applicable",
+      "priority": "low",
+      "profile_context": "healthcare",
+      "published": "2026-04-10T12:08:12+00:00",
+      "raw_text": "Qatar Artificial Cartilage Implant Market 2026 Analysis and Forecast to 2035 \u00a0\u00a0 IndexBox",
+      "source": "articles_rss",
+      "source_feed": "https://news.google.com/rss/search?q=(medical+device+OR+IoMT+OR+%22connected+medical+device%22)+(Europe+OR+EU+OR+European)+(vulnerability+OR+CVE+OR+advisory+OR+exploit)+when:14d&hl=en-US&gl=US&ceid=US:en",
+      "source_verified": true,
+      "text_preview": "Qatar Artificial Cartilage Implant Market 2026 Analysis and Forecast to 2035 \u00a0\u00a0 IndexBox",
+      "threat_actors": [],
+      "title": "Qatar Artificial Cartilage Implant Market 2026 Analysis and Forecast to 2035 - IndexBox",
+      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQRmZ6YnhkVGNwbFdxOWhjZ2IwSm1jZjMwSTEwSVhnekhKUUcyUkNLeDJEa1lpbHZYc2R5MWoydUFKbXlya3dac2NKV3VwY0xQUE9QZUY5NEhSN2NPeWpuRlVBUENUT1RMNW00T0Y1N2I1NGVGWG5sT0hYOEJSY0REZlp3TWw1Ny03X2toa1NxY09mckhwR29iaWh6bWV4Q205ZzRtT1BVa1pmd2NueDVyYmljS1RIdw?oc=5",
+      "vulnerabilities": []
+    }
+  ],
+  "progress": {
+    "processed": 5,
+    "total": 5
+  },
+  "sources": {
+    "network_enabled": true,
+    "rss_feeds": [
+      "https://gbhackers.com/feed/",
+      "https://www.bleepingcomputer.com/feed/",
+      "https://thehackernews.com/feeds/posts/default",
+      "https://www.securityweek.com/feed",
+      "https://advisories.ncsc.nl/rss/advisories",
+      "https://filestore.fortinet.com/fortiguard/rss/ir.xml",
+      "https://www.exploit-db.com/rss.xml",
+      "https://www.zerodayinitiative.com/rss/upcoming/",
+      "https://www.zerodayinitiative.com/rss/published/",
+      "https://news.google.com/rss/search?q=(healthcare+OR+hospital+OR+%22medical+sector%22)+(Europe+OR+EU+OR+European)+(cyberattack+OR+cybersecurity+OR+ransomware+OR+breach+OR+incident)+when:14d&hl=en-US&gl=US&ceid=US:en",
+      "https://news.google.com/rss/search?q=(hospital+OR+healthcare)+(Europe+OR+EU+OR+European)+(ransomware+OR+%22data+breach%22+OR+phishing+OR+malware)+when:14d&hl=en-US&gl=US&ceid=US:en",
+      "https://news.google.com/rss/search?q=(hospital+OR+healthcare)+(Europe+OR+EU+OR+European)+(supplier+OR+vendor+OR+third-party+OR+cloud+OR+SaaS)+(outage+OR+ransomware+OR+breach)+when:14d&hl=en-US&gl=US&ceid=US:en",
+      "https://news.google.com/rss/search?q=(medical+device+OR+IoMT+OR+%22connected+medical+device%22)+(Europe+OR+EU+OR+European)+(vulnerability+OR+CVE+OR+advisory+OR+exploit)+when:14d&hl=en-US&gl=US&ceid=US:en",
+      "https://news.google.com/rss/search?q=(hospital+OR+healthcare)+(Europe+OR+EU+OR+European)+(DDoS+OR+disruption+OR+outage+OR+incident)+when:14d&hl=en-US&gl=US&ceid=US:en",
+      "https://news.google.com/rss/search?q=(zorg+OR+ziekenhuis+OR+gezondheidszorg)+(Europa+OR+EU+OR+Europees)+(cyberaanval+OR+ransomware+OR+datalek+OR+phishing)+when:14d&hl=nl&gl=NL&ceid=NL:nl",
+      "https://news.google.com/rss/search?q=(sant%C3%A9+OR+h%C3%B4pital)+(Europe+OR+UE+OR+europ%C3%A9en)+(cyberattaque+OR+ran%C3%A7ongiciel+OR+fuite+de+donn%C3%A9es)+when:14d&hl=fr&gl=FR&ceid=FR:fr",
+      "https://news.google.com/rss/search?q=(Krankenhaus+OR+Gesundheitswesen)+(Europa+OR+EU+OR+europ%C3%A4isch)+(Cyberangriff+OR+Ransomware+OR+Datenleck)+when:14d&hl=de&gl=DE&ceid=DE:de",
+      "https://news.google.com/rss/search?q=(sanidad+OR+hospital)+(Europa+OR+UE+OR+europeo)+(ciberataque+OR+ransomware+OR+brecha+de+datos)+when:14d&hl=es&gl=ES&ceid=ES:es",
+      "https://news.google.com/rss/search?q=(healthcare+OR+hospital)+(Europe+OR+EU+OR+European)+(NIS2+OR+ENISA+OR+NCSC+OR+regulation)+when:30d&hl=en-US&gl=US&ceid=US:en"
+    ]
+  },
+  "summary": {
+    "active_exploitation": 1,
+    "classification_counts": {
+      "active_exploitation": 1,
+      "malware_campaign": 1,
+      "opinion_editorial": 1,
+      "other": 1,
+      "vulnerability": 1
+    },
+    "deduped": 5,
+    "fetched": 906,
+    "filtered": 5,
+    "llm_enriched": 5,
+    "malware_campaign": 1,
+    "vulnerability": 1
+  },
+  "window": {
+    "end": "2026-04-10T12:10:09+00:00",
+    "hours": 1,
+    "start": "2026-04-10T11:10:09+00:00"
+  }
+}

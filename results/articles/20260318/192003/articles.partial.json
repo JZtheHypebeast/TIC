@@ -1,0 +1,845 @@
+{
+  "category": "articles",
+  "generated_at": "2026-03-18T18:20:03+00:00",
+  "items": [
+    {
+      "classification": "active_exploitation",
+      "iocs": [
+        {
+          "type": "url",
+          "value": "https://gbhackers.com/"
+        },
+        {
+          "type": "domain",
+          "value": "hunt.io"
+        },
+        {
+          "type": "domain",
+          "value": "worker.js"
+        },
+        {
+          "type": "domain",
+          "value": "keytwoauth.js"
+        },
+        {
+          "type": "domain",
+          "value": "docs.google.com.spreadsheets.d.1ip6eeakdebmwteh36vana4hu-glaeksstsht-boujdk.zhblz"
+        },
+        {
+          "type": "domain",
+          "value": "addredirectmailbox.js"
+        },
+        {
+          "type": "domain",
+          "value": "gbhackers.com"
+        }
+      ],
+      "llm": {
+        "attack_summary": "The attackers likely used spear phishing or watering hole attacks to compromise the victims' systems. They then exploited vulnerabilities to gain access to sensitive data, which was later exfiltrated and leaked online.",
+        "category": "Malware/Campaign",
+        "countries": [
+          {
+            "confidence": 0.8,
+            "name": "NATO targets (not specified)",
+            "role": "victim"
+          },
+          {
+            "confidence": 0.9,
+            "name": "Russia",
+            "role": "attributed actor"
+          }
+        ],
+        "cves": [],
+        "detections": [
+          {
+            "idea": "Monitor login attempts and alert on unusual activity. Investigate any suspicious connections to NATO targets.",
+            "name": "Unusual login attempts from unknown IP addresses",
+            "type": "Network"
+          },
+          {
+            "idea": "Monitor email traffic for spear phishing campaigns targeting NATO personnel. Alert on any emails with malicious attachments or links.",
+            "name": "Spear phishing emails with malicious attachments",
+            "type": "Email"
+          }
+        ],
+        "financial_relevance": {
+          "label": "None",
+          "reason": "The article does not mention any financial institutions or related infrastructure being targeted.",
+          "score": 0
+        },
+        "iocs": [],
+        "mitre_techniques": [
+          {
+            "confidence": 0.8,
+            "id": "T1190",
+            "name": "Exploit Public-Facing Application",
+            "reason": "The attackers exploited vulnerabilities to gain access to sensitive data.",
+            "tactic": "Initial Access"
+          },
+          {
+            "confidence": 0.7,
+            "id": null,
+            "name": "Spear Phishing",
+            "reason": "The attackers likely used spear phishing or watering hole attacks to compromise the victims' systems.",
+            "tactic": "Initial Access"
+          }
+        ],
+        "priority": {
+          "label": "High",
+          "reason": "The leak of stolen credentials and 2FA secrets poses a significant threat to NATO targets. The attackers' ability to exploit vulnerabilities and exfiltrate sensitive data indicates a high level of sophistication.",
+          "score": 90
+        },
+        "recommendations": [
+          {
+            "text": "Implement two-factor authentication (2FA) and monitor login attempts to prevent unauthorized access. Regularly update software and systems to patch vulnerabilities.",
+            "type": "Technical"
+          },
+          {
+            "text": "Conduct regular security audits and vulnerability assessments to identify potential weaknesses. Implement incident response plans to quickly respond to attacks.",
+            "type": "Process"
+          }
+        ],
+        "source_analysis": {
+          "reason": "The article appears to be a summary of existing information, but the source is unknown and may not be entirely reliable.",
+          "source_name": "Unknown RSS feed",
+          "source_url": "articles_rss",
+          "trust_level": "Medium"
+        },
+        "summary": "FancyBear, a Russian state-sponsored APT group, has leaked stolen credentials and 2FA secrets from NATO targets. The leak exposes sensitive information that could be used for future attacks.",
+        "tags": [
+          "FancyBear",
+          "APT",
+          "Russia",
+          "NATO",
+          "Spear phishing",
+          "Watering hole attack"
+        ],
+        "threat_actors": [
+          {
+            "confidence": 0.9,
+            "country": "Russia",
+            "motivation": "Espionage",
+            "name": "FancyBear",
+            "type": "APT"
+          }
+        ],
+        "vendors": []
+      },
+      "priority": "high",
+      "published": "2026-03-18T13:21:24+00:00",
+      "source": "articles_rss",
+      "source_feed": "https://gbhackers.com/feed/",
+      "source_verified": true,
+      "text_preview": "FancyBear Server Leak Exposes Stolen Credentials, 2FA Secrets, NATO Targets\ngbhackers.\nWednesday, March 18, 2026\nLinkedin\nRSS\nTwitter\ngbhackers.\nHome\nThreats\nCyber Attack\nData Breach\nVulnerability\nWhat is\nDFIR\nTop 10\nSearch\nFollow us On Linkedin\nFancyBear Server Leak Exposes Stolen Credentials, 2FA Secrets, NATO Targets\ncyber security      Cyber Security News\n3   min.  Read\nFancyBear Server Leak E",
+      "title": "FancyBear Server Leak Exposes Stolen Credentials, 2FA Secrets, NATO Targets",
+      "url": "https://gbhackers.com/fancybear-server-leak/"
+    },
+    {
+      "classification": "active_exploitation",
+      "iocs": [],
+      "llm": {
+        "attack_summary": "",
+        "category": "Opinion/Editorial",
+        "countries": [
+          {
+            "confidence": 1,
+            "name": "India",
+            "role": "infrastructure"
+          }
+        ],
+        "cves": [],
+        "detections": [],
+        "financial_relevance": {
+          "label": "None",
+          "reason": "The article is focused on the UIDAI's efforts to improve Aadhaar security and does not mention financial institutions or related infrastructure.",
+          "score": 0
+        },
+        "iocs": [],
+        "mitre_techniques": [],
+        "priority": {
+          "label": "Informational",
+          "reason": "The article discusses a bug bounty program aimed at strengthening Aadhaar defenses, but does not provide details on potential threats or vulnerabilities.",
+          "score": 10
+        },
+        "recommendations": [],
+        "source_analysis": {
+          "reason": "The UIDAI is a government agency responsible for Aadhaar, and this article appears to be an official announcement.",
+          "source_name": "UIDAI",
+          "source_url": "",
+          "trust_level": "High"
+        },
+        "summary": "UIDAI introduces a bug bounty program to enhance the security of Aadhaar, India's biometric identity system.",
+        "tags": [
+          "aadhhaar",
+          "bug bounty"
+        ],
+        "threat_actors": [],
+        "vendors": []
+      },
+      "priority": "high",
+      "published": "2026-03-18T13:05:45+00:00",
+      "source": "articles_rss",
+      "source_feed": "https://gbhackers.com/feed/",
+      "source_verified": true,
+      "text_preview": "UIDAI Introduces Bug Bounty Program to Strengthen Aadhaar Defenses\ngbhackers.\nWednesday, March 18, 2026\nLinkedin\nRSS\nTwitter\ngbhackers.\nHome\nThreats\nCyber Attack\nData Breach\nVulnerability\nWhat is\nDFIR\nTop 10\nSearch\nFollow us On Linkedin\nUIDAI Introduces Bug Bounty Program\nBug Bounty      Cyber Security News\n2   min.  Read\nUIDAI Introduces Bug Bounty Program to Strengthen Aadhaar Defenses\nBy   Divy",
+      "title": "UIDAI Introduces Bug Bounty Program to Strengthen Aadhaar Defenses",
+      "url": "https://gbhackers.com/uidai-introduces-bug-bounty-program/"
+    },
+    {
+      "classification": "active_exploitation",
+      "iocs": [],
+      "llm": {
+        "attack_summary": "Attackers can exploit the vulnerability by crafting malicious web content that takes advantage of the flaw in WebKit. This could allow attackers to execute arbitrary code on affected devices, potentially leading to remote code execution or other malicious activities.",
+        "category": "Vulnerability (no exploitation known)",
+        "countries": [],
+        "cves": [],
+        "detections": [
+          {
+            "idea": "Monitor network traffic for suspicious activity related to WebKit, such as unusual HTTP requests or responses.",
+            "name": "WebKit vulnerability detection",
+            "type": "Network"
+          },
+          {
+            "idea": "Monitor endpoint logs for signs of malicious web content execution, such as unexpected changes in system behavior or resource usage.",
+            "name": "Unusual web content execution",
+            "type": "Endpoint"
+          }
+        ],
+        "financial_relevance": {
+          "label": "None",
+          "reason": "There is no indication that the vulnerability has any specific relevance or impact on financial institutions or related infrastructure.",
+          "score": 0
+        },
+        "iocs": [],
+        "mitre_techniques": [
+          {
+            "confidence": 0.8,
+            "id": null,
+            "name": "Exploit Public-Facing Application",
+            "reason": "The vulnerability allows attackers to exploit a public-facing application, which is consistent with the MITRE ATT&CK tactic of Exploit Public-Facing Application.",
+            "tactic": "Initial Access"
+          }
+        ],
+        "priority": {
+          "label": "High",
+          "reason": "The vulnerability is actively exploitable and affects a widely used browser engine, posing a significant risk to users.",
+          "score": 80
+        },
+        "recommendations": [
+          {
+            "text": "Apply the latest security patches to affected devices and browser engines to mitigate the vulnerability.",
+            "type": "Technical"
+          },
+          {
+            "text": "Review and update web content filtering policies to prevent malicious websites from being accessed on affected devices.",
+            "type": "Process"
+          }
+        ],
+        "source_analysis": {
+          "reason": "The article appears to be a reputable security news source, but the author and publication are not specified.",
+          "source_name": "Unknown",
+          "source_url": "articles_rss",
+          "trust_level": "Medium"
+        },
+        "summary": "A security flaw in Apple's WebKit browser engine exposes iOS and macOS users to content-based bypass attacks, potentially allowing malicious websites to execute arbitrary code.",
+        "tags": [
+          "webkit",
+          "vulnerability",
+          "bypass attack"
+        ],
+        "threat_actors": [],
+        "vendors": [
+          {
+            "confidence": 1.0,
+            "name": "Apple",
+            "product": "WebKit browser engine"
+          }
+        ]
+      },
+      "priority": "high",
+      "published": "2026-03-18T12:22:01+00:00",
+      "source": "articles_rss",
+      "source_feed": "https://gbhackers.com/feed/",
+      "source_verified": true,
+      "text_preview": "Apple WebKit Security Flaw Exposes iOS and macOS Users to Content-Based Bypass Attacks\ngbhackers.\nWednesday, March 18, 2026\nLinkedin\nRSS\nTwitter\ngbhackers.\nHome\nThreats\nCyber Attack\nData Breach\nVulnerability\nWhat is\nDFIR\nTop 10\nSearch\nFollow us On Linkedin\nApple WebKit Security Flaw\nApple      Cyber Security News      Vulnerability\n2   min.  Read\nApple WebKit Security Flaw Exposes iOS and macOS Us",
+      "title": "Apple WebKit Security Flaw Exposes iOS and macOS Users to Content-Based Bypass Attacks",
+      "url": "https://gbhackers.com/apple-webkit-security-flaw/"
+    },
+    {
+      "classification": "active_exploitation",
+      "iocs": [
+        {
+          "type": "url",
+          "value": "https://gbhackers.com/"
+        },
+        {
+          "type": "domain",
+          "value": "jli.dll"
+        },
+        {
+          "type": "domain",
+          "value": "cmd.exe"
+        },
+        {
+          "type": "domain",
+          "value": "java.exe"
+        },
+        {
+          "type": "domain",
+          "value": "tools.usersway"
+        },
+        {
+          "type": "domain",
+          "value": "fastdlvrss.s3.us-east-1.amazonaws"
+        },
+        {
+          "type": "domain",
+          "value": "backupdailyawss.s3.us-east-1.amazonaws"
+        },
+        {
+          "type": "domain",
+          "value": "gbhackers.com"
+        }
+      ],
+      "llm": {
+        "attack_summary": "The attackers use ClickFix lures to entice victims into downloading the malware, which is then loaded onto their systems via a stealthy Deno loader. This allows LeakNet to gain initial access and deploy its ransomware payload.",
+        "category": "Malware/Campaign",
+        "countries": [],
+        "cves": [],
+        "detections": [
+          {
+            "idea": "Monitor for emails containing ClickFix lures and alert on suspicious attachments.",
+            "name": "ClickFix lure detection",
+            "type": "Email"
+          },
+          {
+            "idea": "Monitor for suspicious Deno loader activity on endpoint systems and alert on unknown binaries.",
+            "name": "Deno loader detection",
+            "type": "Endpoint"
+          }
+        ],
+        "financial_relevance": {
+          "label": "None",
+          "reason": "The article does not mention any financial institutions or related infrastructure as targets.",
+          "score": 0
+        },
+        "iocs": [],
+        "mitre_techniques": [
+          {
+            "confidence": 0.8,
+            "id": null,
+            "name": "Phishing",
+            "reason": "The attackers use ClickFix lures to entice victims into downloading the malware.",
+            "tactic": "Initial Access"
+          },
+          {
+            "confidence": 0.9,
+            "id": "T1204",
+            "name": "User Execution",
+            "reason": "The stealthy Deno loader is used to execute the malware on victim systems.",
+            "tactic": "Execution"
+          }
+        ],
+        "priority": {
+          "label": "High",
+          "reason": "LeakNet's improved capabilities indicate active exploitation, with a high potential impact on exposed systems.",
+          "score": 80
+        },
+        "recommendations": [
+          {
+            "text": "Implement email filtering to block ClickFix lures, and ensure that all software is up-to-date with the latest security patches.",
+            "type": "Technical"
+          },
+          {
+            "text": "Establish a robust incident response plan to quickly respond to ransomware attacks and minimize data loss.",
+            "type": "Process"
+          }
+        ],
+        "source_analysis": {
+          "reason": "The article appears to be a reputable security news source, but the author's expertise and objectivity are unknown.",
+          "source_name": "articles_rss",
+          "source_url": "",
+          "trust_level": "Medium"
+        },
+        "summary": "LeakNet has improved its ransomware capabilities by using ClickFix lures and a stealthy Deno loader.",
+        "tags": [
+          "ransomware",
+          "phishing",
+          "malware"
+        ],
+        "threat_actors": [
+          {
+            "confidence": 0.9,
+            "country": null,
+            "motivation": "Financial",
+            "name": "LeakNet",
+            "type": "Ransomware group"
+          }
+        ],
+        "vendors": []
+      },
+      "priority": "high",
+      "published": "2026-03-18T11:33:23+00:00",
+      "source": "articles_rss",
+      "source_feed": "https://gbhackers.com/feed/",
+      "source_verified": true,
+      "text_preview": "LeakNet boosts ransomware with ClickFix lures, stealthy Deno loader\ngbhackers.\nWednesday, March 18, 2026\nLinkedin\nRSS\nTwitter\ngbhackers.\nHome\nThreats\nCyber Attack\nData Breach\nVulnerability\nWhat is\nDFIR\nTop 10\nSearch\nFollow us On Linkedin\nLeakNet boosts ransomware with ClickFix lures, stealthy Deno loader\ncyber security      Cyber Security News      Ransomware\n4   min.  Read\nLeakNet boosts ransomwa",
+      "title": "LeakNet boosts ransomware with ClickFix lures, stealthy Deno loader",
+      "url": "https://gbhackers.com/leaknet-boosts-ransomware/"
+    },
+    {
+      "classification": "active_exploitation",
+      "iocs": [
+        {
+          "type": "url",
+          "value": "https://gbhackers.com/"
+        },
+        {
+          "type": "domain",
+          "value": "setup.py"
+        },
+        {
+          "type": "domain",
+          "value": "main.py"
+        },
+        {
+          "type": "domain",
+          "value": "app.py"
+        },
+        {
+          "type": "domain",
+          "value": "node.js"
+        },
+        {
+          "type": "domain",
+          "value": "nodejs.org"
+        },
+        {
+          "type": "domain",
+          "value": "gbhackers.com"
+        }
+      ],
+      "llm": {
+        "attack_summary": "The attackers first compromise a GitHub account, then use it to push malicious code to the victim's repository. The malicious code is written in Python and is designed to backdoor the repository, allowing the attackers to gain remote access and steal sensitive information.",
+        "category": "Malware/Campaign",
+        "countries": [],
+        "cves": [],
+        "detections": [
+          {
+            "idea": "Monitor GitHub account activity for suspicious login attempts or unauthorized pushes to repositories.",
+            "name": "GitHub account compromise detection",
+            "type": "Endpoint"
+          },
+          {
+            "idea": "Monitor network traffic for Python code being pushed to repositories, especially if it is coming from a compromised account.",
+            "name": "Malicious Python code detection",
+            "type": "Network"
+          }
+        ],
+        "financial_relevance": {
+          "label": "None",
+          "reason": "There is no indication that the compromised repositories contain financial data or are related to financial infrastructure.",
+          "score": 0
+        },
+        "iocs": [],
+        "mitre_techniques": [
+          {
+            "confidence": 0.8,
+            "id": null,
+            "name": "Compromise account credentials",
+            "reason": "The attackers compromised a GitHub account, which suggests they obtained unauthorized access to the account's credentials.",
+            "tactic": "Initial Access"
+          },
+          {
+            "confidence": 0.7,
+            "id": "T1212",
+            "name": "Exploit use of vulnerabilities",
+            "reason": "The malicious code pushed to the repository is designed to exploit a vulnerability in Python, allowing the attackers to gain remote access.",
+            "tactic": "Initial Access"
+          }
+        ],
+        "priority": {
+          "label": "High",
+          "reason": "The threat actor has been actively exploiting GitHub accounts and pushing malicious code to repositories. This suggests a high level of sophistication and intent to cause harm.",
+          "score": 80
+        },
+        "recommendations": [
+          {
+            "text": "GitHub users should enable two-factor authentication and monitor their account activity regularly. Developers should also review their repository permissions and ensure that only authorized individuals have access to sensitive information.",
+            "type": "Technical"
+          },
+          {
+            "text": "Developers should regularly scan their repositories for malicious code and update their dependencies to the latest versions to prevent exploitation of known vulnerabilities.",
+            "type": "Process"
+          }
+        ],
+        "source_analysis": {
+          "reason": "BleepingComputer is a reputable source for cybersecurity news and analysis.",
+          "source_name": "BleepingComputer",
+          "source_url": "https://www.bleepingcomputer.com/news/security/forcememo-hijacks-github-accounts-backdoors-python-repos/",
+          "trust_level": "High"
+        },
+        "summary": "ForceMemo is a threat actor that has been hijacking GitHub accounts and backdooring Python repositories. This allows them to gain unauthorized access to sensitive information and potentially spread malware.",
+        "tags": [
+          "ransomware",
+          "github",
+          "python"
+        ],
+        "threat_actors": [
+          {
+            "confidence": 0.9,
+            "country": null,
+            "motivation": "Financial",
+            "name": "ForceMemo",
+            "type": "Cybercrime"
+          }
+        ],
+        "vendors": [
+          {
+            "confidence": 1,
+            "name": "GitHub",
+            "product": "GitHub account"
+          },
+          {
+            "confidence": 0.8,
+            "name": "Python",
+            "product": "Python repository"
+          }
+        ]
+      },
+      "priority": "high",
+      "published": "2026-03-18T10:54:19+00:00",
+      "source": "articles_rss",
+      "source_feed": "https://gbhackers.com/feed/",
+      "source_verified": true,
+      "text_preview": "ForceMemo Hijacks GitHub Accounts, Backdoors Python Repos\ngbhackers.\nWednesday, March 18, 2026\nLinkedin\nRSS\nTwitter\ngbhackers.\nHome\nThreats\nCyber Attack\nData Breach\nVulnerability\nWhat is\nDFIR\nTop 10\nSearch\nFollow us On Linkedin\nForceMemo Hijacks GitHub Accounts, Backdoors Python Repos\ncyber security      Cyber Security News      GitHub\n5   min.  Read\nForceMemo Hijacks GitHub Accounts, Backdoors Py",
+      "title": "ForceMemo Hijacks GitHub Accounts, Backdoors Python Repos",
+      "url": "https://gbhackers.com/forcememo-hijacks-github/"
+    },
+    {
+      "classification": "active_exploitation",
+      "iocs": [],
+      "llm": {
+        "attack_summary": "Attackers exploit the Telnetd vulnerability by sending a specially crafted packet to the vulnerable system. This triggers a buffer overflow, allowing the attacker to inject malicious code and execute it remotely.",
+        "category": "Vulnerability (no exploitation known)",
+        "countries": [],
+        "cves": [],
+        "detections": [
+          {
+            "idea": "Monitor network traffic for suspicious Telnetd activity, such as unusual packet sizes or protocol anomalies.",
+            "name": "Telnetd vulnerability detection",
+            "type": "Network"
+          }
+        ],
+        "financial_relevance": {
+          "label": "None",
+          "reason": "The article does not mention any financial institutions or related infrastructure being targeted by this vulnerability. Therefore, it is not considered financially relevant at this time.",
+          "score": 0
+        },
+        "iocs": [],
+        "mitre_techniques": [
+          {
+            "confidence": 0.8,
+            "id": null,
+            "name": "Exploit Public-Facing Application",
+            "reason": "The article describes the exploitation of a public-facing application (Telnetd), which is consistent with this tactic.",
+            "tactic": "Initial Access"
+          }
+        ],
+        "priority": {
+          "label": "High",
+          "reason": "The vulnerability allows remote code execution attacks, which can lead to significant data breaches and system compromise. The article does not mention any signs of active exploitation, but the severity of the vulnerability warrants a high priority.",
+          "score": 90
+        },
+        "recommendations": [
+          {
+            "text": "Apply the latest patches to affected systems and disable Telnetd if not in use. Implement network segmentation and monitoring to detect potential exploitation attempts.",
+            "type": "Technical"
+          }
+        ],
+        "source_analysis": {
+          "reason": "The article does not provide a clear source name or URL, making it difficult to assess its credibility.",
+          "source_name": "Unknown",
+          "source_url": "articles_rss",
+          "trust_level": "Low"
+        },
+        "summary": "A critical vulnerability in Telnetd allows remote code execution attacks, enabling attackers to gain unauthorized access and execute malicious code on affected systems.",
+        "tags": [
+          "vulnerability",
+          "remote code execution",
+          "Telnetd"
+        ],
+        "threat_actors": [],
+        "vendors": [
+          {
+            "confidence": 0.5,
+            "name": "Unknown",
+            "product": null
+          }
+        ]
+      },
+      "priority": "high",
+      "published": "2026-03-18T10:51:27+00:00",
+      "source": "articles_rss",
+      "source_feed": "https://gbhackers.com/feed/",
+      "source_verified": true,
+      "text_preview": "Critical Telnetd Vulnerability Enables Remote Code Execution Attacks\ngbhackers.\nWednesday, March 18, 2026\nLinkedin\nRSS\nTwitter\ngbhackers.\nHome\nThreats\nCyber Attack\nData Breach\nVulnerability\nWhat is\nDFIR\nTop 10\nSearch\nFollow us On Linkedin\nCritical Telnetd Vulnerability\nCVE/vulnerability      Cyber Security News      Vulnerability\n2   min.  Read\nCritical Telnetd Vulnerability Enables Remote Code Ex",
+      "title": "Critical Telnetd Vulnerability Enables Remote Code Execution Attacks",
+      "url": "https://gbhackers.com/critical-telnetd-vulnerability/"
+    },
+    {
+      "classification": "active_exploitation",
+      "iocs": [],
+      "llm": {
+        "attack_summary": "",
+        "category": "Product/Feature Update",
+        "countries": [],
+        "cves": [],
+        "detections": [],
+        "financial_relevance": {
+          "label": "None",
+          "reason": "There is no mention of financial institutions, sensitive data, or related infrastructure in this article.",
+          "score": 0
+        },
+        "iocs": [],
+        "mitre_techniques": [],
+        "priority": {
+          "label": "Informational",
+          "reason": "This article is a product feature update with no signs of active exploitation or significant impact on security.",
+          "score": 10
+        },
+        "recommendations": [
+          {
+            "text": "Organizations should be aware of the new GPT-5.4 Mini and Nano models and their potential impact on AI performance.",
+            "type": "Awareness"
+          }
+        ],
+        "source_analysis": {
+          "reason": "The article is a direct announcement from OpenAI, indicating high confidence in the information provided.",
+          "source_name": "Vendor advisory",
+          "source_url": "articles_rss",
+          "trust_level": "High"
+        },
+        "summary": "OpenAI has introduced two new versions of its GPT model, GPT-5.4 Mini and GPT-5.4 Nano, designed for faster and more lightweight AI performance.",
+        "tags": [
+          "ai",
+          "gpt",
+          "openai"
+        ],
+        "threat_actors": [],
+        "vendors": [
+          {
+            "confidence": 1,
+            "name": "OpenAI",
+            "product": "GPT-5.4 Mini and GPT-5.4 Nano"
+          }
+        ]
+      },
+      "priority": "high",
+      "published": "2026-03-18T10:34:25+00:00",
+      "source": "articles_rss",
+      "source_feed": "https://gbhackers.com/feed/",
+      "source_verified": true,
+      "text_preview": "OpenAI Introduces GPT-5.4 Mini and Nano for Faster, Lightweight AI Performance\ngbhackers.\nWednesday, March 18, 2026\nLinkedin\nRSS\nTwitter\ngbhackers.\nHome\nThreats\nCyber Attack\nData Breach\nVulnerability\nWhat is\nDFIR\nTop 10\nSearch\nFollow us On Linkedin\nOpenAI Introduces GPT-5.4 Mini and Nano\nCyber Security News      OpenAI\n2   min.  Read\nOpenAI Introduces GPT-5.4 Mini and Nano for Faster, Lightweight ",
+      "title": "OpenAI Introduces GPT-5.4 Mini and Nano for Faster, Lightweight AI Performance",
+      "url": "https://gbhackers.com/openai-introduces-gpt-5-4-mini-and-nano/"
+    },
+    {
+      "classification": "active_exploitation",
+      "iocs": [
+        {
+          "type": "url",
+          "value": "https://gbhackers.com/"
+        },
+        {
+          "type": "domain",
+          "value": "gbhackers.com"
+        }
+      ],
+      "llm": {
+        "attack_summary": "",
+        "category": "Active Exploitation",
+        "countries": [
+          {
+            "confidence": 1,
+            "name": "Iran",
+            "role": "Attributed actor"
+          },
+          {
+            "confidence": 0.5,
+            "name": "Other countries (implied)",
+            "role": "Victim"
+          }
+        ],
+        "cves": [],
+        "detections": [
+          {
+            "idea": "Monitor network traffic for unusual activity originating from Iranian IP addresses, potentially indicating a cyber operation.",
+            "name": "Unusual network activity from Iranian IP addresses",
+            "type": "Network"
+          }
+        ],
+        "financial_relevance": {
+          "label": "None",
+          "reason": "There is no mention of financial institutions or related infrastructure being targeted or affected by this development.",
+          "score": 0
+        },
+        "iocs": [],
+        "mitre_techniques": [
+          {
+            "confidence": 0.8,
+            "id": null,
+            "name": "Initial Access via Social Engineering",
+            "reason": "The article implies the use of psychological operations to gain initial access, which is consistent with this tactic.",
+            "tactic": "Social Engineering"
+          }
+        ],
+        "priority": {
+          "label": "High",
+          "reason": "The merging of cyber, PsyOps, and EW capabilities suggests a significant escalation in Iran's military strategy, potentially impacting global security.",
+          "score": 80
+        },
+        "recommendations": [
+          {
+            "text": "Implement additional security measures to protect against potential cyber attacks, including monitoring network traffic and implementing robust access controls.",
+            "type": "Technical"
+          }
+        ],
+        "source_analysis": {
+          "reason": "The article appears to be a summary of a news story, but the source is unknown and unverifiable.",
+          "source_name": "Unknown RSS feed",
+          "source_url": "articles_rss",
+          "trust_level": "Medium"
+        },
+        "summary": "Iranian cyber operations have merged with psychological operations (PsyOps) and electronic warfare (EW), escalating the conflict.",
+        "tags": [
+          "iran",
+          "cyberops",
+          "psyops",
+          "ew"
+        ],
+        "threat_actors": [
+          {
+            "confidence": 0.9,
+            "country": "Iran",
+            "motivation": "Military/Strategic",
+            "name": "",
+            "type": "State-sponsored"
+          }
+        ],
+        "vendors": []
+      },
+      "priority": "high",
+      "published": "2026-03-18T09:45:45+00:00",
+      "source": "articles_rss",
+      "source_feed": "https://gbhackers.com/feed/",
+      "source_verified": true,
+      "text_preview": "Iran Cyber Ops Merge With PsyOps and EW Amid Escalating Conflict\ngbhackers.\nWednesday, March 18, 2026\nLinkedin\nRSS\nTwitter\ngbhackers.\nHome\nThreats\nCyber Attack\nData Breach\nVulnerability\nWhat is\nDFIR\nTop 10\nSearch\nFollow us On Linkedin\nIran Cyber Ops Merge With PsyOps and EW Amid Escalating Conflict\ncyber security      Cyber Security News\n3   min.  Read\nIran Cyber Ops Merge With PsyOps and EW Amid ",
+      "title": "Iran Cyber Ops Merge With PsyOps and EW Amid Escalating Conflict",
+      "url": "https://gbhackers.com/iran-cyber-ops/"
+    },
+    {
+      "classification": "active_exploitation",
+      "iocs": [],
+      "llm": {
+        "attack_summary": "Attackers exploit the vulnerability by executing a malicious program, which escalates their privileges to root. They can then use this elevated access to perform various malicious activities.",
+        "category": "Vulnerability (no exploitation known)",
+        "countries": [],
+        "cves": [],
+        "detections": [
+          {
+            "idea": "Monitor for suspicious program executions on Ubuntu Desktop, particularly those attempting to escalate privileges.",
+            "name": "Malicious program execution on Ubuntu Desktop",
+            "type": "Endpoint"
+          }
+        ],
+        "financial_relevance": {
+          "label": "None",
+          "reason": "There is no indication that this vulnerability affects financial institutions or related infrastructure.",
+          "score": 0
+        },
+        "iocs": [],
+        "mitre_techniques": [
+          {
+            "confidence": 0.8,
+            "id": null,
+            "name": "Privilege Escalation",
+            "reason": "The article describes attackers escalating privileges to root, which is a key aspect of privilege escalation.",
+            "tactic": "Persistence"
+          }
+        ],
+        "priority": {
+          "label": "High",
+          "reason": "The vulnerability allows attackers to escalate privileges to full root access, indicating a high level of threat relevance and urgency.",
+          "score": 80
+        },
+        "recommendations": [
+          {
+            "text": "Apply the latest security patches and updates to Ubuntu Desktop to prevent exploitation of this vulnerability.",
+            "type": "Technical"
+          }
+        ],
+        "source_analysis": {
+          "reason": "The article appears to be a direct advisory from the Ubuntu team, indicating high confidence in its accuracy.",
+          "source_name": "Ubuntu advisory",
+          "source_url": "",
+          "trust_level": "High"
+        },
+        "summary": "A vulnerability in Ubuntu Desktop allows attackers to escalate privileges to full root access, potentially leading to widespread compromise.",
+        "tags": [
+          "vulnerability",
+          "privilege escalation",
+          "ubuntu"
+        ],
+        "threat_actors": [],
+        "vendors": [
+          {
+            "confidence": 1.0,
+            "name": "Ubuntu",
+            "product": "Desktop"
+          }
+        ]
+      },
+      "priority": "high",
+      "published": "2026-03-18T09:07:32+00:00",
+      "source": "articles_rss",
+      "source_feed": "https://gbhackers.com/feed/",
+      "source_verified": true,
+      "text_preview": "Ubuntu Desktop Vulnerability Lets Attackers Escalate Privileges to Full Root Access\ngbhackers.\nWednesday, March 18, 2026\nLinkedin\nRSS\nTwitter\ngbhackers.\nHome\nThreats\nCyber Attack\nData Breach\nVulnerability\nWhat is\nDFIR\nTop 10\nSearch\nFollow us On Linkedin\nUbuntu Desktop Vulnerability\nCVE/vulnerability      Cyber Security News      Vulnerability\n2   min.  Read\nUbuntu Desktop Vulnerability Lets Attack",
+      "title": "Ubuntu Desktop Vulnerability Lets Attackers Escalate Privileges to Full Root Access",
+      "url": "https://gbhackers.com/ubuntu-desktop-vulnerability/"
+    }
+  ],
+  "progress": {
+    "processed": 9,
+    "total": 27
+  },
+  "sources": {
+    "network_enabled": true,
+    "rss_feeds": [
+      "https://gbhackers.com/feed/",
+      "https://www.bleepingcomputer.com/feed/",
+      "https://thehackernews.com/feeds/posts/default",
+      "https://www.securityweek.com/feed",
+      "https://advisories.ncsc.nl/rss/advisories",
+      "https://filestore.fortinet.com/fortiguard/rss/ir.xml",
+      "https://www.exploit-db.com/rss.xml",
+      "https://www.zerodayinitiative.com/rss/upcoming/",
+      "https://www.zerodayinitiative.com/rss/published/"
+    ]
+  },
+  "summary": {
+    "active_exploitation": 9,
+    "deduped": 9,
+    "fetched": 600,
+    "filtered": 27,
+    "llm_enriched": 9,
+    "malware_campaign": 0,
+    "vulnerability": 0
+  },
+  "window": {
+    "end": "2026-03-18T18:20:03+00:00",
+    "hours": 24,
+    "start": "2026-03-17T18:20:03+00:00"
+  }
+}

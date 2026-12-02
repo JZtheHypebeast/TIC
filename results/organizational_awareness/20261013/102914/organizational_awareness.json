@@ -1,0 +1,1494 @@
+{
+  "category": "organizational_awareness",
+  "generated_at": "2026-10-13T08:29:14+00:00",
+  "items": [
+    {
+      "@timestamp": "2026-10-12T17:17:14.570000+00:00",
+      "modified_only": false,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://github.com/unclecode/crawl4ai/security/advisories/GHSA-f77g-77vp-r96v"
+        },
+        {
+          "tags": [],
+          "url": "https://www.vulncheck.com/advisories/crawl4ai-before-0.9.4-blind-ssrf-via-robotsparser-can-fetch-robots-txt-fetch"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_published",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-109239",
+        "verified": true
+      },
+      "vendor": {
+        "name": "docker"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Crawl4AI",
+            "version": "before 0.9.4"
+          }
+        ],
+        "description": "Crawl4AI before 0.9.4 contains a blind server-side request forgery vulnerability in RobotsParser.can_fetch that lets unauthenticated attackers bypass Docker server egress controls. Attackers can enable check_robots_txt and use redirects or DNS rebinding to reach internal, loopback, or cloud-metadata addresses for service discovery.",
+        "description_llm": "Crawl4AI before 0.9.4 contains a blind server-side request forgery vulnerability in RobotsParser.can_fetch that lets unauthenticated attackers bypass Docker server egress controls.",
+        "id": "CVE-2026-109239",
+        "known_exploited": false,
+        "last_modified": "2026-10-12T17:17:14.570000+00:00",
+        "poc_available": true,
+        "poc_references": [
+          "https://github.com/unclecode/crawl4ai/security/advisories/GHSA-f77g-77vp-r96v"
+        ],
+        "published": "2026-10-12T17:17:14.570000+00:00",
+        "references_count": 2,
+        "score": {
+          "base": 5.3
+        },
+        "severity": "MEDIUM"
+      }
+    },
+    {
+      "@timestamp": "2026-10-12T17:17:18.630000+00:00",
+      "modified_only": false,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://github.com/ImageMagick/ImageMagick/commit/45bb7328b36c163234f5ccb7f1d494b7c4c8c775"
+        },
+        {
+          "tags": [],
+          "url": "https://github.com/ImageMagick/ImageMagick/security/advisories/GHSA-3429-f84m-8qhw"
+        },
+        {
+          "tags": [],
+          "url": "https://github.com/ImageMagick/ImageMagick6/commit/30499e67801ee8a0e70817d28b861b8616d72555"
+        },
+        {
+          "tags": [],
+          "url": "https://www.vulncheck.com/advisories/imagemagick-before-6.9.13-57-and-7-x-before-7.1.2-32-code-injection-via-cip-encoder"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_published",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-109266",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Cisco"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "ImageMagick",
+            "version": "before 6.9.13-57"
+          },
+          {
+            "product": "ImageMagick",
+            "version": "before 7.1.2-32"
+          }
+        ],
+        "description": "ImageMagick before 6.9.13-57 and 7.x before 7.1.2-32 contains an XML injection vulnerability in the CIP encoder, which does not properly escape input-derived data when writing Cisco IP Phone XML output. Attackers can supply a crafted file that, when converted to CIP format, injects arbitrary markup into the generated XML.",
+        "description_llm": "ImageMagick contains an XML injection vulnerability in the CIP encoder, which does not properly escape input-derived data when writing Cisco IP Phone XML output.",
+        "id": "CVE-2026-109266",
+        "known_exploited": false,
+        "last_modified": "2026-10-12T17:17:18.630000+00:00",
+        "poc_available": true,
+        "poc_references": [
+          "https://github.com/ImageMagick/ImageMagick/commit/45bb7328b36c163234f5ccb7f1d494b7c4c8c775",
+          "https://github.com/ImageMagick/ImageMagick/security/advisories/GHSA-3429-f84m-8qhw",
+          "https://github.com/ImageMagick/ImageMagick6/commit/30499e67801ee8a0e70817d28b861b8616d72555"
+        ],
+        "published": "2026-10-12T17:17:18.630000+00:00",
+        "references_count": 4,
+        "score": {
+          "base": 5.3
+        },
+        "severity": "MEDIUM"
+      }
+    },
+    {
+      "@timestamp": "2026-10-12T21:17:22.213000+00:00",
+      "modified_only": false,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://github.com/0xJacky/nginx-ui/commit/23d1934099b05b2a01589b48129dc3d3159d91c2"
+        },
+        {
+          "tags": [],
+          "url": "https://github.com/0xJacky/nginx-ui/releases/tag/v2.4.1"
+        },
+        {
+          "tags": [],
+          "url": "https://github.com/0xJacky/nginx-ui/security/advisories/GHSA-76pm-mq2q-9gcr"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_published",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-84317",
+        "verified": true
+      },
+      "vendor": {
+        "name": "docker"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Nginx UI",
+            "version": "prior to 2.4.1"
+          }
+        ],
+        "description": "Nginx UI is a web user interface for the Nginx web server. Prior to 2.4.1, internal/config/validation.go (ValidateConfigFile) is a security control that blocks dangerous nginx directives \u2014 js_*, perl_*, load_module of the njs/perl modules, and user root. It is enforced on three of the four config-write paths: api/config/add.go, api/config/modify.go, and mcp/config/config_modify.go. The fourth path \u2014 the MCP tool nginx_config_add (mcp/config/config_add.go) \u2014 does NOT call it: it writes the caller-supplied content straight to disk and reloads nginx. An authenticated MCP caller (or an MCP agent induced via prompt injection) can therefore inject exactly the directives the control is meant to block, leading to nginx code execution on deployments where the njs/perl module is available (e.g. the official Docker image). This issue is fixed in version 2.4.1.",
+        "description_llm": "An authenticated MCP caller can inject directives leading to nginx code execution on deployments where the njs/perl module is available.",
+        "id": "CVE-2026-84317",
+        "known_exploited": false,
+        "last_modified": "2026-10-12T21:17:22.213000+00:00",
+        "poc_available": true,
+        "poc_references": [
+          "https://github.com/0xJacky/nginx-ui/commit/23d1934099b05b2a01589b48129dc3d3159d91c2",
+          "https://github.com/0xJacky/nginx-ui/releases/tag/v2.4.1",
+          "https://github.com/0xJacky/nginx-ui/security/advisories/GHSA-76pm-mq2q-9gcr"
+        ],
+        "published": "2026-10-12T21:17:22.213000+00:00",
+        "references_count": 3,
+        "score": {
+          "base": 8.8
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2025-10-01T17:15:39.140000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-cv-xss-rwRAKAJ9"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-20357",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Cisco"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Cisco Cyber Vision Center"
+          }
+        ],
+        "description": "A vulnerability in the web-based management interface of Cisco Cyber Vision Center could allow an authenticated, remote attacker to conduct cross-site scripting (XSS) attacks against a user of the interface.\r\n\r\nThis vulnerability is due to insufficient validation of user-supplied input by the web-based management interface of an affected system. An attacker could exploit this vulnerability by injecting malicious code into specific pages of the interface. A successful exploit could allow the attacker to execute arbitrary script code in the context of the affected interface or access sensitive, browser-based information.\r\nTo exploit this vulnerability, the attacker must have valid administrative credentials that allow access to the Reports page. By default, all pre-defined users have this access, as do any custom users that are configured to allow access to the Reports page.",
+        "description_llm": "A vulnerability in the web-based management interface of Cisco Cyber Vision Center could allow an authenticated, remote attacker to conduct cross-site scripting (XSS) attacks against a user of the interface.",
+        "id": "CVE-2025-20357",
+        "known_exploited": false,
+        "last_modified": "2026-10-12T15:10:00.207000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2025-10-01T17:15:39.140000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 5.4
+        },
+        "severity": "MEDIUM"
+      }
+    },
+    {
+      "@timestamp": "2025-10-01T17:15:39.320000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-cucm-stored-xss-Fnj66YLy"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-20361",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Cisco"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Cisco Unified Communications Manager"
+          },
+          {
+            "product": "Cisco Unified Communications Manager Session Management Edition"
+          }
+        ],
+        "description": "A vulnerability in the web-based management interface of Cisco Unified Communications Manager (Unified CM) and Cisco Unified Communications Manager Session Management Edition (Unified CM SME) could allow an authenticated, remote attacker to conduct a cross-site scripting (XSS) attack against a user of the interface.\r\n\r\nThis vulnerability exists because the web-based management interface does not properly validate user-supplied input. An attacker could exploit this vulnerability by injecting malicious code into specific pages of the interface. A successful exploit could allow the attacker to execute arbitrary script code in the context of the affected interface or access sensitive, browser-based information. To exploit this vulnerability, the attacker must have valid administrative credentials.",
+        "description_llm": "A vulnerability in the web-based management interface of Cisco Unified Communications Manager (Unified CM) and Cisco Unified Communications Manager Session Management Edition (Unified CM SME) could allow an authenticated, remote attacker to conduct a cross-site scripting (XSS) attack against a user of the interface.",
+        "id": "CVE-2025-20361",
+        "known_exploited": false,
+        "last_modified": "2026-10-12T15:10:00.207000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2025-10-01T17:15:39.320000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 4.8
+        },
+        "severity": "MEDIUM"
+      }
+    },
+    {
+      "@timestamp": "2025-10-01T19:15:34.440000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://support.hp.com/us-en/document/ish_13048717-13048785-16/hpsbgn04053"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-10578",
+        "verified": true
+      },
+      "vendor": {
+        "name": "HP"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "HP Support Assistant",
+            "version": "prior to 9.47.41.0"
+          }
+        ],
+        "description": "A potential security vulnerability has been identified in the HP Support Assistant for versions prior to 9.47.41.0. The vulnerability could potentially allow a local attacker to escalate privileges via an arbitrary file write.",
+        "description_llm": "A potential security vulnerability has been identified in the HP Support Assistant for versions prior to 9.47.41.0. The vulnerability could potentially allow a local attacker to escalate privileges via an arbitrary file write.",
+        "id": "CVE-2025-10578",
+        "known_exploited": false,
+        "last_modified": "2026-10-12T15:10:00.207000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2025-10-01T19:15:34.440000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 7.8
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2025-10-01T22:15:31.683000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Issue Tracking",
+            "Patch"
+          ],
+          "url": "https://github.com/LukeGus/Termix/pull/221"
+        },
+        {
+          "tags": [
+            "Exploit",
+            "Vendor Advisory"
+          ],
+          "url": "https://github.com/LukeGus/Termix/security/advisories/GHSA-92cw-877q-6r94"
+        },
+        {
+          "tags": [
+            "Exploit",
+            "Vendor Advisory"
+          ],
+          "url": "https://github.com/LukeGus/Termix/security/advisories/GHSA-92cw-877q-6r94"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-59951",
+        "verified": true
+      },
+      "vendor": {
+        "name": "docker"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Termix",
+            "version": "1.5.0"
+          },
+          {
+            "product": "Termix",
+            "version": "below 1.6.0"
+          }
+        ],
+        "description": "Termix is a web-based server management platform with SSH terminal, tunneling, and file editing capabilities. The official Docker image  for Termix versions 1.5.0 and below, due to being configured with an Nginx reverse proxy, causes the backend to retrieve the proxy's IP instead of the client's IP when using the req.ip method. This results in isLocalhost always returning True. Consequently, the /ssh/db/host/internal endpoint can be accessed directly without login or authentication. This endpoint records the system's stored SSH host information, including addresses, usernames, and passwords, posing an extremely high security risk. Users who use the official Termix docker image, build their own image using the official dockerfile, or utilize reverse proxy functionality will be affected by this vulnerability. This issue is fixed in version 1.6.0.",
+        "description_llm": "Termix is a web-based server management platform with SSH terminal, tunneling, and file editing capabilities. The official Docker image for Termix versions 1.5.0 and below causes the backend to retrieve the proxy's IP instead of the client's IP when using the req.ip method, resulting in an extremely high security risk.",
+        "id": "CVE-2025-59951",
+        "known_exploited": false,
+        "last_modified": "2026-10-12T15:10:00.207000+00:00",
+        "poc_available": true,
+        "poc_references": [
+          "https://github.com/LukeGus/Termix/pull/221",
+          "https://github.com/LukeGus/Termix/security/advisories/GHSA-92cw-877q-6r94"
+        ],
+        "published": "2025-10-01T22:15:31.683000+00:00",
+        "references_count": 3,
+        "score": {
+          "base": 9.1
+        },
+        "severity": "CRITICAL"
+      }
+    },
+    {
+      "@timestamp": "2025-10-02T10:15:38.427000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Exploit",
+            "Vendor Advisory"
+          ],
+          "url": "https://github.com/canonical/lxd/security/advisories/GHSA-p8hw-rfjg-689h"
+        },
+        {
+          "tags": [
+            "Exploit",
+            "Vendor Advisory"
+          ],
+          "url": "https://github.com/canonical/lxd/security/advisories/GHSA-p8hw-rfjg-689h"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-54286",
+        "verified": true
+      },
+      "vendor": {
+        "name": "canonical"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "LXD",
+            "version": ">= 5.0"
+          }
+        ],
+        "description": "Cross-Site Request Forgery (CSRF) in LXD-UI in Canonical LXD versions >= 5.0 on Linux allows an attacker to create and start container instances without user consent via crafted HTML form submissions exploiting client certificate authentication.",
+        "description_llm": "Cross-Site Request Forgery (CSRF) in LXD-UI in Canonical LXD versions >= 5.0 on Linux allows an attacker to create and start container instances without user consent via crafted HTML form submissions exploiting client certificate authentication.",
+        "id": "CVE-2025-54286",
+        "known_exploited": false,
+        "last_modified": "2026-10-12T15:10:00.207000+00:00",
+        "poc_available": true,
+        "poc_references": [
+          "https://github.com/canonical/lxd/security/advisories/GHSA-p8hw-rfjg-689h"
+        ],
+        "published": "2025-10-02T10:15:38.427000+00:00",
+        "references_count": 2,
+        "score": {
+          "base": 8.8
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2025-10-02T10:15:38.707000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Exploit",
+            "Vendor Advisory"
+          ],
+          "url": "https://github.com/canonical/lxd/security/advisories/GHSA-w2hg-2v4p-vmh6"
+        },
+        {
+          "tags": [
+            "Exploit",
+            "Vendor Advisory"
+          ],
+          "url": "https://github.com/canonical/lxd/security/advisories/GHSA-w2hg-2v4p-vmh6"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-54287",
+        "verified": true
+      },
+      "vendor": {
+        "name": "canonical"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "LXD",
+            "version": ">= 4.0"
+          }
+        ],
+        "description": "Template Injection in instance snapshot creation component in Canonical LXD (>= 4.0) allows an attacker with instance configuration \npermissions to read arbitrary files on the host system via specially crafted snapshot pattern templates using the Pongo2 template engine.",
+        "description_llm": "Template Injection in instance snapshot creation component in Canonical LXD allows an attacker to read arbitrary files on the host system via specially crafted snapshot pattern templates.",
+        "id": "CVE-2025-54287",
+        "known_exploited": false,
+        "last_modified": "2026-10-12T15:10:00.207000+00:00",
+        "poc_available": true,
+        "poc_references": [
+          "https://github.com/canonical/lxd/security/advisories/GHSA-w2hg-2v4p-vmh6"
+        ],
+        "published": "2025-10-02T10:15:38.707000+00:00",
+        "references_count": 2,
+        "score": {
+          "base": 6.5
+        },
+        "severity": "MEDIUM"
+      }
+    },
+    {
+      "@timestamp": "2025-10-02T10:15:38.887000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Exploit",
+            "Vendor Advisory"
+          ],
+          "url": "https://github.com/canonical/lxd/security/advisories/GHSA-7232-97c6-j525"
+        },
+        {
+          "tags": [
+            "Exploit",
+            "Vendor Advisory"
+          ],
+          "url": "https://github.com/canonical/lxd/security/advisories/GHSA-7232-97c6-j525"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-54288",
+        "verified": true
+      },
+      "vendor": {
+        "name": "canonical"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "LXD",
+            "version": "4.0 and above"
+          }
+        ],
+        "description": "Information Spoofing in devLXD Server in Canonical LXD versions 4.0 and above on Linux container platforms allows attackers with root privileges within any container to impersonate other containers and obtain their metadata, configuration, and device information via spoofed process names in the command line.",
+        "description_llm": "Information Spoofing in devLXD Server in Canonical LXD versions 4.0 and above on Linux container platforms allows attackers with root privileges within any container to impersonate other containers and obtain their metadata, configuration, and device information via spoofed process names in the command line.",
+        "id": "CVE-2025-54288",
+        "known_exploited": false,
+        "last_modified": "2026-10-12T15:10:00.207000+00:00",
+        "poc_available": true,
+        "poc_references": [
+          "https://github.com/canonical/lxd/security/advisories/GHSA-7232-97c6-j525"
+        ],
+        "published": "2025-10-02T10:15:38.887000+00:00",
+        "references_count": 2,
+        "score": {
+          "base": 6.8
+        },
+        "severity": "MEDIUM"
+      }
+    },
+    {
+      "@timestamp": "2025-10-02T10:15:39.053000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Exploit",
+            "Vendor Advisory"
+          ],
+          "url": "https://github.com/canonical/lxd/security/advisories/GHSA-3g72-chj4-2228"
+        },
+        {
+          "tags": [
+            "Exploit",
+            "Vendor Advisory"
+          ],
+          "url": "https://github.com/canonical/lxd/security/advisories/GHSA-3g72-chj4-2228"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-54289",
+        "verified": true
+      },
+      "vendor": {
+        "name": "canonical"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "LXD",
+            "version": "<6.5"
+          }
+        ],
+        "description": "Privilege Escalation in operations API in Canonical LXD <6.5 on multiple platforms allows attacker with read permissions to hijack terminal or console sessions and execute arbitrary commands via WebSocket connection hijacking format",
+        "description_llm": "Privilege Escalation in operations API in Canonical LXD <6.5 on multiple platforms allows attacker with read permissions to hijack terminal or console sessions and execute arbitrary commands via WebSocket connection hijacking format",
+        "id": "CVE-2025-54289",
+        "known_exploited": false,
+        "last_modified": "2026-10-12T15:10:00.207000+00:00",
+        "poc_available": true,
+        "poc_references": [
+          "https://github.com/canonical/lxd/security/advisories/GHSA-3g72-chj4-2228"
+        ],
+        "published": "2025-10-02T10:15:39.053000+00:00",
+        "references_count": 2,
+        "score": {
+          "base": 8.1
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2025-10-02T10:15:39.227000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Exploit",
+            "Vendor Advisory"
+          ],
+          "url": "https://github.com/canonical/lxd/security/advisories/GHSA-p3x5-mvmp-5f35"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-54290",
+        "verified": true
+      },
+      "vendor": {
+        "name": "canonical"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "LXD",
+            "version": "before 6.5"
+          },
+          {
+            "product": "LXD",
+            "version": "5.21.4"
+          }
+        ],
+        "description": "Information disclosure in image export API in Canonical LXD before 6.5 and 5.21.4 on Linux allows network attackers to determine project existence without authentication via crafted requests using wildcard fingerprints.",
+        "description_llm": "Information disclosure in image export API in Canonical LXD before 6.5 and 5.21.4 on Linux allows network attackers to determine project existence without authentication via crafted requests using wildcard fingerprints.",
+        "id": "CVE-2025-54290",
+        "known_exploited": false,
+        "last_modified": "2026-10-12T15:10:00.207000+00:00",
+        "poc_available": true,
+        "poc_references": [
+          "https://github.com/canonical/lxd/security/advisories/GHSA-p3x5-mvmp-5f35"
+        ],
+        "published": "2025-10-02T10:15:39.227000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 5.3
+        },
+        "severity": "MEDIUM"
+      }
+    },
+    {
+      "@timestamp": "2025-10-02T10:15:39.387000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Exploit",
+            "Vendor Advisory"
+          ],
+          "url": "https://github.com/canonical/lxd/security/advisories/GHSA-xch9-h8qw-85c7"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-54291",
+        "verified": true
+      },
+      "vendor": {
+        "name": "canonical"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "LXD",
+            "version": "before 6.5"
+          },
+          {
+            "product": "LXD",
+            "version": "5.21.4"
+          }
+        ],
+        "description": "Information disclosure in images API in Canonical LXD before 6.5 and 5.21.4 on all platforms allows unauthenticated remote attackers to determine project existence via differing HTTP status code responses.",
+        "description_llm": "Information disclosure in images API in Canonical LXD before 6.5 and 5.21.4 on all platforms allows unauthenticated remote attackers to determine project existence via differing HTTP status code responses.",
+        "id": "CVE-2025-54291",
+        "known_exploited": false,
+        "last_modified": "2026-10-12T15:10:00.207000+00:00",
+        "poc_available": true,
+        "poc_references": [
+          "https://github.com/canonical/lxd/security/advisories/GHSA-xch9-h8qw-85c7"
+        ],
+        "published": "2025-10-02T10:15:39.387000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 5.3
+        },
+        "severity": "MEDIUM"
+      }
+    },
+    {
+      "@timestamp": "2025-10-02T10:15:39.567000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Exploit",
+            "Vendor Advisory"
+          ],
+          "url": "https://github.com/canonical/lxd/security/advisories/GHSA-7425-4qpj-v4w3"
+        },
+        {
+          "tags": [
+            "Exploit",
+            "Vendor Advisory"
+          ],
+          "url": "https://github.com/canonical/lxd/security/advisories/GHSA-7425-4qpj-v4w3"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-54292",
+        "verified": true
+      },
+      "vendor": {
+        "name": "canonical"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "LXD-UI",
+            "version": "before 6.5"
+          },
+          {
+            "product": "LXD-UI",
+            "version": "5.21.4"
+          }
+        ],
+        "description": "Path traversal in Canonical LXD LXD-UI versions before 6.5 and 5.21.4 on all platforms allows remote authenticated attackers to access or modify unintended resources via crafted resource names embedded in URL paths.",
+        "description_llm": "Path traversal in Canonical LXD LXD-UI versions before 6.5 and 5.21.4 on all platforms allows remote authenticated attackers to access or modify unintended resources via crafted resource names embedded in URL paths.",
+        "id": "CVE-2025-54292",
+        "known_exploited": false,
+        "last_modified": "2026-10-12T15:10:00.207000+00:00",
+        "poc_available": true,
+        "poc_references": [
+          "https://github.com/canonical/lxd/security/advisories/GHSA-7425-4qpj-v4w3"
+        ],
+        "published": "2025-10-02T10:15:39.567000+00:00",
+        "references_count": 2,
+        "score": {
+          "base": 4.6
+        },
+        "severity": "MEDIUM"
+      }
+    },
+    {
+      "@timestamp": "2025-10-02T11:15:30.540000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Exploit",
+            "Vendor Advisory"
+          ],
+          "url": "https://github.com/canonical/lxd/security/advisories/GHSA-472f-vmf2-pr3h"
+        },
+        {
+          "tags": [
+            "Exploit",
+            "Vendor Advisory"
+          ],
+          "url": "https://github.com/canonical/lxd/security/advisories/GHSA-472f-vmf2-pr3h"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-54293",
+        "verified": true
+      },
+      "vendor": {
+        "name": "canonical"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "LXD",
+            "version": "5.0 LTS"
+          }
+        ],
+        "description": "Path Traversal in the log file retrieval function in Canonical LXD 5.0 LTS on Linux allows authenticated remote attackers to read arbitrary files on the host system via crafted log file names or symbolic links.",
+        "description_llm": "Canonical LXD 5.0 LTS on Linux allows authenticated remote attackers to read arbitrary files on the host system via crafted log file names or symbolic links.",
+        "id": "CVE-2025-54293",
+        "known_exploited": false,
+        "last_modified": "2026-10-12T15:10:00.207000+00:00",
+        "poc_available": true,
+        "poc_references": [
+          "https://github.com/canonical/lxd/security/advisories/GHSA-472f-vmf2-pr3h"
+        ],
+        "published": "2025-10-02T11:15:30.540000+00:00",
+        "references_count": 2,
+        "score": {
+          "base": 6.5
+        },
+        "severity": "MEDIUM"
+      }
+    },
+    {
+      "@timestamp": "2026-06-17T14:17:31.467000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://citrix.cloud.com/"
+        },
+        {
+          "tags": [],
+          "url": "https://github.com/mandeepsohal/CVE-2025-66391/blob/main/Exploit.md"
+        },
+        {
+          "tags": [],
+          "url": "https://github.com/mandeepsohal/CVE-2025-66391/blob/main/Exploit.md"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-66391",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Citrix"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Citrix Cloud",
+            "version": "through 2025-11-10"
+          }
+        ],
+        "description": "In Citrix Cloud through 2025-11-10, an account with read-only access can trigger the beginning of a workflow for write operations, e.g., the system will send a one-time password to an attacker-controlled email address when the attacker attempts to reset the password of a user account.",
+        "description_llm": "An account with read-only access can trigger the beginning of a workflow for write operations, e.g., the system will send a one-time password to an attacker-controlled email address when the attacker attempts to reset the password of a user account.",
+        "id": "CVE-2025-66391",
+        "known_exploited": false,
+        "last_modified": "2026-10-12T22:10:00.247000+00:00",
+        "poc_available": true,
+        "poc_references": [
+          "https://github.com/mandeepsohal/CVE-2025-66391/blob/main/Exploit.md"
+        ],
+        "published": "2026-06-17T14:17:31.467000+00:00",
+        "references_count": 3,
+        "score": {
+          "base": 8.8
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2026-06-19T14:16:21.570000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Exploit",
+            "Third Party Advisory"
+          ],
+          "url": "https://github.com/hyunjungg/CVE-2025-62821"
+        },
+        {
+          "tags": [
+            "Exploit",
+            "Third Party Advisory"
+          ],
+          "url": "https://github.com/hyunjungg/CVE-2025-62821"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-62821",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Microsoft"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "HEIF Image Extensions",
+            "version": "1.2.22.0"
+          }
+        ],
+        "description": "Microsoft HEIF Image Extensions 1.2.22.0 has an out-of-bounds read because CHEIFItemInfoEntry_GetDataSize can return success while leaving the reported data size as 0. This causes a caller to make a 1-byte allocation. Later, CopyPixels computes copy_size = stride * abs(roi_height) but does not check the source buffer length before a memmove call.",
+        "description_llm": "Microsoft HEIF Image Extensions 1.2.22.0 has an out-of-bounds read because CHEIFItemInfoEntry_GetDataSize can return success while leaving the reported data size as 0. This causes a caller to make a 1-byte allocation. Later, CopyPixels computes copy_size = stride * abs(roi_height) but does not check the source buffer length before a memmove call.",
+        "id": "CVE-2025-62821",
+        "known_exploited": false,
+        "last_modified": "2026-10-12T22:10:00.247000+00:00",
+        "poc_available": true,
+        "poc_references": [
+          "https://github.com/hyunjungg/CVE-2025-62821"
+        ],
+        "published": "2026-06-19T14:16:21.570000+00:00",
+        "references_count": 2,
+        "score": {
+          "base": 9.1
+        },
+        "severity": "CRITICAL"
+      }
+    },
+    {
+      "@timestamp": "2026-07-21T14:16:32.797000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://github.com/bountyyfi/Azure-APIM-Cross-Tenant-Signup-Bypass"
+        },
+        {
+          "tags": [],
+          "url": "https://github.com/bountyyfi/Azure-APIM-Cross-Tenant-Signup-Bypass/security/advisories/GHSA-vcwf-73jp-r7mv"
+        },
+        {
+          "tags": [],
+          "url": "https://github.com/bountyyfi/Azure-APIM-Cross-Tenant-Signup-Bypass"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-66390",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Microsoft"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Azure API Management",
+            "version": "through 2025-10-17"
+          }
+        ],
+        "description": "In Microsoft Azure API Management through 2025-10-17, when self-service signup (username/password Basic Authentication) is enabled in Tenant A, an attacker can reuse the registration flow by changing the hostname or tenant identifier to Tenant B, even when Tenant B has signup disabled at the UI level. In other words, disabling signup in the UI does not disable the underlying API endpoint (which still accepts cross-tenant requests based on the Host header). NOTE: The supplier states that they evaluated the report and determined it did not cross a security boundary (i.e., the observed behavior was a configuration/state issue rather than an exploitable product vulnerability affecting tenant isolation). NOTE: The supplier evaluated this report and determined that it did not cross a security boundary (i.e., the observed behavior was a configuration/state issue rather than an exploitable product vulnerability affecting tenant isolation).",
+        "description_llm": "An attacker can reuse the registration flow by changing the hostname or tenant identifier, even when signup is disabled at the UI level.",
+        "id": "CVE-2025-66390",
+        "known_exploited": false,
+        "last_modified": "2026-10-12T19:10:00.217000+00:00",
+        "poc_available": true,
+        "poc_references": [
+          "https://github.com/bountyyfi/Azure-APIM-Cross-Tenant-Signup-Bypass",
+          "https://github.com/bountyyfi/Azure-APIM-Cross-Tenant-Signup-Bypass/security/advisories/GHSA-vcwf-73jp-r7mv"
+        ],
+        "published": "2026-07-21T14:16:32.797000+00:00",
+        "references_count": 3,
+        "score": {
+          "base": 9.8
+        },
+        "severity": "CRITICAL"
+      }
+    },
+    {
+      "@timestamp": "2026-08-21T21:17:01.350000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://github.com/microsoft/UFO/commit/3851c5d4e17c2865c56a94a6530692bf6e7a9b02"
+        },
+        {
+          "tags": [],
+          "url": "https://github.com/microsoft/UFO/releases/tag/v3.0.8"
+        },
+        {
+          "tags": [],
+          "url": "https://github.com/microsoft/UFO/security/advisories/GHSA-vf4c-mf32-gf2h"
+        },
+        {
+          "tags": [],
+          "url": "https://github.com/microsoft/UFO/security/advisories/GHSA-vf4c-mf32-gf2h"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-62316",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Microsoft"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "ufo",
+            "version": "prior to 3.0.8"
+          }
+        ],
+        "description": "Microsoft UFO open-source framework for intelligent automation across devices and platforms. Prior to 3.0.8, ufo/client/mcp/http_servers/linux_mcp_server.py binds a FastMCP streamable HTTP server to localhost:8010 but does not validate the Host, Origin, or Sec-Fetch-Site headers. An attacker-controlled web page can use DNS rebinding to reach the local /mcp endpoint, enumerate tool schemas through tools/list, and invoke execute_command with a valid UFO_MCP_API_KEY to read files or execute allowed operating system commands as the victim's user. This issue is fixed in version 3.0.8.",
+        "description_llm": "Prior to 3.0.8, the ufo/client/mcp/http_servers/linux_mcp_server.py binds a FastMCP streamable HTTP server to localhost:8010 but does not validate the Host, Origin, or Sec-Fetch-Site headers, allowing an attacker to enumerate tool schemas and invoke execute_command.",
+        "id": "CVE-2026-62316",
+        "known_exploited": false,
+        "last_modified": "2026-10-12T16:10:00.220000+00:00",
+        "poc_available": true,
+        "poc_references": [
+          "https://github.com/microsoft/UFO/commit/3851c5d4e17c2865c56a94a6530692bf6e7a9b02",
+          "https://github.com/microsoft/UFO/releases/tag/v3.0.8",
+          "https://github.com/microsoft/UFO/security/advisories/GHSA-vf4c-mf32-gf2h"
+        ],
+        "published": "2026-08-21T21:17:01.350000+00:00",
+        "references_count": 4,
+        "score": {
+          "base": 8.8
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2026-08-22T23:16:22.923000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://gist.github.com/nedlir/e4f52f88a757f02c67db1fd5dd70d732"
+        },
+        {
+          "tags": [],
+          "url": "https://github.com/Tecnativa/docker-socket-proxy"
+        },
+        {
+          "tags": [],
+          "url": "https://github.com/Tecnativa/docker-socket-proxy/blob/v0.5.0/haproxy.cfg#L49-L61"
+        },
+        {
+          "tags": [],
+          "url": "https://github.com/Tecnativa/docker-socket-proxy/issues/182"
+        },
+        {
+          "tags": [],
+          "url": "https://github.com/Tecnativa/docker-socket-proxy/pull/183"
+        },
+        {
+          "tags": [],
+          "url": "https://www.vulncheck.com/advisories/docker-socket-proxy-through-insufficient-access-control-granularity-exposes-container-filesystems"
+        },
+        {
+          "tags": [],
+          "url": "https://github.com/Tecnativa/docker-socket-proxy/issues/182"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-78122",
+        "verified": true
+      },
+      "vendor": {
+        "name": "docker"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "docker-socket-proxy"
+          }
+        ],
+        "description": "docker-socket-proxy fails to properly gate read endpoints in the /containers Docker API namespace when the CONTAINERS environment variable is set. Attackers can use GET requests to /containers/{id}/archive, /containers/{id}/export, /containers/{id}/logs, and /containers/{id}/top to read arbitrary files and download entire container filesystems as tar archives.",
+        "description_llm": "docker-socket-proxy fails to properly gate read endpoints in the /containers Docker API namespace when the CONTAINERS environment variable is set. Attackers can use GET requests to /containers/{id}/archive, /containers/{id}/export, /containers/{id}/logs, and /containers/{id}/top to read arbitrary files and download entire container filesystems as tar archives.",
+        "id": "CVE-2026-78122",
+        "known_exploited": false,
+        "last_modified": "2026-10-12T16:10:00.220000+00:00",
+        "poc_available": true,
+        "poc_references": [
+          "https://gist.github.com/nedlir/e4f52f88a757f02c67db1fd5dd70d732",
+          "https://github.com/Tecnativa/docker-socket-proxy",
+          "https://github.com/Tecnativa/docker-socket-proxy/blob/v0.5.0/haproxy.cfg#L49-L61",
+          "https://github.com/Tecnativa/docker-socket-proxy/issues/182",
+          "https://github.com/Tecnativa/docker-socket-proxy/pull/183"
+        ],
+        "published": "2026-08-22T23:16:22.923000+00:00",
+        "references_count": 7,
+        "score": {
+          "base": 7.4
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2026-08-24T11:16:39.780000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://spring.io/security/cve-2026-59295"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-59295",
+        "verified": true
+      },
+      "vendor": {
+        "name": "VMware"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Micrometer",
+            "version": "1.17.0"
+          },
+          {
+            "product": "Micrometer",
+            "version": "1.16.0 - 1.16.6"
+          },
+          {
+            "product": "Micrometer",
+            "version": "1.15.0 - 1.15.12"
+          },
+          {
+            "product": "Micrometer",
+            "version": "1.14.0 - 1.14.16"
+          },
+          {
+            "product": "Micrometer",
+            "version": "1.9.18 and earlier"
+          }
+        ],
+        "description": "It is possible for outbound HTTP requests using a Micrometer-instrumented client to cause a denial-of-service (DoS) condition due to an unbounded memory leak.\nMicrometer 1.17.0\nMicrometer 1.16.0 - 1.16.6\nMicrometer 1.15.0 - 1.15.12\nMicrometer 1.14.0 - 1.14.16\nMicrometer 1.9.18 and earlier",
+        "description_llm": "It is possible for outbound HTTP requests using a Micrometer-instrumented client to cause a denial-of-service (DoS) condition due to an unbounded memory leak.",
+        "id": "CVE-2026-59295",
+        "known_exploited": false,
+        "last_modified": "2026-10-12T15:10:00.207000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-08-24T11:16:39.780000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 5.9
+        },
+        "severity": "MEDIUM"
+      }
+    },
+    {
+      "@timestamp": "2026-08-24T16:16:54.967000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://ciphersecuritylabs.com/papers/rooted-in-trust-breaking-hp-easy-starts-macos-privilege-boundaries/"
+        },
+        {
+          "tags": [],
+          "url": "https://support.hp.com/us-en/document/ish_15512340-15512362-16/hpsbpi04124"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-12554",
+        "verified": true
+      },
+      "vendor": {
+        "name": "HP"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "HP Easy Start for macOS",
+            "version": "prior to 2.16.7.260722"
+          }
+        ],
+        "description": "Potential security vulnerabilities have been identified in HP Easy Start for macOS, versions prior to 2.16.7.260722. These potential vulnerabilities may lead to escalation of privilege. HP is releasing updates to mitigate these potential vulnerabilities.",
+        "description_llm": "Potential security vulnerabilities have been identified in HP Easy Start for macOS, versions prior to 2.16.7.260722. These potential vulnerabilities may lead to escalation of privilege.",
+        "id": "CVE-2026-12554",
+        "known_exploited": false,
+        "last_modified": "2026-10-12T15:10:00.207000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-08-24T16:16:54.967000+00:00",
+        "references_count": 2,
+        "score": {
+          "base": null
+        },
+        "severity": null
+      }
+    },
+    {
+      "@timestamp": "2026-08-24T16:16:55.130000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://ciphersecuritylabs.com/papers/rooted-in-trust-breaking-hp-easy-starts-macos-privilege-boundaries/"
+        },
+        {
+          "tags": [],
+          "url": "https://support.hp.com/us-en/document/ish_15512340-15512362-16/hpsbpi04124"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-12555",
+        "verified": true
+      },
+      "vendor": {
+        "name": "HP"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "HP Easy Start for macOS",
+            "version": "prior to 2.16.7.260722"
+          }
+        ],
+        "description": "Potential security vulnerabilities have been identified in HP Easy Start for macOS, versions prior to 2.16.7.260722. These potential vulnerabilities may lead to escalation of privilege. HP is releasing updates to mitigate these potential vulnerabilities.",
+        "description_llm": "Potential security vulnerabilities have been identified in HP Easy Start for macOS, versions prior to 2.16.7.260722. These potential vulnerabilities may lead to escalation of privilege.",
+        "id": "CVE-2026-12555",
+        "known_exploited": false,
+        "last_modified": "2026-10-12T15:10:00.207000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-08-24T16:16:55.130000+00:00",
+        "references_count": 2,
+        "score": {
+          "base": null
+        },
+        "severity": null
+      }
+    },
+    {
+      "@timestamp": "2026-08-24T16:16:55.263000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://ciphersecuritylabs.com/papers/rooted-in-trust-breaking-hp-easy-starts-macos-privilege-boundaries/"
+        },
+        {
+          "tags": [],
+          "url": "https://support.hp.com/us-en/document/ish_15512340-15512362-16/hpsbpi04124"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-12556",
+        "verified": true
+      },
+      "vendor": {
+        "name": "HP"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "HP Easy Start for macOS",
+            "version": "prior to 2.16.7.260722"
+          }
+        ],
+        "description": "Potential security vulnerabilities have been identified in HP Easy Start for macOS, versions prior to 2.16.7.260722. These potential vulnerabilities may lead to escalation of privilege. HP is releasing updates to mitigate these potential vulnerabilities.",
+        "description_llm": "Potential security vulnerabilities have been identified in HP Easy Start for macOS, versions prior to 2.16.7.260722. These potential vulnerabilities may lead to escalation of privilege.",
+        "id": "CVE-2026-12556",
+        "known_exploited": false,
+        "last_modified": "2026-10-12T15:10:00.207000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-08-24T16:16:55.263000+00:00",
+        "references_count": 2,
+        "score": {
+          "base": null
+        },
+        "severity": null
+      }
+    },
+    {
+      "@timestamp": "2026-08-24T20:16:51.990000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://www.dell.com/support/kbdoc/en-us/000496575/dsa-2026-350-security-update-for-dell-thinos-10-for-multiple-vulnerabilities"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-61419",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Dell"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Dell ThinOS 10",
+            "version": "prior to 2605_10.2518"
+          }
+        ],
+        "description": "Dell ThinOS 10, versions prior to 2605_10.2518, contain an Improper Access Control vulnerability. A low privileged attacker with local access could potentially exploit this vulnerability, leading to Unauthorized access.",
+        "description_llm": "Dell ThinOS 10 contains an Improper Access Control vulnerability. A low privileged attacker with local access could potentially exploit this vulnerability, leading to Unauthorized access.",
+        "id": "CVE-2026-61419",
+        "known_exploited": false,
+        "last_modified": "2026-10-12T15:10:00.207000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-08-24T20:16:51.990000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 7.8
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2026-08-24T20:16:55.677000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://www.dell.com/support/kbdoc/en-us/000501826/dsa-2026-280-security-update-for-dell-client-platform-bios-for-an-improper-link-resolution-before-file-access-link-following-vulnerability"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-63693",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Dell"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Client BIOS"
+          }
+        ],
+        "description": "Dell Client BIOS contains an Improper Link Resolution Before File Access ('Link Following') vulnerability. A low privileged attacker with local access could potentially exploit this vulnerability, leading to Arbitrary Write",
+        "description_llm": "Dell Client BIOS contains an Improper Link Resolution Before File Access ('Link Following') vulnerability. A low privileged attacker with local access could potentially exploit this vulnerability, leading to Arbitrary Write",
+        "id": "CVE-2026-63693",
+        "known_exploited": false,
+        "last_modified": "2026-10-12T21:10:00.227000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-08-24T20:16:55.677000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 6.6
+        },
+        "severity": "MEDIUM"
+      }
+    },
+    {
+      "@timestamp": "2026-10-09T23:16:54.157000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://security.netapp.com/advisory/NTAP-20261009-0026"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-22061",
+        "verified": true
+      },
+      "vendor": {
+        "name": "NetApp"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Trident",
+            "version": "v25.02.1"
+          },
+          {
+            "product": "Trident",
+            "version": "v26.06.1"
+          }
+        ],
+        "description": "Trident versions v25.02.1 through v26.06.1 are susceptible to a vulnerability that could allow an authenticated attacker with access to debug logs to view LUKS passphrases or SMB Active Directory credentials.",
+        "description_llm": "Trident versions v25.02.1 through v26.06.1 are susceptible to a vulnerability that could allow an authenticated attacker with access to debug logs to view LUKS passphrases or SMB Active Directory credentials.",
+        "id": "CVE-2026-22061",
+        "known_exploited": false,
+        "last_modified": "2026-10-12T23:17:37.367000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-10-09T23:16:54.157000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": null
+        },
+        "severity": null
+      }
+    },
+    {
+      "@timestamp": "2026-10-05T22:16:58.423000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://jira.atlassian.com/browse/BAM-26567"
+        },
+        {
+          "tags": [],
+          "url": "https://jira.atlassian.com/browse/BSERV-20604"
+        },
+        {
+          "tags": [],
+          "url": "https://jira.atlassian.com/browse/CONFSERVER-104488"
+        },
+        {
+          "tags": [],
+          "url": "https://jira.atlassian.com/browse/CRUC-8741"
+        },
+        {
+          "tags": [],
+          "url": "https://jira.atlassian.com/browse/CWD-6610"
+        },
+        {
+          "tags": [],
+          "url": "https://jira.atlassian.com/browse/FE-7583"
+        },
+        {
+          "tags": [],
+          "url": "https://jira.atlassian.com/browse/JRASERVER-79546"
+        },
+        {
+          "tags": [],
+          "url": "https://jira.atlassian.com/browse/JSDSERVER-16809"
+        },
+        {
+          "tags": [],
+          "url": "https://github.com/watchtowrlabs/watchTowr-vs-Atlassian-CVE-2026-21589"
+        }
+      ],
+      "source": {
+        "discovery_url": "https://thehackernews.com/2026/10/atlassian-data-center-flaw-draws.html",
+        "type": "org_rss",
+        "url": "https://thehackernews.com/2026/10/atlassian-data-center-flaw-draws.html",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Atlassian"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Bitbucket Data Center",
+            "version": ">= 4.6.0"
+          },
+          {
+            "product": "Confluence Data Center",
+            "version": ">= 5.10.0"
+          },
+          {
+            "product": "Crowd Data Center",
+            "version": ">= 2.11.0"
+          },
+          {
+            "product": "Jira Software Data Center",
+            "version": ">= 7.1.0"
+          },
+          {
+            "product": "Jira Service Management Data Center",
+            "version": ">= 3.1.0"
+          },
+          {
+            "product": "Bamboo Data Center",
+            "version": ">= 7.0.1"
+          },
+          {
+            "product": "Crucible",
+            "version": "4.9.15"
+          },
+          {
+            "product": "Fisheye",
+            "version": "4.9.15"
+          }
+        ],
+        "description": "This is a vulnerability in Bitbucket Data Center, Confluence Data Center, Jira Service Management Data Center, Jira Software Data Center, Bamboo Data Center. Crowd Data Center, Crucible and Fisheye. This Arbitrary File Access vulnerability allows an unauthenticated attacker to access specific files within the web application root directory in affected versions. Exploitation requires prior knowledge of the target file's exact name and path; this vulnerability does not allow attackers to enumerate or list directory contents. In some configurations, there may be some sensitive files that make this highly severe. This vulnerability allows an unauthenticated remote attacker to access specific files within the web application root directory in affected versions. The vulnerability must be addressed for affected versions of: -- Bitbucket Data Center, introduced in version >= 4.6.0, fix versions: 9.4.26, 10.2.8, 10.5.1 -- Confluence Data Center, introduced in version >= 5.10.0, fix versions 9.2.26, 10.2.19 -- Crowd Data Center, introduced in version >= 2.11.0, fix versions 6.3.7, 7.0.3, 7.1.7, 7.2.4 -- Jira Software Data Center, introduced in version >= 7.1.0, fix versions 9.12.40, 10.3.26, 11.3.12 -- Jira Service Management Data Center, introduced in version >= 3.1.0, fix versions 5.12.40, 10.3.26, 11.3.12 -- Bamboo Data Center >= 7.0.1, fix versions 10.2.24, 12.1.12 -- Crucible, fix versions 4.9.15 -- Fisheye, fix version 4.9.15 -- Exploitation requires prior knowledge of the target file's exact name and path. The vulnerability does not include the capability to enumerate or list directory contents.",
+        "description_llm": "This is a vulnerability in Bitbucket Data Center, Confluence Data Center, Jira Service Management Data Center, Jira Software Data Center, Bamboo Data Center, Crowd Data Center, Crucible and Fisheye. This Arbitrary File Access vulnerability allows an unauthenticated attacker to access specific files within the web application root directory in affected versions.",
+        "id": "CVE-2026-21589",
+        "known_exploited": false,
+        "last_modified": "2026-10-07T13:17:22.273000+00:00",
+        "poc_available": true,
+        "poc_references": [
+          "https://github.com/watchtowrlabs/watchTowr-vs-Atlassian-CVE-2026-21589"
+        ],
+        "published": "2026-10-05T22:16:58.423000+00:00",
+        "references_count": 9,
+        "score": {
+          "base": null
+        },
+        "severity": null
+      }
+    }
+  ],
+  "sources": {
+    "cisa_kev_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+    "community_kev_url": "https://kevin.gtfkd.com/kev",
+    "network_enabled": true,
+    "nvd_api_base": "https://services.nvd.nist.gov/rest/json/cves/2.0",
+    "rss_feeds": [
+      "https://gbhackers.com/feed/",
+      "https://www.bleepingcomputer.com/feed/",
+      "https://thehackernews.com/feeds/posts/default",
+      "https://www.securityweek.com/feed",
+      "https://advisories.ncsc.nl/rss/advisories",
+      "https://filestore.fortinet.com/fortiguard/rss/ir.xml",
+      "https://www.exploit-db.com/rss.xml",
+      "https://www.zerodayinitiative.com/rss/upcoming/",
+      "https://www.zerodayinitiative.com/rss/published/"
+    ]
+  },
+  "summary": {
+    "excluded_software": 0,
+    "kev_hits": 0,
+    "modified": 25,
+    "new": 3,
+    "nvd_modified_total": 1529,
+    "nvd_published_total": 693,
+    "rss_discovered": 1,
+    "rss_hits_total": 120,
+    "total_matches": 28,
+    "vendor_skipped": 2200
+  },
+  "window": {
+    "end": "2026-10-13T08:29:14+00:00",
+    "hours": 24,
+    "start": "2026-10-12T08:29:14+00:00"
+  }
+}

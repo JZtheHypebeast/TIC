@@ -1,0 +1,2489 @@
+{
+  "category": "organizational_awareness",
+  "generated_at": "2026-04-01T11:00:01+00:00",
+  "items": [
+    {
+      "@timestamp": "2026-03-30T16:16:04.557000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://docs.crewai.com/en/tools/ai-ml/codeinterpretertool"
+        },
+        {
+          "tags": [],
+          "url": "https://www.kb.cert.org/vuls/id/221883"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_published",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-2275",
+        "verified": true
+      },
+      "vendor": {
+        "name": "docker"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "SandboxPython"
+          }
+        ],
+        "description": "The CrewAI CodeInterpreter tool falls back to SandboxPython when it cannot reach Docker, which can enable RCE through arbitrary C function calling.",
+        "description_llm": "The CrewAI CodeInterpreter tool falls back to SandboxPython when it cannot reach Docker, enabling RCE.",
+        "id": "CVE-2026-2275",
+        "known_exploited": false,
+        "last_modified": "2026-03-31T18:16:46.573000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-03-30T16:16:04.557000+00:00",
+        "references_count": 2,
+        "score": {
+          "base": 9.6
+        },
+        "severity": "CRITICAL"
+      }
+    },
+    {
+      "@timestamp": "2026-03-30T16:16:04.877000+00:00",
+      "modified_only": false,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://www.kb.cert.org/vuls/id/221883"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_published",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-2287",
+        "verified": true
+      },
+      "vendor": {
+        "name": "docker"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Docker"
+          }
+        ],
+        "description": "CrewAI does not properly check that Docker is still running during runtime, and will fall back to a sandbox setting that allows for RCE exploitation.",
+        "description_llm": "CrewAI does not properly check that Docker is still running during runtime, and will fall back to a sandbox setting that allows for RCE exploitation.",
+        "id": "CVE-2026-2287",
+        "known_exploited": false,
+        "last_modified": "2026-03-30T16:16:04.877000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-03-30T16:16:04.877000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": null
+        },
+        "severity": null
+      }
+    },
+    {
+      "@timestamp": "2026-03-31T03:15:57.523000+00:00",
+      "modified_only": false,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://github.com/moby/moby/releases/tag/docker-v29.3.1"
+        },
+        {
+          "tags": [],
+          "url": "https://github.com/moby/moby/security/advisories/GHSA-pxq6-2prw-chj9"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_published",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-33997",
+        "verified": true
+      },
+      "vendor": {
+        "name": "docker"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Moby",
+            "version": "<=29.3.1"
+          }
+        ],
+        "description": "Moby is an open source container framework. Prior to version 29.3.1, a security vulnerability has been detected that allows plugins privilege validation to be bypassed during docker plugin install. Due to an error in the daemon's privilege comparison logic, the daemon may incorrectly accept a privilege set that differs from the one approved by the user. Plugins that request exactly one privilege are also affected, because no comparison is performed at all. This issue has been patched in version 29.3.1.",
+        "description_llm": "A security vulnerability allows plugins privilege validation to be bypassed during docker plugin install due to an error in the daemon's privilege comparison logic.",
+        "id": "CVE-2026-33997",
+        "known_exploited": false,
+        "last_modified": "2026-03-31T03:15:57.523000+00:00",
+        "poc_available": true,
+        "poc_references": [
+          "https://github.com/moby/moby/releases/tag/docker-v29.3.1",
+          "https://github.com/moby/moby/security/advisories/GHSA-pxq6-2prw-chj9"
+        ],
+        "published": "2026-03-31T03:15:57.523000+00:00",
+        "references_count": 2,
+        "score": {
+          "base": 6.8
+        },
+        "severity": "MEDIUM"
+      }
+    },
+    {
+      "@timestamp": "2026-03-31T03:15:58.220000+00:00",
+      "modified_only": false,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://code.forgejo.org/forgejo/runner/issues/294"
+        },
+        {
+          "tags": [],
+          "url": "https://github.com/nektos/act/commit/c28c27e141e8b54f9853de82f421ee09846751f7"
+        },
+        {
+          "tags": [],
+          "url": "https://github.com/nektos/act/releases/tag/v0.2.86"
+        },
+        {
+          "tags": [],
+          "url": "https://github.com/nektos/act/security/advisories/GHSA-x34h-54cw-9825"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_published",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-34042",
+        "verified": true
+      },
+      "vendor": {
+        "name": "docker"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "act",
+            "version": "<=0.2.85"
+          }
+        ],
+        "description": "act is a project which allows for local running of github actions. Prior to version 0.2.86, act's built in actions/cache server listens to connections on all interfaces and allows anyone who can connect to it including someone anywhere on the internet to create caches with arbitrary keys and retrieve all existing caches. If they can predict which cache keys will be used by local actions, they can create malicious caches containing whatever files they please most likely allowing arbitrary remote code execution within the docker container. This issue has been patched in version 0.2.86.",
+        "description_llm": "act's built-in actions/cache server allows anyone to create caches with arbitrary keys and retrieve all existing caches, potentially leading to remote code execution.",
+        "id": "CVE-2026-34042",
+        "known_exploited": false,
+        "last_modified": "2026-03-31T03:15:58.220000+00:00",
+        "poc_available": true,
+        "poc_references": [
+          "https://github.com/nektos/act/commit/c28c27e141e8b54f9853de82f421ee09846751f7",
+          "https://github.com/nektos/act/releases/tag/v0.2.86",
+          "https://github.com/nektos/act/security/advisories/GHSA-x34h-54cw-9825"
+        ],
+        "published": "2026-03-31T03:15:58.220000+00:00",
+        "references_count": 4,
+        "score": {
+          "base": 8.2
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2026-03-31T12:16:30.440000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://github.com/openclaw/openclaw/commit/88aee9161e0e6d32e810a25711e32a808a1777b2"
+        },
+        {
+          "tags": [],
+          "url": "https://github.com/openclaw/openclaw/security/advisories/GHSA-g7cr-9h7q-4qxq"
+        },
+        {
+          "tags": [],
+          "url": "https://www.vulncheck.com/advisories/openclaw-sender-allowlist-bypass-in-microsoft-teams-plugin-via-route-allowlist-configuration"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_published",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-34506",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Microsoft"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "OpenClaw",
+            "version": "<=2026.3.8"
+          }
+        ],
+        "description": "OpenClaw before 2026.3.8 contains a sender allowlist bypass vulnerability in its Microsoft Teams plugin that allows unauthorized senders to bypass intended authorization checks. When a team/channel route allowlist is configured with an empty groupAllowFrom parameter, the message handler synthesizes wildcard sender authorization, permitting any sender in the matched team/channel to trigger replies in allowlisted Teams routes.",
+        "description_llm": "OpenClaw before 2026.3.8 contains a sender allowlist bypass vulnerability in its Microsoft Teams plugin that allows unauthorized senders to bypass intended authorization checks.",
+        "id": "CVE-2026-34506",
+        "known_exploited": false,
+        "last_modified": "2026-03-31T18:16:56.630000+00:00",
+        "poc_available": true,
+        "poc_references": [
+          "https://github.com/openclaw/openclaw/commit/88aee9161e0e6d32e810a25711e32a808a1777b2",
+          "https://github.com/openclaw/openclaw/security/advisories/GHSA-g7cr-9h7q-4qxq"
+        ],
+        "published": "2026-03-31T12:16:30.440000+00:00",
+        "references_count": 3,
+        "score": {
+          "base": 4.3
+        },
+        "severity": "MEDIUM"
+      }
+    },
+    {
+      "@timestamp": "2026-03-31T12:16:30.840000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://github.com/openclaw/openclaw/commit/88aee9161e0e6d32e810a25711e32a808a1777b2"
+        },
+        {
+          "tags": [],
+          "url": "https://github.com/openclaw/openclaw/security/advisories/GHSA-g7cr-9h7q-4qxq"
+        },
+        {
+          "tags": [],
+          "url": "https://www.vulncheck.com/advisories/openclaw-sender-allowlist-bypass-in-microsoft-teams-plugin-via-route-allowlist-configuration-2"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_published",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-34509",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Microsoft"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "OpenClaw",
+            "version": "<=2026.3.8"
+          }
+        ],
+        "description": "OpenClaw before 2026.3.8 contains a sender allowlist bypass vulnerability in its Microsoft Teams plugin that allows unauthorized senders to bypass intended authorization checks. When a team/channel route allowlist is configured with an empty groupAllowFrom parameter, the message handler synthesizes wildcard sender authorization, permitting any sender in the matched team/channel to trigger replies in allowlisted Teams routes.",
+        "description_llm": "OpenClaw before 2026.3.8 contains a sender allowlist bypass vulnerability in its Microsoft Teams plugin that allows unauthorized senders to bypass intended authorization checks.",
+        "id": "CVE-2026-34509",
+        "known_exploited": false,
+        "last_modified": "2026-03-31T18:16:57.050000+00:00",
+        "poc_available": true,
+        "poc_references": [
+          "https://github.com/openclaw/openclaw/commit/88aee9161e0e6d32e810a25711e32a808a1777b2",
+          "https://github.com/openclaw/openclaw/security/advisories/GHSA-g7cr-9h7q-4qxq"
+        ],
+        "published": "2026-03-31T12:16:30.840000+00:00",
+        "references_count": 3,
+        "score": {
+          "base": 4.3
+        },
+        "severity": "MEDIUM"
+      }
+    },
+    {
+      "@timestamp": "2026-03-31T21:16:30.013000+00:00",
+      "modified_only": false,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://github.com/Admidio/admidio/commit/5f770c1ca81a4f6b02136280cd63316a35aabaaf"
+        },
+        {
+          "tags": [],
+          "url": "https://github.com/Admidio/admidio/security/advisories/GHSA-7fh7-8xqm-3g88"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_published",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-34381",
+        "verified": true
+      },
+      "vendor": {
+        "name": "docker"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Admidio",
+            "version": "5.0.0"
+          },
+          {
+            "product": "Admidio",
+            "version": "before 5.0.8"
+          }
+        ],
+        "description": "Admidio is an open-source user management solution. From version 5.0.0 to before version 5.0.8, Admidio relies on adm_my_files/.htaccess to deny direct HTTP access to uploaded documents. The Docker image ships with AllowOverride None in the Apache configuration, which causes Apache to silently ignore all .htaccess files. As a result, any file uploaded to the documents module regardless of the role-based permissions configured in the UI, is directly accessible over HTTP without authentication by anyone who knows the file path. The file path is disclosed in the upload response JSON. This issue has been patched in version 5.0.8.",
+        "description_llm": "Admidio relies on .htaccess to deny direct HTTP access to uploaded documents, but Docker image ships with Apache configuration that ignores all .htaccess files.",
+        "id": "CVE-2026-34381",
+        "known_exploited": false,
+        "last_modified": "2026-03-31T21:16:30.013000+00:00",
+        "poc_available": true,
+        "poc_references": [
+          "https://github.com/Admidio/admidio/commit/5f770c1ca81a4f6b02136280cd63316a35aabaaf",
+          "https://github.com/Admidio/admidio/security/advisories/GHSA-7fh7-8xqm-3g88"
+        ],
+        "published": "2026-03-31T21:16:30.013000+00:00",
+        "references_count": 2,
+        "score": {
+          "base": 7.5
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2026-03-31T22:16:19.987000+00:00",
+      "modified_only": false,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://github.com/anthropics/anthropic-sdk-python/commit/715030ceb4d6dd8d3546e999c680e29532bf1255"
+        },
+        {
+          "tags": [],
+          "url": "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v0.87.0"
+        },
+        {
+          "tags": [],
+          "url": "https://github.com/anthropics/anthropic-sdk-python/security/advisories/GHSA-q5f5-3gjm-7mfm"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_published",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-34450",
+        "verified": true
+      },
+      "vendor": {
+        "name": "docker"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Anthropic Python SDK",
+            "version": "0.86.0 - 0.87.0"
+          }
+        ],
+        "description": "The Claude SDK for Python provides access to the Claude API from Python applications. From version 0.86.0 to before version 0.87.0, the local filesystem memory tool in the Anthropic Python SDK created memory files with mode 0o666, leaving them world-readable on systems with a standard umask and world-writable in environments with a permissive umask such as many Docker base images. A local attacker on a shared host could read persisted agent state, and in containerized deployments could modify memory files to influence subsequent model behavior. Both the synchronous and asynchronous memory tool implementations were affected. This issue has been patched in version 0.87.0.",
+        "description_llm": "The Claude SDK for Python provides access to the Claude API from Python applications. From version 0.86.0 to before version 0.87.0, the local filesystem memory tool in the Anthropic Python SDK created memory files with mode 0o666, leaving them world-readable on systems with a standard umask and world-writable in environments with a permissive umask such as many Docker base images.",
+        "id": "CVE-2026-34450",
+        "known_exploited": false,
+        "last_modified": "2026-03-31T22:16:19.987000+00:00",
+        "poc_available": true,
+        "poc_references": [
+          "https://github.com/anthropics/anthropic-sdk-python/commit/715030ceb4d6dd8d3546e999c680e29532bf1255",
+          "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v0.87.0",
+          "https://github.com/anthropics/anthropic-sdk-python/security/advisories/GHSA-q5f5-3gjm-7mfm"
+        ],
+        "published": "2026-03-31T22:16:19.987000+00:00",
+        "references_count": 3,
+        "score": {
+          "base": null
+        },
+        "severity": null
+      }
+    },
+    {
+      "@timestamp": "2026-04-01T02:16:02.737000+00:00",
+      "modified_only": false,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://www.foxit.com/support/security-bulletins.html"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_published",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-3777",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Zoom"
+      },
+      "vulnerability": {
+        "description": "The application does not properly validate the lifetime and validity of internal view cache pointers after JavaScript changes the document zoom and page state. When a script modifies the zoom property and then triggers a page change, the original view object may be destroyed while stale pointers are still kept and later dereferenced, which under crafted JavaScript and document structures can lead to a use-after-free condition and potentially allow arbitrary code execution.",
+        "description_llm": "The application does not properly validate the lifetime and validity of internal view cache pointers after JavaScript changes the document zoom and page state. When a script modifies the zoom property and then triggers a page change, the original view object may be destroyed while stale pointers are still kept and later dereferenced, which under crafted JavaScript and document structures can lead to a use-after-free condition and potentially allow arbitrary code execution.",
+        "id": "CVE-2026-3777",
+        "known_exploited": false,
+        "last_modified": "2026-04-01T02:16:02.737000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-04-01T02:16:02.737000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 5.5
+        },
+        "severity": "MEDIUM"
+      }
+    },
+    {
+      "@timestamp": "2026-04-01T08:16:05.270000+00:00",
+      "modified_only": false,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://www.dell.com/support/kbdoc/en-us/000438589/dsa-2026-020-security-update-for-dell-secure-connect-gateway-application-and-appliance-vulnerabilities"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_published",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-27101",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Dell"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Secure Connect Gateway (SCG)",
+            "version": "5.0"
+          },
+          {
+            "product": "Secure Connect Gateway (SCG)",
+            "version": "5.28.00.xx to 5.32.00.xx"
+          }
+        ],
+        "description": "Dell Secure Connect Gateway (SCG) 5.0 Appliance and Application version(s) 5.28.00.xx to 5.32.00.xx, contain(s) an Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal') vulnerability. A high privileged attacker within the management network could potentially exploit this vulnerability, leading to remote execution.",
+        "description_llm": "Dell Secure Connect Gateway (SCG) contains an Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal') vulnerability.",
+        "id": "CVE-2026-27101",
+        "known_exploited": false,
+        "last_modified": "2026-04-01T08:16:05.270000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-04-01T08:16:05.270000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 4.7
+        },
+        "severity": "MEDIUM"
+      }
+    },
+    {
+      "@timestamp": "2025-10-09T19:15:43.490000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://security.paloaltonetworks.com/CVEN-2025-4615"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-4615",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Palo Alto Networks"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "PAN-OS"
+          }
+        ],
+        "description": "An improper input neutralization vulnerability in the management web interface of the Palo Alto Networks PAN-OS\u00ae software enables an authenticated administrator to bypass system restrictions and execute arbitrary commands.\n\nThe security risk posed by this issue is significantly minimized when CLI access is restricted to a limited group of administrators.\n\nCloud NGFW and Prisma\u00ae Access are not affected by this vulnerability.",
+        "description_llm": "An improper input neutralization vulnerability in the management web interface of the Palo Alto Networks PAN-OS software enables an authenticated administrator to bypass system restrictions and execute arbitrary commands.",
+        "id": "CVE-2025-4615",
+        "known_exploited": false,
+        "last_modified": "2026-04-01T01:16:39.550000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2025-10-09T19:15:43.490000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 7.2
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2026-02-06T09:15:49.330000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://fortiguard.fortinet.com/psirt/FG-IR-25-1142"
+        },
+        {
+          "tags": [],
+          "url": "https://github.com/0xBlackash/CVE-2026-21643/blob/main/cve-2026-21643.py"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-21643",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Fortinet"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "FortiClientEMS",
+            "version": "7.4.4"
+          }
+        ],
+        "description": "An improper neutralization of special elements used in an sql command ('sql injection') vulnerability in Fortinet FortiClientEMS 7.4.4 may allow an unauthenticated attacker to execute unauthorized code or commands via specifically crafted HTTP requests.",
+        "description_llm": "An improper neutralization of special elements used in an sql command ('sql injection') vulnerability in Fortinet FortiClientEMS may allow an unauthenticated attacker to execute unauthorized code or commands via specifically crafted HTTP requests.",
+        "id": "CVE-2026-21643",
+        "known_exploited": false,
+        "last_modified": "2026-03-30T13:16:22.063000+00:00",
+        "poc_available": true,
+        "poc_references": [
+          "https://github.com/0xBlackash/CVE-2026-21643/blob/main/cve-2026-21643.py"
+        ],
+        "published": "2026-02-06T09:15:49.330000+00:00",
+        "references_count": 2,
+        "score": {
+          "base": 9.8
+        },
+        "severity": "CRITICAL"
+      }
+    },
+    {
+      "@timestamp": "2026-02-10T18:16:33.643000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-21513"
+        },
+        {
+          "tags": [
+            "Third Party Advisory"
+          ],
+          "url": "https://www.vicarius.io/vsociety/posts/cve-2026-21513-detection-script-security-feature-bypass-vulnerability-in-mshtml-framework"
+        },
+        {
+          "tags": [
+            "Mitigation",
+            "Third Party Advisory"
+          ],
+          "url": "https://www.vicarius.io/vsociety/posts/cve-2026-21513-mitigation-script-security-feature-bypass-vulnerability-in-mshtml-framework"
+        },
+        {
+          "tags": [
+            "US Government Resource"
+          ],
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-21513"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-21513",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Microsoft"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "MSHTML Framework"
+          }
+        ],
+        "description": "Protection mechanism failure in MSHTML Framework allows an unauthorized attacker to bypass a security feature over a network.",
+        "description_llm": "Protection mechanism failure in MSHTML Framework allows an unauthorized attacker to bypass a security feature over a network.",
+        "id": "CVE-2026-21513",
+        "known_exploited": true,
+        "last_modified": "2026-03-30T13:28:07.120000+00:00",
+        "poc_available": true,
+        "poc_references": [
+          "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-21513"
+        ],
+        "published": "2026-02-10T18:16:33.643000+00:00",
+        "references_count": 4,
+        "score": {
+          "base": 8.8
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2026-02-10T18:16:34.930000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-21525"
+        },
+        {
+          "tags": [
+            "Third Party Advisory"
+          ],
+          "url": "https://www.vicarius.io/vsociety/posts/cve-2026-21525-detection-script-dos-vulnerability-in-windows-remote-access-connection-manager"
+        },
+        {
+          "tags": [
+            "Mitigation",
+            "Third Party Advisory"
+          ],
+          "url": "https://www.vicarius.io/vsociety/posts/cve-2026-21525-mitigation-script-dos-vulnerability-in-windows-remote-access-connection-manager"
+        },
+        {
+          "tags": [
+            "US Government Resource"
+          ],
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-21525"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-21525",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Microsoft"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Windows Remote Access Connection Manager"
+          }
+        ],
+        "description": "Null pointer dereference in Windows Remote Access Connection Manager allows an unauthorized attacker to deny service locally.",
+        "description_llm": "A null pointer dereference vulnerability exists in the Windows Remote Access Connection Manager, allowing a local denial of service.",
+        "id": "CVE-2026-21525",
+        "known_exploited": true,
+        "last_modified": "2026-03-30T13:28:00.137000+00:00",
+        "poc_available": true,
+        "poc_references": [
+          "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-21525"
+        ],
+        "published": "2026-02-10T18:16:34.930000+00:00",
+        "references_count": 4,
+        "score": {
+          "base": 6.2
+        },
+        "severity": "MEDIUM"
+      }
+    },
+    {
+      "@timestamp": "2026-02-10T18:16:35.790000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-21533"
+        },
+        {
+          "tags": [
+            "Third Party Advisory"
+          ],
+          "url": "https://www.vicarius.io/vsociety/posts/cve-2026-21533-detection-script-privilege-escalation-vulnerability-in-windows-remote-desktop"
+        },
+        {
+          "tags": [
+            "Mitigation",
+            "Third Party Advisory"
+          ],
+          "url": "https://www.vicarius.io/vsociety/posts/cve-2026-21533-mitigation-script-privilege-escalation-vulnerability-in-windows-remote-desktop"
+        },
+        {
+          "tags": [
+            "US Government Resource"
+          ],
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-21533"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-21533",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Microsoft"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Windows Remote Desktop"
+          }
+        ],
+        "description": "Improper privilege management in Windows Remote Desktop allows an authorized attacker to elevate privileges locally.",
+        "description_llm": "Improper privilege management in Windows Remote Desktop allows an authorized attacker to elevate privileges locally.",
+        "id": "CVE-2026-21533",
+        "known_exploited": true,
+        "last_modified": "2026-03-30T13:27:43.870000+00:00",
+        "poc_available": true,
+        "poc_references": [
+          "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-21533"
+        ],
+        "published": "2026-02-10T18:16:35.790000+00:00",
+        "references_count": 4,
+        "score": {
+          "base": 7.8
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2026-03-12T15:16:13.630000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://www.veeam.com/kb4831"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-21671",
+        "verified": true
+      },
+      "vendor": {
+        "name": "veeam"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Veeam Backup & Replication"
+          }
+        ],
+        "description": "A vulnerability allowing an authenticated user with the Backup Administrator role to perform remote code execution (RCE) in high availability (HA) deployments of Veeam Backup & Replication.",
+        "description_llm": "A vulnerability allowing an authenticated user with the Backup Administrator role to perform remote code execution (RCE) in high availability (HA) deployments of Veeam Backup & Replication.",
+        "id": "CVE-2026-21671",
+        "known_exploited": false,
+        "last_modified": "2026-03-31T13:17:32.803000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-03-12T15:16:13.630000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 9.1
+        },
+        "severity": "CRITICAL"
+      }
+    },
+    {
+      "@timestamp": "2026-03-25T17:17:00.693000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://patchstack.com/database/Wordpress/Plugin/wp-facebook-reviews/vulnerability/wordpress-wp-review-slider-plugin-13-9-cross-site-scripting-xss-vulnerability?_s_id=cve"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-32491",
+        "verified": true
+      },
+      "vendor": {
+        "name": "facebook"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "WP Review Slider",
+            "version": "<=13.9"
+          }
+        ],
+        "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in jgwhite33 WP Review Slider wp-facebook-reviews allows Stored XSS.This issue affects WP Review Slider: from n/a through <= 13.9.",
+        "description_llm": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in jgwhite33 WP Review Slider wp-facebook-reviews allows Stored XSS.",
+        "id": "CVE-2026-32491",
+        "known_exploited": false,
+        "last_modified": "2026-03-30T13:27:12.923000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-03-25T17:17:00.693000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 6.5
+        },
+        "severity": "MEDIUM"
+      }
+    },
+    {
+      "@timestamp": "2026-03-26T11:16:18.750000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://git.kernel.org/stable/c/0a4da176ae4b4e075a19c00d3e269cfd5e05a813"
+        },
+        {
+          "tags": [],
+          "url": "https://git.kernel.org/stable/c/44699c6cdfce80a0f296b54ae9314461e3e41b3d"
+        },
+        {
+          "tags": [],
+          "url": "https://git.kernel.org/stable/c/7c55a3deaf7eaaafa2546f8de7fed19382a0a116"
+        },
+        {
+          "tags": [],
+          "url": "https://git.kernel.org/stable/c/a90279e7f7ea0b7e923a1c5ebee9a6b78b6d1004"
+        },
+        {
+          "tags": [],
+          "url": "https://git.kernel.org/stable/c/c1e3f2416fb27c816ce96d747d3e784e31f4d95c"
+        },
+        {
+          "tags": [],
+          "url": "https://git.kernel.org/stable/c/c73bb9a2d33bf81f6eecaa0f474b6c6dbe9855bd"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-23396",
+        "verified": true
+      },
+      "vendor": {
+        "name": "canonical"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Linux kernel"
+          }
+        ],
+        "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nwifi: mac80211: fix NULL deref in mesh_matches_local()\n\nmesh_matches_local() unconditionally dereferences ie->mesh_config to\ncompare mesh configuration parameters. When called from\nmesh_rx_csa_frame(), the parsed action-frame elements may not contain a\nMesh Configuration IE, leaving ie->mesh_config NULL and triggering a\nkernel NULL pointer dereference.\n\nThe other two callers are already safe:\n  - ieee80211_mesh_rx_bcn_presp() checks !elems->mesh_config before\n    calling mesh_matches_local()\n  - mesh_plink_get_event() is only reached through\n    mesh_process_plink_frame(), which checks !elems->mesh_config, too\n\nmesh_rx_csa_frame() is the only caller that passes raw parsed elements\nto mesh_matches_local() without guarding mesh_config. An adjacent\nattacker can exploit this by sending a crafted CSA action frame that\nincludes a valid Mesh ID IE but omits the Mesh Configuration IE,\ncrashing the kernel.\n\nThe captured crash log:\n\nOops: general protection fault, probably for non-canonical address ...\nKASAN: null-ptr-deref in range [0x0000000000000000-0x0000000000000007]\nWorkqueue: events_unbound cfg80211_wiphy_work\n[...]\nCall Trace:\n <TASK>\n ? __pfx_mesh_matches_local (net/mac80211/mesh.c:65)\n ieee80211_mesh_rx_queued_mgmt (net/mac80211/mesh.c:1686)\n [...]\n ieee80211_iface_work (net/mac80211/iface.c:1754 net/mac80211/iface.c:1802)\n [...]\n cfg80211_wiphy_work (net/wireless/core.c:426)\n process_one_work (net/kernel/workqueue.c:3280)\n ? assign_work (net/kernel/workqueue.c:1219)\n worker_thread (net/kernel/workqueue.c:3352)\n ? __pfx_worker_thread (net/kernel/workqueue.c:3385)\n kthread (net/kernel/kthread.c:436)\n [...]\n ret_from_fork_asm (net/arch/x86/entry/entry_64.S:255)\n </TASK>\n\nThis patch adds a NULL check for ie->mesh_config at the top of\nmesh_matches_local() to return false early when the Mesh Configuration\nIE is absent.",
+        "description_llm": "A vulnerability in the Linux kernel's wifi module allows an adjacent attacker to crash the kernel by sending a crafted CSA action frame.",
+        "id": "CVE-2026-23396",
+        "known_exploited": false,
+        "last_modified": "2026-03-30T13:26:50.827000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-03-26T11:16:18.750000+00:00",
+        "references_count": 6,
+        "score": {
+          "base": null
+        },
+        "severity": null
+      }
+    },
+    {
+      "@timestamp": "2026-03-26T11:16:19.910000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://git.kernel.org/stable/c/1e4e2f5e48cec0cccaea9815fb9486c084ba41e2"
+        },
+        {
+          "tags": [],
+          "url": "https://git.kernel.org/stable/c/1f9f2c6d4b2a613b7756fc5679c5116ba2ca0161"
+        },
+        {
+          "tags": [],
+          "url": "https://git.kernel.org/stable/c/614aefe56af8e13331e50220c936fc0689cf5675"
+        },
+        {
+          "tags": [],
+          "url": "https://git.kernel.org/stable/c/9647e99d2a617c355d2b378be0ff6d0e848fd579"
+        },
+        {
+          "tags": [],
+          "url": "https://git.kernel.org/stable/c/b61529c357f1ee4d64836eb142a542d2e7ad67ce"
+        },
+        {
+          "tags": [],
+          "url": "https://git.kernel.org/stable/c/d938dd5a0ad780c891ea3bc94cae7405f11e618a"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-23398",
+        "verified": true
+      },
+      "vendor": {
+        "name": "canonical"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Linux kernel"
+          }
+        ],
+        "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nicmp: fix NULL pointer dereference in icmp_tag_validation()\n\nicmp_tag_validation() unconditionally dereferences the result of\nrcu_dereference(inet_protos[proto]) without checking for NULL.\nThe inet_protos[] array is sparse -- only about 15 of 256 protocol\nnumbers have registered handlers. When ip_no_pmtu_disc is set to 3\n(hardened PMTU mode) and the kernel receives an ICMP Fragmentation\nNeeded error with a quoted inner IP header containing an unregistered\nprotocol number, the NULL dereference causes a kernel panic in\nsoftirq context.\n\n Oops: general protection fault, probably for non-canonical address 0xdffffc0000000002: 0000 [#1] SMP KASAN NOPTI\n KASAN: null-ptr-deref in range [0x0000000000000010-0x0000000000000017]\n RIP: 0010:icmp_unreach (net/ipv4/icmp.c:1085 net/ipv4/icmp.c:1143)\n Call Trace:\n  <IRQ>\n  icmp_rcv (net/ipv4/icmp.c:1527)\n  ip_protocol_deliver_rcu (net/ipv4/ip_input.c:207)\n  ip_local_deliver_finish (net/ipv4/ip_input.c:242)\n  ip_local_deliver (net/ipv4/ip_input.c:262)\n  ip_rcv (net/ipv4/ip_input.c:573)\n  __netif_receive_skb_one_core (net/core/dev.c:6164)\n  process_backlog (net/core/dev.c:6628)\n  handle_softirqs (kernel/softirq.c:561)\n  </IRQ>\n\nAdd a NULL check before accessing icmp_strict_tag_validation. If the\nprotocol has no registered handler, return false since it cannot\nperform strict tag validation.",
+        "description_llm": "A Linux kernel vulnerability has been resolved in icmp: fix NULL pointer dereference in icmp_tag_validation().",
+        "id": "CVE-2026-23398",
+        "known_exploited": false,
+        "last_modified": "2026-03-30T13:26:50.827000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-03-26T11:16:19.910000+00:00",
+        "references_count": 6,
+        "score": {
+          "base": null
+        },
+        "severity": null
+      }
+    },
+    {
+      "@timestamp": "2026-03-26T17:16:41.967000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://mattermost.com/security-updates"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-3109",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Zoom"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Mattermost Plugins",
+            "version": "<=11.4, 10.11.11.0"
+          }
+        ],
+        "description": "Mattermost Plugins versions <=11.4 10.11.11.0 fail to validate webhook request timestamps which allows an attacker to corrupt Zoom meeting state in Mattermost via replayed webhook requests. Mattermost Advisory ID: MMSA-2026-00584",
+        "description_llm": "Mattermost Plugins versions <=11.4 10.11.11.0 fail to validate webhook request timestamps which allows an attacker to corrupt Zoom meeting state in Mattermost via replayed webhook requests.",
+        "id": "CVE-2026-3109",
+        "known_exploited": false,
+        "last_modified": "2026-03-30T13:26:50.827000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-03-26T17:16:41.967000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 2.2
+        },
+        "severity": "LOW"
+      }
+    },
+    {
+      "@timestamp": "2026-03-27T01:16:21.007000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://github.com/bentoml/BentoML/security/advisories/GHSA-jfjg-vc52-wqvf"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-33744",
+        "verified": true
+      },
+      "vendor": {
+        "name": "docker"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "BentoML",
+            "version": "<=1.4.36"
+          }
+        ],
+        "description": "BentoML is a Python library for building online serving systems optimized for AI apps and model inference. Prior to 1.4.37, the `docker.system_packages` field in `bentofile.yaml` accepts arbitrary strings that are interpolated directly into Dockerfile `RUN` commands without sanitization. Since `system_packages` is semantically a list of OS package names (data), users do not expect values to be interpreted as shell commands. A malicious `bentofile.yaml` achieves arbitrary command execution during `bentoml containerize` / `docker build`. Version 1.4.37 fixes the issue.",
+        "description_llm": "BentoML is vulnerable to a Dockerfile injection vulnerability due to unsanitized input in bentofile.yaml.",
+        "id": "CVE-2026-33744",
+        "known_exploited": false,
+        "last_modified": "2026-03-30T13:26:29.793000+00:00",
+        "poc_available": true,
+        "poc_references": [
+          "https://github.com/bentoml/BentoML/security/advisories/GHSA-jfjg-vc52-wqvf"
+        ],
+        "published": "2026-03-27T01:16:21.007000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 7.8
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2026-03-27T01:16:21.330000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://github.com/moby/buildkit/releases/tag/v0.28.1"
+        },
+        {
+          "tags": [],
+          "url": "https://github.com/moby/buildkit/security/advisories/GHSA-4c29-8rgm-jvjj"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-33747",
+        "verified": true
+      },
+      "vendor": {
+        "name": "docker"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "BuildKit",
+            "version": "<=0.28.1"
+          }
+        ],
+        "description": "BuildKit is a toolkit for converting source code to build artifacts in an efficient, expressive and repeatable manner. Prior to version 0.28.1, when using a custom BuildKit frontend, the frontend can craft an API message that causes files to be written outside of the BuildKit state directory for the execution context. The issue has been fixed in v0.28.1. The vulnerability requires using an untrusted BuildKit frontend set with `#syntax` or `--build-arg BUILDKIT_SYNTAX`. Using these options with a well-known frontend image like `docker/dockerfile` is not affected.",
+        "description_llm": "Prior to version 0.28.1, BuildKit can write files outside its state directory when using an untrusted custom frontend.",
+        "id": "CVE-2026-33747",
+        "known_exploited": false,
+        "last_modified": "2026-03-30T13:26:29.793000+00:00",
+        "poc_available": true,
+        "poc_references": [
+          "https://github.com/moby/buildkit/releases/tag/v0.28.1",
+          "https://github.com/moby/buildkit/security/advisories/GHSA-4c29-8rgm-jvjj"
+        ],
+        "published": "2026-03-27T01:16:21.330000+00:00",
+        "references_count": 2,
+        "score": {
+          "base": 8.4
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2026-03-27T06:16:37.663000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://spring.io/security/cve-2026-22738"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-22738",
+        "verified": true
+      },
+      "vendor": {
+        "name": "VMware"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Spring AI",
+            "version": "1.0.0 before 1.0.5"
+          },
+          {
+            "product": "Spring AI",
+            "version": "1.1.0 before 1.1.4"
+          }
+        ],
+        "description": "In Spring AI, a SpEL injection vulnerability exists in\u00a0SimpleVectorStore\u00a0when a user-supplied value is used as a filter expression key. A malicious actor could exploit this to execute arbitrary code.\u00a0Only applications that use\u00a0SimpleVectorStore\u00a0and pass user-supplied input as a filter expression key are affected.\nThis issue affects Spring AI: from 1.0.0 before 1.0.5, from 1.1.0 before 1.1.4.",
+        "description_llm": "A SpEL injection vulnerability exists in SimpleVectorStore when a user-supplied value is used as a filter expression key, allowing arbitrary code execution.",
+        "id": "CVE-2026-22738",
+        "known_exploited": false,
+        "last_modified": "2026-03-30T13:26:29.793000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-03-27T06:16:37.663000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 9.8
+        },
+        "severity": "CRITICAL"
+      }
+    },
+    {
+      "@timestamp": "2026-03-27T06:16:37.833000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://spring.io/security/cve-2026-22742"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-22742",
+        "verified": true
+      },
+      "vendor": {
+        "name": "VMware"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "spring-ai-bedrock-converse",
+            "version": "1.0.0 before 1.0.5"
+          },
+          {
+            "product": "spring-ai-bedrock-converse",
+            "version": "1.1.0 before 1.1.4"
+          }
+        ],
+        "description": "Spring AI's spring-ai-bedrock-converse\u00a0contains a Server-Side Request Forgery (SSRF) vulnerability in\u00a0BedrockProxyChatModel\u00a0when processing multimodal messages that include user-supplied media URLs. Insufficient validation of those URLs allows an attacker to induce the server to issue HTTP requests to unintended internal or external destinations.\nThis issue affects Spring AI: from 1.0.0 before 1.0.5, from 1.1.0 before 1.1.4.",
+        "description_llm": "A Server-Side Request Forgery (SSRF) vulnerability in BedrockProxyChatModel when processing multimodal messages that include user-supplied media URLs.",
+        "id": "CVE-2026-22742",
+        "known_exploited": false,
+        "last_modified": "2026-03-30T13:26:29.793000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-03-27T06:16:37.833000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 8.6
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2026-03-27T06:16:37.977000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://spring.io/security/cve-2026-22743"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-22743",
+        "verified": true
+      },
+      "vendor": {
+        "name": "VMware"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "spring-ai-neo4j-store",
+            "version": "1.0.0 before 1.0.5"
+          },
+          {
+            "product": "spring-ai-neo4j-store",
+            "version": "1.1.0 before 1.1.4"
+          }
+        ],
+        "description": "Spring AI's\u00a0spring-ai-neo4j-store\u00a0contains a Cypher injection vulnerability in\u00a0Neo4jVectorFilterExpressionConverter. When a user-controlled string is passed as a filter expression key in\u00a0Neo4jVectorFilterExpressionConverter\u00a0of\u00a0spring-ai-neo4j-store,\u00a0doKey()\u00a0embeds the key into a backtick-delimited Cypher property accessor (node.`metadata.`) after stripping only double quotes, without escaping embedded backticks.This issue affects Spring AI: from 1.0.0 before 1.0.5, from 1.1.0 before 1.1.4.",
+        "description_llm": "A Cypher injection vulnerability exists in Neo4jVectorFilterExpressionConverter of spring-ai-neo4j-store, allowing an attacker to embed malicious Cypher code.",
+        "id": "CVE-2026-22743",
+        "known_exploited": false,
+        "last_modified": "2026-03-30T13:26:29.793000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-03-27T06:16:37.977000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 7.5
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2026-03-27T06:16:38.120000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://spring.io/security/cve-2026-22744"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-22744",
+        "verified": true
+      },
+      "vendor": {
+        "name": "VMware"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Spring AI",
+            "version": "1.0.0 before 1.0.5"
+          },
+          {
+            "product": "Spring AI",
+            "version": "1.1.0 before 1.1.4"
+          }
+        ],
+        "description": "In\u00a0RedisFilterExpressionConverter\u00a0of\u00a0spring-ai-redis-store, when a user-controlled string is passed as a filter value for a TAG field,\u00a0stringValue()\u00a0inserts the value directly into the\u00a0@field:{VALUE}\u00a0RediSearch TAG block without escaping characters.This issue affects Spring AI: from 1.0.0 before 1.0.5, from 1.1.0 before 1.1.4.",
+        "description_llm": "In RedisFilterExpressionConverter of spring-ai-redis-store, when a user-controlled string is passed as a filter value for a TAG field, stringValue() inserts the value directly into the @field:{VALUE} RediSearch TAG block without escaping characters.",
+        "id": "CVE-2026-22744",
+        "known_exploited": false,
+        "last_modified": "2026-03-30T13:26:29.793000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-03-27T06:16:38.120000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 7.5
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2026-03-27T15:16:54.980000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://github.com/traefik/traefik/releases/tag/v2.11.42"
+        },
+        {
+          "tags": [],
+          "url": "https://github.com/traefik/traefik/releases/tag/v3.6.11"
+        },
+        {
+          "tags": [],
+          "url": "https://github.com/traefik/traefik/releases/tag/v3.7.0-ea.3"
+        },
+        {
+          "tags": [],
+          "url": "https://github.com/traefik/traefik/security/advisories/GHSA-qr99-7898-vr7c"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-33433",
+        "verified": true
+      },
+      "vendor": {
+        "name": "canonical"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Traefik",
+            "version": "<=2.11.42"
+          },
+          {
+            "product": "Traefik",
+            "version": "<=3.6.11"
+          },
+          {
+            "product": "Traefik",
+            "version": "=3.7.0-ea.3"
+          }
+        ],
+        "description": "Traefik is an HTTP reverse proxy and load balancer. Prior to versions 2.11.42, 3.6.11, and 3.7.0-ea.3, when `headerField` is configured with a non-canonical HTTP header name (e.g., `x-auth-user` instead of `X-Auth-User`), an authenticated attacker can inject their own canonical version of that header to impersonate any identity to the backend. The backend receives two header entries \u2014 the attacker-injected canonical one is read first, overriding Traefik's non-canonical write. Versions 2.11.42, 3.6.11, and 3.7.0-ea.3 patch the issue.",
+        "description_llm": "Traefik is vulnerable to a header injection attack when `headerField` is configured with a non-canonical HTTP header name, allowing an authenticated attacker to impersonate any identity.",
+        "id": "CVE-2026-33433",
+        "known_exploited": false,
+        "last_modified": "2026-03-30T13:26:29.793000+00:00",
+        "poc_available": true,
+        "poc_references": [
+          "https://github.com/traefik/traefik/releases/tag/v2.11.42",
+          "https://github.com/traefik/traefik/releases/tag/v3.6.11",
+          "https://github.com/traefik/traefik/releases/tag/v3.7.0-ea.3",
+          "https://github.com/traefik/traefik/security/advisories/GHSA-qr99-7898-vr7c"
+        ],
+        "published": "2026-03-27T15:16:54.980000+00:00",
+        "references_count": 4,
+        "score": {
+          "base": null
+        },
+        "severity": null
+      }
+    },
+    {
+      "@timestamp": "2026-03-27T20:16:35.360000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://github.com/home-assistant/core/security/advisories/GHSA-gh5m-4m97-c95h"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-34205",
+        "verified": true
+      },
+      "vendor": {
+        "name": "docker"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Home Assistant Supervisor",
+            "version": "2026.03.02"
+          }
+        ],
+        "description": "Home Assistant is open source home automation software that puts local control and privacy first. Home Assistant apps (formerly add-ons) configured with host network mode expose unauthenticated endpoints bound to the internal Docker bridge interface to the local network. On Linux, this configuration does not restrict access to the app as intended, allowing any device on the same network to reach these endpoints without authentication. Home Assistant Supervisor 2026.03.02 addresses the issue.",
+        "description_llm": "Home Assistant apps configured with host network mode expose unauthenticated endpoints bound to the internal Docker bridge interface to the local network, allowing any device on the same network to reach these endpoints without authentication.",
+        "id": "CVE-2026-34205",
+        "known_exploited": false,
+        "last_modified": "2026-03-30T13:26:29.793000+00:00",
+        "poc_available": true,
+        "poc_references": [
+          "https://github.com/home-assistant/core/security/advisories/GHSA-gh5m-4m97-c95h"
+        ],
+        "published": "2026-03-27T20:16:35.360000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 9.6
+        },
+        "severity": "CRITICAL"
+      }
+    },
+    {
+      "@timestamp": "2026-03-27T21:17:22.950000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-32187"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-32187",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Microsoft"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Edge"
+          }
+        ],
+        "description": "Microsoft Edge (Chromium-based) Defense in Depth Vulnerability",
+        "description_llm": "Microsoft Edge (Chromium-based) Defense in Depth Vulnerability",
+        "id": "CVE-2026-32187",
+        "known_exploited": false,
+        "last_modified": "2026-03-31T19:03:03.577000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-03-27T21:17:22.950000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 4.2
+        },
+        "severity": "MEDIUM"
+      }
+    },
+    {
+      "@timestamp": "2026-03-27T21:17:26.157000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://datatracker.ietf.org/doc/html/rfc8032#section-8.4"
+        },
+        {
+          "tags": [],
+          "url": "https://github.com/digitalbazaar/forge/commit/bdecf11571c9f1a487cc0fe72fe78ff6dfa96b85"
+        },
+        {
+          "tags": [],
+          "url": "https://github.com/digitalbazaar/forge/security/advisories/GHSA-q67f-28xg-22rw"
+        },
+        {
+          "tags": [],
+          "url": "https://github.com/digitalbazaar/forge/security/advisories/GHSA-q67f-28xg-22rw"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-33895",
+        "verified": true
+      },
+      "vendor": {
+        "name": "canonical"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Forge (node-forge)",
+            "version": "<=1.4.0"
+          }
+        ],
+        "description": "Forge (also called `node-forge`) is a native implementation of Transport Layer Security in JavaScript. Prior to version 1.4.0, Ed25519 signature verification accepts forged non-canonical signatures where the scalar S is not reduced modulo the group order (`S >= L`). A valid signature and its `S + L` variant both verify in forge, while Node.js `crypto.verify` (OpenSSL-backed) rejects the `S + L` variant, as defined by the specification. This class of signature malleability has been exploited in practice to bypass authentication and authorization logic (see CVE-2026-25793, CVE-2022-35961). Applications relying on signature uniqueness (i.e., dedup by signature bytes, replay tracking, signed-object canonicalization checks) may be bypassed. Version 1.4.0 patches the issue.",
+        "description_llm": "Prior to version 1.4.0, Ed25519 signature verification accepts forged non-canonical signatures where the scalar S is not reduced modulo the group order.",
+        "id": "CVE-2026-33895",
+        "known_exploited": false,
+        "last_modified": "2026-03-31T20:16:27.597000+00:00",
+        "poc_available": true,
+        "poc_references": [
+          "https://github.com/digitalbazaar/forge/commit/bdecf11571c9f1a487cc0fe72fe78ff6dfa96b85",
+          "https://github.com/digitalbazaar/forge/security/advisories/GHSA-q67f-28xg-22rw"
+        ],
+        "published": "2026-03-27T21:17:26.157000+00:00",
+        "references_count": 4,
+        "score": {
+          "base": 7.5
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2026-01-13T18:16:24.260000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-20963"
+        },
+        {
+          "tags": [
+            "US Government Resource"
+          ],
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-20963"
+        }
+      ],
+      "source": {
+        "discovery_url": "https://advisories.ncsc.nl/advisory?id=NCSC-2026-0010",
+        "type": "org_rss",
+        "url": "https://advisories.ncsc.nl/advisory?id=NCSC-2026-0010",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Microsoft"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Office SharePoint"
+          }
+        ],
+        "description": "Deserialization of untrusted data in Microsoft Office SharePoint allows an authorized attacker to execute code over a network.",
+        "description_llm": "Deserialization of untrusted data in Microsoft Office SharePoint allows an authorized attacker to execute code over a network.",
+        "id": "CVE-2026-20963",
+        "known_exploited": true,
+        "last_modified": "2026-03-19T13:09:24.293000+00:00",
+        "poc_available": true,
+        "poc_references": [
+          "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-20963"
+        ],
+        "published": "2026-01-13T18:16:24.260000+00:00",
+        "references_count": 2,
+        "score": {
+          "base": 8.8
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2026-01-13T18:16:21.850000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-20944"
+        }
+      ],
+      "source": {
+        "discovery_url": "https://advisories.ncsc.nl/advisory?id=NCSC-2026-0010",
+        "type": "org_rss",
+        "url": "https://advisories.ncsc.nl/advisory?id=NCSC-2026-0010",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Microsoft"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Office Word"
+          }
+        ],
+        "description": "Out-of-bounds read in Microsoft Office Word allows an unauthorized attacker to execute code locally.",
+        "description_llm": "Out-of-bounds read in Microsoft Office Word allows an unauthorized attacker to execute code locally.",
+        "id": "CVE-2026-20944",
+        "known_exploited": false,
+        "last_modified": "2026-01-16T16:15:25.740000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-01-13T18:16:21.850000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 8.4
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2026-01-13T18:16:22.327000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-20948"
+        }
+      ],
+      "source": {
+        "discovery_url": "https://advisories.ncsc.nl/advisory?id=NCSC-2026-0010",
+        "type": "org_rss",
+        "url": "https://advisories.ncsc.nl/advisory?id=NCSC-2026-0010",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Microsoft"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Office Word"
+          }
+        ],
+        "description": "Untrusted pointer dereference in Microsoft Office Word allows an unauthorized attacker to execute code locally.",
+        "description_llm": "Untrusted pointer dereference in Microsoft Office Word allows an unauthorized attacker to execute code locally.",
+        "id": "CVE-2026-20948",
+        "known_exploited": false,
+        "last_modified": "2026-01-16T16:19:15.393000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-01-13T18:16:22.327000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 7.8
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2026-01-13T18:16:22.167000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-20947"
+        }
+      ],
+      "source": {
+        "discovery_url": "https://advisories.ncsc.nl/advisory?id=NCSC-2026-0010",
+        "type": "org_rss",
+        "url": "https://advisories.ncsc.nl/advisory?id=NCSC-2026-0010",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Microsoft"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Office SharePoint"
+          }
+        ],
+        "description": "Improper neutralization of special elements used in an sql command ('sql injection') in Microsoft Office SharePoint allows an authorized attacker to execute code over a network.",
+        "description_llm": "Improper neutralization of special elements used in an SQL command, allowing an authorized attacker to execute code over a network.",
+        "id": "CVE-2026-20947",
+        "known_exploited": false,
+        "last_modified": "2026-01-16T16:17:12.343000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-01-13T18:16:22.167000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 8.8
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2026-01-13T18:16:22.833000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-20951"
+        }
+      ],
+      "source": {
+        "discovery_url": "https://advisories.ncsc.nl/advisory?id=NCSC-2026-0010",
+        "type": "org_rss",
+        "url": "https://advisories.ncsc.nl/advisory?id=NCSC-2026-0010",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Microsoft"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Office SharePoint"
+          }
+        ],
+        "description": "Improper input validation in Microsoft Office SharePoint allows an unauthorized attacker to execute code locally.",
+        "description_llm": "Improper input validation in Microsoft Office SharePoint allows an unauthorized attacker to execute code locally.",
+        "id": "CVE-2026-20951",
+        "known_exploited": false,
+        "last_modified": "2026-01-14T19:22:17.313000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-01-13T18:16:22.833000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 7.8
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2026-01-13T18:16:23.937000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-20959"
+        }
+      ],
+      "source": {
+        "discovery_url": "https://advisories.ncsc.nl/advisory?id=NCSC-2026-0010",
+        "type": "org_rss",
+        "url": "https://advisories.ncsc.nl/advisory?id=NCSC-2026-0010",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Microsoft"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Office SharePoint"
+          }
+        ],
+        "description": "Improper neutralization of input during web page generation ('cross-site scripting') in Microsoft Office SharePoint allows an authorized attacker to perform spoofing over a network.",
+        "description_llm": "Improper neutralization of input during web page generation ('cross-site scripting') in Microsoft Office SharePoint allows an authorized attacker to perform spoofing over a network.",
+        "id": "CVE-2026-20959",
+        "known_exploited": false,
+        "last_modified": "2026-01-14T19:19:39.877000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-01-13T18:16:23.937000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 4.6
+        },
+        "severity": "MEDIUM"
+      }
+    },
+    {
+      "@timestamp": "2026-01-13T18:16:23.790000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-20958"
+        }
+      ],
+      "source": {
+        "discovery_url": "https://advisories.ncsc.nl/advisory?id=NCSC-2026-0010",
+        "type": "org_rss",
+        "url": "https://advisories.ncsc.nl/advisory?id=NCSC-2026-0010",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Microsoft"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Office SharePoint"
+          }
+        ],
+        "description": "Server-side request forgery (ssrf) in Microsoft Office SharePoint allows an authorized attacker to disclose information over a network.",
+        "description_llm": "Server-side request forgery (ssrf) in Microsoft Office SharePoint allows an authorized attacker to disclose information over a network.",
+        "id": "CVE-2026-20958",
+        "known_exploited": false,
+        "last_modified": "2026-01-14T19:21:51.797000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-01-13T18:16:23.790000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 5.4
+        },
+        "severity": "MEDIUM"
+      }
+    },
+    {
+      "@timestamp": "2026-01-13T18:16:21.687000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-20943"
+        }
+      ],
+      "source": {
+        "discovery_url": "https://advisories.ncsc.nl/advisory?id=NCSC-2026-0010",
+        "type": "org_rss",
+        "url": "https://advisories.ncsc.nl/advisory?id=NCSC-2026-0010",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Microsoft"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Office"
+          }
+        ],
+        "description": "Untrusted search path in Microsoft Office allows an unauthorized attacker to execute code locally.",
+        "description_llm": "Untrusted search path in Microsoft Office allows an unauthorized attacker to execute code locally.",
+        "id": "CVE-2026-20943",
+        "known_exploited": false,
+        "last_modified": "2026-01-16T16:14:34.970000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-01-13T18:16:21.687000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 7.0
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2026-01-13T18:16:23.150000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-20953"
+        }
+      ],
+      "source": {
+        "discovery_url": "https://advisories.ncsc.nl/advisory?id=NCSC-2026-0010",
+        "type": "org_rss",
+        "url": "https://advisories.ncsc.nl/advisory?id=NCSC-2026-0010",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Microsoft"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Office"
+          }
+        ],
+        "description": "Use after free in Microsoft Office allows an unauthorized attacker to execute code locally.",
+        "description_llm": "Use after free in Microsoft Office allows an unauthorized attacker to execute code locally.",
+        "id": "CVE-2026-20953",
+        "known_exploited": false,
+        "last_modified": "2026-01-14T19:56:25.570000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-01-13T18:16:23.150000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 8.4
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2026-01-13T18:16:22.990000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-20952"
+        }
+      ],
+      "source": {
+        "discovery_url": "https://advisories.ncsc.nl/advisory?id=NCSC-2026-0010",
+        "type": "org_rss",
+        "url": "https://advisories.ncsc.nl/advisory?id=NCSC-2026-0010",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Microsoft"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Office"
+          }
+        ],
+        "description": "Use after free in Microsoft Office allows an unauthorized attacker to execute code locally.",
+        "description_llm": "Use after free in Microsoft Office allows an unauthorized attacker to execute code locally.",
+        "id": "CVE-2026-20952",
+        "known_exploited": false,
+        "last_modified": "2026-01-14T19:55:31.127000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-01-13T18:16:22.990000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 8.4
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2026-01-13T18:16:22.007000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-20946"
+        }
+      ],
+      "source": {
+        "discovery_url": "https://advisories.ncsc.nl/advisory?id=NCSC-2026-0010",
+        "type": "org_rss",
+        "url": "https://advisories.ncsc.nl/advisory?id=NCSC-2026-0010",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Microsoft"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Office Excel"
+          }
+        ],
+        "description": "Out-of-bounds read in Microsoft Office Excel allows an unauthorized attacker to execute code locally.",
+        "description_llm": "Out-of-bounds read in Microsoft Office Excel allows an unauthorized attacker to execute code locally.",
+        "id": "CVE-2026-20946",
+        "known_exploited": false,
+        "last_modified": "2026-01-16T16:16:28.527000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-01-13T18:16:22.007000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 7.8
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2026-01-13T18:16:23.307000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-20955"
+        }
+      ],
+      "source": {
+        "discovery_url": "https://advisories.ncsc.nl/advisory?id=NCSC-2026-0010",
+        "type": "org_rss",
+        "url": "https://advisories.ncsc.nl/advisory?id=NCSC-2026-0010",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Microsoft"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Office Excel"
+          }
+        ],
+        "description": "Untrusted pointer dereference in Microsoft Office Excel allows an unauthorized attacker to execute code locally.",
+        "description_llm": "Untrusted pointer dereference in Microsoft Office Excel allows an unauthorized attacker to execute code locally.",
+        "id": "CVE-2026-20955",
+        "known_exploited": false,
+        "last_modified": "2026-01-14T19:49:54.657000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-01-13T18:16:23.307000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 7.8
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2026-01-13T18:16:22.653000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-20950"
+        }
+      ],
+      "source": {
+        "discovery_url": "https://advisories.ncsc.nl/advisory?id=NCSC-2026-0010",
+        "type": "org_rss",
+        "url": "https://advisories.ncsc.nl/advisory?id=NCSC-2026-0010",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Microsoft"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Office Excel"
+          }
+        ],
+        "description": "Use after free in Microsoft Office Excel allows an unauthorized attacker to execute code locally.",
+        "description_llm": "Use after free in Microsoft Office Excel allows an unauthorized attacker to execute code locally.",
+        "id": "CVE-2026-20950",
+        "known_exploited": false,
+        "last_modified": "2026-01-14T19:50:35.867000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-01-13T18:16:22.653000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 7.8
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2026-01-13T18:16:23.627000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-20957"
+        }
+      ],
+      "source": {
+        "discovery_url": "https://advisories.ncsc.nl/advisory?id=NCSC-2026-0010",
+        "type": "org_rss",
+        "url": "https://advisories.ncsc.nl/advisory?id=NCSC-2026-0010",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Microsoft"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Office Excel"
+          }
+        ],
+        "description": "Integer underflow (wrap or wraparound) in Microsoft Office Excel allows an unauthorized attacker to execute code locally.",
+        "description_llm": "An integer underflow vulnerability in Microsoft Office Excel allows an unauthorized attacker to execute code locally.",
+        "id": "CVE-2026-20957",
+        "known_exploited": false,
+        "last_modified": "2026-01-14T19:47:43.980000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-01-13T18:16:23.627000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 7.8
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2026-03-04T18:16:24.230000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-onprem-fmc-authbypass-5JPp45V2"
+        }
+      ],
+      "source": {
+        "discovery_url": "https://advisories.ncsc.nl/advisory?id=NCSC-2026-0076",
+        "type": "org_rss",
+        "url": "https://advisories.ncsc.nl/advisory?id=NCSC-2026-0076",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Cisco"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Cisco Secure Firewall Management Center (FMC) Software"
+          }
+        ],
+        "description": "A vulnerability in the web interface of Cisco Secure Firewall Management Center (FMC) Software could allow an unauthenticated, remote attacker to bypass authentication and execute script files on an affected device to obtain root access to the underlying operating system.\r\n\r This vulnerability is due to an improper system process that is created at boot time. An attacker could exploit this vulnerability by sending crafted HTTP requests to an affected device. A successful exploit could allow the attacker to execute a variety of scripts and commands that allow root access to the device.",
+        "description_llm": "A vulnerability in the web interface of Cisco Secure Firewall Management Center (FMC) Software could allow an unauthenticated, remote attacker to bypass authentication and execute script files on an affected device to obtain root access to the underlying operating system. An attacker could exploit this vulnerability by sending crafted HTTP requests to an affected device.",
+        "id": "CVE-2026-20079",
+        "known_exploited": false,
+        "last_modified": "2026-03-05T19:39:11.967000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-03-04T18:16:24.230000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 10.0
+        },
+        "severity": "CRITICAL"
+      }
+    },
+    {
+      "@timestamp": "2026-03-10T18:18:42.393000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-26131"
+        }
+      ],
+      "source": {
+        "discovery_url": "https://advisories.ncsc.nl/advisory?id=NCSC-2026-0085",
+        "type": "org_rss",
+        "url": "https://advisories.ncsc.nl/advisory?id=NCSC-2026-0085",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Microsoft"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": ".NET"
+          }
+        ],
+        "description": "Incorrect default permissions in .NET allows an authorized attacker to elevate privileges locally.",
+        "description_llm": "Incorrect default permissions in .NET allows an authorized attacker to elevate privileges locally.",
+        "id": "CVE-2026-26131",
+        "known_exploited": false,
+        "last_modified": "2026-03-11T13:53:20.707000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-03-10T18:18:42.393000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 7.8
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2026-03-10T18:18:41.713000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-26127"
+        }
+      ],
+      "source": {
+        "discovery_url": "https://advisories.ncsc.nl/advisory?id=NCSC-2026-0085",
+        "type": "org_rss",
+        "url": "https://advisories.ncsc.nl/advisory?id=NCSC-2026-0085",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Microsoft"
+      },
+      "vulnerability": {
+        "description": "Out-of-bounds read in .NET allows an unauthorized attacker to deny service over a network.",
+        "description_llm": "Out-of-bounds read in .NET allows an unauthorized attacker to deny service over a network.",
+        "id": "CVE-2026-26127",
+        "known_exploited": false,
+        "last_modified": "2026-03-11T13:53:20.707000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-03-10T18:18:41.713000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 7.5
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2026-03-10T18:18:42.223000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-26130"
+        }
+      ],
+      "source": {
+        "discovery_url": "https://advisories.ncsc.nl/advisory?id=NCSC-2026-0085",
+        "type": "org_rss",
+        "url": "https://advisories.ncsc.nl/advisory?id=NCSC-2026-0085",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Microsoft"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "ASP.NET Core"
+          }
+        ],
+        "description": "Allocation of resources without limits or throttling in ASP.NET Core allows an unauthorized attacker to deny service over a network.",
+        "description_llm": "Allocation of resources without limits or throttling in ASP.NET Core allows an unauthorized attacker to deny service over a network.",
+        "id": "CVE-2026-26130",
+        "known_exploited": false,
+        "last_modified": "2026-03-11T13:53:20.707000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-03-10T18:18:42.223000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 7.5
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2026-03-10T18:18:38.820000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-26107"
+        }
+      ],
+      "source": {
+        "discovery_url": "https://advisories.ncsc.nl/advisory?id=NCSC-2026-0084",
+        "type": "org_rss",
+        "url": "https://advisories.ncsc.nl/advisory?id=NCSC-2026-0084",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Microsoft"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Office Excel"
+          }
+        ],
+        "description": "Use after free in Microsoft Office Excel allows an unauthorized attacker to execute code locally.",
+        "description_llm": "Use after free in Microsoft Office Excel allows an unauthorized attacker to execute code locally.",
+        "id": "CVE-2026-26107",
+        "known_exploited": false,
+        "last_modified": "2026-03-13T16:01:56.920000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-03-10T18:18:38.820000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 7.8
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2025-12-16T03:15:58.350000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://www.qnap.com/en/security-advisory/qsa-25-45"
+        }
+      ],
+      "source": {
+        "discovery_url": "http://www.zerodayinitiative.com/advisories/ZDI-26-199/",
+        "type": "org_rss",
+        "url": "http://www.zerodayinitiative.com/advisories/ZDI-26-199/",
+        "verified": true
+      },
+      "vendor": {
+        "name": "qnap"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "QTS",
+            "version": "5.2.7.3297 build 20251024"
+          },
+          {
+            "product": "QuTS hero h5",
+            "version": "2.7.3297 build 20251024"
+          },
+          {
+            "product": "QuTS hero h5",
+            "version": "3.1.3292 build 20251024"
+          }
+        ],
+        "description": "A NULL pointer dereference vulnerability has been reported to affect several QNAP operating system versions. The remote attackers can then exploit the vulnerability to launch a denial-of-service (DoS) attack.\n\nWe have already fixed the vulnerability in the following versions:\nQTS 5.2.7.3297 build 20251024 and later\nQuTS hero h5.2.7.3297 build 20251024 and later\nQuTS hero h5.3.1.3292 build 20251024 and later",
+        "description_llm": "A NULL pointer dereference vulnerability has been reported to affect several QNAP operating system versions, allowing remote attackers to launch a denial-of-service (DoS) attack.",
+        "id": "CVE-2025-62848",
+        "known_exploited": false,
+        "last_modified": "2025-12-17T13:55:47.843000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2025-12-16T03:15:58.350000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 7.5
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2026-03-10T18:18:17.560000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://fortiguard.fortinet.com/psirt/FG-IR-26-083"
+        }
+      ],
+      "source": {
+        "discovery_url": "http://www.zerodayinitiative.com/advisories/ZDI-26-186/",
+        "type": "org_rss",
+        "url": "http://www.zerodayinitiative.com/advisories/ZDI-26-186/",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Fortinet"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "FortiClientLinux",
+            "version": "7.4.0 through 7.4.4"
+          },
+          {
+            "product": "FortiClientLinux",
+            "version": "7.2.2 through 7.2.12"
+          }
+        ],
+        "description": "A UNIX symbolic link (Symlink) following vulnerability in Fortinet FortiClientLinux 7.4.0 through 7.4.4, FortiClientLinux 7.2.2 through 7.2.12 may allow a local and unprivileged user to escalate their privileges to root.",
+        "description_llm": "A UNIX symbolic link (Symlink) following vulnerability in Fortinet FortiClientLinux allows a local and unprivileged user to escalate their privileges to root.",
+        "id": "CVE-2026-24018",
+        "known_exploited": false,
+        "last_modified": "2026-03-13T19:04:40.047000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-03-10T18:18:17.560000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 7.8
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2026-03-10T18:18:34.430000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-25181"
+        }
+      ],
+      "source": {
+        "discovery_url": "http://www.zerodayinitiative.com/advisories/ZDI-26-185/",
+        "type": "org_rss",
+        "url": "http://www.zerodayinitiative.com/advisories/ZDI-26-185/",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Microsoft"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Windows GDI+"
+          }
+        ],
+        "description": "Out-of-bounds read in Windows GDI+ allows an unauthorized attacker to disclose information over a network.",
+        "description_llm": "Out-of-bounds read in Windows GDI+ allows an unauthorized attacker to disclose information over a network.",
+        "id": "CVE-2026-25181",
+        "known_exploited": false,
+        "last_modified": "2026-03-13T17:37:15.450000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-03-10T18:18:34.430000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 7.5
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2026-02-10T18:16:24.090000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-21235"
+        }
+      ],
+      "source": {
+        "discovery_url": "http://www.zerodayinitiative.com/advisories/ZDI-26-081/",
+        "type": "org_rss",
+        "url": "http://www.zerodayinitiative.com/advisories/ZDI-26-081/",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Microsoft"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Microsoft Graphics Component"
+          }
+        ],
+        "description": "Use after free in Microsoft Graphics Component allows an authorized attacker to elevate privileges locally.",
+        "description_llm": "A use-after-free vulnerability exists in the Microsoft Graphics Component, allowing a local attacker to elevate privileges.",
+        "id": "CVE-2026-21235",
+        "known_exploited": false,
+        "last_modified": "2026-02-11T21:09:06.693000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-02-10T18:16:24.090000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 7.3
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2026-02-04T14:16:08.533000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://docs.docker.com/security/"
+        },
+        {
+          "tags": [],
+          "url": "https://www.zerodayinitiative.com/advisories/ZDI-CAN-28190/"
+        },
+        {
+          "tags": [],
+          "url": "https://www.zerodayinitiative.com/advisories/ZDI-CAN-28542/"
+        }
+      ],
+      "source": {
+        "discovery_url": "http://www.zerodayinitiative.com/advisories/ZDI-26-067/",
+        "type": "org_rss",
+        "url": "http://www.zerodayinitiative.com/advisories/ZDI-26-067/",
+        "verified": true
+      },
+      "vendor": {
+        "name": "docker"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Docker Desktop"
+          }
+        ],
+        "description": "Docker Desktop for Windows contains multiple incorrect permission assignment vulnerabilities in the installer's handling of the C:\\ProgramData\\DockerDesktop directory. The installer creates this directory without proper ownership verification, creating two exploitation scenarios:\n\nScenario 1 (Persistent Attack):\nIf a low-privileged attacker pre-creates C:\\ProgramData\\DockerDesktop before Docker Desktop installation, the attacker retains ownership of the directory even after the installer applies restrictive ACLs. At any time after installation completes, the attacker can modify the directory ACL (as the owner) and tamper with critical configuration files such as install-settings.json to specify a malicious credentialHelper, causing arbitrary code execution when any user runs Docker Desktop.\n\nScenario 2 (TOCTOU Attack):\nDuring installation, there is a time-of-check-time-of-use (TOCTOU) race condition between when the installer creates C:\\ProgramData\\DockerDesktop and when it sets secure ACLs. A low-privileged attacker actively monitoring for the installation can inject malicious files (such as install-settings.json) with attacker-controlled ACLs during this window, achieving the same code execution outcome.",
+        "description_llm": "Docker Desktop for Windows contains multiple incorrect permission assignment vulnerabilities in the installer's handling of the C:\\ProgramData\\DockerDesktop directory.",
+        "id": "CVE-2025-14740",
+        "known_exploited": false,
+        "last_modified": "2026-02-04T16:33:44.537000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-02-04T14:16:08.533000+00:00",
+        "references_count": 3,
+        "score": {
+          "base": 6.7
+        },
+        "severity": "MEDIUM"
+      }
+    }
+  ],
+  "sources": {
+    "cisa_kev_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+    "community_kev_url": "https://kevin.gtfkd.com/kev",
+    "network_enabled": true,
+    "nvd_api_base": "https://services.nvd.nist.gov/rest/json/cves/2.0",
+    "rss_feeds": [
+      "https://gbhackers.com/feed/",
+      "https://www.bleepingcomputer.com/feed/",
+      "https://thehackernews.com/feeds/posts/default",
+      "https://www.securityweek.com/feed",
+      "https://advisories.ncsc.nl/rss/advisories",
+      "https://filestore.fortinet.com/fortiguard/rss/ir.xml",
+      "https://www.exploit-db.com/rss.xml",
+      "https://www.zerodayinitiative.com/rss/upcoming/",
+      "https://www.zerodayinitiative.com/rss/published/"
+    ]
+  },
+  "summary": {
+    "excluded_software": 0,
+    "kev_hits": 4,
+    "modified": 47,
+    "new": 7,
+    "nvd_modified_total": 1466,
+    "nvd_published_total": 477,
+    "rss_discovered": 24,
+    "rss_hits_total": 251,
+    "total_matches": 54,
+    "vendor_skipped": 1955
+  },
+  "window": {
+    "end": "2026-04-01T11:00:01+00:00",
+    "hours": 48,
+    "start": "2026-03-30T11:00:01+00:00"
+  }
+}

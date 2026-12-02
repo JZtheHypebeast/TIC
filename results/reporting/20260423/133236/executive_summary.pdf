@@ -1,0 +1,117 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [4 0 R 6 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 5 0 R >>
+endobj
+5 0 obj
+<< /Length 2045 >>
+stream
+BT
+/F1 11 Tf
+50 795 Td
+14 TL
+(executive_summary) Tj
+T* () Tj
+T* (EXECUTIVE SUMMARY) Tj
+T* () Tj
+T* (Generated: 2026-04-23 13:32) Tj
+T* () Tj
+T* (Window: last 7 day\(s\)) Tj
+T* () Tj
+T* (EXECUTIVE SNAPSHOT) Tj
+T* (* Total intelligence items reviewed: **282**) Tj
+T* (* High-priority/risk indicators: **84**) Tj
+T* (* Known exploited vulnerabilities \(KEV-linked\): **8**) Tj
+T* (* Action-required geopolitical developments: **0**) Tj
+T* (* IOC volume for detection/hunting: **122**) Tj
+T* () Tj
+T* (EXECUTIVE NARRATIVE) Tj
+T* (Over the past week, our organization has seen a total of 282 security-related items. Of these,) Tj
+T* (84 are high-priority or risk-based. We have identified 8 KEV-linked CVEs and 122 IOCs from) Tj
+T* (articles. No geofeed actions are required at this time. The top threat actors involved in these) Tj
+T* (incidents are Black Basta \(2\), ShinyHunters \(2\), and Scattered Spider \(1\).) Tj
+T* () Tj
+T* (RISK POSTURE) Tj
+T* (* Our current risk posture is moderate, with a significant number of high-priority or) Tj
+T* (risk-based items and KEV-linked CVEs.) Tj
+T* () Tj
+T* (CATEGORY OVERVIEW) Tj
+T* (* Organizational Awareness: 130 items reviewed across 2 run\(s\)) Tj
+T* (* Articles: 152 items reviewed across 4 run\(s\)) Tj
+T* (* GeoFeed: no data available) Tj
+T* () Tj
+T* (DATA COVERAGE) Tj
+T* (* Organizational Awareness: available \(2 run\(s\), 130 items\)) Tj
+T* (* Articles: available \(4 run\(s\), 152 items\)) Tj
+T* (* GeoFeed: unavailable in selected window) Tj
+T* (* Coverage note: 1 category\(ies\) missing; confidence should be treated as reduced.) Tj
+T* () Tj
+T* (TOP THREAT ACTORS \(RECENT\)) Tj
+T* (* 1. Black Basta \(2 mention\(s\)\)) Tj
+T* (* 2. ShinyHunters \(2 mention\(s\)\)) Tj
+T* (* 3. Scattered Spider \(1 mention\(s\)\)) Tj
+T* (* Note: actor prominence is based on mention frequency in ingested intelligence, not confirmed) Tj
+T* (direct targeting.) Tj
+T* () Tj
+T* (KEY HIGHLIGHTS) Tj
+T* (* 282 total security-related items in the past week) Tj
+T* (* 84 high-priority or risk-based items) Tj
+ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 7 0 R >>
+endobj
+7 0 obj
+<< /Length 1059 >>
+stream
+BT
+/F1 11 Tf
+50 795 Td
+14 TL
+(* 8 KEV-linked CVEs) Tj
+T* (* 122 IOCs from articles) Tj
+T* (* Black Basta, ShinyHunters, and Scattered Spider are top threat actors) Tj
+T* () Tj
+T* (AGGREGATE METRICS) Tj
+T* (* Total items: 282) Tj
+T* (* High priority/risk indicators: 84) Tj
+T* (* Known exploited CVEs: 8) Tj
+T* (* Article IOC count: 122) Tj
+T* (* GeoFeed action-required count: 0) Tj
+T* () Tj
+T* (RECOMMENDED MANAGEMENT ACTIONS) Tj
+T* (* Within 48h, Owner: Vulnerability Management Team -> patch/mitigate all 8 KEV-linked CVEs and) Tj
+T* (report closure status in the next risk review.) Tj
+T* (* Within 24h, Owner: SOC Team -> deploy and validate detections for 122 recent IOCs and run) Tj
+T* (focused hunts for Black Basta, ShinyHunters, Scattered Spider.) Tj
+T* (* By next weekly governance meeting, Owner: SecOps Lead -> triage all 84 high-priority) Tj
+T* (indicators with documented risk decisions.) Tj
+T* (* Within 7 days, Owner: Intelligence Lead -> remediate GeoFeed coverage gap and confirm minimum) Tj
+T* (daily ingestion to reduce blind spots.) Tj
+ET
+endstream
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000121 00000 n 
+0000000191 00000 n 
+0000000317 00000 n 
+0000002414 00000 n 
+0000002540 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R >>
+startxref
+3651
+%%EOF

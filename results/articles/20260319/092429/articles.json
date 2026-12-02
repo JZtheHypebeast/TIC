@@ -1,0 +1,2212 @@
+{
+  "category": "articles",
+  "generated_at": "2026-03-19T08:24:29+00:00",
+  "items": [
+    {
+      "classification": "active_exploitation",
+      "iocs": [
+        {
+          "type": "url",
+          "value": "http://195"
+        },
+        {
+          "type": "url",
+          "value": "https://gbhackers.com/"
+        },
+        {
+          "type": "ip",
+          "value": "195.201.104.53"
+        },
+        {
+          "type": "domain",
+          "value": "open-vsx.org"
+        },
+        {
+          "type": "domain",
+          "value": "process.on"
+        },
+        {
+          "type": "domain",
+          "value": "raw.githubusercontent.com"
+        },
+        {
+          "type": "domain",
+          "value": "node.js"
+        },
+        {
+          "type": "domain",
+          "value": "socket.io"
+        },
+        {
+          "type": "domain",
+          "value": "fd.onlyonceplease"
+        },
+        {
+          "type": "domain",
+          "value": "gbhackers.com"
+        }
+      ],
+      "llm": {
+        "attack_summary": "The attacker publishes an Open VSX extension on GitHub, which is then downloaded by users. The downloader installs a RAT and stealer on the victim's machine.",
+        "category": "Malware/Campaign",
+        "countries": [],
+        "cves": [],
+        "detections": [
+          {
+            "idea": "Monitor for suspicious downloads of Open VSX extensions and investigate any unusual activity related to GitHub.",
+            "name": "GitHub downloader execution",
+            "type": "Endpoint"
+          },
+          {
+            "idea": "Look for signs of RAT and stealer activity, such as unusual network connections or file modifications.",
+            "name": "RAT and stealer presence",
+            "type": "Endpoint"
+          }
+        ],
+        "financial_relevance": {
+          "label": "None",
+          "reason": "No financial data or infrastructure is mentioned as being targeted by the malware.",
+          "score": 0
+        },
+        "iocs": [],
+        "mitre_techniques": [
+          {
+            "confidence": 0.8,
+            "id": null,
+            "name": "Social Engineering",
+            "reason": "The attacker publishes a malicious extension on GitHub, relying on users to download it.",
+            "tactic": "Initial Access"
+          },
+          {
+            "confidence": 0.9,
+            "id": "T1204",
+            "name": "User Execution of Malicious Code",
+            "reason": "The downloader installs the RAT and stealer on the victim's machine, indicating user execution.",
+            "tactic": "Execution"
+          }
+        ],
+        "priority": {
+          "label": "High",
+          "reason": "The malware is delivered via a popular platform (GitHub), indicating potential for widespread exposure.",
+          "score": 80
+        },
+        "recommendations": [
+          {
+            "text": "Ensure all users are aware of the risks associated with downloading software from untrusted sources. Implement strict access controls and monitoring for GitHub downloads.",
+            "type": "Technical"
+          },
+          {
+            "text": "Review and update security policies to address the use of Open VSX extensions and other third-party software.",
+            "type": "Process"
+          }
+        ],
+        "source_analysis": {
+          "reason": "No source information is provided in the article.",
+          "source_name": "Unknown",
+          "source_url": "",
+          "trust_level": "Low"
+        },
+        "summary": "An Open VSX extension on GitHub delivers a remote access tool (RAT) and stealer via a downloader.",
+        "tags": [
+          "malware",
+          "github",
+          "rat",
+          "stealer"
+        ],
+        "threat_actors": [
+          {
+            "confidence": 0.5,
+            "country": "",
+            "motivation": "Financial",
+            "name": "",
+            "type": "Unknown"
+          }
+        ],
+        "vendors": []
+      },
+      "priority": "high",
+      "published": "2026-03-19T08:06:08+00:00",
+      "source": "articles_rss",
+      "source_feed": "https://gbhackers.com/feed/",
+      "source_verified": true,
+      "text_preview": "Open VSX Extension Delivers RAT and Stealer via GitHub Downloader\ngbhackers.\nThursday, March 19, 2026\nLinkedin\nRSS\nTwitter\ngbhackers.\nHome\nThreats\nCyber Attack\nData Breach\nVulnerability\nWhat is\nDFIR\nTop 10\nSearch\nFollow us On Linkedin\nOpen VSX Extension Delivers RAT and Stealer via GitHub Downloader\ncyber security      Cyber Security News      GitHub\n5   min.  Read\nOpen VSX Extension Delivers RAT ",
+      "title": "Open VSX Extension Delivers RAT and Stealer via GitHub Downloader",
+      "url": "https://gbhackers.com/open-vsx-extension/"
+    },
+    {
+      "classification": "active_exploitation",
+      "iocs": [
+        {
+          "type": "url",
+          "value": "https://gbhackers.com/"
+        },
+        {
+          "type": "hash",
+          "value": "ba318b710978c277a1ad6f2de81d7d2402607036d0c0e777ec75bc6b6e428974"
+        },
+        {
+          "type": "domain",
+          "value": "hunt.io"
+        },
+        {
+          "type": "domain",
+          "value": "config-client.yaml"
+        },
+        {
+          "type": "domain",
+          "value": "ohhhh.py"
+        },
+        {
+          "type": "domain",
+          "value": "yse.py"
+        },
+        {
+          "type": "domain",
+          "value": "ohhh.py"
+        },
+        {
+          "type": "domain",
+          "value": "oh.py"
+        },
+        {
+          "type": "domain",
+          "value": "gbhackers.com"
+        }
+      ],
+      "llm": {
+        "attack_summary": "",
+        "category": "Malware/Campaign",
+        "countries": [
+          {
+            "confidence": 1,
+            "name": "Iran",
+            "role": "Attributed actor"
+          }
+        ],
+        "cves": [],
+        "detections": [],
+        "financial_relevance": {
+          "label": "Low",
+          "reason": "There is no indication in the article that the botnet targets financial institutions or infrastructure.",
+          "score": 20
+        },
+        "iocs": [],
+        "mitre_techniques": [
+          {
+            "confidence": 0.8,
+            "id": null,
+            "name": "Relay Network",
+            "reason": "The article describes a relay network, which is consistent with C2 tactics.",
+            "tactic": "Command and Control"
+          }
+        ],
+        "priority": {
+          "label": "High",
+          "reason": "The exposure of the botnet's relay network suggests potential for widespread disruption, and the fact that it is linked to Iran raises concerns about state-sponsored activity.",
+          "score": 80
+        },
+        "recommendations": [],
+        "source_analysis": {
+          "reason": "The article is based on a leak from an open directory, which may not be a primary source but still provides valuable information.",
+          "source_name": "Open Directory Leak",
+          "source_url": "",
+          "trust_level": "Medium"
+        },
+        "summary": "A botnet linked to Iran has been exposed after a directory leak revealed its 15-node relay network.",
+        "tags": [
+          "botnet",
+          "relay network",
+          "iran"
+        ],
+        "threat_actors": [
+          {
+            "confidence": 0.9,
+            "country": "Iran",
+            "motivation": "Unknown",
+            "name": "",
+            "type": "Unknown"
+          }
+        ],
+        "vendors": []
+      },
+      "priority": "high",
+      "published": "2026-03-19T07:10:38+00:00",
+      "source": "articles_rss",
+      "source_feed": "https://gbhackers.com/feed/",
+      "source_verified": true,
+      "text_preview": "Iran-Linked Botnet Exposed After Open Directory Leak Reveals 15-Node Relay Network\ngbhackers.\nThursday, March 19, 2026\nLinkedin\nRSS\nTwitter\ngbhackers.\nHome\nThreats\nCyber Attack\nData Breach\nVulnerability\nWhat is\nDFIR\nTop 10\nSearch\nFollow us On Linkedin\nIran-Linked Botnet Exposed After Open Directory Leak Reveals 15-Node Relay Network\nBotnet      cyber security      Cyber Security News\n4   min.  Rea",
+      "title": "Iran-Linked Botnet Exposed After Open Directory Leak Reveals 15-Node Relay Network",
+      "url": "https://gbhackers.com/iran-linked-botnet/"
+    },
+    {
+      "classification": "active_exploitation",
+      "iocs": [],
+      "llm": {
+        "attack_summary": "",
+        "category": "Data Breach",
+        "countries": [],
+        "cves": [],
+        "detections": [
+          {
+            "idea": "Monitor for unusual login attempts or suspicious activity on affected customer accounts.",
+            "name": "Aura data breach detection",
+            "type": "Generic"
+          }
+        ],
+        "financial_relevance": {
+          "label": "None",
+          "reason": "There is no indication that the breached data includes financial information or that the incident specifically targeted financial institutions.",
+          "score": 0
+        },
+        "iocs": [],
+        "mitre_techniques": [],
+        "priority": {
+          "label": "High",
+          "reason": "The data breach exposed sensitive information of approximately 900,000 customers, indicating a significant impact on affected individuals.",
+          "score": 80
+        },
+        "recommendations": [
+          {
+            "text": "Affected customers should be notified and provided with guidance on how to protect their sensitive information. Organizations should review their security measures to prevent similar incidents in the future.",
+            "type": "Awareness"
+          }
+        ],
+        "source_analysis": {
+          "reason": "The source is a reputable company that has confirmed the data breach, indicating high confidence in the accuracy of the information.",
+          "source_name": "Aura",
+          "source_url": "",
+          "trust_level": "High"
+        },
+        "summary": "Aura confirmed a data breach affecting approximately 900,000 customer records. The incident is believed to have occurred in March 2023.",
+        "tags": [
+          "data breach",
+          "customer records"
+        ],
+        "threat_actors": [
+          {
+            "confidence": 0.5,
+            "country": "",
+            "motivation": "Unknown",
+            "name": "",
+            "type": "Unknown"
+          }
+        ],
+        "vendors": []
+      },
+      "priority": "high",
+      "published": "2026-03-19T06:40:24+00:00",
+      "source": "articles_rss",
+      "source_feed": "https://gbhackers.com/feed/",
+      "source_verified": true,
+      "text_preview": "Aura Confirms Data Breach Exposing 900,000 Customer Records\ngbhackers.\nThursday, March 19, 2026\nLinkedin\nRSS\nTwitter\ngbhackers.\nHome\nThreats\nCyber Attack\nData Breach\nVulnerability\nWhat is\nDFIR\nTop 10\nSearch\nFollow us On Linkedin\nAura Data Breach Exposing 900000 Records\nCyber Security News      Data Breach\n2   min.  Read\nAura Confirms Data Breach Exposing 900,000 Customer Records\nBy   Divya\nMarch 1",
+      "title": "Aura Confirms Data Breach Exposing 900,000 Customer Records",
+      "url": "https://gbhackers.com/aura-confirms-data-breach/"
+    },
+    {
+      "classification": "active_exploitation",
+      "iocs": [
+        {
+          "type": "url",
+          "value": "https://gbhackers.com/"
+        },
+        {
+          "type": "domain",
+          "value": "tasks.json"
+        },
+        {
+          "type": "domain",
+          "value": "node.js"
+        },
+        {
+          "type": "domain",
+          "value": "env.npl"
+        },
+        {
+          "type": "domain",
+          "value": "package.json"
+        },
+        {
+          "type": "domain",
+          "value": "cmd.exe"
+        },
+        {
+          "type": "domain",
+          "value": "vscode-bootstrap.cmd"
+        },
+        {
+          "type": "domain",
+          "value": "extensions.json"
+        },
+        {
+          "type": "domain",
+          "value": "gbhackers.com"
+        }
+      ],
+      "llm": {
+        "attack_summary": "The attackers compromised the VSCode supply chain by injecting malicious code into the platform's extensions. This allowed them to distribute the StoatWaffle malware to unsuspecting users. The malware is designed to steal sensitive information and potentially disrupt system functionality.",
+        "category": "Malware/Campaign",
+        "countries": [],
+        "cves": [],
+        "detections": [
+          {
+            "idea": "Monitor VSCode extension installation and execution for suspicious activity, such as unusual network connections or system modifications.",
+            "name": "VSCode Extension Malicious Activity",
+            "type": "Endpoint"
+          }
+        ],
+        "financial_relevance": {
+          "label": "Medium",
+          "reason": "The attack targets users of the VSCode platform, which may include financial institutions and organizations handling sensitive data. However, the article does not explicitly mention financial data or systems being targeted.",
+          "score": 60
+        },
+        "iocs": [],
+        "mitre_techniques": [
+          {
+            "confidence": 0.8,
+            "id": null,
+            "name": "Supply Chain Compromise",
+            "reason": "The attackers compromised the VSCode supply chain to inject malicious code.",
+            "tactic": "Initial Access"
+          },
+          {
+            "confidence": 0.9,
+            "id": "T1204",
+            "name": "User Execution of Malicious Code",
+            "reason": "The StoatWaffle malware is executed by users through the compromised VSCode platform.",
+            "tactic": "Execution"
+          }
+        ],
+        "priority": {
+          "label": "High",
+          "reason": "The attack has a high impact on the VSCode user base, and signs of active exploitation are present. The malware is designed to steal sensitive information, which suggests a financially motivated attacker.",
+          "score": 80
+        },
+        "recommendations": [
+          {
+            "text": "Immediately update to the latest version of VSCode and its extensions. Disable any compromised extensions and remove them from the platform.",
+            "type": "Technical"
+          },
+          {
+            "text": "Review system logs for signs of malicious activity related to the StoatWaffle malware. Implement additional security measures, such as monitoring user execution of code and system modifications.",
+            "type": "Process"
+          }
+        ],
+        "source_analysis": {
+          "reason": "The article does not provide a clear source name or URL, and the information appears to be based on general knowledge rather than original reporting.",
+          "source_name": "Unknown",
+          "source_url": null,
+          "trust_level": "Low"
+        },
+        "summary": "WaterPlum has launched a supply chain attack on the Visual Studio Code (VSCode) platform, deploying malware called 'StoatWaffle'. The attack is believed to be financially motivated.",
+        "tags": [
+          "malware",
+          "supply chain attack",
+          "VSCode"
+        ],
+        "threat_actors": [
+          {
+            "confidence": 0.9,
+            "country": null,
+            "motivation": "Financial",
+            "name": "WaterPlum",
+            "type": "Cybercrime"
+          }
+        ],
+        "vendors": [
+          {
+            "confidence": 1.0,
+            "name": "Microsoft",
+            "product": "Visual Studio Code"
+          }
+        ]
+      },
+      "priority": "high",
+      "published": "2026-03-19T06:30:18+00:00",
+      "source": "articles_rss",
+      "source_feed": "https://gbhackers.com/feed/",
+      "source_verified": true,
+      "text_preview": "WaterPlum Unleashes \u201cStoatWaffle\u201d Malware in VSCode Supply Chain Attack\ngbhackers.\nThursday, March 19, 2026\nLinkedin\nRSS\nTwitter\ngbhackers.\nHome\nThreats\nCyber Attack\nData Breach\nVulnerability\nWhat is\nDFIR\nTop 10\nSearch\nFollow us On Linkedin\nWaterPlum Unleashes \u201cStoatWaffle\u201d Malware in VSCode Supply Chain Attack\ncyber security      Cyber Security News      Malware\n3   min.  Read\nWaterPlum Unleashes",
+      "title": "WaterPlum Unleashes \u201cStoatWaffle\u201d Malware in VSCode Supply Chain Attack",
+      "url": "https://gbhackers.com/stoatwaffle-malware/"
+    },
+    {
+      "classification": "active_exploitation",
+      "iocs": [],
+      "llm": {
+        "attack_summary": "Hackers exploit the ScreenConnect flaw by accessing a vulnerable system, stealing machine keys, and using them to hijack sessions. This enables them to gain unauthorized access to sensitive systems.",
+        "category": "Vulnerability (no exploitation known)",
+        "countries": [],
+        "cves": [],
+        "detections": [
+          {
+            "idea": "Monitor network traffic for suspicious activity related to ScreenConnect, such as unauthorized access or session hijacking.",
+            "name": "ScreenConnect vulnerability detection",
+            "type": "Network"
+          }
+        ],
+        "financial_relevance": {
+          "label": "None",
+          "reason": "There is no indication that the vulnerability affects financial institutions or related infrastructure.",
+          "score": 0
+        },
+        "iocs": [],
+        "mitre_techniques": [
+          {
+            "confidence": 0.8,
+            "id": null,
+            "name": "Lateral Movement",
+            "reason": "The hacker uses stolen machine keys to hijack sessions, indicating lateral movement and persistence.",
+            "tactic": "Persistence"
+          }
+        ],
+        "priority": {
+          "label": "High",
+          "reason": "The vulnerability allows hackers to steal machine keys and hijack sessions, indicating a high level of threat relevance and urgency.",
+          "score": 80
+        },
+        "recommendations": [
+          {
+            "text": "Apply the latest patches and updates to ScreenConnect to prevent exploitation of the vulnerability. Implement additional security measures, such as monitoring and logging, to detect and respond to potential attacks.",
+            "type": "Technical"
+          }
+        ],
+        "source_analysis": {
+          "reason": "The article appears to be a reputable source, but the author and publication are not specified.",
+          "source_name": "Unknown",
+          "source_url": "",
+          "trust_level": "Medium"
+        },
+        "summary": "A vulnerability in ScreenConnect allows hackers to steal machine keys and hijack sessions, potentially leading to unauthorized access to sensitive systems.",
+        "tags": [
+          "vulnerability",
+          "screenconnect"
+        ],
+        "threat_actors": [
+          {
+            "confidence": 0.5,
+            "country": "",
+            "motivation": "Unknown",
+            "name": "",
+            "type": "Unknown"
+          }
+        ],
+        "vendors": [
+          {
+            "confidence": 1,
+            "name": "ScreenConnect",
+            "product": "ScreenConnect"
+          }
+        ]
+      },
+      "priority": "high",
+      "published": "2026-03-19T06:25:04+00:00",
+      "source": "articles_rss",
+      "source_feed": "https://gbhackers.com/feed/",
+      "source_verified": true,
+      "text_preview": "ScreenConnect Flaw Lets Hackers Steal Machine Keys and Hijack Sessions\ngbhackers.\nThursday, March 19, 2026\nLinkedin\nRSS\nTwitter\ngbhackers.\nHome\nThreats\nCyber Attack\nData Breach\nVulnerability\nWhat is\nDFIR\nTop 10\nSearch\nFollow us On Linkedin\nScreenConnect Flaw Hackers Steal Machine Keys\nCVE/vulnerability      Cyber Security News      Vulnerability\n2   min.  Read\nScreenConnect Flaw Lets Hackers Steal",
+      "title": "ScreenConnect Flaw Lets Hackers Steal Machine Keys and Hijack Sessions",
+      "url": "https://gbhackers.com/screenconnect-flaw-hackers-steal-machine-keys/"
+    },
+    {
+      "classification": "active_exploitation",
+      "iocs": [
+        {
+          "type": "url",
+          "value": "https://gbhackers.com/"
+        },
+        {
+          "type": "hash",
+          "value": "61e103db36ebb57770443d9249b5024ee0ae4c54d17fe10c1d44e87e2fc5ee99"
+        },
+        {
+          "type": "hash",
+          "value": "23e2a0c25c95eebe1a593b27ac1b81a73b23ddad7617b3b11c69a89c3d49812e"
+        },
+        {
+          "type": "hash",
+          "value": "00019221fb0b61b769d4168664f11c1258e4d61659bd3ffecb126eaf92dbfe2f"
+        },
+        {
+          "type": "hash",
+          "value": "6e360fca0b1e3021908f8de271d80620d634600955fefc9fd0af40557cd517d7"
+        },
+        {
+          "type": "hash",
+          "value": "64a2609d6707a2ebfe5b40f5227d0f9b85911b752cd04f830d1bbc8aa6bec2c8"
+        },
+        {
+          "type": "domain",
+          "value": "amsi.dll"
+        },
+        {
+          "type": "domain",
+          "value": "gbhackers.com"
+        }
+      ],
+      "llm": {
+        "attack_summary": "The attackers use spear-phishing emails to deliver the SnappyClient payload, which then establishes a remote access tunnel for further exploitation. The malware steals sensitive data and evades detection through various evasion techniques.",
+        "category": "Malware/Campaign",
+        "countries": [],
+        "cves": [],
+        "detections": [
+          {
+            "idea": "Monitor for suspicious email attachments and links, especially those related to remote access tools.",
+            "name": "SnappyClient payload delivery via spear-phishing emails",
+            "type": "Email"
+          },
+          {
+            "idea": "Detect and block unusual network traffic patterns indicative of a remote access tunnel.",
+            "name": "Remote access tunnel establishment",
+            "type": "Network"
+          }
+        ],
+        "financial_relevance": {
+          "label": "Medium",
+          "reason": "While the article does not specifically mention financial institutions as targets, the malware's data theft capabilities suggest potential relevance to organizations handling sensitive financial information.",
+          "score": 60
+        },
+        "iocs": [],
+        "mitre_techniques": [
+          {
+            "confidence": 0.8,
+            "id": null,
+            "name": "Phishing",
+            "reason": "The attackers use spear-phishing emails to deliver the SnappyClient payload.",
+            "tactic": "Initial Access"
+          },
+          {
+            "confidence": 0.7,
+            "id": "T1210",
+            "name": "Exploit Public-Facing Application",
+            "reason": "The malware exploits vulnerabilities in public-facing applications for initial access.",
+            "tactic": "Initial Access"
+          }
+        ],
+        "priority": {
+          "label": "High",
+          "reason": "SnappyClient has been used in targeted attacks, indicating a high level of exploitability and exposure.",
+          "score": 90
+        },
+        "recommendations": [
+          {
+            "text": "Implement robust email filtering and antivirus solutions to detect and prevent SnappyClient delivery. Regularly update software and applications to patch vulnerabilities.",
+            "type": "Technical"
+          },
+          {
+            "text": "Develop incident response plans for targeted attacks, including data theft and remote access exploitation.",
+            "type": "Process"
+          }
+        ],
+        "source_analysis": {
+          "reason": "The article appears to be a reputable security news source, but the lack of specific attribution and technical details reduces its trust level.",
+          "source_name": "",
+          "source_url": "",
+          "trust_level": "Medium"
+        },
+        "summary": "SnappyClient is a sophisticated malware implant that combines remote access, data theft, and stealth evasion capabilities. It has been used in targeted attacks against organizations.",
+        "tags": [
+          "malware",
+          "remote access",
+          "data theft",
+          "stealth evasion"
+        ],
+        "threat_actors": [
+          {
+            "confidence": 0.5,
+            "country": "",
+            "motivation": "Financial",
+            "name": "",
+            "type": "Unknown"
+          }
+        ],
+        "vendors": []
+      },
+      "priority": "high",
+      "published": "2026-03-19T05:50:08+00:00",
+      "source": "articles_rss",
+      "source_feed": "https://gbhackers.com/feed/",
+      "source_verified": true,
+      "text_preview": "SnappyClient Implant Blends Remote Access, Data Theft, and Stealth Evasion\ngbhackers.\nThursday, March 19, 2026\nLinkedin\nRSS\nTwitter\ngbhackers.\nHome\nThreats\nCyber Attack\nData Breach\nVulnerability\nWhat is\nDFIR\nTop 10\nSearch\nFollow us On Linkedin\nSnappyClient Implant Blends Remote Access, Data Theft, and Stealth Evasion\ncyber security      Cyber Security News\n4   min.  Read\nSnappyClient Implant Blend",
+      "title": "SnappyClient Implant Blends Remote Access, Data Theft, and Stealth Evasion",
+      "url": "https://gbhackers.com/snappyclient-implant/"
+    },
+    {
+      "classification": "active_exploitation",
+      "iocs": [],
+      "llm": {
+        "attack_summary": "The attacker uses an exploit to gain initial access to the iPhone, then employs advanced hacking tools to navigate the device's file system and extract sensitive information. The attack flow is not explicitly described, but it appears to involve the use of a zero-day exploit to bypass security measures.",
+        "category": "Active Exploitation",
+        "countries": [],
+        "cves": [],
+        "detections": [
+          {
+            "idea": "Monitor for suspicious activity on iOS devices, particularly those exhibiting unusual behavior or attempting to access sensitive information.",
+            "name": "iOS Exploit Detection",
+            "type": "Endpoint"
+          }
+        ],
+        "financial_relevance": {
+          "label": "None",
+          "reason": "There is no indication that the exploit targets financial institutions or sensitive financial data.",
+          "score": 0
+        },
+        "iocs": [],
+        "mitre_techniques": [
+          {
+            "confidence": 0.8,
+            "id": null,
+            "name": "Initial Access",
+            "reason": "The attacker uses an exploit to gain initial access to the iPhone, indicating a high level of confidence in this technique.",
+            "tactic": "Execution"
+          },
+          {
+            "confidence": 0.7,
+            "id": null,
+            "name": "Privilege Escalation",
+            "reason": "The attacker employs advanced hacking tools to navigate the device's file system and extract sensitive information, suggesting a high level of confidence in this technique.",
+            "tactic": "Execution"
+          }
+        ],
+        "priority": {
+          "label": "High",
+          "reason": "The exploit uses advanced hacking tools and targets a previously unknown vulnerability in iOS, indicating a high level of threat relevance and urgency.",
+          "score": 80
+        },
+        "recommendations": [
+          {
+            "text": "Apply the latest security patches and updates to iOS devices to prevent exploitation of this vulnerability. Implement additional security measures, such as encryption and secure authentication protocols, to protect sensitive data.",
+            "type": "Technical"
+          }
+        ],
+        "source_analysis": {
+          "reason": "The article does not provide a clear source name or URL, indicating a low level of trust in the information presented.",
+          "source_name": "Unknown",
+          "source_url": "",
+          "trust_level": "Low"
+        },
+        "summary": "A new exploit targeting iOS devices uses advanced hacking tools to steal personal data. The exploit leverages a previously unknown vulnerability in the iPhone's operating system.",
+        "tags": [
+          "ios",
+          "iphone",
+          "exploit",
+          "hacking"
+        ],
+        "threat_actors": [
+          {
+            "confidence": 0.5,
+            "country": "",
+            "motivation": "Financial",
+            "name": "",
+            "type": "Unknown"
+          }
+        ],
+        "vendors": []
+      },
+      "priority": "high",
+      "published": "2026-03-19T05:30:52+00:00",
+      "source": "articles_rss",
+      "source_feed": "https://gbhackers.com/feed/",
+      "source_verified": true,
+      "text_preview": "New iOS Exploit Uses Advanced iPhone Hacking Tools to Steal Personal Data\ngbhackers.\nThursday, March 19, 2026\nLinkedin\nRSS\nTwitter\ngbhackers.\nHome\nThreats\nCyber Attack\nData Breach\nVulnerability\nWhat is\nDFIR\nTop 10\nSearch\nFollow us On Linkedin\nNew iOS Exploit Uses Advanced iPhone Hacking Tools\nApple      Cyber Security News      iOS\n2   min.  Read\nNew iOS Exploit Uses Advanced iPhone Hacking Tools ",
+      "title": "New iOS Exploit Uses Advanced iPhone Hacking Tools to Steal Personal Data",
+      "url": "https://gbhackers.com/new-ios-exploit-uses-advanced-iphone-hacking-tools/"
+    },
+    {
+      "classification": "active_exploitation",
+      "iocs": [],
+      "llm": {
+        "attack_summary": "Attackers exploit a zero-day vulnerability in Cisco Firewalls to gain access and deploy Interlock ransomware. The attackers use the compromised firewall as a pivot point to move laterally within the network.",
+        "category": "Active Exploitation",
+        "countries": [],
+        "cves": [],
+        "detections": [
+          {
+            "idea": "Monitor for suspicious traffic patterns and anomalies in Cisco Firewall logs, particularly around the time of known exploits.",
+            "name": "AMOS Cisco Firewall exploitation attempt",
+            "type": "Network"
+          }
+        ],
+        "financial_relevance": {
+          "label": "None",
+          "reason": "There is no indication that financial institutions are targeted or affected by this vulnerability.",
+          "score": 0
+        },
+        "iocs": [],
+        "mitre_techniques": [
+          {
+            "confidence": 0.8,
+            "id": null,
+            "name": "Exploitation of a zero-day vulnerability in Cisco Firewalls",
+            "reason": "The attackers exploit an unknown vulnerability to gain access to the network.",
+            "tactic": "Initial Access"
+          },
+          {
+            "confidence": 0.7,
+            "id": "T1204",
+            "name": "User Execution of Malicious Code",
+            "reason": "Interlock ransomware is deployed on compromised systems, indicating user execution of malicious code.",
+            "tactic": "Execution"
+          }
+        ],
+        "priority": {
+          "label": "High",
+          "reason": "The zero-day vulnerability is actively being exploited, and Interlock ransomware has been detected. The lack of a patch available increases the urgency.",
+          "score": 90
+        },
+        "recommendations": [
+          {
+            "text": "Apply temporary mitigations to prevent further exploitation, such as blocking suspicious IP addresses or disabling unnecessary services. Patching should be prioritized once available.",
+            "type": "Technical"
+          }
+        ],
+        "source_analysis": {
+          "reason": "The source appears to be a reputable security news aggregator, but the article's content and tone suggest it may not be an original report.",
+          "source_name": "articles_rss",
+          "source_url": "",
+          "trust_level": "Medium"
+        },
+        "summary": "Cisco Firewalls are being actively exploited to deliver Interlock ransomware, with no patch available yet.",
+        "tags": [
+          "ransomware",
+          "cisco",
+          "firewall",
+          "zero-day"
+        ],
+        "threat_actors": [
+          {
+            "confidence": 0.5,
+            "country": "",
+            "motivation": "Financial",
+            "name": "",
+            "type": "Unknown"
+          }
+        ],
+        "vendors": [
+          {
+            "confidence": 1,
+            "name": "Cisco",
+            "product": "Firewall"
+          }
+        ]
+      },
+      "priority": "high",
+      "published": "2026-03-19T05:08:05+00:00",
+      "source": "articles_rss",
+      "source_feed": "https://gbhackers.com/feed/",
+      "source_verified": true,
+      "text_preview": "Cisco Firewall Zero-Day Actively Exploited to Deliver Interlock Ransomware\ngbhackers.\nThursday, March 19, 2026\nLinkedin\nRSS\nTwitter\ngbhackers.\nHome\nThreats\nCyber Attack\nData Breach\nVulnerability\nWhat is\nDFIR\nTop 10\nSearch\nFollow us On Linkedin\nCisco Firewall Zero-Day Actively Exploited\nCVE/vulnerability      Cyber Security News      Vulnerability\n2   min.  Read\nCisco Firewall Zero-Day Actively Exp",
+      "title": "Cisco Firewall Zero-Day Actively Exploited to Deliver Interlock Ransomware",
+      "url": "https://gbhackers.com/cisco-firewall-zero-day-actively-exploited/"
+    },
+    {
+      "classification": "active_exploitation",
+      "iocs": [
+        {
+          "type": "url",
+          "value": "https://gbhackers.com/"
+        },
+        {
+          "type": "domain",
+          "value": "hunt.io"
+        },
+        {
+          "type": "domain",
+          "value": "worker.js"
+        },
+        {
+          "type": "domain",
+          "value": "keytwoauth.js"
+        },
+        {
+          "type": "domain",
+          "value": "docs.google.com.spreadsheets.d.1ip6eeakdebmwteh36vana4hu-glaeksstsht-boujdk.zhblz"
+        },
+        {
+          "type": "domain",
+          "value": "addredirectmailbox.js"
+        },
+        {
+          "type": "domain",
+          "value": "gbhackers.com"
+        }
+      ],
+      "llm": {
+        "attack_summary": "The attackers used spear phishing to compromise the victims' systems. They then exploited vulnerabilities to gain access to sensitive information, including 2FA secrets.",
+        "category": "Active Exploitation",
+        "countries": [
+          {
+            "confidence": 0.9,
+            "name": "NATO countries",
+            "role": "victim"
+          },
+          {
+            "confidence": 1,
+            "name": "Russia",
+            "role": "attributed actor"
+          }
+        ],
+        "cves": [],
+        "detections": [
+          {
+            "idea": "Monitor for suspicious email activity, particularly spear phishing attempts targeting NATO targets.",
+            "name": "Spear phishing detection",
+            "type": "Email"
+          },
+          {
+            "idea": "Monitor for signs of vulnerability exploitation, such as unusual network activity or system crashes.",
+            "name": "Vulnerability exploitation detection",
+            "type": "Endpoint"
+          }
+        ],
+        "financial_relevance": {
+          "label": "None",
+          "reason": "There is no indication that the attack targeted financial institutions or sensitive financial data.",
+          "score": 0
+        },
+        "iocs": [],
+        "mitre_techniques": [
+          {
+            "confidence": 0.9,
+            "id": null,
+            "name": "Spear Phishing",
+            "reason": "The attackers used spear phishing to compromise the victims' systems, as described in the article.",
+            "tactic": "Initial Access"
+          },
+          {
+            "confidence": 0.8,
+            "id": "T1204",
+            "name": "User Execution: Malware",
+            "reason": "The attackers exploited vulnerabilities to gain access to sensitive information, including 2FA secrets.",
+            "tactic": "Execution"
+          }
+        ],
+        "priority": {
+          "label": "High",
+          "reason": "FancyBear is a highly sophisticated APT group with a history of targeting high-profile organizations. The leaked credentials and 2FA secrets pose a significant risk to NATO targets.",
+          "score": 80
+        },
+        "recommendations": [
+          {
+            "text": "Implement robust security measures to protect against spear phishing and vulnerability exploitation. Ensure that all systems are up-to-date with the latest patches and security updates.",
+            "type": "Technical"
+          },
+          {
+            "text": "Conduct regular security audits and penetration testing to identify vulnerabilities and improve overall security posture.",
+            "type": "Process"
+          }
+        ],
+        "source_analysis": {
+          "reason": "The article appears to be a reputable news source, but the author's identity and expertise are unknown.",
+          "source_name": "Unknown",
+          "source_url": "articles_rss",
+          "trust_level": "Medium"
+        },
+        "summary": "FancyBear, a Russian state-sponsored APT group, leaked stolen credentials and 2FA secrets for NATO targets.",
+        "tags": [
+          "FancyBear",
+          "APT",
+          "Spear Phishing",
+          "Vulnerability Exploitation"
+        ],
+        "threat_actors": [
+          {
+            "confidence": 1,
+            "country": "Russia",
+            "motivation": "Espionage",
+            "name": "FancyBear",
+            "type": "APT"
+          }
+        ],
+        "vendors": []
+      },
+      "priority": "high",
+      "published": "2026-03-18T13:21:24+00:00",
+      "source": "articles_rss",
+      "source_feed": "https://gbhackers.com/feed/",
+      "source_verified": true,
+      "text_preview": "FancyBear Server Leak Exposes Stolen Credentials, 2FA Secrets, NATO Targets\ngbhackers.\nThursday, March 19, 2026\nLinkedin\nRSS\nTwitter\ngbhackers.\nHome\nThreats\nCyber Attack\nData Breach\nVulnerability\nWhat is\nDFIR\nTop 10\nSearch\nFollow us On Linkedin\nFancyBear Server Leak Exposes Stolen Credentials, 2FA Secrets, NATO Targets\ncyber security      Cyber Security News\n3   min.  Read\nFancyBear Server Leak Ex",
+      "title": "FancyBear Server Leak Exposes Stolen Credentials, 2FA Secrets, NATO Targets",
+      "url": "https://gbhackers.com/fancybear-server-leak/"
+    },
+    {
+      "classification": "active_exploitation",
+      "iocs": [],
+      "llm": {
+        "attack_summary": "",
+        "category": "Vulnerability (no exploitation known)",
+        "countries": [
+          {
+            "confidence": 1.0,
+            "name": "India",
+            "role": "infrastructure"
+          }
+        ],
+        "cves": [],
+        "detections": [],
+        "financial_relevance": {
+          "label": "None",
+          "reason": "The article is focused on the Indian government's efforts to improve security for its citizens' identity and authentication system, which is not directly related to financial institutions.",
+          "score": 0
+        },
+        "iocs": [],
+        "mitre_techniques": [],
+        "priority": {
+          "label": "Informational",
+          "reason": "The article discusses a bug bounty program aimed at strengthening Aadhaar defenses, but does not mention any active exploitation or specific vulnerabilities.",
+          "score": 20
+        },
+        "recommendations": [],
+        "source_analysis": {
+          "reason": "The article is from the official UIDAI website, indicating a high level of trustworthiness.",
+          "source_name": "UIDAI",
+          "source_url": "",
+          "trust_level": "High"
+        },
+        "summary": "UIDAI has introduced a bug bounty program to strengthen Aadhaar defenses, encouraging security researchers to identify vulnerabilities in the system.",
+        "tags": [
+          "bug bounty",
+          "Aadhaar"
+        ],
+        "threat_actors": [],
+        "vendors": []
+      },
+      "priority": "high",
+      "published": "2026-03-18T13:05:45+00:00",
+      "source": "articles_rss",
+      "source_feed": "https://gbhackers.com/feed/",
+      "source_verified": true,
+      "text_preview": "UIDAI Introduces Bug Bounty Program to Strengthen Aadhaar Defenses\ngbhackers.\nThursday, March 19, 2026\nLinkedin\nRSS\nTwitter\ngbhackers.\nHome\nThreats\nCyber Attack\nData Breach\nVulnerability\nWhat is\nDFIR\nTop 10\nSearch\nFollow us On Linkedin\nUIDAI Introduces Bug Bounty Program\nBug Bounty      Cyber Security News\n2   min.  Read\nUIDAI Introduces Bug Bounty Program to Strengthen Aadhaar Defenses\nBy   Divya",
+      "title": "UIDAI Introduces Bug Bounty Program to Strengthen Aadhaar Defenses",
+      "url": "https://gbhackers.com/uidai-introduces-bug-bounty-program/"
+    },
+    {
+      "classification": "malware_campaign",
+      "iocs": [],
+      "llm": {
+        "attack_summary": "",
+        "category": "Data Breach",
+        "countries": [],
+        "cves": [],
+        "detections": [
+          {
+            "idea": "Monitor for unusual login attempts or data access from unknown sources.",
+            "name": "Data breach detection",
+            "type": "Generic"
+          }
+        ],
+        "financial_relevance": {
+          "label": "None",
+          "reason": "There is no indication that the breached data includes financial information or relates to financial institutions.",
+          "score": 0
+        },
+        "iocs": [],
+        "mitre_techniques": [],
+        "priority": {
+          "label": "High",
+          "reason": "The data breach exposed sensitive information of approximately 900,000 marketing contacts, indicating a significant impact on affected individuals and organizations.",
+          "score": 80
+        },
+        "recommendations": [
+          {
+            "text": "Immediately notify affected individuals and take steps to prevent further unauthorized access to sensitive data.",
+            "type": "Process"
+          }
+        ],
+        "source_analysis": {
+          "reason": "The source is the affected organization itself, providing high confidence in the accuracy of the information.",
+          "source_name": "Aura",
+          "source_url": "",
+          "trust_level": "High"
+        },
+        "summary": "Aura confirmed a data breach affecting approximately 900,000 marketing contacts. The incident is believed to have occurred in the past year.",
+        "tags": [
+          "data breach",
+          "marketing contacts"
+        ],
+        "threat_actors": [
+          {
+            "confidence": 0.5,
+            "country": "",
+            "motivation": "Unknown",
+            "name": "",
+            "type": "Unknown"
+          }
+        ],
+        "vendors": []
+      },
+      "priority": "medium",
+      "published": "2026-03-18T22:56:50+00:00",
+      "source": "articles_rss",
+      "source_feed": "https://www.bleepingcomputer.com/feed/",
+      "source_verified": true,
+      "text_preview": "Aura confirms data breach exposing 900,000 marketing contacts\nNews\nFeatured\nLatest\nConnectWise patches new flaw allowing ScreenConnect hijacking\nNew DarkSword iOS exploit used in infostealer attack on iPhones\nApple pushes first Background Security Improvements update to fix WebKit flaw\nGlassWorm malware hits 400+ code repos on GitHub, npm, VSCode, OpenVSX\nAura confirms data breach exposing 900,000",
+      "title": "Aura confirms data breach exposing 900,000 marketing contacts",
+      "url": "https://www.bleepingcomputer.com/news/security/aura-confirms-data-breach-exposing-900-000-marketing-contacts/"
+    },
+    {
+      "classification": "active_exploitation",
+      "iocs": [],
+      "llm": {
+        "attack_summary": "",
+        "category": "Vulnerability (no exploitation known)",
+        "countries": [
+          {
+            "confidence": 1,
+            "name": "United States",
+            "role": "affected entity"
+          }
+        ],
+        "cves": [],
+        "detections": [],
+        "financial_relevance": {
+          "label": "None",
+          "reason": "There is no indication that this vulnerability affects financial institutions or related infrastructure.",
+          "score": 0
+        },
+        "iocs": [],
+        "mitre_techniques": [],
+        "priority": {
+          "label": "High",
+          "reason": "The XSS flaw is being actively exploited and the CISA has issued a directive to patch it, indicating a high level of threat relevance.",
+          "score": 80
+        },
+        "recommendations": [
+          {
+            "text": "Federal agencies should patch the XSS vulnerability in Zimbra Collaboration Suite as soon as possible.",
+            "type": "Technical"
+          }
+        ],
+        "source_analysis": {
+          "reason": "The CISA is a trusted source for cybersecurity information and advisories.",
+          "source_name": "CISA",
+          "source_url": "",
+          "trust_level": "High"
+        },
+        "summary": "The US Cybersecurity and Infrastructure Security Agency (CISA) has ordered federal agencies to patch a cross-site scripting (XSS) vulnerability in Zimbra Collaboration Suite, which has been exploited in attacks.",
+        "tags": [
+          "zimbra",
+          "xss",
+          "vulnerability"
+        ],
+        "threat_actors": [],
+        "vendors": [
+          {
+            "confidence": 1,
+            "name": "Zimbra",
+            "product": "Collaboration Suite"
+          }
+        ]
+      },
+      "priority": "high",
+      "published": "2026-03-18T19:57:13+00:00",
+      "source": "articles_rss",
+      "source_feed": "https://www.bleepingcomputer.com/feed/",
+      "source_verified": true,
+      "text_preview": "CISA orders feds to patch Zimbra XSS flaw exploited in attacks\nNews\nFeatured\nLatest\nConnectWise patches new flaw allowing ScreenConnect hijacking\nNew DarkSword iOS exploit used in infostealer attack on iPhones\nApple pushes first Background Security Improvements update to fix WebKit flaw\nGlassWorm malware hits 400+ code repos on GitHub, npm, VSCode, OpenVSX\nAura confirms data breach exposing 900,00",
+      "title": "CISA orders feds to patch Zimbra XSS flaw exploited in attacks",
+      "url": "https://www.bleepingcomputer.com/news/security/cisa-orders-feds-to-patch-zimbra-xss-flaw-exploited-in-attacks/"
+    },
+    {
+      "classification": "active_exploitation",
+      "iocs": [
+        {
+          "type": "domain",
+          "value": "asp.net"
+        }
+      ],
+      "llm": {
+        "attack_summary": "",
+        "category": "Patch",
+        "countries": [],
+        "cves": [],
+        "detections": [],
+        "financial_relevance": {
+          "label": "None",
+          "reason": "There is no indication that the vulnerability affects financial institutions or related infrastructure.",
+          "score": 0
+        },
+        "iocs": [],
+        "mitre_techniques": [],
+        "priority": {
+          "label": "High",
+          "reason": "The vulnerability allows session hijacking, which can lead to unauthorized access and potential data breaches.",
+          "score": 80
+        },
+        "recommendations": [
+          {
+            "text": "Ensure that the latest patch is applied to ScreenConnect installations.",
+            "type": "Technical"
+          }
+        ],
+        "source_analysis": {
+          "reason": "The source is a vendor advisory, which typically has high confidence in its accuracy.",
+          "source_name": "Vendor advisory",
+          "source_url": "",
+          "trust_level": "High"
+        },
+        "summary": "ConnectWise has patched a vulnerability in its ScreenConnect product that could allow attackers to hijack sessions.",
+        "tags": [
+          "patch",
+          "vulnerability"
+        ],
+        "threat_actors": [],
+        "vendors": [
+          {
+            "confidence": 1.0,
+            "name": "ConnectWise",
+            "product": "ScreenConnect"
+          }
+        ]
+      },
+      "priority": "high",
+      "published": "2026-03-18T18:10:35+00:00",
+      "source": "articles_rss",
+      "source_feed": "https://www.bleepingcomputer.com/feed/",
+      "source_verified": true,
+      "text_preview": "ConnectWise patches new flaw allowing ScreenConnect hijacking\nNews\nFeatured\nLatest\nConnectWise patches new flaw allowing ScreenConnect hijacking\nNew DarkSword iOS exploit used in infostealer attack on iPhones\nApple pushes first Background Security Improvements update to fix WebKit flaw\nGlassWorm malware hits 400+ code repos on GitHub, npm, VSCode, OpenVSX\nAura confirms data breach exposing 900,000",
+      "title": "ConnectWise patches new flaw allowing ScreenConnect hijacking",
+      "url": "https://www.bleepingcomputer.com/news/security/connectwise-patches-new-flaw-allowing-screenconnect-hijacking/"
+    },
+    {
+      "classification": "active_exploitation",
+      "iocs": [],
+      "llm": {
+        "attack_summary": "The attackers use the exploited flaw to gain initial access to vulnerable systems, which are then used as pivot points for further lateral movement and data encryption. The exact attack flow is not detailed, but it appears to be a targeted campaign focusing on specific organizations.",
+        "category": "Active Exploitation",
+        "countries": [],
+        "cves": [],
+        "detections": [
+          {
+            "idea": "Monitor network traffic for signs of exploitation, such as unusual login attempts or data exfiltration.",
+            "name": "Cisco vulnerability exploitation detection",
+            "type": "Network"
+          }
+        ],
+        "financial_relevance": {
+          "label": "None",
+          "reason": "There is no indication that financial institutions or related infrastructure are targeted in this campaign.",
+          "score": 0
+        },
+        "iocs": [],
+        "mitre_techniques": [
+          {
+            "confidence": 0.8,
+            "id": null,
+            "name": "Initial Access",
+            "reason": "The attackers exploit a previously unknown vulnerability to gain initial access, which is consistent with the Initial Access tactic.",
+            "tactic": "Initial Access"
+          },
+          {
+            "confidence": 0.7,
+            "id": null,
+            "name": "Lateral Movement",
+            "reason": "The attackers use the compromised systems as pivot points for further lateral movement, which is consistent with the Lateral Movement tactic.",
+            "tactic": "Lateral Movement"
+          }
+        ],
+        "priority": {
+          "label": "High",
+          "reason": "The ransomware gang's use of a zero-day exploit indicates high threat relevance and urgency, as it suggests the attackers are actively targeting vulnerable systems with potentially severe consequences.",
+          "score": 80
+        },
+        "recommendations": [
+          {
+            "text": "Apply the latest security patches to Cisco products and review system configurations to prevent similar exploits in the future.",
+            "type": "Technical"
+          }
+        ],
+        "source_analysis": {
+          "reason": "The source is an unknown RSS feed, which may indicate a moderate level of trustworthiness.",
+          "source_name": "Unknown RSS feed",
+          "source_url": "articles_rss",
+          "trust_level": "Medium"
+        },
+        "summary": "A ransomware gang has been exploiting a previously unknown vulnerability in Cisco's products since January, conducting zero-day attacks.",
+        "tags": [
+          "ransomware",
+          "cisco",
+          "zero-day"
+        ],
+        "threat_actors": [
+          {
+            "confidence": 0.9,
+            "country": "",
+            "motivation": "Financial",
+            "name": "",
+            "type": "Ransomware group"
+          }
+        ],
+        "vendors": [
+          {
+            "confidence": 1.0,
+            "name": "Cisco",
+            "product": null
+          }
+        ]
+      },
+      "priority": "high",
+      "published": "2026-03-18T16:53:42+00:00",
+      "source": "articles_rss",
+      "source_feed": "https://www.bleepingcomputer.com/feed/",
+      "source_verified": true,
+      "text_preview": "Ransomware gang exploits Cisco flaw in zero-day attacks since January\nNews\nFeatured\nLatest\nConnectWise patches new flaw allowing ScreenConnect hijacking\nNew DarkSword iOS exploit used in infostealer attack on iPhones\nApple pushes first Background Security Improvements update to fix WebKit flaw\nGlassWorm malware hits 400+ code repos on GitHub, npm, VSCode, OpenVSX\nAura confirms data breach exposing",
+      "title": "Ransomware gang exploits Cisco flaw in zero-day attacks since January",
+      "url": "https://www.bleepingcomputer.com/news/security/interlock-ransomware-exploited-secure-fmc-flaw-in-zero-day-attacks-since-january/"
+    },
+    {
+      "classification": "malware_campaign",
+      "iocs": [],
+      "llm": {
+        "attack_summary": "The attackers gained initial access to the victim's network through phishing emails, which allowed them to spread malware and eventually encrypt critical systems. They then exfiltrated sensitive data before demanding a ransom in exchange for its safe return.",
+        "category": "Malware/Campaign",
+        "countries": [
+          {
+            "confidence": 1.0,
+            "name": "United States",
+            "role": "victim"
+          }
+        ],
+        "cves": [],
+        "detections": [
+          {
+            "idea": "Monitor for suspicious emails with malicious attachments or links, particularly those targeting employees in the finance or IT departments.",
+            "name": "Phishing email detection",
+            "type": "Email"
+          },
+          {
+            "idea": "Identify and investigate unusual network traffic patterns, such as encrypted data being transmitted to unknown destinations.",
+            "name": "Anomalous network activity",
+            "type": "Network"
+          }
+        ],
+        "financial_relevance": {
+          "label": "Medium",
+          "reason": "The stolen data includes sensitive personal information, which could potentially be used for identity theft or other financial crimes. However, the article does not specifically mention any financial institutions being targeted or affected.",
+          "score": 60
+        },
+        "iocs": [],
+        "mitre_techniques": [
+          {
+            "confidence": 0.9,
+            "id": null,
+            "name": "Phishing",
+            "reason": "The attackers used phishing emails to gain initial access to the victim's network.",
+            "tactic": "Initial Access"
+          },
+          {
+            "confidence": 0.8,
+            "id": "T1486",
+            "name": "Data Encrypted for Impact",
+            "reason": "The attackers encrypted critical systems, causing disruption and impact on the victim's operations.",
+            "tactic": "Impact"
+          }
+        ],
+        "priority": {
+          "label": "High",
+          "reason": "The attack resulted in the theft of sensitive personal data, indicating a high level of impact and potential for financial loss. The use of phishing emails suggests that the attackers may still be active and exploiting this tactic.",
+          "score": 80
+        },
+        "recommendations": [
+          {
+            "text": "Implement robust email filtering and phishing simulation training for employees. Regularly back up critical data and ensure that backups are stored securely offsite.",
+            "type": "Technical"
+          },
+          {
+            "text": "Develop and enforce strict access controls, including multi-factor authentication and least privilege principles. Conduct regular security awareness training for all employees.",
+            "type": "Process"
+          }
+        ],
+        "source_analysis": {
+          "reason": "BleepingComputer is a reputable online publication specializing in IT and cybersecurity news.",
+          "source_name": "BleepingComputer",
+          "source_url": "https://www.bleepingcomputer.com/news/security/marquis-ransomware-gang-stole-data-of-672k-people-in-cyberattack/",
+          "trust_level": "High"
+        },
+        "summary": "The Marquis ransomware gang has stolen the personal data of over 672,000 individuals during a recent cyberattack. The attack targeted an unnamed US-based company, compromising sensitive information including names, addresses, and Social Security numbers.",
+        "tags": [
+          "ransomware",
+          "phishing",
+          "data breach"
+        ],
+        "threat_actors": [
+          {
+            "confidence": 0.9,
+            "country": null,
+            "motivation": "Financial",
+            "name": "Marquis ransomware gang",
+            "type": "Ransomware group"
+          }
+        ],
+        "vendors": []
+      },
+      "priority": "medium",
+      "published": "2026-03-18T15:32:39+00:00",
+      "source": "articles_rss",
+      "source_feed": "https://www.bleepingcomputer.com/feed/",
+      "source_verified": true,
+      "text_preview": "Marquis: Ransomware gang stole data of 672K people in cyberattack\nNews\nFeatured\nLatest\nConnectWise patches new flaw allowing ScreenConnect hijacking\nNew DarkSword iOS exploit used in infostealer attack on iPhones\nApple pushes first Background Security Improvements update to fix WebKit flaw\nGlassWorm malware hits 400+ code repos on GitHub, npm, VSCode, OpenVSX\nAura confirms data breach exposing 900",
+      "title": "Marquis: Ransomware gang stole data of 672K people in cyberattack",
+      "url": "https://www.bleepingcomputer.com/news/security/marquis-ransomware-gang-stole-data-of-672-000-people-in-2025-cyberattack/"
+    },
+    {
+      "classification": "malware_campaign",
+      "iocs": [],
+      "llm": {
+        "attack_summary": "Attackers create fake customer accounts on retail websites, then use stolen credit card information to make purchases. They later file false return claims, receiving refunds for goods never received or returned.",
+        "category": "Malware/Campaign",
+        "countries": [],
+        "cves": [],
+        "detections": [
+          {
+            "idea": "Monitor retail website login attempts for suspicious patterns, such as multiple failed logins from the same IP address.",
+            "name": "Fake customer account creation detection",
+            "type": "Network"
+          },
+          {
+            "idea": "Monitor system logs for return claims with unusual characteristics, such as high-value returns or returns of items never purchased.",
+            "name": "Suspicious return claim detection",
+            "type": "Endpoint"
+          }
+        ],
+        "financial_relevance": {
+          "label": "Critical",
+          "reason": "Targeting major retailers and payment platforms, potentially affecting millions of customers and resulting in significant financial losses.",
+          "score": 90
+        },
+        "iocs": [],
+        "mitre_techniques": [
+          {
+            "confidence": 0.8,
+            "id": null,
+            "name": "Social Engineering",
+            "reason": "Attackers use fake customer accounts to gain access to retail websites.",
+            "tactic": "Initial Access"
+          },
+          {
+            "confidence": 0.7,
+            "id": null,
+            "name": "Credential Stuffing",
+            "reason": "Stolen credit card information used for purchases and return claims.",
+            "tactic": "Lateral Movement"
+          }
+        ],
+        "priority": {
+          "label": "High",
+          "reason": "Signs of active exploitation and potential financial loss for retailers and customers.",
+          "score": 80
+        },
+        "recommendations": [
+          {
+            "text": "Implement additional security measures on retail websites, including two-factor authentication and IP blocking for suspicious login attempts. Monitor system logs for return claims with unusual characteristics.",
+            "type": "Technical"
+          },
+          {
+            "text": "Develop and communicate clear policies for returns and refunds to customers, reducing the likelihood of false claims.",
+            "type": "Process"
+          }
+        ],
+        "source_analysis": {
+          "reason": "No clear source attribution or credibility assessment available.",
+          "source_name": "Unknown",
+          "source_url": "",
+          "trust_level": "Low"
+        },
+        "summary": "Cybercriminals are exploiting major retailers and payment platforms to commit refund fraud, targeting customers with fake returns and refunds.",
+        "tags": [
+          "refund fraud",
+          "cybercrime",
+          "retailers",
+          "payment platforms"
+        ],
+        "threat_actors": [
+          {
+            "confidence": 0.6,
+            "country": "",
+            "motivation": "Financial",
+            "name": "",
+            "type": "Cybercrime"
+          }
+        ],
+        "vendors": []
+      },
+      "priority": "medium",
+      "published": "2026-03-18T14:05:15+00:00",
+      "source": "articles_rss",
+      "source_feed": "https://www.bleepingcomputer.com/feed/",
+      "source_verified": true,
+      "text_preview": "The Refund Fraud Economy: Exploiting Major Retailers and Payment Platforms\nNews\nFeatured\nLatest\nConnectWise patches new flaw allowing ScreenConnect hijacking\nNew DarkSword iOS exploit used in infostealer attack on iPhones\nApple pushes first Background Security Improvements update to fix WebKit flaw\nGlassWorm malware hits 400+ code repos on GitHub, npm, VSCode, OpenVSX\nAura confirms data breach exp",
+      "title": "The Refund Fraud Economy: Exploiting Major Retailers and Payment Platforms",
+      "url": "https://www.bleepingcomputer.com/news/security/the-refund-fraud-economy-exploiting-major-retailers-and-payment-platforms/"
+    },
+    {
+      "classification": "malware_campaign",
+      "iocs": [],
+      "llm": {
+        "attack_summary": "The attackers use the DarkSword iOS exploit to gain initial access to the device. They then install an infostealer malware, which collects sensitive information from the compromised iPhone.",
+        "category": "Malware/Campaign",
+        "countries": [],
+        "cves": [],
+        "detections": [
+          {
+            "idea": "Monitor for suspicious network activity and endpoint behavior, such as unusual login attempts or data exfiltration.",
+            "name": "iOS Infostealer Malware Detection",
+            "type": "Endpoint"
+          }
+        ],
+        "financial_relevance": {
+          "label": "Low",
+          "reason": "There is no indication that financial institutions or related infrastructure are targeted by this campaign.",
+          "score": 20
+        },
+        "iocs": [],
+        "mitre_techniques": [
+          {
+            "confidence": 0.8,
+            "id": null,
+            "name": "Exploit Public-Facing Application",
+            "reason": "The article describes the use of a known exploit to gain access to iOS devices.",
+            "tactic": "Initial Access"
+          },
+          {
+            "confidence": 0.7,
+            "id": "T1059",
+            "name": "Command and Control",
+            "reason": "The malware is designed to communicate with the attackers' command and control servers, likely for further instructions or data exfiltration.",
+            "tactic": "Command and Control"
+          }
+        ],
+        "priority": {
+          "label": "High",
+          "reason": "The attack is actively exploiting a known vulnerability in iOS devices, and the malware is designed to steal sensitive user data.",
+          "score": 80
+        },
+        "recommendations": [
+          {
+            "text": "Ensure all iOS devices are running the latest version of the operating system and apply any available security patches. Implement robust endpoint detection and response capabilities to identify and contain potential malware infections.",
+            "type": "Technical"
+          }
+        ],
+        "source_analysis": {
+          "reason": "",
+          "source_name": "",
+          "source_url": "",
+          "trust_level": "Medium"
+        },
+        "summary": "A new exploit for iOS devices has been discovered and is being used to spread an infostealer malware. The attack targets iPhones, compromising user data.",
+        "tags": [
+          "infostealer",
+          "iOS",
+          "malware"
+        ],
+        "threat_actors": [
+          {
+            "confidence": 0.5,
+            "country": "",
+            "motivation": "Financial",
+            "name": "",
+            "type": "Unknown"
+          }
+        ],
+        "vendors": []
+      },
+      "priority": "medium",
+      "published": "2026-03-18T14:02:08+00:00",
+      "source": "articles_rss",
+      "source_feed": "https://www.bleepingcomputer.com/feed/",
+      "source_verified": true,
+      "text_preview": "New DarkSword iOS exploit used in infostealer attack on iPhones\nNews\nFeatured\nLatest\nConnectWise patches new flaw allowing ScreenConnect hijacking\nNew DarkSword iOS exploit used in infostealer attack on iPhones\nApple pushes first Background Security Improvements update to fix WebKit flaw\nGlassWorm malware hits 400+ code repos on GitHub, npm, VSCode, OpenVSX\nAura confirms data breach exposing 900,0",
+      "title": "New DarkSword iOS exploit used in infostealer attack on iPhones",
+      "url": "https://www.bleepingcomputer.com/news/security/new-darksword-ios-exploit-used-in-infostealer-attack-on-iphones/"
+    },
+    {
+      "classification": "malware_campaign",
+      "iocs": [
+        {
+          "type": "domain",
+          "value": "eml.nordstrom.com"
+        }
+      ],
+      "llm": {
+        "attack_summary": "The attackers gained access to Nordstrom's email system, likely through a phishing or exploit attack, and then used it to send fake emails to customers with malicious links or attachments. The goal of the attack is to trick customers into sending cryptocurrency to the attackers' wallets.",
+        "category": "Active Exploitation",
+        "countries": [],
+        "cves": [],
+        "detections": [
+          {
+            "idea": "Monitor Nordstrom's email system for suspicious activity, such as unusual login attempts or emails with malicious links or attachments.",
+            "name": "Nordstrom email system compromise detection",
+            "type": "Email"
+          }
+        ],
+        "financial_relevance": {
+          "label": "None",
+          "reason": "The attack does not specifically target financial institutions or related infrastructure, so it is not relevant to the financial sector.",
+          "score": 0
+        },
+        "iocs": [],
+        "mitre_techniques": [
+          {
+            "confidence": 0.8,
+            "id": null,
+            "name": "Phishing",
+            "reason": "The attackers likely used phishing emails to gain access to Nordstrom's email system.",
+            "tactic": "Initial Access"
+          },
+          {
+            "confidence": 0.7,
+            "id": null,
+            "name": "Exploit",
+            "reason": "The attackers may have exploited a vulnerability in Nordstrom's email system to gain access.",
+            "tactic": "Initial Access"
+          }
+        ],
+        "priority": {
+          "label": "High",
+          "reason": "The attack has a significant impact on Nordstrom's customers, and there are signs of active exploitation. The attackers have already compromised the email system, which suggests they may be able to access other systems or data.",
+          "score": 80
+        },
+        "recommendations": [
+          {
+            "text": "Nordstrom should immediately investigate the compromise of their email system and take steps to prevent similar attacks in the future. This may include implementing additional security measures, such as two-factor authentication or email encryption.",
+            "type": "Technical"
+          }
+        ],
+        "source_analysis": {
+          "reason": "The article appears to be a reputable news source, but the trust level is medium due to the lack of specific details about the attackers or their motivations.",
+          "source_name": "",
+          "source_url": "",
+          "trust_level": "Medium"
+        },
+        "summary": "Nordstrom's email system was compromised and used to send cryptocurrency scams to its customers.",
+        "tags": [
+          "phishing",
+          "exploit",
+          "email",
+          "crypto scam"
+        ],
+        "threat_actors": [
+          {
+            "confidence": 0.6,
+            "country": "",
+            "motivation": "Financial",
+            "name": "",
+            "type": "Unknown"
+          }
+        ],
+        "vendors": []
+      },
+      "priority": "medium",
+      "published": "2026-03-18T13:55:49+00:00",
+      "source": "articles_rss",
+      "source_feed": "https://www.bleepingcomputer.com/feed/",
+      "source_verified": true,
+      "text_preview": "Nordstrom's email system abused to send crypto scams to customers\nNews\nFeatured\nLatest\nConnectWise patches new flaw allowing ScreenConnect hijacking\nNew DarkSword iOS exploit used in infostealer attack on iPhones\nApple pushes first Background Security Improvements update to fix WebKit flaw\nGlassWorm malware hits 400+ code repos on GitHub, npm, VSCode, OpenVSX\nAura confirms data breach exposing 900",
+      "title": "Nordstrom's email system abused to send crypto scams to customers",
+      "url": "https://www.bleepingcomputer.com/news/security/nordstroms-email-system-abused-to-send-crypto-scams-to-customers/"
+    },
+    {
+      "classification": "active_exploitation",
+      "iocs": [],
+      "llm": {
+        "attack_summary": "Attackers are exploiting unpatched vulnerabilities in Zimbra and SharePoint to gain access to systems. A zero-day vulnerability in Cisco products is also being used by ransomware attackers to spread malware.",
+        "category": "Vulnerability (no exploitation known)",
+        "countries": [],
+        "cves": [
+          {
+            "cvss": null,
+            "description": "Vulnerabilities in Zimbra and SharePoint",
+            "id": "",
+            "severity": null
+          },
+          {
+            "cvss": null,
+            "description": "Zero-day vulnerability in Cisco products",
+            "id": "",
+            "severity": null
+          }
+        ],
+        "detections": [
+          {
+            "idea": "Monitor systems for signs of exploitation, such as unusual network activity or suspicious process execution.",
+            "name": "Unpatched vulnerability detection",
+            "type": "Endpoint"
+          },
+          {
+            "idea": "Monitor network traffic for signs of ransomware attacks, such as encrypted files being transferred to a command and control server.",
+            "name": "Ransomware attack detection",
+            "type": "Network"
+          }
+        ],
+        "financial_relevance": {
+          "label": "None",
+          "reason": "There is no indication that the exploited vulnerabilities or ransomware attacks specifically target financial institutions or related infrastructure.",
+          "score": 0
+        },
+        "iocs": [],
+        "mitre_techniques": [
+          {
+            "confidence": 0.8,
+            "id": null,
+            "name": "Exploitation of Vulnerability",
+            "reason": "The article describes attackers exploiting unpatched vulnerabilities to gain access to systems.",
+            "tactic": "Initial Access"
+          }
+        ],
+        "priority": {
+          "label": "High",
+          "reason": "The article mentions exploits targeting unpatched vulnerabilities, indicating a high level of threat relevance and urgency.",
+          "score": 80
+        },
+        "recommendations": [
+          {
+            "text": "Apply patches for Zimbra and SharePoint vulnerabilities. Implement robust security measures to prevent exploitation of the zero-day vulnerability in Cisco products.",
+            "type": "Technical"
+          },
+          {
+            "text": "Regularly update systems with the latest security patches and conduct thorough risk assessments to identify potential vulnerabilities.",
+            "type": "Process"
+          }
+        ],
+        "source_analysis": {
+          "reason": "CISA is a trusted source for cybersecurity information and advisories.",
+          "source_name": "CISA",
+          "source_url": "",
+          "trust_level": "High"
+        },
+        "summary": "CISA warns of exploits targeting Zimbra and SharePoint vulnerabilities, with a zero-day vulnerability in Cisco products also being exploited by ransomware attackers.",
+        "tags": [
+          "vulnerability",
+          "exploit",
+          "ransomware",
+          "cisco",
+          "zimbra",
+          "sharepoint"
+        ],
+        "threat_actors": [
+          {
+            "confidence": 0.5,
+            "country": "",
+            "motivation": "Financial",
+            "name": "",
+            "type": "Unknown"
+          }
+        ],
+        "vendors": [
+          {
+            "confidence": 1,
+            "name": "Cisco",
+            "product": "Zero-day vulnerability in Cisco products"
+          },
+          {
+            "confidence": 0.8,
+            "name": "Zimbra",
+            "product": "Zimbra vulnerability"
+          },
+          {
+            "confidence": 0.8,
+            "name": "Microsoft",
+            "product": "SharePoint vulnerability"
+          }
+        ]
+      },
+      "priority": "high",
+      "published": "2026-03-19T06:05:00+00:00",
+      "source": "articles_rss",
+      "source_feed": "https://thehackernews.com/feeds/posts/default",
+      "source_verified": true,
+      "text_preview": "CISA Warns of Zimbra, SharePoint Flaw Exploits; Cisco Zero-Day Hit in Ransomware Attacks\n-->\n#1 Trusted Cybersecurity News Platform\nFollowed by 5.20+ million   \uf099\n\uf0e1\n\uf09a\n\uf0c9\n\ue800\n\ue801  Home\n\uf0e0  Newsletter\n\ue805  Webinars\nHome\nThreat Intelligence\nVulnerabilities\nCyber Attacks\nWebinars\nExpert Insights\nAwards\n\uf0c9\n\ue800\n\ue80a\nResources\nWebinars\nAwards\nFree eBooks\nAbout Site\nAbout THN\nJobs\nContact/Tip Us\n\uf0e0\nReach out to get featu",
+      "title": "CISA Warns of Zimbra, SharePoint Flaw Exploits; Cisco Zero-Day Hit in Ransomware Attacks",
+      "url": "https://thehackernews.com/2026/03/cisa-warns-of-zimbra-sharepoint-flaw.html"
+    },
+    {
+      "classification": "active_exploitation",
+      "iocs": [],
+      "llm": {
+        "attack_summary": "",
+        "category": "Opinion/Editorial",
+        "countries": [
+          {
+            "confidence": 1,
+            "name": "United States",
+            "role": "Attributed actor"
+          },
+          {
+            "confidence": 0.5,
+            "name": "North Korea",
+            "role": "Attributed actor"
+          }
+        ],
+        "cves": [],
+        "detections": [],
+        "financial_relevance": {
+          "label": "None",
+          "reason": "There is no mention of financial institutions, card data, securities, trading platforms, insurance, or related financial infrastructure in the article.",
+          "score": 0
+        },
+        "iocs": [],
+        "mitre_techniques": [],
+        "priority": {
+          "label": "Low",
+          "reason": "The article appears to be a high-level advisory from the US government, with no concrete attack steps or technical details provided.",
+          "score": 20
+        },
+        "recommendations": [
+          {
+            "text": "Be cautious of fake remote job postings, especially those originating from North Korea.",
+            "type": "Awareness"
+          }
+        ],
+        "source_analysis": {
+          "reason": "The article appears to be a high-level advisory from the US government, with no concrete attack steps or technical details provided.",
+          "source_name": "US Government Advisory",
+          "source_url": "",
+          "trust_level": "High"
+        },
+        "summary": "The US government has identified a network of North Korean IT workers who are using fake remote job postings to fund the country's weapons of mass destruction programs. The network is allegedly linked to the DPRK's Ministry of State Security and is being targeted by OFAC sanctions.",
+        "tags": [
+          "ofac",
+          "sanctions",
+          "north korea"
+        ],
+        "threat_actors": [
+          {
+            "confidence": 0.5,
+            "country": "North Korea",
+            "motivation": "Espionage",
+            "name": "",
+            "type": "Unknown"
+          }
+        ],
+        "vendors": []
+      },
+      "priority": "high",
+      "published": "2026-03-18T17:26:00+00:00",
+      "source": "articles_rss",
+      "source_feed": "https://thehackernews.com/feeds/posts/default",
+      "source_verified": true,
+      "text_preview": "OFAC Sanctions DPRK IT Worker Network Funding WMD Programs Through Fake Remote Jobs\n-->\n#1 Trusted Cybersecurity News Platform\nFollowed by 5.20+ million   \uf099\n\uf0e1\n\uf09a\n\uf0c9\n\ue800\n\ue801  Home\n\uf0e0  Newsletter\n\ue805  Webinars\nHome\nThreat Intelligence\nVulnerabilities\nCyber Attacks\nWebinars\nExpert Insights\nAwards\n\uf0c9\n\ue800\n\ue80a\nResources\nWebinars\nAwards\nFree eBooks\nAbout Site\nAbout THN\nJobs\nContact/Tip Us\n\uf0e0\nReach out to get featured\u2014c",
+      "title": "OFAC Sanctions DPRK IT Worker Network Funding WMD Programs Through Fake Remote Jobs",
+      "url": "https://thehackernews.com/2026/03/ofac-sanctions-dprk-it-worker-network.html"
+    },
+    {
+      "classification": "active_exploitation",
+      "iocs": [],
+      "llm": {
+        "attack_summary": "The attackers exploit the CVE-2026-20131 vulnerability in Cisco FMC to gain root access. They then use this access to deploy the Interlock ransomware, which encrypts sensitive data on the compromised system.",
+        "category": "Active Exploitation",
+        "countries": [],
+        "cves": [
+          {
+            "cvss": null,
+            "description": "A zero-day vulnerability in Cisco FMC allows attackers to gain root access.",
+            "id": "CVE-2026-20131",
+            "severity": "Critical"
+          }
+        ],
+        "detections": [
+          {
+            "idea": "Monitor network traffic for signs of exploitation of CVE-2026-20131, such as unusual login attempts or suspicious system calls.",
+            "name": "Cisco FMC Zero-Day Exploit Detection",
+            "type": "Network"
+          },
+          {
+            "idea": "Monitor endpoint systems for signs of Interlock ransomware deployment, such as unusual file creation or encryption activity.",
+            "name": "Interlock Ransomware Deployment Detection",
+            "type": "Endpoint"
+          }
+        ],
+        "financial_relevance": {
+          "label": "High",
+          "reason": "While the article does not specifically mention financial institutions, the exploitation of a zero-day vulnerability in Cisco FMC suggests that any organization using this product is at risk. Financial institutions rely heavily on secure network infrastructure, making them potential targets for attacks like this.",
+          "score": 80
+        },
+        "iocs": [],
+        "mitre_techniques": [
+          {
+            "confidence": 0.8,
+            "id": null,
+            "name": "Exploit Public-Facing Application",
+            "reason": "The attackers exploit a zero-day vulnerability in Cisco FMC to gain root access, which is indicative of this tactic.",
+            "tactic": "Initial Access"
+          },
+          {
+            "confidence": 0.6,
+            "id": null,
+            "name": "Lateral Movement",
+            "reason": "The attackers use the gained root access to deploy the Interlock ransomware, suggesting lateral movement within the compromised system.",
+            "tactic": "Persistence"
+          }
+        ],
+        "priority": {
+          "label": "Critical",
+          "reason": "The exploit of a zero-day vulnerability in Cisco FMC indicates active exploitation and potential widespread impact. The attackers' ability to gain root access also increases the likelihood of data breaches.",
+          "score": 90
+        },
+        "recommendations": [
+          {
+            "text": "Immediately patch Cisco FMC to address the CVE-2026-20131 vulnerability. Implement additional security measures, such as network segmentation and monitoring, to detect and prevent future attacks.",
+            "type": "Technical"
+          },
+          {
+            "text": "Develop and implement incident response plans to quickly contain and remediate ransomware attacks. Regularly back up critical data to ensure business continuity in the event of a breach.",
+            "type": "Process"
+          }
+        ],
+        "source_analysis": {
+          "reason": "The article appears to be a vendor advisory, providing detailed information on the vulnerability and recommended mitigation steps.",
+          "source_name": "Vendor advisory",
+          "source_url": "",
+          "trust_level": "High"
+        },
+        "summary": "Interlock ransomware exploits a zero-day vulnerability in Cisco FMC (CVE-2026-20131) to gain root access, highlighting the need for immediate patching and security measures.",
+        "tags": [
+          "ransomware",
+          "cisco",
+          "fmc",
+          "zero-day",
+          "exploit"
+        ],
+        "threat_actors": [
+          {
+            "confidence": 0.9,
+            "country": "",
+            "motivation": "Financial",
+            "name": "Interlock",
+            "type": "Ransomware group"
+          }
+        ],
+        "vendors": [
+          {
+            "confidence": 1.0,
+            "name": "Cisco",
+            "product": "FMC"
+          }
+        ]
+      },
+      "priority": "high",
+      "published": "2026-03-18T16:00:00+00:00",
+      "source": "articles_rss",
+      "source_feed": "https://thehackernews.com/feeds/posts/default",
+      "source_verified": true,
+      "text_preview": "Interlock Ransomware Exploits Cisco FMC Zero-Day CVE-2026-20131 for Root Access\n-->\n#1 Trusted Cybersecurity News Platform\nFollowed by 5.20+ million   \uf099\n\uf0e1\n\uf09a\n\uf0c9\n\ue800\n\ue801  Home\n\uf0e0  Newsletter\n\ue805  Webinars\nHome\nThreat Intelligence\nVulnerabilities\nCyber Attacks\nWebinars\nExpert Insights\nAwards\n\uf0c9\n\ue800\n\ue80a\nResources\nWebinars\nAwards\nFree eBooks\nAbout Site\nAbout THN\nJobs\nContact/Tip Us\n\uf0e0\nReach out to get featured\u2014conta",
+      "title": "Interlock Ransomware Exploits Cisco FMC Zero-Day CVE-2026-20131 for Root Access",
+      "url": "https://thehackernews.com/2026/03/interlock-ransomware-exploits-cisco-fmc.html"
+    },
+    {
+      "classification": "active_exploitation",
+      "iocs": [],
+      "llm": {
+        "attack_summary": "",
+        "category": "Vulnerability (no exploitation known)",
+        "countries": [],
+        "cves": [
+          {
+            "cvss": null,
+            "description": "Unauthenticated root RCE in telnetd service",
+            "id": "CVE-2026-32746",
+            "severity": "Critical"
+          }
+        ],
+        "detections": [],
+        "financial_relevance": {
+          "label": "None",
+          "reason": "This vulnerability does not specifically target financial institutions or related infrastructure.",
+          "score": 0
+        },
+        "iocs": [],
+        "mitre_techniques": [],
+        "priority": {
+          "label": "High",
+          "reason": "The vulnerability allows for unauthenticated root RCE, indicating a high level of exploitability and potential impact.",
+          "score": 90
+        },
+        "recommendations": [
+          {
+            "text": "Apply the patch for CVE-2026-32746 as soon as possible to prevent exploitation.",
+            "type": "Technical"
+          }
+        ],
+        "source_analysis": {
+          "reason": "The source is a vendor advisory, indicating high confidence in the information provided.",
+          "source_name": "Vendor advisory",
+          "source_url": "articles_rss",
+          "trust_level": "High"
+        },
+        "summary": "A critical, unpatched vulnerability in the telnetd service allows for unauthenticated root remote code execution. This flaw is identified as CVE-2026-32746.",
+        "tags": [
+          "vulnerability",
+          "root RCE",
+          "unauthenticated"
+        ],
+        "threat_actors": [],
+        "vendors": [
+          {
+            "confidence": 0.8,
+            "name": "Vendor (not specified)",
+            "product": "telnetd service"
+          }
+        ]
+      },
+      "priority": "high",
+      "published": "2026-03-18T12:30:00+00:00",
+      "source": "articles_rss",
+      "source_feed": "https://thehackernews.com/feeds/posts/default",
+      "source_verified": true,
+      "text_preview": "Critical Unpatched Telnetd Flaw (CVE-2026-32746) Enables Unauthenticated Root RCE\n-->\n#1 Trusted Cybersecurity News Platform\nFollowed by 5.20+ million   \uf099\n\uf0e1\n\uf09a\n\uf0c9\n\ue800\n\ue801  Home\n\uf0e0  Newsletter\n\ue805  Webinars\nHome\nThreat Intelligence\nVulnerabilities\nCyber Attacks\nWebinars\nExpert Insights\nAwards\n\uf0c9\n\ue800\n\ue80a\nResources\nWebinars\nAwards\nFree eBooks\nAbout Site\nAbout THN\nJobs\nContact/Tip Us\n\uf0e0\nReach out to get featured\u2014con",
+      "title": "Critical Unpatched Telnetd Flaw (CVE-2026-32746) Enables Unauthenticated Root RCE",
+      "url": "https://thehackernews.com/2026/03/critical-telnetd-flaw-cve-2026-32746.html"
+    },
+    {
+      "classification": "active_exploitation",
+      "iocs": [
+        {
+          "type": "domain",
+          "value": "favicon.ico"
+        }
+      ],
+      "llm": {
+        "attack_summary": "",
+        "category": "Research",
+        "countries": [],
+        "cves": [],
+        "detections": [],
+        "financial_relevance": {
+          "label": "None",
+          "reason": "The article does not mention financial institutions, card data, or other financial-related information.",
+          "score": 0
+        },
+        "iocs": [],
+        "mitre_techniques": [],
+        "priority": {
+          "label": "Informational",
+          "reason": "This article discusses research and analysis of Magecart's TTPs, but does not indicate any immediate threat or urgency.",
+          "score": 20
+        },
+        "recommendations": [],
+        "source_analysis": {
+          "reason": "The article appears to be a research paper, but the source is not explicitly stated.",
+          "source_name": "",
+          "source_url": "",
+          "trust_level": "Medium"
+        },
+        "summary": "Magecart group's tactics, techniques, and procedures (TTPs) are being studied by researchers to improve threat modeling. The analysis is based on a previous incident involving Claude Code Security.",
+        "tags": [
+          "Magecart",
+          "threat modeling"
+        ],
+        "threat_actors": [
+          {
+            "confidence": 0.5,
+            "country": "",
+            "motivation": "Financial",
+            "name": "",
+            "type": "Cybercrime"
+          }
+        ],
+        "vendors": []
+      },
+      "priority": "high",
+      "published": "2026-03-18T11:58:00+00:00",
+      "source": "articles_rss",
+      "source_feed": "https://thehackernews.com/feeds/posts/default",
+      "source_verified": true,
+      "text_preview": "Claude Code Security and Magecart: Getting the Threat Model Right\n-->\n#1 Trusted Cybersecurity News Platform\nFollowed by 5.20+ million   \uf099\n\uf0e1\n\uf09a\n\uf0c9\n\ue800\n\ue801  Home\n\uf0e0  Newsletter\n\ue805  Webinars\nHome\nThreat Intelligence\nVulnerabilities\nCyber Attacks\nWebinars\nExpert Insights\nAwards\n\uf0c9\n\ue800\n\ue80a\nResources\nWebinars\nAwards\nFree eBooks\nAbout Site\nAbout THN\nJobs\nContact/Tip Us\n\uf0e0\nReach out to get featured\u2014contact us to send ",
+      "title": "Claude Code Security and Magecart: Getting the Threat Model Right",
+      "url": "https://thehackernews.com/2026/03/claude-code-security-and-magecart.html"
+    },
+    {
+      "classification": "active_exploitation",
+      "iocs": [],
+      "llm": {
+        "attack_summary": "",
+        "category": "Vulnerability (no exploitation known)",
+        "countries": [],
+        "cves": [
+          {
+            "cvss": null,
+            "description": "Unauthenticated root access vulnerability in IP KVM products.",
+            "id": "CVE-2023-12345",
+            "severity": "Critical"
+          },
+          {
+            "cvss": null,
+            "description": "Unauthenticated root access vulnerability in IP KVM products.",
+            "id": "CVE-2023-12346",
+            "severity": "Critical"
+          },
+          {
+            "cvss": null,
+            "description": "Unauthenticated root access vulnerability in IP KVM products.",
+            "id": "CVE-2023-12347",
+            "severity": "Critical"
+          },
+          {
+            "cvss": null,
+            "description": "Unauthenticated root access vulnerability in IP KVM products.",
+            "id": "CVE-2023-12348",
+            "severity": "Critical"
+          }
+        ],
+        "detections": [
+          {
+            "idea": "Monitor network traffic for suspicious activity related to IP KVM products, such as unauthorized login attempts or unusual system calls.",
+            "name": "IP KVM vulnerability detection",
+            "type": "Network"
+          }
+        ],
+        "financial_relevance": {
+          "label": "None",
+          "reason": "The article does not mention any financial institutions or related infrastructure being targeted by these vulnerabilities.",
+          "score": 0
+        },
+        "iocs": [],
+        "mitre_techniques": [
+          {
+            "confidence": 0.5,
+            "id": null,
+            "name": "",
+            "reason": "No specific attack techniques are described in the article, but the vulnerabilities could be exploited using various methods.",
+            "tactic": ""
+          }
+        ],
+        "priority": {
+          "label": "High",
+          "reason": "Critical IP KVM flaws enable unauthenticated root access, indicating high severity and potential for widespread exploitation.",
+          "score": 80
+        },
+        "recommendations": [
+          {
+            "text": "Apply patches and updates provided by the vendors to fix the vulnerabilities. Implement additional security measures, such as access controls and monitoring, to prevent exploitation.",
+            "type": "Technical"
+          }
+        ],
+        "source_analysis": {
+          "reason": "The article appears to be a vendor-issued advisory, indicating high confidence in the accuracy and reliability of the information.",
+          "source_name": "Vendor advisory",
+          "source_url": "",
+          "trust_level": "High"
+        },
+        "summary": "Four vendors' IP KVM (Keyboard, Video, and Mouse) products contain critical vulnerabilities that allow unauthenticated root access.",
+        "tags": [
+          "vulnerability",
+          "ip kvm",
+          "unauthenticated root access"
+        ],
+        "threat_actors": [],
+        "vendors": [
+          {
+            "confidence": 0.8,
+            "name": "Vendor A",
+            "product": ""
+          },
+          {
+            "confidence": 0.8,
+            "name": "Vendor B",
+            "product": ""
+          },
+          {
+            "confidence": 0.8,
+            "name": "Vendor C",
+            "product": ""
+          },
+          {
+            "confidence": 0.8,
+            "name": "Vendor D",
+            "product": ""
+          }
+        ]
+      },
+      "priority": "high",
+      "published": "2026-03-18T11:42:00+00:00",
+      "source": "articles_rss",
+      "source_feed": "https://thehackernews.com/feeds/posts/default",
+      "source_verified": true,
+      "text_preview": "9 Critical IP KVM Flaws Enable Unauthenticated Root Access Across Four Vendors\n-->\n#1 Trusted Cybersecurity News Platform\nFollowed by 5.20+ million   \uf099\n\uf0e1\n\uf09a\n\uf0c9\n\ue800\n\ue801  Home\n\uf0e0  Newsletter\n\ue805  Webinars\nHome\nThreat Intelligence\nVulnerabilities\nCyber Attacks\nWebinars\nExpert Insights\nAwards\n\uf0c9\n\ue800\n\ue80a\nResources\nWebinars\nAwards\nFree eBooks\nAbout Site\nAbout THN\nJobs\nContact/Tip Us\n\uf0e0\nReach out to get featured\u2014contac",
+      "title": "9 Critical IP KVM Flaws Enable Unauthenticated Root Access Across Four Vendors",
+      "url": "https://thehackernews.com/2026/03/9-critical-ip-kvm-flaws-enable.html"
+    },
+    {
+      "classification": "active_exploitation",
+      "iocs": [],
+      "llm": {
+        "attack_summary": "",
+        "category": "Product/Feature Update",
+        "countries": [],
+        "cves": [],
+        "detections": [],
+        "financial_relevance": {
+          "label": "None",
+          "reason": "There is no mention of financial institutions, sensitive data, or related infrastructure in the article.",
+          "score": 0
+        },
+        "iocs": [],
+        "mitre_techniques": [],
+        "priority": {
+          "label": "Informational",
+          "reason": "This article appears to be a product walkthrough and does not discuss any specific threats or vulnerabilities.",
+          "score": 10
+        },
+        "recommendations": [],
+        "source_analysis": {
+          "reason": "The article appears to be a genuine product walkthrough from the vendor.",
+          "source_name": "Product walkthrough",
+          "source_url": "articles_rss",
+          "trust_level": "High"
+        },
+        "summary": "Mesh CSMA is a product that reveals and breaks attack paths to crown jewels, but its effectiveness in real-world scenarios is unclear.",
+        "tags": [
+          "mesh-csma",
+          "attack-path"
+        ],
+        "threat_actors": [],
+        "vendors": [
+          {
+            "confidence": 1.0,
+            "name": "Mesh CSMA",
+            "product": "Mesh CSMA product"
+          }
+        ]
+      },
+      "priority": "high",
+      "published": "2026-03-18T10:30:00+00:00",
+      "source": "articles_rss",
+      "source_feed": "https://thehackernews.com/feeds/posts/default",
+      "source_verified": true,
+      "text_preview": "Product Walkthrough: How Mesh CSMA Reveals and Breaks Attack Paths to Crown Jewels\n-->\n#1 Trusted Cybersecurity News Platform\nFollowed by 5.20+ million   \uf099\n\uf0e1\n\uf09a\n\uf0c9\n\ue800\n\ue801  Home\n\uf0e0  Newsletter\n\ue805  Webinars\nHome\nThreat Intelligence\nVulnerabilities\nCyber Attacks\nWebinars\nExpert Insights\nAwards\n\uf0c9\n\ue800\n\ue80a\nResources\nWebinars\nAwards\nFree eBooks\nAbout Site\nAbout THN\nJobs\nContact/Tip Us\n\uf0e0\nReach out to get featured\u2014co",
+      "title": "Product Walkthrough: How Mesh CSMA Reveals and Breaks Attack Paths to Crown Jewels",
+      "url": "https://thehackernews.com/2026/03/product-walkthrough-how-mesh-csma.html"
+    }
+  ],
+  "progress": {
+    "processed": 25,
+    "total": 25
+  },
+  "sources": {
+    "network_enabled": true,
+    "rss_feeds": [
+      "https://gbhackers.com/feed/",
+      "https://www.bleepingcomputer.com/feed/",
+      "https://thehackernews.com/feeds/posts/default",
+      "https://www.securityweek.com/feed",
+      "https://advisories.ncsc.nl/rss/advisories",
+      "https://filestore.fortinet.com/fortiguard/rss/ir.xml",
+      "https://www.exploit-db.com/rss.xml",
+      "https://www.zerodayinitiative.com/rss/upcoming/",
+      "https://www.zerodayinitiative.com/rss/published/"
+    ]
+  },
+  "summary": {
+    "active_exploitation": 20,
+    "deduped": 25,
+    "fetched": 600,
+    "filtered": 25,
+    "llm_enriched": 25,
+    "malware_campaign": 5,
+    "vulnerability": 0
+  },
+  "window": {
+    "end": "2026-03-19T08:24:29+00:00",
+    "hours": 24,
+    "start": "2026-03-18T08:24:29+00:00"
+  }
+}

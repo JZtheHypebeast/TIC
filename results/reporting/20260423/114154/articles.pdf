@@ -1,0 +1,860 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [4 0 R 6 0 R 8 0 R 10 0 R 12 0 R 14 0 R 16 0 R 18 0 R 20 0 R 22 0 R 24 0 R 26 0 R 28 0 R 30 0 R] /Count 14 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 5 0 R >>
+endobj
+5 0 obj
+<< /Length 2737 >>
+stream
+BT
+/F1 11 Tf
+50 795 Td
+14 TL
+(articles) Tj
+T* () Tj
+T* (LLM UNSTRUCTURED THREAT INTELLIGENCE REPORT) Tj
+T* () Tj
+T* (**Generated:** 2026-04-23 08:29 UTC) Tj
+T* (**Window:** Last 24 hours) Tj
+T* (**Collected:** 30 items) Tj
+T* () Tj
+T* (1. [LAZARUS LURES DEVELOPERS WITH BACKDOORED CODING TESTS]\(HTTPS://GBHACKERS.COM/LAZARUS-LURES-DEVELOPERS/\)) Tj
+T* (_Source: https://gbhackers.com/feed/ | Timestamp: 2026-04-23T08:18:29+00:00_) Tj
+T* () Tj
+T* (**Summary:** North Korea-linked hackers use AI-assisted malware and backdoored coding) Tj
+T* (challenges to steal millions in cryptocurrency from Web3 developers.) Tj
+T* (**Technical Analysis:** The attackers abuse VS Code's tasks.json configuration file to preload) Tj
+T* (a malicious task that executes automatically when the victim opens the project folder.) Tj
+T* (Additional backdoors are embedded directly into the challenge code, triggering when the project) Tj
+T* (is built or executed. The malware reaches out to a NodeJS-based C2 infrastructure for) Tj
+T* (credential theft, wallet harvesting, and full remote control.) Tj
+T* (**Financial Relevance:** 64/100 \(high\) [#############-------] | confidence=medium) Tj
+T* (**Classification:** active_exploitation) Tj
+T* (**Threat Actor:** Lazarus) Tj
+T* (**MITRE Techniques:** T1204 \(User Execution\), T1059.006 \(Python\)) Tj
+T* () Tj
+T* (**IOCs:**) Tj
+T* (* ip: 195.201.104.53 \(scope=public\)) Tj
+T* (* campaign_id: s.) Tj
+T* (* filetype: tasks.json) Tj
+T* (* hash: OtterCookie malware hash) Tj
+T* () Tj
+T* (**Detection Artifacts:**) Tj
+T* (* General threat activity detection: Monitor for suspicious activity on developer endpoints,) Tj
+T* (such as unusual network connections or file access. [Endpoint]) Tj
+T* (* NodeJS-based C2 infrastructure detection: Monitor for NodeJS-based C2 infrastructure) Tj
+T* (communication, such as suspicious HTTP requests or socket connections. [Network]) Tj
+T* () Tj
+T* ([[PAGE_BREAK]]) Tj
+T* () Tj
+T* (2. [XINFERENCE PYPI BREACH EXPOSES DEVELOPERS TO CLOUD CREDENTIAL THEFT]\(HTTPS://GBHACKERS.COM/XINFERENCE-PYPI-BREACH-EXPOSES-DEVELOPERS/\)) Tj
+T* (_Source: https://gbhackers.com/feed/ | Timestamp: 2026-04-23T07:42:23+00:00_) Tj
+T* () Tj
+T* (**Summary:** Threat actors compromised the Python package Xinference, exposing developers to) Tj
+T* (data theft through cloud credential theft. The malicious versions of the tool were uploaded to) Tj
+T* (PyPI with over 600,000 total downloads.) Tj
+T* (**Technical Analysis:** The attack involves embedding an obfuscated infostealer into the) Tj
+T* (Xinference code, which is then executed by developers who download and install the compromised) Tj
+T* (package. This allows the threat actors to steal cloud credentials, potentially leading to) Tj
+ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 7 0 R >>
+endobj
+7 0 obj
+<< /Length 2842 >>
+stream
+BT
+/F1 11 Tf
+50 795 Td
+14 TL
+(further data breaches or unauthorized access to sensitive resources.) Tj
+T* (**Financial Relevance:** 39/100 \(moderate\) [########------------] | confidence=low) Tj
+T* (**Classification:** active_exploitation) Tj
+T* (**MITRE Techniques:** T1027 \(Obfuscated Files or Information\)) Tj
+T* () Tj
+T* (**Detection Artifacts:**) Tj
+T* (* Infostealer execution on Xinference download: Monitor for suspicious activity related to the) Tj
+T* (Xinference package, such as unusual network connections or file modifications. [Endpoint]) Tj
+T* () Tj
+T* ([[PAGE_BREAK]]) Tj
+T* () Tj
+T* (3. [FAKE WALLPAPER APP, YOUTUBE CHANNEL USED TO SPREAD NOTNULLOSX MALWARE]\(HTTPS://GBHACKERS.COM/NOTNULLOSX-MALWARE/\)) Tj
+T* (_Source: https://gbhackers.com/feed/ | Timestamp: 2026-04-23T07:32:14+00:00_) Tj
+T* () Tj
+T* (**Summary:** Hackers are using a fake macOS wallpaper app and a hijacked YouTube channel to) Tj
+T* (deliver the notnullOSX malware, which targets Macs with cryptocurrency holdings above $10,000.) Tj
+T* (The campaign is highly selective and uses social engineering tactics to convince users to hand) Tj
+T* (over sensitive data.) Tj
+T* (**Technical Analysis:** The infection begins with a fake Google Doc that displays an encryption) Tj
+T* (error and offers two 'fix' paths, both of which deliver the same payload. The ClickFix chain) Tj
+T* (presents a base64-encoded Terminal command as the supposed remedy, convincing users to copy and) Tj
+T* (paste shell commands to resolve technical issues. This is not a TCC exploit; it is social) Tj
+T* (engineering that convinces the user to hand over all sensitive data access in one step.) Tj
+T* (**Financial Relevance:** 48/100 \(moderate\) [##########----------] | confidence=low) Tj
+T* (**Classification:** active_exploitation) Tj
+T* (**MITRE Techniques:** T1204 \(User Execution\), T1027 \(Obfuscated Files or Information\)) Tj
+T* () Tj
+T* (**IOCs:**) Tj
+T* (* ip: 83.217.209.88 \(scope=public; details=IP Proxy / VPS\)) Tj
+T* (* ip: 111.90.149.111 \(scope=public; details=IP ClickFix installer server wallpapermacos[\)) Tj
+T* (* domain: cdn.filestackcontent.com) Tj
+T* (* filetype: install.sh) Tj
+T* (* domain: wallspace.app) Tj
+T* (* domain: wallpapermacos.com) Tj
+T* (* domain: firebaseio.com) Tj
+T* () Tj
+T* (**Detection Artifacts:**) Tj
+T* (* Malicious file delivery detection: Monitor for suspicious Terminal commands and) Tj
+T* (base64-encoded payloads. [Endpoint]) Tj
+T* (* ClickFix installer server traffic: Detect and block traffic to known ClickFix installer) Tj
+T* (servers. [Network]) Tj
+T* () Tj
+T* ([[PAGE_BREAK]]) Tj
+T* () Tj
+T* (4. [FAKE TRADINGVIEW AI SITE SPREADS NEEDLE STEALER THROUGH PHONY TRADINGCLAW APP]\(HTTPS://GBHACKERS.COM/FAKE-TRADINGVIEW-AI-SITE/\)) Tj
+T* (_Source: https://gbhackers.com/feed/ | Timestamp: 2026-04-23T06:48:44+00:00_) Tj
+ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 9 0 R >>
+endobj
+9 0 obj
+<< /Length 2895 >>
+stream
+BT
+/F1 11 Tf
+50 795 Td
+14 TL
+() Tj
+T* (**Summary:** A fake TradingView AI agent website delivers Needle Stealer malware through the) Tj
+T* ('TradingClaw' app, targeting traders with browser hijacking, financial account draining, and) Tj
+T* (follow-on attack capabilities.) Tj
+T* (**Technical Analysis:** The malware loader injects a second-stage DLL into a trusted Windows) Tj
+T* (process to reduce detection chances. The installation chain runs silently in the background,) Tj
+T* (giving users the impression that the TradingClaw app either failed to install or is still) Tj
+T* ('configuring' itself while the malware establishes persistence.) Tj
+T* (**Financial Relevance:** 73/100 \(high\) [###############-----] | confidence=low) Tj
+T* (**Classification:** active_exploitation) Tj
+T* (**MITRE Techniques:** T1055 \(Process Injection\)) Tj
+T* () Tj
+T* (**IOCs:**) Tj
+T* (* domain: pic.twitter.com) Tj
+T* () Tj
+T* (**Detection Artifacts:**) Tj
+T* (* Suspicious DLL sideloading behavior: Monitor for abnormal DLL loading behavior, particularly) Tj
+T* (if it involves injecting a second-stage DLL into a trusted Windows process. [Endpoint]) Tj
+T* (* Abnormal browser extensions being added without user interaction: Monitor for unexpected) Tj
+T* (changes to browser extension lists or suspicious activity related to browser extensions.) Tj
+T* ([Endpoint]) Tj
+T* () Tj
+T* ([[PAGE_BREAK]]) Tj
+T* () Tj
+T* (5. [CHECKMARX KICS DOCKER REPO HIJACKED IN MALICIOUS CODE INJECTION ATTACK]\(HTTPS://GBHACKERS.COM/CHECKMARX-KICS-DOCKER-REPO-HIJACKED/\)) Tj
+T* (_Source: https://gbhackers.com/feed/ | Timestamp: 2026-04-23T06:36:25+00:00_) Tj
+T* () Tj
+T* (**Summary:** Checkmarx KICS Docker repository was compromised by threat actors who pushed) Tj
+T* (trojanized images and malicious VS Code extensions to harvest sensitive developer credentials) Tj
+T* (and cloud infrastructure secrets.) Tj
+T* (**Technical Analysis:** The attackers used a modified Golang binary to generate uncensored IaC) Tj
+T* (scan reports, encrypt the results, and transmit them to an attacker-controlled telemetry) Tj
+T* (endpoint. The malware also employed automated techniques to pivot from compromised local) Tj
+T* (developer environments into broader CI/CD pipelines.) Tj
+T* (**Financial Relevance:** 45/100 \(moderate\) [#########-----------] | confidence=low) Tj
+T* (**Classification:** active_exploitation) Tj
+T* (**Threat Actor:** TeamPCP) Tj
+T* (**MITRE Techniques:** T1055 \(Process Injection\), T1027 \(Obfuscated Files or Information\)) Tj
+T* () Tj
+T* (**IOCs:**) Tj
+T* (* url: https://audit.checkmarx) Tj
+T* (* ip: 94.154.172.43 \(scope=public; details=File Hash \(SHA256\)) Tj
+T* (24680027afadea90c7c713821e214b15cb6c922e67ac01109fb1edb3ee4741d9 Compromised Docker Tags) Tj
+T* (checkmarx/ki\)) Tj
+T* (* domain: audit.checkmarx.cx) Tj
+T* (* hash: 24680027afadea90c7c713821e214b15cb6c922e67ac01109fb1edb3ee4741d9) Tj
+ET
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 11 0 R >>
+endobj
+11 0 obj
+<< /Length 3024 >>
+stream
+BT
+/F1 11 Tf
+50 795 Td
+14 TL
+(* filetype: mcpaddon.js) Tj
+T* (* filetype: format-check.yml) Tj
+T* (* c2 domain / exfiltration: https://audit.checkmarx[.]cx/v1/telemetry) Tj
+T* (* malicious ip address: 94[.]154[.]172[.]43) Tj
+T* () Tj
+T* (**Detection Artifacts:**) Tj
+T* (* Checkmarx KICS Docker repository compromise: Monitor for suspicious activity on the Checkmarx) Tj
+T* (KICS Docker repository, including unusual image uploads or VS Code extension downloads.) Tj
+T* ([Network]) Tj
+T* (* Malicious Golang binary execution: Monitor for execution of a modified Golang binary that) Tj
+T* (generates uncensored IaC scan reports and transmits them to an attacker-controlled telemetry) Tj
+T* (endpoint. [Endpoint]) Tj
+T* () Tj
+T* ([[PAGE_BREAK]]) Tj
+T* () Tj
+T* (6. [APPLE PATCHES PRIVACY ISSUE EXPOSING SIGNAL MESSAGE DATA THROUGH NOTIFICATIONS]\(HTTPS://GBHACKERS.COM/APPLE-PATCHES-PRIVACY-ISSUE-EXPOSING-SIGNAL-MESSAGE-DATA/\)) Tj
+T* (_Source: https://gbhackers.com/feed/ | Timestamp: 2026-04-23T06:17:39+00:00_) Tj
+T* () Tj
+T* (**Summary:** Apple patches a vulnerability that could expose Signal message data through) Tj
+T* (notifications on affected devices.) Tj
+T* (**Technical Analysis:** The vulnerability occurs due to a logging error in the Apple) Tj
+T* (Notification Services framework. When a secure message is received, the operating system) Tj
+T* (generates a notification preview, which is supposed to be deleted upon dismissal. However, due) Tj
+T* (to the bug, these notifications were retained in local system logs, allowing unauthorized) Tj
+T* (access to private conversations.) Tj
+T* (**Financial Relevance:** 14/100 \(low\) [###-----------------] | confidence=low) Tj
+T* (**Classification:** vulnerability) Tj
+T* (**Vulnerabilities:** CVE-2026-28950) Tj
+T* () Tj
+T* ([[PAGE_BREAK]]) Tj
+T* () Tj
+T* (7. [TROPIC TROOPER USES CUSTOM BEACON AND VS CODE TUNNELS FOR STEALTHY REMOTE ACCESS]\(HTTPS://GBHACKERS.COM/TROPIC-TROOPER-USES-CUSTOM-BEACON/\)) Tj
+T* (_Source: https://gbhackers.com/feed/ | Timestamp: 2026-04-23T06:10:03+00:00_) Tj
+T* () Tj
+T* (**Summary:** Tropic Trooper campaign uses custom beacon and VS Code tunnels for stealthy remote) Tj
+T* (access to targeted systems in Taiwan, South Korea, and Japan.) Tj
+T* (**Technical Analysis:** The Tropic Trooper campaign uses a trojanized PDF reader to download) Tj
+T* (and execute shellcode that deploys an AdaptixC2 Beacon agent in memory. The Beacon generates a) Tj
+T* (per-session RC4 key, retrieves the victim's external IP via ipinfo.io, and posts to a specific) Tj
+T* (GitHub issue to establish a session. Tasks are delivered via open GitHub issues whose titles) Tj
+T* (and bodies encode commands and parameters.) Tj
+T* (**Financial Relevance:** 36/100 \(moderate\) [#######-------------] | confidence=low) Tj
+T* (**Classification:** active_exploitation) Tj
+T* (**Threat Actor:** Tropic Trooper \(aka Earth Centaur, Pirate Panda\)) Tj
+T* (**MITRE Techniques:** T1053.005 \(Scheduled Task\), T1027 \(Obfuscated Files or Information\)) Tj
+T* () Tj
+ET
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 13 0 R >>
+endobj
+13 0 obj
+<< /Length 3001 >>
+stream
+BT
+/F1 11 Tf
+50 795 Td
+14 TL
+(**IOCs:**) Tj
+T* (* domain: api.github.com) Tj
+T* (* domain: ipinfo.io) Tj
+T* () Tj
+T* (**Detection Artifacts:**) Tj
+T* (* Command-and-control communication detection: Monitor for suspicious activity related to the) Tj
+T* (TOSHIS loader and AdaptixC2 Beacon. [Endpoint]) Tj
+T* (* Tropic Trooper GitHub repository abuse: Monitor for suspicious activity related to the use of) Tj
+T* (GitHub as a C2 platform. [Cloud]) Tj
+T* () Tj
+T* ([[PAGE_BREAK]]) Tj
+T* () Tj
+T* (8. [CLAUDE MYTHOS EXPOSES 271 ZERO-DAY SECURITY FLAWS IN FIREFOX]\(HTTPS://GBHACKERS.COM/CLAUDE-MYTHOS-EXPOSES-271-ZERO-DAY-FIREFOX/\)) Tj
+T* (_Source: https://gbhackers.com/feed/ | Timestamp: 2026-04-23T06:04:17+00:00_) Tj
+T* () Tj
+T* (**Summary:** Mozilla's Firefox browser has been patched with over 270 zero-day vulnerabilities) Tj
+T* (discovered using AI model Claude Mythos Preview. This marks a significant shift in detecting) Tj
+T* (and defending against cyber threats.) Tj
+T* (**Financial Relevance:** 7/100 \(low\) [#-------------------] | confidence=low) Tj
+T* (**Classification:** vulnerability) Tj
+T* () Tj
+T* ([[PAGE_BREAK]]) Tj
+T* () Tj
+T* (9. [MOZILLA FIREFOX 150 RELEASED WITH FIXES FOR MULTIPLE CODE EXECUTION VULNERABILITIES]\(HTTPS://GBHACKERS.COM/MOZILLA-FIREFOX-150-RELEASED/\)) Tj
+T* (_Source: https://gbhackers.com/feed/ | Timestamp: 2026-04-22T13:08:26+00:00_) Tj
+T* () Tj
+T* (**Summary:** Mozilla has released Firefox 150 to patch 41 security vulnerabilities, including) Tj
+T* (multiple high-severity flaws that could lead to remote code execution. Users should immediately) Tj
+T* (update their browsers to protect against these critical memory corruption and use-after-free) Tj
+T* (bugs.) Tj
+T* (**Technical Analysis:** The described vulnerabilities involve use-after-free bugs in various) Tj
+T* (components of the browser, such as DOM, WebRTC, Audio/Video: Web Codecs, Graphics: Canvas2D,) Tj
+T* (JavaScript Engine, and others. These bugs occur when the application incorrectly uses a freed) Tj
+T* (memory pointer, potentially allowing attackers to execute arbitrary malicious code or crash the) Tj
+T* (system.) Tj
+T* (**Financial Relevance:** 7/100 \(low\) [#-------------------] | confidence=low) Tj
+T* (**Classification:** vulnerability) Tj
+T* (**Vulnerabilities:** CVE-2026-6746, CVE-2026-6747, CVE-2026-6748, CVE-2026-6749, CVE-2026-6750,) Tj
+T* (CVE-2026-6751, CVE-2026-6752, CVE-2026-6753, CVE-2026-6754, CVE-2026-6755, CVE-2026-6756,) Tj
+T* (CVE-2026-6757, CVE-2026-6758, CVE-2026-6759, CVE-2026-6760, CVE-2026-6761, CVE-2026-6762,) Tj
+T* (CVE-2026-6763, CVE-2026-6764, CVE-2026-6765, CVE-2026-6766, CVE-2026-6767, CVE-2026-6768,) Tj
+T* (CVE-2026-6769, CVE-2026-6770, CVE-2026-6771, CVE-2026-6772, CVE-2026-6773, CVE-2026-6774,) Tj
+T* (CVE-2026-6775, CVE-2026-6776, CVE-2026-6777, CVE-2026-6778, CVE-2026-6779, CVE-2026-6780,) Tj
+T* (CVE-2026-6781, CVE-2026-6782, CVE-2026-6783, CVE-2026-6784, CVE-2026-6785, CVE-2026-6786) Tj
+T* () Tj
+T* (**Detection Artifacts:**) Tj
+ET
+endstream
+endobj
+14 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 15 0 R >>
+endobj
+15 0 obj
+<< /Length 2930 >>
+stream
+BT
+/F1 11 Tf
+50 795 Td
+14 TL
+(* Firefox use-after-free detection: Monitor for suspicious memory access patterns and crashes) Tj
+T* (in Firefox processes, indicating potential use-after-free bugs. [Endpoint]) Tj
+T* () Tj
+T* ([[PAGE_BREAK]]) Tj
+T* () Tj
+T* (10. [MALICIOUS GOOGLE ADS HIT CRYPTO USERS WITH WALLET DRAINERS]\(HTTPS://GBHACKERS.COM/GOOGLE-ADS-HIT-CRYPTO-USERS/\)) Tj
+T* (_Source: https://gbhackers.com/feed/ | Timestamp: 2026-04-22T13:06:20+00:00_) Tj
+T* () Tj
+T* (**Summary:** Malicious Google Ads are being used to steal cryptocurrency by draining wallets) Tj
+T* (and harvesting seed phrases from unsuspecting users searching for legitimate DeFi apps and) Tj
+T* (wallet services.) Tj
+T* (**Technical Analysis:** Attackers abuse high-reputation Google properties like) Tj
+T* (sites.google.com, docs.google.com, and business.google.com as the 'primary' frame for their) Tj
+T* (ads. The malicious payload is hosted in secondary iframes and off-platform infrastructure,) Tj
+T* (bypassing automated policy checks. JavaScript-based drainers trick users into signing malicious) Tj
+T* (blockchain transactions in-browser, silently transferring control of assets to the attacker.) Tj
+T* (**Financial Relevance:** 66/100 \(high\) [#############-------] | confidence=low) Tj
+T* (**Classification:** active_exploitation) Tj
+T* (**MITRE Techniques:** T1027 \(Obfuscated Files or Information\)) Tj
+T* () Tj
+T* (**IOCs:**) Tj
+T* (* domain: sites.google.com) Tj
+T* (* domain: docs.google.com) Tj
+T* (* domain: business.google.com) Tj
+T* (* domain: arweave.mainnet.irys.xyz) Tj
+T* (* domain: workers.dev) Tj
+T* (* domain: irys.xyz) Tj
+T* (* domain: thirdtemple.top) Tj
+T* (* domain: *.workers.dev) Tj
+T* () Tj
+T* (**Detection Artifacts:**) Tj
+T* (* Malicious Google Ads detection: Monitor for suspicious ad traffic and identify potential) Tj
+T* (malicious payloads hosted in secondary iframes. [Network]) Tj
+T* (* Drainer-as-a-service detection: Look for signs of JavaScript-based drainers executing) Tj
+T* (in-browser, such as unusual blockchain transactions or wallet activity. [Endpoint]) Tj
+T* () Tj
+T* ([[PAGE_BREAK]]) Tj
+T* () Tj
+T* (11. [APPLE FIXES BUG THAT LET THE FBI RECOVER DELETED SIGNAL MESSAGES]\(HTTPS://WWW.BLEEPINGCOMPUTER.COM/NEWS/SECURITY/APPLE-FIXES-IOS-BUG-THAT-RETAINED-DELETED-NOTIFICATION-DATA/\)) Tj
+T* (_Source: https://www.bleepingcomputer.com/feed/ | Timestamp: 2026-04-22T20:58:58+00:00_) Tj
+T* () Tj
+T* (**Summary:** Apple has released out-of-band security updates to fix a Notification Services) Tj
+T* (flaw that could allow notifications marked for deletion to remain stored on the device. This) Tj
+T* (vulnerability was exploited by the FBI to recover deleted Signal messages from an iPhone.) Tj
+T* (**Technical Analysis:** The bug, tracked as CVE-2026-28950, allowed notifications marked for) Tj
+T* (deletion to be unexpectedly retained on the device. Apple fixed this issue through improved) Tj
+ET
+endstream
+endobj
+16 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 17 0 R >>
+endobj
+17 0 obj
+<< /Length 2994 >>
+stream
+BT
+/F1 11 Tf
+50 795 Td
+14 TL
+(data redaction in iOS 26.4.2 and iPadOS 26.4.2, and iOS 18.7.8 and iPadOS 18.7.8.) Tj
+T* (**Financial Relevance:** 18/100 \(low\) [####----------------] | confidence=low) Tj
+T* (**Classification:** vulnerability) Tj
+T* (**Vulnerabilities:** CVE-2026-28950) Tj
+T* () Tj
+T* (**Detection Artifacts:**) Tj
+T* (* Unexpected notification data retention: Monitor for unexpected retention of deleted) Tj
+T* (notifications on iOS devices. Investigate if Signal message content is being stored in) Tj
+T* (notification data storage. [Endpoint]) Tj
+T* () Tj
+T* ([[PAGE_BREAK]]) Tj
+T* () Tj
+T* (12. [NEW MIRAI CAMPAIGN EXPLOITS RCE FLAW IN EOL D-LINK ROUTERS]\(HTTPS://WWW.BLEEPINGCOMPUTER.COM/NEWS/SECURITY/NEW-MIRAI-CAMPAIGN-EXPLOITS-RCE-FLAW-IN-EOL-D-LINK-ROUTERS/\)) Tj
+T* (_Source: https://www.bleepingcomputer.com/feed/ | Timestamp: 2026-04-22T20:04:46+00:00_) Tj
+T* () Tj
+T* (**Summary:** A Mirai-based malware campaign is actively exploiting CVE-2025-29635, a) Tj
+T* (high-severity command-injection vulnerability in EoL D-Link DIR-823X routers, to enlist devices) Tj
+T* (into the botnet.) Tj
+T* (**Technical Analysis:** The vulnerability allows an attacker to execute arbitrary commands on) Tj
+T* (remote devices by sending a POST request to a vulnerable endpoint, triggering remote command) Tj
+T* (execution \(RCE\). The attackers are sending POST requests that change directories across) Tj
+T* (writable paths, download a shell script from an external IP, and execute it. The script) Tj
+T* (installs a Mirai-based malware named 'tuxnokill', which supports multiple architectures.) Tj
+T* (**Financial Relevance:** 41/100 \(moderate\) [########------------] | confidence=low) Tj
+T* (**Classification:** vulnerability) Tj
+T* (**Vulnerabilities:** CVE-2025-29635, CVE-2023-1389) Tj
+T* () Tj
+T* (**IOCs:**) Tj
+T* (* filetype: dlink.sh) Tj
+T* () Tj
+T* (**Detection Artifacts:**) Tj
+T* (* POST requests changing directories across writable paths: Monitor for POST requests that) Tj
+T* (change directories across writable paths and download a shell script from an external IP.) Tj
+T* ([Network]) Tj
+T* (* Installation of Mirai-based malware: Monitor for the installation of Mirai-based malware) Tj
+T* (named 'tuxnokill' on devices. [Endpoint]) Tj
+T* () Tj
+T* ([[PAGE_BREAK]]) Tj
+T* () Tj
+T* (13. [KYBER RANSOMWARE GANG TOYS WITH POST-QUANTUM ENCRYPTION ON WINDOWS]\(HTTPS://WWW.BLEEPINGCOMPUTER.COM/NEWS/SECURITY/KYBER-RANSOMWARE-GANG-TOYS-WITH-POST-QUANTUM-ENCRYPTION-ON-WINDOWS/\)) Tj
+T* (_Source: https://www.bleepingcomputer.com/feed/ | Timestamp: 2026-04-22T18:52:29+00:00_) Tj
+T* () Tj
+T* (**Summary:** The Kyber ransomware gang has been targeting Windows systems and VMware ESXi) Tj
+T* (endpoints with a new operation that uses post-quantum encryption. The gang is using two) Tj
+T* (distinct variants of the malware, one for Windows and another for VMware ESXi.) Tj
+T* (**Technical Analysis:** The Windows variant of Kyber uses Kyber1024 for key protection and) Tj
+ET
+endstream
+endobj
+18 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 19 0 R >>
+endobj
+19 0 obj
+<< /Length 2984 >>
+stream
+BT
+/F1 11 Tf
+50 795 Td
+14 TL
+(AES-CTR for bulk data encryption. It appends the '.#~~~' extension to encrypted files and) Tj
+T* (terminates services, deletes backups, and includes an experimental feature to shut down Hyper-V) Tj
+T* (virtual machines. The ESXi variant enumerates all virtual machines on the infrastructure,) Tj
+T* (encrypts datastore files, and defaces the ESXi interfaces with ransom notes.) Tj
+T* (**Financial Relevance:** 39/100 \(moderate\) [########------------] | confidence=low) Tj
+T* (**Classification:** vulnerability) Tj
+T* (**Threat Actor:** Kyber ransomware gang) Tj
+T* () Tj
+T* (**IOCs:**) Tj
+T* (* campaign_id: and) Tj
+T* () Tj
+T* (**Detection Artifacts:**) Tj
+T* (* Suspicious file encryption activity: Monitor for files being encrypted with unusual) Tj
+T* (extensions \(e.g., '.#~~~'\) and investigate further. [Endpoint]) Tj
+T* (* Unusual mutex creation: Monitor for the creation of a mutex referencing a song on the) Tj
+T* (Boomplay music platform, which may indicate malicious activity. [Endpoint]) Tj
+T* () Tj
+T* ([[PAGE_BREAK]]) Tj
+T* () Tj
+T* (14. [SPAIN DISMANTLES MAJOR $4.7M MANGA PIRACY PLATFORM, ARRESTS FOUR]\(HTTPS://WWW.BLEEPINGCOMPUTER.COM/NEWS/SECURITY/SPAIN-DISMANTLES-MAJOR-47M-MANGA-PIRACY-PLATFORM-ARRESTS-FOUR/\)) Tj
+T* (_Source: https://www.bleepingcomputer.com/feed/ | Timestamp: 2026-04-22T15:06:34+00:00_) Tj
+T* () Tj
+T* (**Summary:** Spanish police dismantle major manga piracy platform, arresting four individuals) Tj
+T* (and seizing $470,000 in cryptocurrency. The platform, operating since 2014, offered free access) Tj
+T* (to copyrighted works and generated revenue from ads.) Tj
+T* (**Financial Relevance:** 18/100 \(low\) [####----------------] | confidence=low) Tj
+T* (**Classification:** other) Tj
+T* () Tj
+T* (**Detection Artifacts:**) Tj
+T* (* Manga piracy platform detection: Monitor for suspicious traffic to known manga piracy) Tj
+T* (platforms, particularly those offering free access to copyrighted works. [Network]) Tj
+T* () Tj
+T* ([[PAGE_BREAK]]) Tj
+T* () Tj
+T* (15. [INSIDE CALLER-AS-A-SERVICE FRAUD: THE SCAM ECONOMY HAS A HIRING PROCESS]\(HTTPS://WWW.BLEEPINGCOMPUTER.COM/NEWS/SECURITY/INSIDE-CALLER-AS-A-SERVICE-FRAUD-THE-SCAM-ECONOMY-HAS-A-HIRING-PROCESS/\)) Tj
+T* (_Source: https://www.bleepingcomputer.com/feed/ | Timestamp: 2026-04-22T14:01:11+00:00_) Tj
+T* () Tj
+T* (**Summary:** Caller-as-a-Service is a rapidly evolving facet of modern cybercrime where threat) Tj
+T* (actors have adopted structured, business-like operating models to execute scam calls. These) Tj
+T* (operations are highly organized, service-driven economies that professionalize fraud at scale.) Tj
+T* (**Financial Relevance:** 62/100 \(high\) [############--------] | confidence=medium) Tj
+T* (**Classification:** active_exploitation) Tj
+T* (**MITRE Techniques:** T1204 \(User Execution\)) Tj
+T* () Tj
+T* (**Detection Artifacts:**) Tj
+T* (* General threat activity detection: Detect and alert on suspicious phone calls with) Tj
+ET
+endstream
+endobj
+20 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 21 0 R >>
+endobj
+21 0 obj
+<< /Length 3205 >>
+stream
+BT
+/F1 11 Tf
+50 795 Td
+14 TL
+(high-pressure sales tactics, especially those targeting financial information or creating a) Tj
+T* (sense of urgency. [Network]) Tj
+T* () Tj
+T* ([[PAGE_BREAK]]) Tj
+T* () Tj
+T* (16. [NEW NPM SUPPLY-CHAIN ATTACK SELF-SPREADS TO STEAL AUTH TOKENS]\(HTTPS://WWW.BLEEPINGCOMPUTER.COM/NEWS/SECURITY/NEW-NPM-SUPPLY-CHAIN-ATTACK-SELF-SPREADS-TO-STEAL-AUTH-TOKENS/\)) Tj
+T* (_Source: https://www.bleepingcomputer.com/feed/ | Timestamp: 2026-04-22T12:57:42+00:00_) Tj
+T* () Tj
+T* (**Summary:** A new supply-chain attack targets npm ecosystem to steal developer credentials and) Tj
+T* (spread through compromised packages.) Tj
+T* (**Technical Analysis:** The malicious code injects sensitive data collection scripts that) Tj
+T* (target various secrets such as tokens, API keys, SSH keys, and cloud service credentials. It) Tj
+T* (also attempts to extract sensitive data stored in Chrome and Firefox, including cryptocurrency) Tj
+T* (wallets. The malware propagates by injecting itself into every package that can publish to npm,) Tj
+T* (enabling recursive spread.) Tj
+T* (**Financial Relevance:** 56/100 \(high\) [###########---------] | confidence=low) Tj
+T* (**Classification:** active_exploitation) Tj
+T* () Tj
+T* (**Detection Artifacts:**) Tj
+T* (* npm package version mismatch: Monitor for suspicious package versions and identify potential) Tj
+T* (malicious activity. [Endpoint]) Tj
+T* (* Sensitive data collection script detection: Detect and block scripts collecting sensitive) Tj
+T* (data such as tokens, API keys, and SSH keys. [Network]) Tj
+T* () Tj
+T* ([[PAGE_BREAK]]) Tj
+T* () Tj
+T* (17. [MICROSOFT TEAMS TO GET EFFICIENCY MODE ON PCS WITH LIMITED RESOURCES]\(HTTPS://WWW.BLEEPINGCOMPUTER.COM/NEWS/MICROSOFT/MICROSOFT-TEAMS-GETS-EFFICIENCY-MODE-FOR-HARDWARE-CONSTRAINED-DEVICES/\)) Tj
+T* (_Source: https://www.bleepingcomputer.com/feed/ | Timestamp: 2026-04-22T12:24:38+00:00_) Tj
+T* () Tj
+T* (**Summary:** Microsoft Teams introduces Efficiency Mode to improve app responsiveness on) Tj
+T* (devices with limited resources. New security features include suspicious user reporting,) Tj
+T* (Security Detection Report, automatic bot tagging, call reporting, and fraud protection.) Tj
+T* (**Financial Relevance:** 24/100 \(low\) [#####---------------] | confidence=low) Tj
+T* (**Classification:** product_update) Tj
+T* () Tj
+T* ([[PAGE_BREAK]]) Tj
+T* () Tj
+T* (18. [MICROSOFT TRACES UNIVERSAL PRINT ISSUES TO GRAPH API CODE CHANGE]\(HTTPS://WWW.BLEEPINGCOMPUTER.COM/NEWS/MICROSOFT/MICROSOFT-GRAPH-API-CODE-CHANGE-CAUSES-UNIVERSAL-PRINT-SHARE-ISSUES/\)) Tj
+T* (_Source: https://www.bleepingcomputer.com/feed/ | Timestamp: 2026-04-22T10:15:09+00:00_) Tj
+T* () Tj
+T* (**Summary:** Microsoft has identified a code change in their Graph API as the cause of an) Tj
+T* (ongoing issue with Universal Print sharing. Users may experience 'Sharing Print Failed' errors) Tj
+T* (when creating printer shares. A 13-step mitigation procedure is available to help affected) Tj
+T* (users.) Tj
+T* (**Technical Analysis:** The issue appears to be caused by a code error in the Microsoft Graph) Tj
+T* (API that increased Entra ID directory replication latency and exposed a pre-existing race) Tj
+ET
+endstream
+endobj
+22 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 23 0 R >>
+endobj
+23 0 obj
+<< /Length 3162 >>
+stream
+BT
+/F1 11 Tf
+50 795 Td
+14 TL
+(condition in Universal Print's share creation flow. This caused the retry logic to fail and the) Tj
+T* (share operation to not complete as expected.) Tj
+T* (**Financial Relevance:** 21/100 \(low\) [####----------------] | confidence=low) Tj
+T* (**Classification:** vulnerability) Tj
+T* () Tj
+T* ([[PAGE_BREAK]]) Tj
+T* () Tj
+T* (19. [NEW GOGRA MALWARE FOR LINUX USES MICROSOFT GRAPH API FOR COMMS]\(HTTPS://WWW.BLEEPINGCOMPUTER.COM/NEWS/SECURITY/NEW-GOGRA-MALWARE-FOR-LINUX-USES-MICROSOFT-GRAPH-API-FOR-COMMS/\)) Tj
+T* (_Source: https://www.bleepingcomputer.com/feed/ | Timestamp: 2026-04-22T10:00:00+00:00_) Tj
+T* () Tj
+T* (**Summary:** A Linux variant of the GoGra backdoor uses Microsoft Graph API to access mailbox) Tj
+T* (data, allowing it to deliver payloads stealthily. The malware is developed by Harvester, an) Tj
+T* (espionage group believed to be state-backed.) Tj
+T* (**Technical Analysis:** The malware uses hardcoded Azure Active Directory \(AD\) credentials to) Tj
+T* (authenticate to Microsoft's cloud and obtain OAuth2 tokens. It then interacts with Outlook) Tj
+T* (mailboxes via the Microsoft Graph API, checking every two seconds for incoming emails with) Tj
+T* (specific subject lines. The contents of these messages are decrypted and executed locally,) Tj
+T* (while execution results are AES-encrypted and returned to the operator via reply emails.) Tj
+T* (**Financial Relevance:** 21/100 \(low\) [####----------------] | confidence=low) Tj
+T* (**Classification:** research) Tj
+T* (**Threat Actor:** Harvester) Tj
+T* (**MITRE Techniques:** T1027 \(Obfuscated Files or Information\)) Tj
+T* () Tj
+T* (**Detection Artifacts:**) Tj
+T* (* Malicious ELF binary execution: Monitor for suspicious ELF binary execution, particularly if) Tj
+T* (disguised as a PDF file. [Endpoint]) Tj
+T* (* Unusual Outlook mailbox activity: Detect unusual OData queries or HTTP DELETE requests to) Tj
+T* (Microsoft Graph API. [Network]) Tj
+T* () Tj
+T* ([[PAGE_BREAK]]) Tj
+T* () Tj
+T* (20. [MALICIOUS KICS DOCKER IMAGES AND VS CODE EXTENSIONS HIT CHECKMARX SUPPLY CHAIN]\(HTTPS://THEHACKERNEWS.COM/2026/04/MALICIOUS-KICS-DOCKER-IMAGES-AND-VS.HTML\)) Tj
+T* (_Source: https://thehackernews.com/feeds/posts/default | Timestamp: 2026-04-22T17:55:00+00:00_) Tj
+T* () Tj
+T* (**Summary:** Malicious Docker images and VS Code extensions were pushed to the Checkmarx supply) Tj
+T* (chain, potentially affecting users of these tools.) Tj
+T* (**Technical Analysis:** The attackers exploited the Docker Hub repository by overwriting) Tj
+T* (existing tags with malicious images, including v2.1.20 and alpine, and introducing a new tag) Tj
+T* (\(v2.1.21\) that does not correspond to an official release. This allows them to execute) Tj
+T* (arbitrary code on systems using these images.) Tj
+T* (**Financial Relevance:** 10/100 \(low\) [##------------------] | confidence=low) Tj
+T* (**Classification:** research) Tj
+T* () Tj
+T* (**Detection Artifacts:**) Tj
+T* (* Malicious Docker Image Execution: Monitor for suspicious Docker image execution, particularly) Tj
+T* (if the image is not an official release or has been recently updated. [Endpoint]) Tj
+ET
+endstream
+endobj
+24 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 25 0 R >>
+endobj
+25 0 obj
+<< /Length 2932 >>
+stream
+BT
+/F1 11 Tf
+50 795 Td
+14 TL
+() Tj
+T* ([[PAGE_BREAK]]) Tj
+T* () Tj
+T* (21. [SELF-PROPAGATING SUPPLY CHAIN WORM HIJACKS NPM PACKAGES TO STEAL DEVELOPER TOKENS]\(HTTPS://THEHACKERNEWS.COM/2026/04/SELF-PROPAGATING-SUPPLY-CHAIN-WORM.HTML\)) Tj
+T* (_Source: https://thehackernews.com/feeds/posts/default | Timestamp: 2026-04-22T17:33:00+00:00_) Tj
+T* () Tj
+T* (**Summary:** A self-propagating supply chain worm is spreading through compromised npm) Tj
+T* (packages, stealing developer tokens.) Tj
+T* (**Technical Analysis:** The worm uses stolen developer tokens to spread through npm packages,) Tj
+T* (leveraging the package manager's dependency injection mechanism. It utilizes an ICP canister to) Tj
+T* (exfiltrate the stolen data.) Tj
+T* (**Financial Relevance:** 28/100 \(moderate\) [######--------------] | confidence=low) Tj
+T* (**Classification:** active_exploitation) Tj
+T* () Tj
+T* (**Detection Artifacts:**) Tj
+T* (* npm package compromise detection: Monitor npm package dependencies and detect unusual) Tj
+T* (activity, such as unexpected token usage or data exfiltration. [Network]) Tj
+T* (* ICP canister detection: Detect and block ICP canister communication with unknown or) Tj
+T* (suspicious domains. [Endpoint]) Tj
+T* () Tj
+T* ([[PAGE_BREAK]]) Tj
+T* () Tj
+T* (22. [HARVESTER DEPLOYS LINUX GOGRA BACKDOOR IN SOUTH ASIA USING MICROSOFT GRAPH API]\(HTTPS://THEHACKERNEWS.COM/2026/04/HARVESTER-DEPLOYS-LINUX-GOGRA-BACKDOOR.HTML\)) Tj
+T* (_Source: https://thehackernews.com/feeds/posts/default | Timestamp: 2026-04-22T15:28:00+00:00_) Tj
+T* () Tj
+T* (**Summary:** Harvester threat actor deploys Linux GoGra backdoor in South Asia using Microsoft) Tj
+T* (Graph API.) Tj
+T* (**Technical Analysis:** The malware uses the legitimate Microsoft Graph API as a covert) Tj
+T* (command-and-control \(C2\) channel, allowing it to bypass traditional perimeter network defenses.) Tj
+T* (This is achieved by leveraging Outlook mailboxes for C2 communication.) Tj
+T* (**Financial Relevance:** 10/100 \(low\) [##------------------] | confidence=low) Tj
+T* (**Classification:** active_exploitation) Tj
+T* (**Threat Actor:** Harvester) Tj
+T* () Tj
+T* (**Detection Artifacts:**) Tj
+T* (* Unusual Outlook mailbox activity: Monitor for suspicious Outlook mailbox access and) Tj
+T* (communication with Microsoft Graph API. [Endpoint]) Tj
+T* (* Malicious use of Microsoft Graph API: Detect and block unusual API calls to the Microsoft) Tj
+T* (Graph API, especially those originating from Outlook mailboxes. [Network]) Tj
+T* () Tj
+T* ([[PAGE_BREAK]]) Tj
+T* () Tj
+T* (23. [LOTUS WIPER MALWARE TARGETS VENEZUELAN ENERGY SYSTEMS IN DESTRUCTIVE ATTACK]\(HTTPS://THEHACKERNEWS.COM/2026/04/LOTUS-WIPER-MALWARE-TARGETS-VENEZUELAN.HTML\)) Tj
+T* (_Source: https://thehackernews.com/feeds/posts/default | Timestamp: 2026-04-22T10:55:00+00:00_) Tj
+T* () Tj
+T* (**Summary:** Lotus Wiper malware targets Venezuelan energy systems in a destructive attack.) Tj
+ET
+endstream
+endobj
+26 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 27 0 R >>
+endobj
+27 0 obj
+<< /Length 2663 >>
+stream
+BT
+/F1 11 Tf
+50 795 Td
+14 TL
+(**Technical Analysis:** The Lotus Wiper malware uses two batch scripts to initiate the data) Tj
+T* (wiper. The exact mechanism of how it spreads and executes is not described in the article, but) Tj
+T* (it is mentioned that it has been used in attacks targeting Venezuela's energy and utilities) Tj
+T* (sector.) Tj
+T* (**Financial Relevance:** 4/100 \(low\) [#-------------------] | confidence=low) Tj
+T* (**Classification:** malware_campaign) Tj
+T* () Tj
+T* (**Detection Artifacts:**) Tj
+T* (* Unusual batch script execution: Monitor for unusual batch script execution, particularly in) Tj
+T* (the energy and utilities sector. [Endpoint]) Tj
+T* () Tj
+T* ([[PAGE_BREAK]]) Tj
+T* () Tj
+T* (24. [TOXIC COMBINATIONS: WHEN CROSS-APP PERMISSIONS STACK INTO RISK]\(HTTPS://THEHACKERNEWS.COM/2026/04/TOXIC-COMBINATIONS-WHEN-CROSS-APP.HTML\)) Tj
+T* (_Source: https://thehackernews.com/feeds/posts/default | Timestamp: 2026-04-22T10:41:36+00:00_) Tj
+T* () Tj
+T* (**Summary:** Moltbook social network exposed database with email addresses and agent API) Tj
+T* (tokens, also containing plaintext third-party credentials.) Tj
+T* (**Financial Relevance:** 14/100 \(low\) [###-----------------] | confidence=low) Tj
+T* (**Classification:** vulnerability) Tj
+T* () Tj
+T* (**Detection Artifacts:**) Tj
+T* (* Exposed database with sensitive data: Monitor for exposed databases and sensitive data in) Tj
+T* (private messages. [Endpoint]) Tj
+T* (* Plaintext third-party credentials: Detect and alert on plaintext API keys and other) Tj
+T* (credentials shared between agents. [Network]) Tj
+T* () Tj
+T* ([[PAGE_BREAK]]) Tj
+T* () Tj
+T* (25. [MICROSOFT PATCHES CRITICAL ASP.NET CORE CVE-2026-40372 PRIVILEGE ESCALATION BUG]\(HTTPS://THEHACKERNEWS.COM/2026/04/MICROSOFT-PATCHES-CRITICAL-ASPNET-CORE.HTML\)) Tj
+T* (_Source: https://thehackernews.com/feeds/posts/default | Timestamp: 2026-04-22T09:29:00+00:00_) Tj
+T* () Tj
+T* (**Summary:** Microsoft patches critical ASP.NET Core CVE-2026-40372 privilege escalation bug,) Tj
+T* (rated CVSS 9.1 out of 10.) Tj
+T* (**Technical Analysis:** The vulnerability allows an attacker to escalate privileges due to) Tj
+T* (improper verification of cryptographic signatures, enabling them to execute arbitrary code with) Tj
+T* (elevated permissions.) Tj
+T* (**Financial Relevance:** 7/100 \(low\) [#-------------------] | confidence=low) Tj
+T* (**Classification:** vulnerability) Tj
+T* (**Vulnerabilities:** CVE-2026-40372) Tj
+T* () Tj
+T* (**IOCs:**) Tj
+T* (* domain: asp.net) Tj
+T* () Tj
+T* (**Detection Artifacts:**) Tj
+T* (* ASP.NET Core privilege escalation attempt: Monitor for suspicious privilege escalation) Tj
+ET
+endstream
+endobj
+28 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 29 0 R >>
+endobj
+29 0 obj
+<< /Length 3046 >>
+stream
+BT
+/F1 11 Tf
+50 795 Td
+14 TL
+(attempts on systems running known malicious domain Core. [Endpoint]) Tj
+T* () Tj
+T* ([[PAGE_BREAK]]) Tj
+T* () Tj
+T* (26. [NCSC-2026-0127 [1.00] [M/H] KWETSBAARHEDEN VERHOLPEN IN ORACLE PEOPLESOFT]\(HTTPS://ADVISORIES.NCSC.NL/ADVISORY?ID=NCSC-2026-0127\)) Tj
+T* (_Source: https://advisories.ncsc.nl/rss/advisories | Timestamp: 2026-04-22T14:10:36+00:00_) Tj
+T* () Tj
+T* (**Summary:** Oracle has patched vulnerabilities in Oracle PeopleSoft, which could allow) Tj
+T* (unauthorized attackers to access and modify sensitive data, leading to a denial-of-service.) Tj
+T* (**Financial Relevance:** 0/100 \(low\) [--------------------] | confidence=low) Tj
+T* (**Classification:** vulnerability) Tj
+T* () Tj
+T* ([[PAGE_BREAK]]) Tj
+T* () Tj
+T* (27. [NCSC-2026-0126 [1.00] [M/H] KWETSBAARHEDEN VERHOLPEN IN ORACLE E-BUSINESS SUITE]\(HTTPS://ADVISORIES.NCSC.NL/ADVISORY?ID=NCSC-2026-0126\)) Tj
+T* (_Source: https://advisories.ncsc.nl/rss/advisories | Timestamp: 2026-04-22T12:56:26+00:00_) Tj
+T* () Tj
+T* (**Summary:** Oracle has patched vulnerabilities in Oracle E-Business Suite. The vulnerabilities) Tj
+T* (are located in various components of the suite, including Oracle Advanced Inbound Telephony and) Tj
+T* (Oracle Enterprise Command Center Framework.) Tj
+T* (**Financial Relevance:** 4/100 \(low\) [#-------------------] | confidence=low) Tj
+T* (**Classification:** patch_advisory) Tj
+T* () Tj
+T* ([[PAGE_BREAK]]) Tj
+T* () Tj
+T* (28. [NCSC-2026-0125 [1.00] [M/H] KWETSBAARHEDEN VERHOLPEN IN ORACLE ENTERPRISE MANAGER]\(HTTPS://ADVISORIES.NCSC.NL/ADVISORY?ID=NCSC-2026-0125\)) Tj
+T* (_Source: https://advisories.ncsc.nl/rss/advisories | Timestamp: 2026-04-22T12:46:17+00:00_) Tj
+T* () Tj
+T* (**Summary:** Oracle has patched vulnerabilities in Enterprise Manager Base Platform \(13.5,) Tj
+T* (24.1\) that allow unauthorized access or lead to a denial-of-service via HTTP.) Tj
+T* (**Financial Relevance:** 0/100 \(low\) [--------------------] | confidence=low) Tj
+T* (**Classification:** vulnerability) Tj
+T* () Tj
+T* ([[PAGE_BREAK]]) Tj
+T* () Tj
+T* (29. [NCSC-2026-0124 [1.00] [M/H] KWETSBAARHEDEN VERHOLPEN IN ORACLE IDENTITY MANAGER CONNECTOR]\(HTTPS://ADVISORIES.NCSC.NL/ADVISORY?ID=NCSC-2026-0124\)) Tj
+T* (_Source: https://advisories.ncsc.nl/rss/advisories | Timestamp: 2026-04-22T11:33:45+00:00_) Tj
+T* () Tj
+T* (**Summary:** Oracle has patched multiple vulnerabilities in Oracle Identity Manager Connector) Tj
+T* (version 12.2.1.4.0, allowing an attacker without authentication to perform unauthorized actions) Tj
+T* (over HTTPS or HTTP.) Tj
+T* (**Technical Analysis:** The vulnerability allows an attacker to create, delete, or modify) Tj
+T* (critical data without authentication via network access over HTTPS or HTTP. Additionally, an) Tj
+T* (attacker can cause a denial-of-service by crashing or hanging the service. A low-privileged) Tj
+T* (attacker can also gain LDAP access to read, modify, or delete critical data.) Tj
+T* (**Financial Relevance:** 0/100 \(low\) [--------------------] | confidence=low) Tj
+ET
+endstream
+endobj
+30 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 31 0 R >>
+endobj
+31 0 obj
+<< /Length 1807 >>
+stream
+BT
+/F1 11 Tf
+50 795 Td
+14 TL
+(**Classification:** vulnerability) Tj
+T* () Tj
+T* (**IOCs:**) Tj
+T* (* ip: 12.2.1.4 \(scope=public\)) Tj
+T* () Tj
+T* (**Detection Artifacts:**) Tj
+T* (* Unauthorized network access over HTTPS or HTTP: Monitor for unauthorized network activity) Tj
+T* (over HTTPS or HTTP, particularly related to critical data. [Network]) Tj
+T* (* Denial-of-service via service crash or hang: Monitor for signs of denial-of-service attacks,) Tj
+T* (such as service crashes or hangs. [Endpoint]) Tj
+T* () Tj
+T* ([[PAGE_BREAK]]) Tj
+T* () Tj
+T* (30. [NCSC-2026-0123 [1.00] [M/H] KWETSBAARHEID VERHOLPEN IN ASP.NET CORE VAN MICROSOFT]\(HTTPS://ADVISORIES.NCSC.NL/ADVISORY?ID=NCSC-2026-0123\)) Tj
+T* (_Source: https://advisories.ncsc.nl/rss/advisories | Timestamp: 2026-04-22T09:40:27+00:00_) Tj
+T* () Tj
+T* (**Summary:** Microsoft has patched a vulnerability in ASP.NET Core that allowed attackers to) Tj
+T* (bypass security controls and gain unauthorized access with elevated privileges.) Tj
+T* (**Technical Analysis:** The vulnerability occurs due to incorrect verification of cryptographic) Tj
+T* (signatures within ASP.NET Core, allowing an attacker to elevate their privileges and gain) Tj
+T* (unauthorized access. This is achieved by exploiting the weakness in the signature verification) Tj
+T* (process, which can be used to bypass security controls and gain elevated rights.) Tj
+T* (**Financial Relevance:** 0/100 \(low\) [--------------------] | confidence=low) Tj
+T* (**Classification:** vulnerability) Tj
+T* () Tj
+T* (**IOCs:**) Tj
+T* (* domain: asp.net) Tj
+T* () Tj
+T* (**Detection Artifacts:**) Tj
+T* (* Unusual privilege escalation attempts: Monitor for unusual privilege escalation attempts,) Tj
+T* (such as unexpected changes in user rights or access control lists. [Endpoint]) Tj
+ET
+endstream
+endobj
+xref
+0 32
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000205 00000 n 
+0000000275 00000 n 
+0000000401 00000 n 
+0000003190 00000 n 
+0000003316 00000 n 
+0000006210 00000 n 
+0000006336 00000 n 
+0000009283 00000 n 
+0000009411 00000 n 
+0000012488 00000 n 
+0000012616 00000 n 
+0000015670 00000 n 
+0000015798 00000 n 
+0000018781 00000 n 
+0000018909 00000 n 
+0000021956 00000 n 
+0000022084 00000 n 
+0000025121 00000 n 
+0000025249 00000 n 
+0000028507 00000 n 
+0000028635 00000 n 
+0000031850 00000 n 
+0000031978 00000 n 
+0000034963 00000 n 
+0000035091 00000 n 
+0000037807 00000 n 
+0000037935 00000 n 
+0000041034 00000 n 
+0000041162 00000 n 
+trailer
+<< /Size 32 /Root 1 0 R >>
+startxref
+43022
+%%EOF

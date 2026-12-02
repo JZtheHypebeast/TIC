@@ -1,0 +1,2936 @@
+{
+  "category": "organizational_awareness",
+  "generated_at": "2026-04-17T08:09:12+00:00",
+  "items": [
+    {
+      "@timestamp": "2026-04-16T09:16:35.280000+00:00",
+      "modified_only": false,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://www.dell.com/support/kbdoc/en-us/000453020/dsa-2026-058-security-update-for-dell-storage-manager-replay-manager-for-microsoft-servers-vulnerabilities"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_published",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-23772",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Microsoft"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Replay Manager",
+            "version": "8.0"
+          }
+        ],
+        "description": "Dell Storage Manager - Replay Manager for Microsoft Servers, version(s) 8.0, contain(s) an Improper Privilege Management vulnerability. A low privileged attacker with local access could potentially exploit this vulnerability, leading to Elevation of privileges.",
+        "description_llm": "Dell Storage Manager - Replay Manager for Microsoft Servers contain(s) an Improper Privilege Management vulnerability.",
+        "id": "CVE-2026-23772",
+        "known_exploited": false,
+        "last_modified": "2026-04-16T09:16:35.280000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-04-16T09:16:35.280000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 7.3
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2026-04-16T17:16:54.073000+00:00",
+      "modified_only": false,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://www.dell.com/support/kbdoc/en-us/000300450/dsa-2025-153"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_published",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-36579",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Dell"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Client Platform BIOS"
+          }
+        ],
+        "description": "Dell Client Platform BIOS contains a Weak Password Recovery Mechanism vulnerability. An unauthenticated attacker with physical access to the system could potentially exploit this vulnerability, leading to unauthorized access.",
+        "description_llm": "Dell Client Platform BIOS contains a Weak Password Recovery Mechanism vulnerability.",
+        "id": "CVE-2025-36579",
+        "known_exploited": false,
+        "last_modified": "2026-04-16T17:16:54.073000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-04-16T17:16:54.073000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 5.1
+        },
+        "severity": "MEDIUM"
+      }
+    },
+    {
+      "@timestamp": "2026-04-16T18:16:43.667000+00:00",
+      "modified_only": false,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://www.dell.com/support/kbdoc/en-us/000376214/dsa-2025-347-security-update-for-dell-powerscale-onefs-multiple-vulnerabilities"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_published",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-43883",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Dell"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "PowerScale OneFS",
+            "version": "prior to 9.12.0.0"
+          }
+        ],
+        "description": "Dell PowerScale OneFS, versions prior to 9.12.0.0, contains an improper check for unusual or exceptional conditions vulnerability. A high privileged attacker with local access could potentially exploit this vulnerability, leading to denial of service.",
+        "description_llm": "Dell PowerScale OneFS versions prior to 9.12.0.0 contain an improper check for unusual or exceptional conditions vulnerability.",
+        "id": "CVE-2025-43883",
+        "known_exploited": false,
+        "last_modified": "2026-04-16T18:16:43.667000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-04-16T18:16:43.667000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 4.1
+        },
+        "severity": "MEDIUM"
+      }
+    },
+    {
+      "@timestamp": "2026-04-16T19:16:32.610000+00:00",
+      "modified_only": false,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://www.dell.com/support/kbdoc/en-us/000376214/dsa-2025-347-security-update-for-dell-powerscale-onefs-multiple-vulnerabilities"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_published",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-43935",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Dell"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "PowerScale OneFS",
+            "version": "prior to 9.12.0.0"
+          }
+        ],
+        "description": "Dell PowerScale OneFS, versions prior to 9.12.0.0, contains an improper resource shutdown or release vulnerability. A high privileged attacker with local access could potentially exploit this vulnerability, leading to denial of service.",
+        "description_llm": "Dell PowerScale OneFS versions prior to 9.12.0.0 contain an improper resource shutdown or release vulnerability.",
+        "id": "CVE-2025-43935",
+        "known_exploited": false,
+        "last_modified": "2026-04-16T19:16:32.610000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-04-16T19:16:32.610000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 4.4
+        },
+        "severity": "MEDIUM"
+      }
+    },
+    {
+      "@timestamp": "2026-04-16T19:16:32.750000+00:00",
+      "modified_only": false,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://www.dell.com/support/kbdoc/en-us/000376214/dsa-2025-347-security-update-for-dell-powerscale-onefs-multiple-vulnerabilities"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_published",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-43937",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Dell"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "PowerScale OneFS",
+            "version": "prior to 9.12.0.0"
+          }
+        ],
+        "description": "Dell PowerScale OneFS, versions prior to 9.12.0.0, contains an insertion of sensitive information into log file vulnerability. A low privileged attacker with local access could potentially exploit this vulnerability, leading to the disclosure of certain user credentials. The attacker may be able to use the exposed credentials to access the vulnerable application with privileges of the compromised account.",
+        "description_llm": "Dell PowerScale OneFS contains an insertion of sensitive information into log file vulnerability. A low privileged attacker with local access could potentially exploit this vulnerability, leading to the disclosure of certain user credentials.",
+        "id": "CVE-2025-43937",
+        "known_exploited": false,
+        "last_modified": "2026-04-16T19:16:32.750000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-04-16T19:16:32.750000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 6.6
+        },
+        "severity": "MEDIUM"
+      }
+    },
+    {
+      "@timestamp": "2026-04-17T01:17:37.107000+00:00",
+      "modified_only": false,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://www.cloudfoundry.org/blog/cve-2026-22734-uaa-saml-2-0-signature-bypass/"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_published",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-22734",
+        "verified": true
+      },
+      "vendor": {
+        "name": "VMware"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "UUA",
+            "version": "v77.30.0-v78.7.0"
+          },
+          {
+            "product": "CF Deployment",
+            "version": "v48.7.0-v54.14.0"
+          }
+        ],
+        "description": "Cloud Foundry UUA is\u00a0vulnerable to a bypass that allows an attacker to obtain a token for any user and gain access to UAA-protected systems. This vulnerability exists when SAML 2.0 bearer assertions are enabled for a client, as the UAA accepts SAML 2.0 bearer assertions that are neither signed nor encrypted.\u00a0This issue affects UUA\u00a0from v77.30.0 to v78.7.0 (inclusive)\u00a0and it affects\u00a0CF Deployment\u00a0from v48.7.0 to v54.14.0 (inclusive).",
+        "description_llm": "Cloud Foundry UUA is vulnerable to a bypass that allows an attacker to obtain a token for any user and gain access to UAA-protected systems.",
+        "id": "CVE-2026-22734",
+        "known_exploited": false,
+        "last_modified": "2026-04-17T01:17:37.107000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-04-17T01:17:37.107000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 8.6
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2026-04-17T02:16:06.073000+00:00",
+      "modified_only": false,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://plugins.trac.wordpress.org/browser/royal-elementor-addons/trunk/modules/instagram-feed/widgets/wpr-instagram-feed.php#L5334"
+        },
+        {
+          "tags": [],
+          "url": "https://plugins.trac.wordpress.org/browser/royal-elementor-addons/trunk/modules/instagram-feed/widgets/wpr-instagram-feed.php#L5528"
+        },
+        {
+          "tags": [],
+          "url": "https://plugins.trac.wordpress.org/browser/royal-elementor-addons/trunk/modules/instagram-feed/widgets/wpr-instagram-feed.php#L5623"
+        },
+        {
+          "tags": [],
+          "url": "https://plugins.trac.wordpress.org/changeset/3503219/royal-elementor-addons/trunk/modules/instagram-feed/widgets/wpr-instagram-feed.php"
+        },
+        {
+          "tags": [],
+          "url": "https://www.wordfence.com/threat-intel/vulnerabilities/id/16d083bc-d726-4291-bc6d-a7bf83fa78c3?source=cve"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_published",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-5162",
+        "verified": true
+      },
+      "vendor": {
+        "name": "instagram"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Royal Addons for Elementor",
+            "version": "all versions up to, and including, 1.7.1056"
+          }
+        ],
+        "description": "The Royal Addons for Elementor plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the Instagram Feed widget's 'instagram_follow_text' setting in all versions up to, and including, 1.7.1056 due to insufficient input sanitization and output escaping. This makes it possible for authenticated attackers, with Contributor-level access and above, to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page.",
+        "description_llm": "The Royal Addons for Elementor plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the Instagram Feed widget's 'instagram_follow_text' setting in all versions up to, and including, 1.7.1056 due to insufficient input sanitization and output escaping.",
+        "id": "CVE-2026-5162",
+        "known_exploited": false,
+        "last_modified": "2026-04-17T02:16:06.073000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-04-17T02:16:06.073000+00:00",
+        "references_count": 5,
+        "score": {
+          "base": 6.4
+        },
+        "severity": "MEDIUM"
+      }
+    },
+    {
+      "@timestamp": "2004-08-06T04:00:00+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Patch",
+            "Third Party Advisory",
+            "US Government Resource"
+          ],
+          "url": "http://www.kb.cert.org/vuls/id/647436"
+        },
+        {
+          "tags": [
+            "Broken Link",
+            "Patch",
+            "Third Party Advisory",
+            "US Government Resource"
+          ],
+          "url": "http://www.us-cert.gov/cas/techalerts/TA04-196A.html"
+        },
+        {
+          "tags": [
+            "Patch",
+            "Vendor Advisory"
+          ],
+          "url": "https://docs.microsoft.com/en-us/security-updates/securitybulletins/2004/ms04-020"
+        },
+        {
+          "tags": [
+            "Third Party Advisory",
+            "VDB Entry"
+          ],
+          "url": "https://exchange.xforce.ibmcloud.com/vulnerabilities/16590"
+        },
+        {
+          "tags": [
+            "Broken Link"
+          ],
+          "url": "https://oval.cisecurity.org/repository/search/definition/oval%3Aorg.mitre.oval%3Adef%3A2166"
+        },
+        {
+          "tags": [
+            "Broken Link"
+          ],
+          "url": "https://oval.cisecurity.org/repository/search/definition/oval%3Aorg.mitre.oval%3Adef%3A2847"
+        },
+        {
+          "tags": [
+            "Patch",
+            "Third Party Advisory",
+            "US Government Resource"
+          ],
+          "url": "http://www.kb.cert.org/vuls/id/647436"
+        },
+        {
+          "tags": [
+            "Broken Link",
+            "Patch",
+            "Third Party Advisory",
+            "US Government Resource"
+          ],
+          "url": "http://www.us-cert.gov/cas/techalerts/TA04-196A.html"
+        },
+        {
+          "tags": [
+            "Patch",
+            "Vendor Advisory"
+          ],
+          "url": "https://docs.microsoft.com/en-us/security-updates/securitybulletins/2004/ms04-020"
+        },
+        {
+          "tags": [
+            "Third Party Advisory",
+            "VDB Entry"
+          ],
+          "url": "https://exchange.xforce.ibmcloud.com/vulnerabilities/16590"
+        },
+        {
+          "tags": [
+            "Broken Link"
+          ],
+          "url": "https://oval.cisecurity.org/repository/search/definition/oval%3Aorg.mitre.oval%3Adef%3A2166"
+        },
+        {
+          "tags": [
+            "Broken Link"
+          ],
+          "url": "https://oval.cisecurity.org/repository/search/definition/oval%3Aorg.mitre.oval%3Adef%3A2847"
+        },
+        {
+          "tags": [
+            "US Government Resource"
+          ],
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2004-0210"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2004-0210",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Microsoft"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Windows NT"
+          },
+          {
+            "product": "Windows 2000"
+          }
+        ],
+        "description": "The POSIX component of Microsoft Windows NT and Windows 2000 allows local users to execute arbitrary code via certain parameters, possibly by modifying message length values and causing a buffer overflow.",
+        "description_llm": "The POSIX component of Microsoft Windows NT and Windows 2000 allows local users to execute arbitrary code via certain parameters, possibly by modifying message length values and causing a buffer overflow.",
+        "id": "CVE-2004-0210",
+        "known_exploited": true,
+        "last_modified": "2026-04-16T14:03:41.740000+00:00",
+        "poc_available": true,
+        "poc_references": [
+          "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2004-0210"
+        ],
+        "published": "2004-08-06T04:00:00+00:00",
+        "references_count": 13,
+        "score": {
+          "base": 7.8
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2004-12-31T05:00:00+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Broken Link",
+            "Vendor Advisory"
+          ],
+          "url": "http://secunia.com/advisories/12395/"
+        },
+        {
+          "tags": [
+            "Broken Link",
+            "Third Party Advisory",
+            "VDB Entry"
+          ],
+          "url": "http://securitytracker.com/id?1011079"
+        },
+        {
+          "tags": [
+            "Not Applicable",
+            "Vendor Advisory"
+          ],
+          "url": "http://www.cisco.com/warp/public/707/cisco-sa-20040827-telnet.shtml"
+        },
+        {
+          "tags": [
+            "Patch",
+            "Third Party Advisory",
+            "US Government Resource"
+          ],
+          "url": "http://www.kb.cert.org/vuls/id/384230"
+        },
+        {
+          "tags": [
+            "Broken Link",
+            "Third Party Advisory",
+            "VDB Entry"
+          ],
+          "url": "http://www.securityfocus.com/bid/11060"
+        },
+        {
+          "tags": [
+            "Third Party Advisory",
+            "VDB Entry"
+          ],
+          "url": "https://exchange.xforce.ibmcloud.com/vulnerabilities/17131"
+        },
+        {
+          "tags": [
+            "Broken Link",
+            "Vendor Advisory"
+          ],
+          "url": "http://secunia.com/advisories/12395/"
+        },
+        {
+          "tags": [
+            "Broken Link",
+            "Third Party Advisory",
+            "VDB Entry"
+          ],
+          "url": "http://securitytracker.com/id?1011079"
+        },
+        {
+          "tags": [
+            "Not Applicable",
+            "Vendor Advisory"
+          ],
+          "url": "http://www.cisco.com/warp/public/707/cisco-sa-20040827-telnet.shtml"
+        },
+        {
+          "tags": [
+            "Patch",
+            "Third Party Advisory",
+            "US Government Resource"
+          ],
+          "url": "http://www.kb.cert.org/vuls/id/384230"
+        },
+        {
+          "tags": [
+            "Broken Link",
+            "Third Party Advisory",
+            "VDB Entry"
+          ],
+          "url": "http://www.securityfocus.com/bid/11060"
+        },
+        {
+          "tags": [
+            "Third Party Advisory",
+            "VDB Entry"
+          ],
+          "url": "https://exchange.xforce.ibmcloud.com/vulnerabilities/17131"
+        },
+        {
+          "tags": [
+            "US Government Resource"
+          ],
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2004-1464"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2004-1464",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Cisco"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "IOS",
+            "version": "12.2(15)"
+          }
+        ],
+        "description": "Cisco IOS 12.2(15) and earlier allows remote attackers to cause a denial of service (refused VTY (virtual terminal) connections), via a crafted TCP connection to the Telnet or reverse Telnet port.",
+        "description_llm": "Cisco IOS 12.2(15) and earlier allows remote attackers to cause a denial of service (refused VTY connections), via a crafted TCP connection to the Telnet or reverse Telnet port.",
+        "id": "CVE-2004-1464",
+        "known_exploited": true,
+        "last_modified": "2026-04-16T14:03:22.237000+00:00",
+        "poc_available": true,
+        "poc_references": [
+          "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2004-1464"
+        ],
+        "published": "2004-12-31T05:00:00+00:00",
+        "references_count": 13,
+        "score": {
+          "base": 5.9
+        },
+        "severity": "MEDIUM"
+      }
+    },
+    {
+      "@timestamp": "2005-09-02T23:03:00+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Exploit",
+            "Issue Tracking",
+            "Mailing List"
+          ],
+          "url": "http://marc.info/?l=bugtraq&m=112499121725662&w=2"
+        },
+        {
+          "tags": [
+            "Not Applicable"
+          ],
+          "url": "http://secunia.com/advisories/16555/"
+        },
+        {
+          "tags": [
+            "Broken Link"
+          ],
+          "url": "http://www.securityfocus.com/advisories/9150"
+        },
+        {
+          "tags": [
+            "Broken Link"
+          ],
+          "url": "http://www.securityfocus.com/bid/14662"
+        },
+        {
+          "tags": [
+            "Third Party Advisory"
+          ],
+          "url": "https://exchange.xforce.ibmcloud.com/vulnerabilities/21999"
+        },
+        {
+          "tags": [
+            "Exploit",
+            "Issue Tracking",
+            "Mailing List"
+          ],
+          "url": "http://marc.info/?l=bugtraq&m=112499121725662&w=2"
+        },
+        {
+          "tags": [
+            "Not Applicable"
+          ],
+          "url": "http://secunia.com/advisories/16555/"
+        },
+        {
+          "tags": [
+            "Broken Link"
+          ],
+          "url": "http://www.securityfocus.com/advisories/9150"
+        },
+        {
+          "tags": [
+            "Broken Link"
+          ],
+          "url": "http://www.securityfocus.com/bid/14662"
+        },
+        {
+          "tags": [
+            "Third Party Advisory"
+          ],
+          "url": "https://exchange.xforce.ibmcloud.com/vulnerabilities/21999"
+        },
+        {
+          "tags": [
+            "US Government Resource"
+          ],
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2005-2773"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2005-2773",
+        "verified": true
+      },
+      "vendor": {
+        "name": "HP"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "OpenView Network Node Manager",
+            "version": "6.2"
+          },
+          {
+            "product": "OpenView Network Node Manager",
+            "version": "7.50"
+          }
+        ],
+        "description": "HP OpenView Network Node Manager 6.2 through 7.50 allows remote attackers to execute arbitrary commands via shell metacharacters in the (1) node parameter to connectedNodes.ovpl, (2) cdpView.ovpl, (3) freeIPaddrs.ovpl, and (4) ecscmg.ovpl.",
+        "description_llm": "HP OpenView Network Node Manager allows remote attackers to execute arbitrary commands via shell metacharacters in various files.",
+        "id": "CVE-2005-2773",
+        "known_exploited": true,
+        "last_modified": "2026-04-16T14:03:02.100000+00:00",
+        "poc_available": true,
+        "poc_references": [
+          "http://marc.info/?l=bugtraq&m=112499121725662&w=2",
+          "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2005-2773"
+        ],
+        "published": "2005-09-02T23:03:00+00:00",
+        "references_count": 11,
+        "score": {
+          "base": 9.8
+        },
+        "severity": "CRITICAL"
+      }
+    },
+    {
+      "@timestamp": "2006-05-20T00:02:00+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Broken Link"
+          ],
+          "url": "http://blogs.technet.com/msrc/archive/2006/05/19/429353.aspx"
+        },
+        {
+          "tags": [
+            "Exploit"
+          ],
+          "url": "http://isc.sans.org/diary.php?storyid=1345"
+        },
+        {
+          "tags": [
+            "Exploit"
+          ],
+          "url": "http://isc.sans.org/diary.php?storyid=1346"
+        },
+        {
+          "tags": [
+            "Broken Link",
+            "Patch",
+            "Vendor Advisory"
+          ],
+          "url": "http://secunia.com/advisories/20153"
+        },
+        {
+          "tags": [
+            "Broken Link",
+            "Third Party Advisory",
+            "VDB Entry"
+          ],
+          "url": "http://securitytracker.com/id?1016130"
+        },
+        {
+          "tags": [
+            "Third Party Advisory",
+            "US Government Resource"
+          ],
+          "url": "http://www.kb.cert.org/vuls/id/446012"
+        },
+        {
+          "tags": [
+            "Broken Link",
+            "Patch",
+            "Vendor Advisory"
+          ],
+          "url": "http://www.microsoft.com/technet/security/advisory/919637.mspx"
+        },
+        {
+          "tags": [
+            "Broken Link"
+          ],
+          "url": "http://www.osvdb.org/25635"
+        },
+        {
+          "tags": [
+            "Broken Link",
+            "Patch",
+            "Third Party Advisory",
+            "VDB Entry"
+          ],
+          "url": "http://www.securityfocus.com/bid/18037"
+        },
+        {
+          "tags": [
+            "Broken Link",
+            "Third Party Advisory",
+            "US Government Resource"
+          ],
+          "url": "http://www.us-cert.gov/cas/techalerts/TA06-139A.html"
+        },
+        {
+          "tags": [
+            "Broken Link",
+            "Third Party Advisory",
+            "US Government Resource"
+          ],
+          "url": "http://www.us-cert.gov/cas/techalerts/TA06-164A.html"
+        },
+        {
+          "tags": [
+            "Broken Link"
+          ],
+          "url": "http://www.vupen.com/english/advisories/2006/1872"
+        },
+        {
+          "tags": [
+            "Patch",
+            "Vendor Advisory"
+          ],
+          "url": "https://docs.microsoft.com/en-us/security-updates/securitybulletins/2006/ms06-027"
+        },
+        {
+          "tags": [
+            "Third Party Advisory",
+            "VDB Entry"
+          ],
+          "url": "https://exchange.xforce.ibmcloud.com/vulnerabilities/26556"
+        },
+        {
+          "tags": [
+            "Broken Link"
+          ],
+          "url": "https://oval.cisecurity.org/repository/search/definition/oval%3Aorg.mitre.oval%3Adef%3A1418"
+        },
+        {
+          "tags": [
+            "Broken Link"
+          ],
+          "url": "https://oval.cisecurity.org/repository/search/definition/oval%3Aorg.mitre.oval%3Adef%3A1738"
+        },
+        {
+          "tags": [
+            "Broken Link"
+          ],
+          "url": "https://oval.cisecurity.org/repository/search/definition/oval%3Aorg.mitre.oval%3Adef%3A2068"
+        },
+        {
+          "tags": [
+            "Broken Link"
+          ],
+          "url": "http://blogs.technet.com/msrc/archive/2006/05/19/429353.aspx"
+        },
+        {
+          "tags": [
+            "Exploit"
+          ],
+          "url": "http://isc.sans.org/diary.php?storyid=1345"
+        },
+        {
+          "tags": [
+            "Exploit"
+          ],
+          "url": "http://isc.sans.org/diary.php?storyid=1346"
+        },
+        {
+          "tags": [
+            "Broken Link",
+            "Patch",
+            "Vendor Advisory"
+          ],
+          "url": "http://secunia.com/advisories/20153"
+        },
+        {
+          "tags": [
+            "Broken Link",
+            "Third Party Advisory",
+            "VDB Entry"
+          ],
+          "url": "http://securitytracker.com/id?1016130"
+        },
+        {
+          "tags": [
+            "Third Party Advisory",
+            "US Government Resource"
+          ],
+          "url": "http://www.kb.cert.org/vuls/id/446012"
+        },
+        {
+          "tags": [
+            "Broken Link",
+            "Patch",
+            "Vendor Advisory"
+          ],
+          "url": "http://www.microsoft.com/technet/security/advisory/919637.mspx"
+        },
+        {
+          "tags": [
+            "Broken Link"
+          ],
+          "url": "http://www.osvdb.org/25635"
+        },
+        {
+          "tags": [
+            "Broken Link",
+            "Patch",
+            "Third Party Advisory",
+            "VDB Entry"
+          ],
+          "url": "http://www.securityfocus.com/bid/18037"
+        },
+        {
+          "tags": [
+            "Broken Link",
+            "Third Party Advisory",
+            "US Government Resource"
+          ],
+          "url": "http://www.us-cert.gov/cas/techalerts/TA06-139A.html"
+        },
+        {
+          "tags": [
+            "Broken Link",
+            "Third Party Advisory",
+            "US Government Resource"
+          ],
+          "url": "http://www.us-cert.gov/cas/techalerts/TA06-164A.html"
+        },
+        {
+          "tags": [
+            "Broken Link"
+          ],
+          "url": "http://www.vupen.com/english/advisories/2006/1872"
+        },
+        {
+          "tags": [
+            "Patch",
+            "Vendor Advisory"
+          ],
+          "url": "https://docs.microsoft.com/en-us/security-updates/securitybulletins/2006/ms06-027"
+        },
+        {
+          "tags": [
+            "Third Party Advisory",
+            "VDB Entry"
+          ],
+          "url": "https://exchange.xforce.ibmcloud.com/vulnerabilities/26556"
+        },
+        {
+          "tags": [
+            "Broken Link"
+          ],
+          "url": "https://oval.cisecurity.org/repository/search/definition/oval%3Aorg.mitre.oval%3Adef%3A1418"
+        },
+        {
+          "tags": [
+            "Broken Link"
+          ],
+          "url": "https://oval.cisecurity.org/repository/search/definition/oval%3Aorg.mitre.oval%3Adef%3A1738"
+        },
+        {
+          "tags": [
+            "Broken Link"
+          ],
+          "url": "https://oval.cisecurity.org/repository/search/definition/oval%3Aorg.mitre.oval%3Adef%3A2068"
+        },
+        {
+          "tags": [
+            "US Government Resource"
+          ],
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2006-2492"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2006-2492",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Microsoft"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Office 2000",
+            "version": "SP3"
+          },
+          {
+            "product": "Office XP",
+            "version": "SP3"
+          },
+          {
+            "product": "Office 2003",
+            "version": "Sp1 and SP2"
+          },
+          {
+            "product": "Microsoft Works Suites",
+            "version": "through 2006"
+          }
+        ],
+        "description": "Buffer overflow in Microsoft Word in Office 2000 SP3, Office XP SP3, Office 2003 Sp1 and SP2, and Microsoft Works Suites through 2006, allows user-assisted attackers to execute arbitrary code via a malformed object pointer, as originally reported by ISC on 20060519 for a zero-day attack.",
+        "description_llm": "Buffer overflow in Microsoft Word in Office 2000 SP3, Office XP SP3, Office 2003 Sp1 and SP2, and Microsoft Works Suites through 2006, allows user-assisted attackers to execute arbitrary code via a malformed object pointer.",
+        "id": "CVE-2006-2492",
+        "known_exploited": true,
+        "last_modified": "2026-04-16T14:02:14.803000+00:00",
+        "poc_available": true,
+        "poc_references": [
+          "http://isc.sans.org/diary.php?storyid=1345",
+          "http://isc.sans.org/diary.php?storyid=1346",
+          "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2006-2492"
+        ],
+        "published": "2006-05-20T00:02:00+00:00",
+        "references_count": 35,
+        "score": {
+          "base": 8.8
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2026-02-06T09:15:49.330000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://fortiguard.fortinet.com/psirt/FG-IR-25-1142"
+        },
+        {
+          "tags": [
+            "Exploit"
+          ],
+          "url": "https://github.com/0xBlackash/CVE-2026-21643/blob/main/cve-2026-21643.py"
+        },
+        {
+          "tags": [
+            "US Government Resource"
+          ],
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-21643"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-21643",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Fortinet"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "FortiClientEMS",
+            "version": "7.4.4"
+          }
+        ],
+        "description": "An improper neutralization of special elements used in an sql command ('sql injection') vulnerability in Fortinet FortiClientEMS 7.4.4 may allow an unauthenticated attacker to execute unauthorized code or commands via specifically crafted HTTP requests.",
+        "description_llm": "An improper neutralization of special elements used in an sql command ('sql injection') vulnerability in Fortinet FortiClientEMS may allow an unauthenticated attacker to execute unauthorized code or commands via specifically crafted HTTP requests.",
+        "id": "CVE-2026-21643",
+        "known_exploited": true,
+        "last_modified": "2026-04-14T14:21:18.670000+00:00",
+        "poc_available": true,
+        "poc_references": [
+          "https://github.com/0xBlackash/CVE-2026-21643/blob/main/cve-2026-21643.py",
+          "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-21643"
+        ],
+        "published": "2026-02-06T09:15:49.330000+00:00",
+        "references_count": 3,
+        "score": {
+          "base": 9.8
+        },
+        "severity": "CRITICAL"
+      }
+    },
+    {
+      "@timestamp": "2026-03-04T18:16:14.383000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-luainject-VescqgmS"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-20008",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Cisco"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Cisco Secure Firewall Adaptive Security Appliance (ASA) Software"
+          },
+          {
+            "product": "Cisco Secure Firewall Threat Defense (FTD) Software"
+          }
+        ],
+        "description": "A vulnerability in a small subset of CLI commands that are used on Cisco Secure Firewall Adaptive Security Appliance (ASA) Software and Cisco Secure Firewall Threat Defense (FTD) Software could allow an authenticated, local attacker to craft Lua code that could be used on the underlying operating system as&nbsp;root.\r\n\r\nThis vulnerability exists because user-provided input is not properly sanitized. An attacker could exploit this vulnerability by crafting valid Lua code and submitting it as a malicious parameter for a CLI command. A successful exploit could allow the attacker to inject Lua code, which could lead to arbitrary code execution as the root user. To exploit this vulnerability, an attacker must have valid&nbsp;Administrator&nbsp;credentials.",
+        "description_llm": "A vulnerability in a small subset of CLI commands that are used on Cisco Secure Firewall Adaptive Security Appliance (ASA) Software and Cisco Secure Firewall Threat Defense (FTD) Software could allow an authenticated, local attacker to craft Lua code that could be used on the underlying operating system as root. An attacker could exploit this vulnerability by crafting valid Lua code and submitting it as a malicious parameter for a CLI command.",
+        "id": "CVE-2026-20008",
+        "known_exploited": false,
+        "last_modified": "2026-04-16T20:13:21.140000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-03-04T18:16:14.383000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 6.0
+        },
+        "severity": "MEDIUM"
+      }
+    },
+    {
+      "@timestamp": "2026-03-04T18:16:14.833000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asa-ssh-keybypass-cr5xPUSf"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-20009",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Cisco"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Cisco Secure Firewall ASA Software"
+          }
+        ],
+        "description": "A vulnerability in the implementation of the proprietary SSH stack with SSH key-based authentication in Cisco Secure Firewall Adaptive Security Appliance (ASA) Software could allow an unauthenticated, remote attacker to log in to a Cisco Secure Firewall ASA device and execute commands as a specific user.\r\n\r\nThis vulnerability is due to insufficient validation of user input during the SSH authentication phase. An attacker could exploit this vulnerability by submitting crafted input during SSH authentication to an affected device. A successful exploit could allow the attacker to log in to the device as a specific user without the private SSH key of that user. To exploit this vulnerability, the attacker must possess a valid username and the associated public key. The private key is not required.\r\nNotes:\r\n\r\nExploitation of this vulnerability does not provide the attacker with root access.\r\nThe authentication, authorization, and accounting (AAA) configuration command auto-enable is not affected by this vulnerability.&nbsp;&nbsp;",
+        "description_llm": "A vulnerability in the implementation of the proprietary SSH stack with SSH key-based authentication in Cisco Secure Firewall Adaptive Security Appliance (ASA) Software could allow an unauthenticated, remote attacker to log in to a Cisco Secure Firewall ASA device and execute commands as a specific user.",
+        "id": "CVE-2026-20009",
+        "known_exploited": false,
+        "last_modified": "2026-04-16T20:13:12.193000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-03-04T18:16:14.833000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 5.3
+        },
+        "severity": "MEDIUM"
+      }
+    },
+    {
+      "@timestamp": "2026-03-04T18:16:15.113000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-ikev2-dos-eBueGdEG"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-20013",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Cisco"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Cisco Secure Firewall ASA Software"
+          },
+          {
+            "product": "Cisco Secure FTD Software"
+          }
+        ],
+        "description": "A vulnerability in the IKEv2 feature of Cisco Secure Firewall ASA Software and Cisco Secure FTD Software could allow an unauthenticated, remote attacker to cause a DoS condition on an affected device that may also impact the availability of services to devices elsewhere in the network.\r\n\r This vulnerability is due to memory exhaustion caused by not freeing memory during IKEv2 packet processing. An attacker could exploit this vulnerability by sending crafted IKEv2 packets to an affected device. A successful exploit could allow the attacker to exhaust resources, causing a DoS condition that will eventually require the device to manually reload.",
+        "description_llm": "A vulnerability in the IKEv2 feature of Cisco Secure Firewall ASA Software and Cisco Secure FTD Software could allow an unauthenticated, remote attacker to cause a DoS condition on an affected device that may also impact the availability of services to devices elsewhere in the network. This vulnerability is due to memory exhaustion caused by not freeing memory during IKEv2 packet processing.",
+        "id": "CVE-2026-20013",
+        "known_exploited": false,
+        "last_modified": "2026-04-16T20:11:44.773000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-03-04T18:16:15.113000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 5.8
+        },
+        "severity": "MEDIUM"
+      }
+    },
+    {
+      "@timestamp": "2026-03-04T18:16:15.557000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-ikev2-dos-eBueGdEG"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-20014",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Cisco"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Cisco Secure Firewall ASA Software"
+          },
+          {
+            "product": "Cisco Secure FTD Software"
+          }
+        ],
+        "description": "A vulnerability in the IKEv2 feature of Cisco Secure Firewall ASA Software and Cisco Secure FTD Software could allow an authenticated, remote attacker with valid VPN user credentials to cause a DoS condition on an affected device that may also impact the availability of services to devices elsewhere in the network.\r\n\r This vulnerability is due to the improper processing of IKEv2 packets. An attacker could exploit this vulnerability by sending crafted, authenticated IKEv2 packets to an affected device. A successful exploit could allow the attacker to exhaust memory, causing the device to reload.",
+        "description_llm": "A vulnerability in the IKEv2 feature of Cisco Secure Firewall ASA Software and Cisco Secure FTD Software could allow an authenticated, remote attacker with valid VPN user credentials to cause a DoS condition on an affected device that may also impact the availability of services to devices elsewhere in the network. This vulnerability is due to the improper processing of IKEv2 packets.",
+        "id": "CVE-2026-20014",
+        "known_exploited": false,
+        "last_modified": "2026-04-16T20:11:34.827000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-03-04T18:16:15.557000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 7.7
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2026-03-04T18:16:15.853000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-ikev2-dos-eBueGdEG"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-20015",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Cisco"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Cisco Secure Firewall ASA Software"
+          },
+          {
+            "product": "Cisco Secure FTD Software"
+          }
+        ],
+        "description": "A vulnerability in the IKEv2 feature of Cisco Secure Firewall ASA Software and Cisco Secure FTD Software could allow an unauthenticated, remote attacker to cause a DoS condition on an affected device that may impact the availability of services to devices elsewhere in the network.\r\n\r This vulnerability is due to a memory leak when parsing IKEv2 packets. An attacker could exploit this vulnerability by sending crafted IKEv2 packets to an affected device. A successful exploit could allow the attacker to exhaust resources, causing a DoS condition that will eventually require the device to be manually reloaded.",
+        "description_llm": "A vulnerability in the IKEv2 feature of Cisco Secure Firewall ASA Software and Cisco Secure FTD Software could allow an unauthenticated, remote attacker to cause a DoS condition on an affected device that may impact the availability of services to devices elsewhere in the network. This vulnerability is due to a memory leak when parsing IKEv2 packets.",
+        "id": "CVE-2026-20015",
+        "known_exploited": false,
+        "last_modified": "2026-04-16T20:02:10.660000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-03-04T18:16:15.853000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 5.8
+        },
+        "severity": "MEDIUM"
+      }
+    },
+    {
+      "@timestamp": "2026-03-04T18:16:17.140000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-vpn-dos-SpOFF2Re"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-20039",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Cisco"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Cisco Secure Firewall Adaptive Security Appliance (ASA) Software"
+          },
+          {
+            "product": "Cisco Secure Firewall Threat Defense (FTD) Software"
+          }
+        ],
+        "description": "A vulnerability in the VPN web server of Cisco Secure Firewall Adaptive Security Appliance (ASA) Software and Cisco Secure Firewall Threat Defense (FTD) Software could allow an unauthenticated, remote attacker to cause a denial of service (DoS) condition on an affected device.\r\n\r\nThis vulnerability is due to ineffective memory management of the VPN web server. An attacker could exploit this vulnerability by sending a large number of&nbsp;crafted HTTP requests to an affected device. A successful exploit could allow the attacker to cause the device to reload, resulting in a DoS condition.",
+        "description_llm": "A vulnerability in the VPN web server of Cisco Secure Firewall Adaptive Security Appliance (ASA) Software and Cisco Secure Firewall Threat Defense (FTD) Software could allow an unauthenticated, remote attacker to cause a denial of service (DoS) condition on an affected device.",
+        "id": "CVE-2026-20039",
+        "known_exploited": false,
+        "last_modified": "2026-04-16T20:01:23.710000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-03-04T18:16:17.140000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 8.6
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2026-03-04T18:16:17.863000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-esp-dos-uv7yD8P5"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-20049",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Cisco"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Cisco Secure Firewall Adaptive Security Appliance (ASA) Software"
+          },
+          {
+            "product": "Cisco Secure Firewall Threat Defense (FTD) Software"
+          }
+        ],
+        "description": "A vulnerability in the processing of Galois/Counter Mode (GCM)-encrypted Internet Key Exchange version 2 (IKEv2) IPsec traffic of Cisco Secure Firewall Adaptive Security Appliance (ASA) Software and Cisco Secure Firewall Threat Defense (FTD) Software could allow an authenticated, remote attacker to cause a denial of service (DoS) condition on an affected device.\r\n\r This vulnerability is due to the allocation of an insufficiently sized block of memory. An attacker could exploit this vulnerability by sending crafted GCM-encrypted IPsec traffic to an affected device. A successful exploit could allow the attacker to cause an unexpected reload of the device, resulting in a DoS condition. To exploit this vulnerability, the attacker must have valid credentials to establish a VPN connection with the affected device.",
+        "description_llm": "A vulnerability in the processing of Galois/Counter Mode (GCM)-encrypted Internet Key Exchange version 2 (IKEv2) IPsec traffic could allow an authenticated, remote attacker to cause a denial of service (DoS) condition on an affected device.",
+        "id": "CVE-2026-20049",
+        "known_exploited": false,
+        "last_modified": "2026-04-16T20:01:02.797000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-03-04T18:16:17.863000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 7.7
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2026-03-04T18:16:19.173000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-ftd-dnd-dos-bpEcg7B7"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-20050",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Cisco"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Cisco Secure Firewall Threat Defense (FTD) Software"
+          }
+        ],
+        "description": "A vulnerability in the Do Not Decrypt exclusion feature of the SSL decryption feature of Cisco Secure Firewall Threat Defense (FTD) Software could allow an unauthenticated, remote attacker to cause a denial of service (DoS) condition on an affected device.\r\n\r\nThis vulnerability is due to improper memory management during the inspection of TLS 1.2 encrypted traffic. An attacker could exploit this vulnerability by sending crafted TLS 1.2 encrypted traffic through an affected device. A successful exploit could allow the attacker to cause a reload of an affected device.\r\nNote: This vulnerability only affects traffic that is encrypted by TLS 1.2. Other versions of TLS are not affected.",
+        "description_llm": "A vulnerability in the Do Not Decrypt exclusion feature of the SSL decryption feature of Cisco Secure Firewall Threat Defense (FTD) Software could allow an unauthenticated, remote attacker to cause a denial of service (DoS) condition on an affected device. This vulnerability only affects traffic that is encrypted by TLS 1.2.",
+        "id": "CVE-2026-20050",
+        "known_exploited": false,
+        "last_modified": "2026-04-16T19:49:51.210000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-03-04T18:16:19.173000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 6.8
+        },
+        "severity": "MEDIUM"
+      }
+    },
+    {
+      "@timestamp": "2026-03-04T18:16:25.137000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-vpn-m9sx6MbC"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-20101",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Cisco"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Cisco Secure Firewall ASA Software"
+          },
+          {
+            "product": "Secure FTD Software"
+          }
+        ],
+        "description": "A vulnerability in the SAML 2.0 single sign-on (SSO) feature of Cisco Secure Firewall ASA Software and Secure FTD Software could allow an unauthenticated, remote attacker to cause the device to reload unexpectedly, resulting in a DoS condition.\r\n\r This vulnerability is due to insufficient error checking when processing SAML messages. An attacker could exploit this vulnerability by sending crafted SAML messages to the SAML service. A successful exploit could allow the attacker to cause the device to reload, resulting in a DoS condition.",
+        "description_llm": "A vulnerability in the SAML 2.0 single sign-on (SSO) feature of Cisco Secure Firewall ASA Software and Secure FTD Software could allow an unauthenticated, remote attacker to cause the device to reload unexpectedly, resulting in a DoS condition.",
+        "id": "CVE-2026-20101",
+        "known_exploited": false,
+        "last_modified": "2026-04-16T20:28:29.240000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-03-04T18:16:25.137000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 8.6
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2026-03-04T18:16:25.620000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-saml-LktTrwZP"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-20102",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Cisco"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Cisco Secure Firewall ASA Software"
+          },
+          {
+            "product": "Cisco Secure Firewall Threat Defense (FTD) Software"
+          }
+        ],
+        "description": "A vulnerability in the SAML 2.0 single sign-on (SSO) feature of Cisco Secure Firewall ASA Software and Cisco Secure Firewall Threat Defense (FTD) Software could allow an unauthenticated, remote attacker to conduct a cross-site scripting (XSS) attack against the SAML feature and access sensitive, browser-based information.\r\n\r\nThis vulnerability is due to insufficient input validation of multiple HTTP parameters. An attacker could exploit this vulnerability by persuading a user to access a malicious link. A successful exploit could allow the attacker&nbsp;to conduct a reflected XSS attack through an affected device.",
+        "description_llm": "A vulnerability in the SAML 2.0 single sign-on (SSO) feature of Cisco Secure Firewall ASA Software and Cisco Secure Firewall Threat Defense (FTD) Software could allow an unauthenticated, remote attacker to conduct a cross-site scripting (XSS) attack against the SAML feature and access sensitive, browser-based information.",
+        "id": "CVE-2026-20102",
+        "known_exploited": false,
+        "last_modified": "2026-04-16T20:28:09.097000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-03-04T18:16:25.620000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 6.1
+        },
+        "severity": "MEDIUM"
+      }
+    },
+    {
+      "@timestamp": "2026-03-04T18:16:25.840000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-vpn-m9sx6MbC"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-20103",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Cisco"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Secure Firewall Adaptive Security Appliance (ASA) Software"
+          },
+          {
+            "product": "Secure Firewall Threat Defense (FTD) Software"
+          }
+        ],
+        "description": "A vulnerability in the Remote Access SSL VPN functionality of Cisco Secure Firewall Adaptive Security Appliance (ASA) Software and Secure Firewall Threat Defense (FTD) Software could allow an unauthenticated, remote attacker to exhaust device memory resulting in a denial of service (DoS) condition to new Remote Access SSL VPN connections. This does not affect the management interface, though it may become temporarily unresponsive. \r\n\r This vulnerability is due to trusting user input without validation. An attacker could exploit this vulnerability by sending crafted packets to the Remote Access SSL VPN server. A successful exploit could allow the attacker to cause the device web interface to stop responding, resulting in a DoS condition.",
+        "description_llm": "A vulnerability in the Remote Access SSL VPN functionality of Cisco Secure Firewall Adaptive Security Appliance (ASA) Software and Secure Firewall Threat Defense (FTD) Software could allow an unauthenticated, remote attacker to exhaust device memory resulting in a denial of service (DoS) condition to new Remote Access SSL VPN connections.",
+        "id": "CVE-2026-20103",
+        "known_exploited": false,
+        "last_modified": "2026-04-16T20:28:00.410000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-03-04T18:16:25.840000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 8.6
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2026-03-04T18:16:26.200000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-vpn-m9sx6MbC"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-20105",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Cisco"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Cisco Secure Firewall Adaptive Security Appliance (ASA) Software"
+          },
+          {
+            "product": "Secure Firewall Threat Defense (FTD) Software"
+          }
+        ],
+        "description": "A vulnerability in the Remote Access SSL VPN functionality of Cisco Secure Firewall Adaptive Security Appliance (ASA) Software and Secure Firewall Threat Defense (FTD) Software could allow an authenticated, remote attacker with a valid VPN connection to exhaust device memory resulting in a denial of service (DoS) condition.This does not affect the management or MUS interfaces.\r\n\r This vulnerability is due to trusting user input without validation. An attacker could exploit this vulnerability by sending crafted packets to the Remote Access SSL VPN server. A successful exploit could allow the attacker to cause the device to reload, resulting in a DoS condition.",
+        "description_llm": "A vulnerability in the Remote Access SSL VPN functionality of Cisco Secure Firewall Adaptive Security Appliance (ASA) Software and Secure Firewall Threat Defense (FTD) Software could allow an authenticated, remote attacker with a valid VPN connection to exhaust device memory resulting in a denial of service (DoS) condition.",
+        "id": "CVE-2026-20105",
+        "known_exploited": false,
+        "last_modified": "2026-04-16T20:27:52.450000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-03-04T18:16:26.200000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 7.7
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2026-03-04T18:16:26.670000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-vpn-m9sx6MbC"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-20106",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Cisco"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Secure Firewall Adaptive Security Appliance (ASA) Software"
+          },
+          {
+            "product": "Secure Firewall Threat Defense (FTD) Software"
+          }
+        ],
+        "description": "A vulnerability in the Remote Access SSL VPN, HTTP management and MUS functionality, of Cisco Secure Firewall Adaptive Security Appliance (ASA) Software and Secure Firewall Threat Defense (FTD) Software could allow an unauthenticated, remote attacker to exhaust device memory resulting in a denial of service (DoS) condition requiring a manual reboot.\r\n\r This vulnerability is due to trusting user input without validation. An attacker could exploit this vulnerability by sending crafted packets to the Remote Access SSL VPN server. A successful exploit could allow the attacker to cause the device to stop responding, resulting in a DoS condition.",
+        "description_llm": "A vulnerability in Cisco Secure Firewall Adaptive Security Appliance (ASA) Software and Secure Firewall Threat Defense (FTD) Software could allow an unauthenticated, remote attacker to exhaust device memory resulting in a denial of service (DoS) condition requiring a manual reboot.",
+        "id": "CVE-2026-20106",
+        "known_exploited": false,
+        "last_modified": "2026-04-16T20:27:39.697000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-03-04T18:16:26.670000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 5.3
+        },
+        "severity": "MEDIUM"
+      }
+    },
+    {
+      "@timestamp": "2026-03-04T19:16:12.150000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-ospf-ZH8PhbSW"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-20021",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Cisco"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Cisco Secure Firewall Adaptive Security Appliance (ASA) Software"
+          },
+          {
+            "product": "Cisco Secure Firewall Threat Defense (FTD) Software"
+          }
+        ],
+        "description": "A vulnerability in the OSPF protocol of Cisco Secure Firewall Adaptive Security Appliance (ASA) Software and Cisco Secure Firewall Threat Defense (FTD) Software could allow an authenticated, adjacent attacker to exhaust memory on an affected device, resulting in a denial of service (DoS) condition.\r\n\r This vulnerability is due to improperly validating input by the OSPF protocol when parsing packets. An attacker could exploit this vulnerability by by sending crafted OSPF packets to an affected device. A successful exploit could allow the attacker to exhaust memory on the affected device, resulting in a DoS condition.",
+        "description_llm": "A vulnerability in the OSPF protocol of Cisco Secure Firewall Adaptive Security Appliance (ASA) Software and Cisco Secure Firewall Threat Defense (FTD) Software could allow an authenticated, adjacent attacker to exhaust memory on an affected device, resulting in a denial of service (DoS) condition.",
+        "id": "CVE-2026-20021",
+        "known_exploited": false,
+        "last_modified": "2026-04-16T20:36:40.847000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-03-04T19:16:12.150000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 4.3
+        },
+        "severity": "MEDIUM"
+      }
+    },
+    {
+      "@timestamp": "2026-03-22T14:16:26.990000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://www.exploit-db.com/exploits/46749"
+        },
+        {
+          "tags": [],
+          "url": "https://www.heidisql.com/"
+        },
+        {
+          "tags": [],
+          "url": "https://www.heidisql.com/downloads/releases/HeidiSQL_10.1_64_Portable.zip"
+        },
+        {
+          "tags": [],
+          "url": "https://www.vulncheck.com/advisories/heidisql-portable-denial-of-service-via-buffer-overflow"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2019-25598",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Microsoft"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "HeidiSQL Portable",
+            "version": "10.1.0.5464"
+          }
+        ],
+        "description": "HeidiSQL Portable 10.1.0.5464 contains a denial of service vulnerability that allows local attackers to crash the application by supplying an excessively long string in the password field. Attackers can paste a buffer overflow payload into the password input during Microsoft SQL Server login to trigger an application crash.",
+        "description_llm": "HeidiSQL Portable contains a denial of service vulnerability that allows local attackers to crash the application by supplying an excessively long string in the password field.",
+        "id": "CVE-2019-25598",
+        "known_exploited": false,
+        "last_modified": "2026-04-16T16:19:50.757000+00:00",
+        "poc_available": true,
+        "poc_references": [
+          "https://www.exploit-db.com/exploits/46749"
+        ],
+        "published": "2026-03-22T14:16:26.990000+00:00",
+        "references_count": 4,
+        "score": {
+          "base": 6.2
+        },
+        "severity": "MEDIUM"
+      }
+    },
+    {
+      "@timestamp": "2026-03-24T01:17:01.677000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://github.com/wp-graphql/wp-graphql/releases/tag/wp-graphql%2Fv2.10.0"
+        },
+        {
+          "tags": [],
+          "url": "https://github.com/wp-graphql/wp-graphql/security/advisories/GHSA-9hc3-mh5h-4fgh"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-33290",
+        "verified": true
+      },
+      "vendor": {
+        "name": "docker"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "WPGraphQL",
+            "version": "<=2.10.0"
+          }
+        ],
+        "description": "WPGraphQL provides a GraphQL API for WordPress sites. Prior to version 2.10.0, an authorization flaw in updateComment allows an authenticated low-privileged user (including a custom role with zero capabilities) to change moderation status of their own comment (for example to APPROVE) without the moderate_comments capability. This can bypass moderation workflows and let untrusted users self-approve content. Version 2.10.0 contains a patch.\n\n### Details\n\nIn WPGraphQL 2.9.1 (tested), authorization for updateComment is owner-based, not field-based:\n\n- plugins/wp-graphql/src/Mutation/CommentUpdate.php:92 allows moderators.\n- plugins/wp-graphql/src/Mutation/CommentUpdate.php:99:99 also allows the comment owner, even if they lack moderation capability.\n- plugins/wp-graphql/src/Data/CommentMutation.php:94:94 maps GraphQL input status directly to WordPress comment_approved.\n- plugins/wp-graphql/src/Mutation/CommentUpdate.php:120:120 persists that value via wp_update_comment.\n- plugins/wp-graphql/src/Type/Enum/CommentStatusEnum.php:22:22 exposes moderation states (APPROVE, HOLD, SPAM, TRASH).\n\nThis means a non-moderator owner can submit status during update and transition moderation state.\n\n### PoC\n\nTested in local wp-env (Docker) with WPGraphQL 2.9.1.\n\n1. Start environment:\n\n  npm install\n  npm run wp-env start\n\n2. Run this PoC:\n\n```\n  npm run wp-env run cli -- wp eval '\n  add_role(\"no_caps\",\"No Caps\",[]);\n  $user_id = username_exists(\"poc_nocaps\");\n  if ( ! $user_id ) {\n    $user_id = wp_create_user(\"poc_nocaps\",\"Passw0rd!\",\"poc_nocaps@example.com\");\n  }\n  $user = get_user_by(\"id\",$user_id);\n  $user->set_role(\"no_caps\");\n\n  $post_id = wp_insert_post([\n    \"post_title\" => \"PoC post\",\n    \"post_status\" => \"publish\",\n    \"post_type\" => \"post\",\n    \"comment_status\" => \"open\",\n  ]);\n\n  $comment_id = wp_insert_comment([\n    \"comment_post_ID\" => $post_id,\n    \"comment_content\" => \"pending comment\",\n    \"user_id\" => $user_id,\n    \"comment_author\" => $user->display_name,\n    \"comment_author_email\" => $user->user_email,\n    \"comment_approved\" => \"0\",\n  ]);\n\n  wp_set_current_user($user_id);\n\n  $result = graphql([\n    \"query\" => \"mutation U(\\$id:ID!){ updateComment(input:{id:\\$id,status:APPROVE}){ success comment{ databaseId status } } }\",\n    \"variables\" => [ \"id\" => (string)$comment_id ],\n  ]);\n\n  echo wp_json_encode([\n    \"role_caps\" => array_keys(array_filter((array)$user->allcaps)),\n    \"status\" => $result[\"data\"][\"updateComment\"][\"comment\"][\"status\"] ?? null,\n    \"db_comment_approved\" => get_comment($comment_id)->comment_approved ?? null,\n    \"comment_id\" => $comment_id\n  ]);\n  '\n```\n\n3. Observe result:\n\n- role_caps is empty (or no moderate_comments)\n- mutation returns status: APPROVE\n- DB value becomes comment_approved = 1\n\n### Impact\n\nThis is an authorization bypass / broken access control issue in comment moderation state transitions. Any deployment using WPGraphQL comment mutations where low-privileged users can make comments is impacted. Moderation policy can be bypassed by self-approving content.",
+        "description_llm": "WPGraphQL provides a GraphQL API for WordPress sites. Prior to version 2.10.0, an authorization flaw in updateComment allows an authenticated low-privileged user (including a custom role with zero capabilities) to change moderation status of their own comment without the moderate_comments capability.",
+        "id": "CVE-2026-33290",
+        "known_exploited": false,
+        "last_modified": "2026-04-16T14:46:24.290000+00:00",
+        "poc_available": true,
+        "poc_references": [
+          "https://github.com/wp-graphql/wp-graphql/releases/tag/wp-graphql%2Fv2.10.0",
+          "https://github.com/wp-graphql/wp-graphql/security/advisories/GHSA-9hc3-mh5h-4fgh"
+        ],
+        "published": "2026-03-24T01:17:01.677000+00:00",
+        "references_count": 2,
+        "score": {
+          "base": 4.3
+        },
+        "severity": "MEDIUM"
+      }
+    },
+    {
+      "@timestamp": "2026-03-27T06:16:37.663000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://spring.io/security/cve-2026-22738"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-22738",
+        "verified": true
+      },
+      "vendor": {
+        "name": "VMware"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Spring AI",
+            "version": "1.0.0 before 1.0.5"
+          },
+          {
+            "product": "Spring AI",
+            "version": "1.1.0 before 1.1.4"
+          }
+        ],
+        "description": "In Spring AI, a SpEL injection vulnerability exists in\u00a0SimpleVectorStore\u00a0when a user-supplied value is used as a filter expression key. A malicious actor could exploit this to execute arbitrary code.\u00a0Only applications that use\u00a0SimpleVectorStore\u00a0and pass user-supplied input as a filter expression key are affected.\nThis issue affects Spring AI: from 1.0.0 before 1.0.5, from 1.1.0 before 1.1.4.",
+        "description_llm": "A SpEL injection vulnerability exists in SimpleVectorStore when a user-supplied value is used as a filter expression key, allowing arbitrary code execution.",
+        "id": "CVE-2026-22738",
+        "known_exploited": false,
+        "last_modified": "2026-04-16T20:15:09.010000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-03-27T06:16:37.663000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 9.8
+        },
+        "severity": "CRITICAL"
+      }
+    },
+    {
+      "@timestamp": "2026-03-27T06:16:37.833000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://spring.io/security/cve-2026-22742"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-22742",
+        "verified": true
+      },
+      "vendor": {
+        "name": "VMware"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "spring-ai-bedrock-converse",
+            "version": "1.0.0 before 1.0.5"
+          },
+          {
+            "product": "spring-ai-bedrock-converse",
+            "version": "1.1.0 before 1.1.4"
+          }
+        ],
+        "description": "Spring AI's spring-ai-bedrock-converse\u00a0contains a Server-Side Request Forgery (SSRF) vulnerability in\u00a0BedrockProxyChatModel\u00a0when processing multimodal messages that include user-supplied media URLs. Insufficient validation of those URLs allows an attacker to induce the server to issue HTTP requests to unintended internal or external destinations.\nThis issue affects Spring AI: from 1.0.0 before 1.0.5, from 1.1.0 before 1.1.4.",
+        "description_llm": "A Server-Side Request Forgery (SSRF) vulnerability in BedrockProxyChatModel when processing multimodal messages that include user-supplied media URLs.",
+        "id": "CVE-2026-22742",
+        "known_exploited": false,
+        "last_modified": "2026-04-16T20:20:51.287000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-03-27T06:16:37.833000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 8.6
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2026-03-27T06:16:37.977000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://spring.io/security/cve-2026-22743"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-22743",
+        "verified": true
+      },
+      "vendor": {
+        "name": "VMware"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "spring-ai-neo4j-store",
+            "version": "1.0.0 before 1.0.5"
+          },
+          {
+            "product": "spring-ai-neo4j-store",
+            "version": "1.1.0 before 1.1.4"
+          }
+        ],
+        "description": "Spring AI's\u00a0spring-ai-neo4j-store\u00a0contains a Cypher injection vulnerability in\u00a0Neo4jVectorFilterExpressionConverter. When a user-controlled string is passed as a filter expression key in\u00a0Neo4jVectorFilterExpressionConverter\u00a0of\u00a0spring-ai-neo4j-store,\u00a0doKey()\u00a0embeds the key into a backtick-delimited Cypher property accessor (node.`metadata.`) after stripping only double quotes, without escaping embedded backticks.This issue affects Spring AI: from 1.0.0 before 1.0.5, from 1.1.0 before 1.1.4.",
+        "description_llm": "A Cypher injection vulnerability exists in Neo4jVectorFilterExpressionConverter of spring-ai-neo4j-store, allowing an attacker to embed malicious Cypher code.",
+        "id": "CVE-2026-22743",
+        "known_exploited": false,
+        "last_modified": "2026-04-16T20:23:14.607000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-03-27T06:16:37.977000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 7.5
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2026-03-27T06:16:38.120000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://spring.io/security/cve-2026-22744"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-22744",
+        "verified": true
+      },
+      "vendor": {
+        "name": "VMware"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Spring AI",
+            "version": "1.0.0 before 1.0.5"
+          },
+          {
+            "product": "Spring AI",
+            "version": "1.1.0 before 1.1.4"
+          }
+        ],
+        "description": "In\u00a0RedisFilterExpressionConverter\u00a0of\u00a0spring-ai-redis-store, when a user-controlled string is passed as a filter value for a TAG field,\u00a0stringValue()\u00a0inserts the value directly into the\u00a0@field:{VALUE}\u00a0RediSearch TAG block without escaping characters.This issue affects Spring AI: from 1.0.0 before 1.0.5, from 1.1.0 before 1.1.4.",
+        "description_llm": "In RedisFilterExpressionConverter of spring-ai-redis-store, when a user-controlled string is passed as a filter value for a TAG field, stringValue() inserts the value directly into the @field:{VALUE} RediSearch TAG block without escaping characters.",
+        "id": "CVE-2026-22744",
+        "known_exploited": false,
+        "last_modified": "2026-04-16T20:24:46.550000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-03-27T06:16:38.120000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 7.5
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2026-03-31T03:15:58.220000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://code.forgejo.org/forgejo/runner/issues/294"
+        },
+        {
+          "tags": [],
+          "url": "https://github.com/nektos/act/commit/c28c27e141e8b54f9853de82f421ee09846751f7"
+        },
+        {
+          "tags": [],
+          "url": "https://github.com/nektos/act/releases/tag/v0.2.86"
+        },
+        {
+          "tags": [],
+          "url": "https://github.com/nektos/act/security/advisories/GHSA-x34h-54cw-9825"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-34042",
+        "verified": true
+      },
+      "vendor": {
+        "name": "docker"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "act",
+            "version": "<=0.2.85"
+          }
+        ],
+        "description": "act is a project which allows for local running of github actions. Prior to version 0.2.86, act's built in actions/cache server listens to connections on all interfaces and allows anyone who can connect to it including someone anywhere on the internet to create caches with arbitrary keys and retrieve all existing caches. If they can predict which cache keys will be used by local actions, they can create malicious caches containing whatever files they please most likely allowing arbitrary remote code execution within the docker container. This issue has been patched in version 0.2.86.",
+        "description_llm": "act's built-in actions/cache server allows anyone to create caches with arbitrary keys and retrieve all existing caches, potentially leading to remote code execution.",
+        "id": "CVE-2026-34042",
+        "known_exploited": false,
+        "last_modified": "2026-04-16T14:45:19.723000+00:00",
+        "poc_available": true,
+        "poc_references": [
+          "https://github.com/nektos/act/commit/c28c27e141e8b54f9853de82f421ee09846751f7",
+          "https://github.com/nektos/act/releases/tag/v0.2.86",
+          "https://github.com/nektos/act/security/advisories/GHSA-x34h-54cw-9825"
+        ],
+        "published": "2026-03-31T03:15:58.220000+00:00",
+        "references_count": 4,
+        "score": {
+          "base": 8.2
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2026-04-09T22:16:32.750000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Patch"
+          ],
+          "url": "https://github.com/openclaw/openclaw/commit/d9810811b6c3c9266d7580f00574e5e02f7663de"
+        },
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://github.com/openclaw/openclaw/security/advisories/GHSA-q2qc-744p-66r2"
+        },
+        {
+          "tags": [
+            "Third Party Advisory"
+          ],
+          "url": "https://www.vulncheck.com/advisories/openclaw-session-isolation-bypass-via-sessionid-resolution"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-35636",
+        "verified": true
+      },
+      "vendor": {
+        "name": "canonical"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "OpenClaw",
+            "version": "2026.3.11"
+          },
+          {
+            "product": "OpenClaw",
+            "version": "2026.3.24"
+          }
+        ],
+        "description": "OpenClaw versions 2026.3.11 through 2026.3.24 contain a session isolation bypass vulnerability where session_status resolves sessionId to canonical session keys before enforcing visibility checks. Sandboxed child sessions can exploit this to access parent or sibling sessions that should be blocked by explicit sessionKey restrictions.",
+        "description_llm": "OpenClaw versions 2026.3.11 through 2026.3.24 contain a session isolation bypass vulnerability where session_status resolves sessionId to canonical session keys before enforcing visibility checks.",
+        "id": "CVE-2026-35636",
+        "known_exploited": false,
+        "last_modified": "2026-04-16T20:48:34.190000+00:00",
+        "poc_available": true,
+        "poc_references": [
+          "https://github.com/openclaw/openclaw/commit/d9810811b6c3c9266d7580f00574e5e02f7663de",
+          "https://github.com/openclaw/openclaw/security/advisories/GHSA-q2qc-744p-66r2"
+        ],
+        "published": "2026-04-09T22:16:32.750000+00:00",
+        "references_count": 3,
+        "score": {
+          "base": 6.5
+        },
+        "severity": "MEDIUM"
+      }
+    },
+    {
+      "@timestamp": "2026-04-10T22:16:21.123000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-33118"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-33118",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Microsoft"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Edge",
+            "version": "(Chromium-based)"
+          }
+        ],
+        "description": "Microsoft Edge (Chromium-based) Spoofing Vulnerability",
+        "description_llm": "Spoofing vulnerability in Microsoft Edge (Chromium-based)",
+        "id": "CVE-2026-33118",
+        "known_exploited": false,
+        "last_modified": "2026-04-16T16:34:07.470000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-04-10T22:16:21.123000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 4.3
+        },
+        "severity": "MEDIUM"
+      }
+    },
+    {
+      "@timestamp": "2026-04-15T17:17:03.677000+00:00",
+      "modified_only": false,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-webex-cui-cert-8jSZYhWL"
+        }
+      ],
+      "source": {
+        "discovery_url": "https://thehackernews.com/2026/04/cisco-patches-four-critical-identity.html",
+        "type": "org_rss",
+        "url": "https://thehackernews.com/2026/04/cisco-patches-four-critical-identity.html",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Cisco"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Cisco Webex Services"
+          }
+        ],
+        "description": "A vulnerability in the integration of single sign-on (SSO) with Control Hub in Cisco Webex Services could have allowed an unauthenticated, remote attacker to impersonate any user within the service.\r\n\r\nThis vulnerability existed because of improper certificate validation. Prior to this vulnerability being addressed, an attacker could have exploited this vulnerability by connecting to a service endpoint and supplying a crafted token. A successful exploit could have allowed the attacker to gain unauthorized access to legitimate Cisco Webex services.",
+        "description_llm": "A vulnerability in the integration of single sign-on (SSO) with Control Hub in Cisco Webex Services could have allowed an unauthenticated, remote attacker to impersonate any user within the service. This vulnerability existed because of improper certificate validation.",
+        "id": "CVE-2026-20184",
+        "known_exploited": false,
+        "last_modified": "2026-04-15T17:17:03.677000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-04-15T17:17:03.677000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 9.8
+        },
+        "severity": "CRITICAL"
+      }
+    },
+    {
+      "@timestamp": "2026-04-14T18:16:50.060000+00:00",
+      "modified_only": false,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-26166"
+        }
+      ],
+      "source": {
+        "discovery_url": "https://advisories.ncsc.nl/advisory?id=NCSC-2026-0119",
+        "type": "org_rss",
+        "url": "https://advisories.ncsc.nl/advisory?id=NCSC-2026-0119",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Microsoft"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Windows Shell"
+          }
+        ],
+        "description": "Double free in Windows Shell allows an authorized attacker to elevate privileges locally.",
+        "description_llm": "A double free vulnerability exists in the Windows Shell, allowing a local attacker to elevate privileges.",
+        "id": "CVE-2026-26166",
+        "known_exploited": false,
+        "last_modified": "2026-04-14T18:16:50.060000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-04-14T18:16:50.060000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 7.0
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2026-04-14T18:17:04.747000+00:00",
+      "modified_only": false,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-27930"
+        }
+      ],
+      "source": {
+        "discovery_url": "https://advisories.ncsc.nl/advisory?id=NCSC-2026-0119",
+        "type": "org_rss",
+        "url": "https://advisories.ncsc.nl/advisory?id=NCSC-2026-0119",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Microsoft"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Windows GDI"
+          }
+        ],
+        "description": "Out-of-bounds read in Windows GDI allows an unauthorized attacker to disclose information locally.",
+        "description_llm": "An out-of-bounds read vulnerability in Windows GDI allows an unauthorized attacker to disclose information locally.",
+        "id": "CVE-2026-27930",
+        "known_exploited": false,
+        "last_modified": "2026-04-14T18:17:04.747000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-04-14T18:17:04.747000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 5.5
+        },
+        "severity": "MEDIUM"
+      }
+    },
+    {
+      "@timestamp": "2026-04-14T18:16:55.187000+00:00",
+      "modified_only": false,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-26183"
+        }
+      ],
+      "source": {
+        "discovery_url": "https://advisories.ncsc.nl/advisory?id=NCSC-2026-0119",
+        "type": "org_rss",
+        "url": "https://advisories.ncsc.nl/advisory?id=NCSC-2026-0119",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Microsoft"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Windows RPC API"
+          }
+        ],
+        "description": "Improper access control in Windows RPC API allows an authorized attacker to elevate privileges locally.",
+        "description_llm": "Improper access control in Windows RPC API allows an authorized attacker to elevate privileges locally.",
+        "id": "CVE-2026-26183",
+        "known_exploited": false,
+        "last_modified": "2026-04-14T18:16:55.187000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-04-14T18:16:55.187000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 7.8
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2026-04-14T18:16:46.310000+00:00",
+      "modified_only": false,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-26152"
+        }
+      ],
+      "source": {
+        "discovery_url": "https://advisories.ncsc.nl/advisory?id=NCSC-2026-0119",
+        "type": "org_rss",
+        "url": "https://advisories.ncsc.nl/advisory?id=NCSC-2026-0119",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Microsoft"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Windows Cryptographic Services"
+          }
+        ],
+        "description": "Insecure storage of sensitive information in Windows Cryptographic Services allows an authorized attacker to elevate privileges locally.",
+        "description_llm": "Insecure storage of sensitive information in Windows Cryptographic Services allows an authorized attacker to elevate privileges locally.",
+        "id": "CVE-2026-26152",
+        "known_exploited": false,
+        "last_modified": "2026-04-14T18:16:46.310000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-04-14T18:16:46.310000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 7.0
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2026-04-14T18:17:09.690000+00:00",
+      "modified_only": false,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-32077"
+        }
+      ],
+      "source": {
+        "discovery_url": "https://advisories.ncsc.nl/advisory?id=NCSC-2026-0119",
+        "type": "org_rss",
+        "url": "https://advisories.ncsc.nl/advisory?id=NCSC-2026-0119",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Microsoft"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Windows Universal Plug and Play (UPnP) Device Host"
+          }
+        ],
+        "description": "Untrusted pointer dereference in Windows Universal Plug and Play (UPnP) Device Host allows an authorized attacker to elevate privileges locally.",
+        "description_llm": "Untrusted pointer dereference in Windows Universal Plug and Play (UPnP) Device Host allows an authorized attacker to elevate privileges locally.",
+        "id": "CVE-2026-32077",
+        "known_exploited": false,
+        "last_modified": "2026-04-14T18:17:09.690000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-04-14T18:17:09.690000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 7.8
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2026-04-14T18:17:31.593000+00:00",
+      "modified_only": false,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-33096"
+        }
+      ],
+      "source": {
+        "discovery_url": "https://advisories.ncsc.nl/advisory?id=NCSC-2026-0119",
+        "type": "org_rss",
+        "url": "https://advisories.ncsc.nl/advisory?id=NCSC-2026-0119",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Microsoft"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Windows HTTP.sys"
+          }
+        ],
+        "description": "Out-of-bounds read in Windows HTTP.sys allows an unauthorized attacker to deny service over a network.",
+        "description_llm": "Out-of-bounds read in Windows HTTP.sys allows an unauthorized attacker to deny service over a network.",
+        "id": "CVE-2026-33096",
+        "known_exploited": false,
+        "last_modified": "2026-04-14T18:17:31.593000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-04-14T18:17:31.593000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 7.5
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2026-04-14T18:17:34.767000+00:00",
+      "modified_only": false,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-33824"
+        }
+      ],
+      "source": {
+        "discovery_url": "https://advisories.ncsc.nl/advisory?id=NCSC-2026-0119",
+        "type": "org_rss",
+        "url": "https://advisories.ncsc.nl/advisory?id=NCSC-2026-0119",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Microsoft"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Windows IKE Extension"
+          }
+        ],
+        "description": "Double free in Windows IKE Extension allows an unauthorized attacker to execute code over a network.",
+        "description_llm": "A double free vulnerability exists in the Windows IKE Extension, allowing an unauthorized attacker to execute code over a network.",
+        "id": "CVE-2026-33824",
+        "known_exploited": false,
+        "last_modified": "2026-04-14T18:17:34.767000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-04-14T18:17:34.767000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 9.8
+        },
+        "severity": "CRITICAL"
+      }
+    },
+    {
+      "@timestamp": "2026-04-14T18:17:21.777000+00:00",
+      "modified_only": false,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-32184"
+        }
+      ],
+      "source": {
+        "discovery_url": "https://advisories.ncsc.nl/advisory?id=NCSC-2026-0117",
+        "type": "org_rss",
+        "url": "https://advisories.ncsc.nl/advisory?id=NCSC-2026-0117",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Microsoft"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "High Performance Compute Pack (HPC)"
+          }
+        ],
+        "description": "Deserialization of untrusted data in Microsoft High Performance Compute Pack (HPC) allows an authorized attacker to elevate privileges locally.",
+        "description_llm": "Deserialization of untrusted data in Microsoft High Performance Compute Pack (HPC) allows an authorized attacker to elevate privileges locally.",
+        "id": "CVE-2026-32184",
+        "known_exploited": false,
+        "last_modified": "2026-04-14T18:17:21.777000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-04-14T18:17:21.777000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 7.8
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2026-04-14T18:17:26.473000+00:00",
+      "modified_only": false,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-32198"
+        }
+      ],
+      "source": {
+        "discovery_url": "https://advisories.ncsc.nl/advisory?id=NCSC-2026-0116",
+        "type": "org_rss",
+        "url": "https://advisories.ncsc.nl/advisory?id=NCSC-2026-0116",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Microsoft"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Office Excel"
+          }
+        ],
+        "description": "Use after free in Microsoft Office Excel allows an unauthorized attacker to execute code locally.",
+        "description_llm": "Use after free in Microsoft Office Excel allows an unauthorized attacker to execute code locally.",
+        "id": "CVE-2026-32198",
+        "known_exploited": false,
+        "last_modified": "2026-04-14T18:17:26.473000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-04-14T18:17:26.473000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 7.8
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2026-01-13T18:16:08.273000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-20815"
+        }
+      ],
+      "source": {
+        "discovery_url": "https://advisories.ncsc.nl/advisory?id=NCSC-2026-0007",
+        "type": "org_rss",
+        "url": "https://advisories.ncsc.nl/advisory?id=NCSC-2026-0007",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Microsoft"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Capability Access Management Service (camsvc)"
+          }
+        ],
+        "description": "Concurrent execution using shared resource with improper synchronization ('race condition') in Capability Access Management Service (camsvc) allows an authorized attacker to elevate privileges locally.",
+        "description_llm": "A race condition in the Capability Access Management Service (camsvc) allows an authorized attacker to elevate privileges locally.",
+        "id": "CVE-2026-20815",
+        "known_exploited": false,
+        "last_modified": "2026-01-14T20:27:14.820000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-01-13T18:16:08.273000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 7.0
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2026-01-13T18:16:15.967000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-20866"
+        }
+      ],
+      "source": {
+        "discovery_url": "https://advisories.ncsc.nl/advisory?id=NCSC-2026-0007",
+        "type": "org_rss",
+        "url": "https://advisories.ncsc.nl/advisory?id=NCSC-2026-0007",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Microsoft"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Windows Management Services"
+          }
+        ],
+        "description": "Concurrent execution using shared resource with improper synchronization ('race condition') in Windows Management Services allows an authorized attacker to elevate privileges locally.",
+        "description_llm": "A race condition in Windows Management Services allows an authorized attacker to elevate privileges locally.",
+        "id": "CVE-2026-20866",
+        "known_exploited": false,
+        "last_modified": "2026-01-15T15:41:10.663000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-01-13T18:16:15.967000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 7.8
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2026-01-13T18:16:08.810000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-20818"
+        }
+      ],
+      "source": {
+        "discovery_url": "https://advisories.ncsc.nl/advisory?id=NCSC-2026-0007",
+        "type": "org_rss",
+        "url": "https://advisories.ncsc.nl/advisory?id=NCSC-2026-0007",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Microsoft"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Windows Kernel"
+          }
+        ],
+        "description": "Insertion of sensitive information into log file in Windows Kernel allows an unauthorized attacker to disclose information locally.",
+        "description_llm": "Insertion of sensitive information into log file in Windows Kernel allows an unauthorized attacker to disclose information locally.",
+        "id": "CVE-2026-20818",
+        "known_exploited": false,
+        "last_modified": "2026-01-14T20:32:15.047000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-01-13T18:16:08.810000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 6.2
+        },
+        "severity": "MEDIUM"
+      }
+    },
+    {
+      "@timestamp": "2026-01-13T18:16:24.093000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-20962"
+        }
+      ],
+      "source": {
+        "discovery_url": "https://advisories.ncsc.nl/advisory?id=NCSC-2026-0007",
+        "type": "org_rss",
+        "url": "https://advisories.ncsc.nl/advisory?id=NCSC-2026-0007",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Microsoft"
+      },
+      "vulnerability": {
+        "description": "Use of uninitialized resource in Dynamic Root of Trust for Measurement (DRTM) allows an authorized attacker to disclose information locally.",
+        "description_llm": "Use of uninitialized resource in Dynamic Root of Trust for Measurement (DRTM) allows an authorized attacker to disclose information locally.",
+        "id": "CVE-2026-20962",
+        "known_exploited": false,
+        "last_modified": "2026-01-14T19:34:12.020000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-01-13T18:16:24.093000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 4.4
+        },
+        "severity": "MEDIUM"
+      }
+    },
+    {
+      "@timestamp": "2026-01-13T18:16:12.490000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-20840"
+        }
+      ],
+      "source": {
+        "discovery_url": "https://advisories.ncsc.nl/advisory?id=NCSC-2026-0007",
+        "type": "org_rss",
+        "url": "https://advisories.ncsc.nl/advisory?id=NCSC-2026-0007",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Microsoft"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Windows NTFS"
+          }
+        ],
+        "description": "Heap-based buffer overflow in Windows NTFS allows an authorized attacker to execute code locally.",
+        "description_llm": "Heap-based buffer overflow in Windows NTFS allows an authorized attacker to execute code locally.",
+        "id": "CVE-2026-20840",
+        "known_exploited": false,
+        "last_modified": "2026-01-15T14:19:14.293000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-01-13T18:16:12.490000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 7.8
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2026-01-13T18:16:21.313000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-20940"
+        }
+      ],
+      "source": {
+        "discovery_url": "https://advisories.ncsc.nl/advisory?id=NCSC-2026-0007",
+        "type": "org_rss",
+        "url": "https://advisories.ncsc.nl/advisory?id=NCSC-2026-0007",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Microsoft"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Windows Cloud Files Mini Filter Driver"
+          }
+        ],
+        "description": "Heap-based buffer overflow in Windows Cloud Files Mini Filter Driver allows an authorized attacker to elevate privileges locally.",
+        "description_llm": "Heap-based buffer overflow in Windows Cloud Files Mini Filter Driver allows an authorized attacker to elevate privileges locally.",
+        "id": "CVE-2026-20940",
+        "known_exploited": false,
+        "last_modified": "2026-01-16T15:54:53.543000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-01-13T18:16:21.313000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 7.8
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2026-01-13T18:16:18.140000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-20919"
+        }
+      ],
+      "source": {
+        "discovery_url": "https://advisories.ncsc.nl/advisory?id=NCSC-2026-0007",
+        "type": "org_rss",
+        "url": "https://advisories.ncsc.nl/advisory?id=NCSC-2026-0007",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Microsoft"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Windows SMB Server"
+          }
+        ],
+        "description": "Concurrent execution using shared resource with improper synchronization ('race condition') in Windows SMB Server allows an authorized attacker to elevate privileges over a network.",
+        "description_llm": "A race condition in the Windows SMB Server allows an authorized attacker to elevate privileges.",
+        "id": "CVE-2026-20919",
+        "known_exploited": false,
+        "last_modified": "2026-01-15T21:18:02.140000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-01-13T18:16:18.140000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 7.5
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2025-12-16T03:15:58.350000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://www.qnap.com/en/security-advisory/qsa-25-45"
+        }
+      ],
+      "source": {
+        "discovery_url": "http://www.zerodayinitiative.com/advisories/ZDI-26-199/",
+        "type": "org_rss",
+        "url": "http://www.zerodayinitiative.com/advisories/ZDI-26-199/",
+        "verified": true
+      },
+      "vendor": {
+        "name": "qnap"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "QTS",
+            "version": "5.2.7.3297 build 20251024"
+          },
+          {
+            "product": "QuTS hero h5",
+            "version": "2.7.3297 build 20251024"
+          },
+          {
+            "product": "QuTS hero h5",
+            "version": "3.1.3292 build 20251024"
+          }
+        ],
+        "description": "A NULL pointer dereference vulnerability has been reported to affect several QNAP operating system versions. The remote attackers can then exploit the vulnerability to launch a denial-of-service (DoS) attack.\n\nWe have already fixed the vulnerability in the following versions:\nQTS 5.2.7.3297 build 20251024 and later\nQuTS hero h5.2.7.3297 build 20251024 and later\nQuTS hero h5.3.1.3292 build 20251024 and later",
+        "description_llm": "A NULL pointer dereference vulnerability has been reported to affect several QNAP operating system versions, allowing remote attackers to launch a denial-of-service (DoS) attack.",
+        "id": "CVE-2025-62848",
+        "known_exploited": false,
+        "last_modified": "2025-12-17T13:55:47.843000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2025-12-16T03:15:58.350000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 7.5
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2026-03-10T18:18:18.370000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-24285"
+        }
+      ],
+      "source": {
+        "discovery_url": "http://www.zerodayinitiative.com/advisories/ZDI-26-183/",
+        "type": "org_rss",
+        "url": "http://www.zerodayinitiative.com/advisories/ZDI-26-183/",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Microsoft"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Windows Win32K"
+          }
+        ],
+        "description": "Use after free in Windows Win32K allows an authorized attacker to elevate privileges locally.",
+        "description_llm": "A use-after-free vulnerability exists in the Windows Win32K component, which could allow an attacker to elevate privileges locally.",
+        "id": "CVE-2026-24285",
+        "known_exploited": false,
+        "last_modified": "2026-03-13T19:25:11.460000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-03-10T18:18:18.370000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 7.0
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2026-02-27T22:16:23.160000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://github.com/docker/model-runner/security/advisories/GHSA-m456-c56c-hh5c"
+        },
+        {
+          "tags": [],
+          "url": "https://www.zerodayinitiative.com/advisories/ZDI-CAN-28379"
+        }
+      ],
+      "source": {
+        "discovery_url": "http://www.zerodayinitiative.com/advisories/ZDI-26-150/",
+        "type": "org_rss",
+        "url": "http://www.zerodayinitiative.com/advisories/ZDI-26-150/",
+        "verified": true
+      },
+      "vendor": {
+        "name": "docker"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Model Runner",
+            "version": "<=1.0.16"
+          },
+          {
+            "product": "Docker Desktop",
+            "version": "<4.61.0"
+          }
+        ],
+        "description": "Docker Model Runner (DMR) is software used to manage, run, and deploy AI models using Docker. Versions prior to 1.0.16 expose a  POST `/engines/_configure`  endpoint that accepts arbitrary runtime flags without authentication. These flags are passed directly to the underlying inference server (llama.cpp). By injecting the  --log-file  flag, an attacker with network access to the Model Runner API can write or overwrite arbitrary files accessible to the Model Runner process. When bundled with Docker Desktop (where Model Runner is enabled by default since version 4.46.0), it is reachable from any default container at  model-runner.docker.internal  without authentication. In this context, the file overwrite can target the Docker Desktop VM disk (`Docker.raw` ), resulting in the destruction of all containers, images, volumes, and build history. However, in specific configurations and with user interaction, it is possible to convert this vulnerability in a container escape. The issue is fixed in Docker Model Runner 1.0.16. Docker Desktop users should update to 4.61.0 or later, which includes the fixed Model Runner. A workaround is available. For Docker Desktop users, enabling Enhanced Container Isolation (ECI) blocks container access to Model Runner, preventing exploitation. However, if the Docker Model Runner is exposed to localhost over TCP in specific configurations, the vulnerability is still exploitable.",
+        "description_llm": "Docker Model Runner (DMR) exposes a POST /engines/_configure endpoint that accepts arbitrary runtime flags without authentication. This allows an attacker to write or overwrite files accessible to the Model Runner process.",
+        "id": "CVE-2026-28400",
+        "known_exploited": false,
+        "last_modified": "2026-04-15T00:35:42.020000+00:00",
+        "poc_available": true,
+        "poc_references": [
+          "https://github.com/docker/model-runner/security/advisories/GHSA-m456-c56c-hh5c"
+        ],
+        "published": "2026-02-27T22:16:23.160000+00:00",
+        "references_count": 2,
+        "score": {
+          "base": 7.5
+        },
+        "severity": "HIGH"
+      }
+    }
+  ],
+  "sources": {
+    "cisa_kev_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+    "community_kev_url": "https://kevin.gtfkd.com/kev",
+    "network_enabled": true,
+    "nvd_api_base": "https://services.nvd.nist.gov/rest/json/cves/2.0",
+    "rss_feeds": [
+      "https://gbhackers.com/feed/",
+      "https://www.bleepingcomputer.com/feed/",
+      "https://thehackernews.com/feeds/posts/default",
+      "https://www.securityweek.com/feed",
+      "https://advisories.ncsc.nl/rss/advisories",
+      "https://filestore.fortinet.com/fortiguard/rss/ir.xml",
+      "https://www.exploit-db.com/rss.xml",
+      "https://www.zerodayinitiative.com/rss/upcoming/",
+      "https://www.zerodayinitiative.com/rss/published/"
+    ]
+  },
+  "summary": {
+    "excluded_software": 0,
+    "kev_hits": 5,
+    "modified": 38,
+    "new": 17,
+    "nvd_modified_total": 470,
+    "nvd_published_total": 110,
+    "rss_discovered": 20,
+    "rss_hits_total": 470,
+    "total_matches": 55,
+    "vendor_skipped": 553
+  },
+  "window": {
+    "end": "2026-04-17T08:09:12+00:00",
+    "hours": 24,
+    "start": "2026-04-16T08:09:12+00:00"
+  }
+}

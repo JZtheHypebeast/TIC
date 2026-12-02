@@ -1,0 +1,50 @@
+{
+  "category": "articles",
+  "generated_at": "2026-03-18T18:13:16+00:00",
+  "items": [
+    {
+      "classification": "informational",
+      "iocs": [],
+      "priority": "low",
+      "published": "2026-03-18T18:13:16+00:00",
+      "source": "articles_stub",
+      "source_feed": "articles_stub",
+      "source_verified": false,
+      "text_preview": "Offline mode is enabled. Set articles.allow_network=true to fetch real feeds.",
+      "title": "Offline placeholder article",
+      "url": "https://example.invalid/articles-placeholder"
+    }
+  ],
+  "progress": {
+    "processed": 1,
+    "total": 1
+  },
+  "sources": {
+    "network_enabled": false,
+    "rss_feeds": [
+      "https://gbhackers.com/feed/",
+      "https://www.bleepingcomputer.com/feed/",
+      "https://thehackernews.com/feeds/posts/default",
+      "https://www.securityweek.com/feed",
+      "https://advisories.ncsc.nl/rss/advisories",
+      "https://filestore.fortinet.com/fortiguard/rss/ir.xml",
+      "https://www.exploit-db.com/rss.xml",
+      "https://www.zerodayinitiative.com/rss/upcoming/",
+      "https://www.zerodayinitiative.com/rss/published/"
+    ]
+  },
+  "summary": {
+    "active_exploitation": 0,
+    "deduped": 1,
+    "fetched": 0,
+    "filtered": 0,
+    "llm_enriched": 0,
+    "malware_campaign": 0,
+    "vulnerability": 0
+  },
+  "window": {
+    "end": "2026-03-18T18:13:16+00:00",
+    "hours": 24,
+    "start": "2026-03-17T18:13:16+00:00"
+  }
+}

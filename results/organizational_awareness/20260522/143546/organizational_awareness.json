@@ -1,0 +1,1923 @@
+{
+  "category": "organizational_awareness",
+  "generated_at": "2026-05-22T12:35:46+00:00",
+  "items": [
+    {
+      "@timestamp": "2005-06-01T04:00:00+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [],
+          "url": "http://secunia.com/advisories/15605/"
+        },
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "http://www.oxid.it/downloads/rdp-gbu.pdf"
+        },
+        {
+          "tags": [],
+          "url": "http://www.securityfocus.com/bid/13818"
+        },
+        {
+          "tags": [],
+          "url": "https://ics-cert.us-cert.gov/advisories/ICSMA-18-058-02"
+        },
+        {
+          "tags": [],
+          "url": "https://oval.cisecurity.org/repository/search/definition/oval%3Aorg.mitre.oval%3Adef%3A12441"
+        },
+        {
+          "tags": [],
+          "url": "http://secunia.com/advisories/15605/"
+        },
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "http://www.oxid.it/downloads/rdp-gbu.pdf"
+        },
+        {
+          "tags": [],
+          "url": "http://www.securityfocus.com/bid/13818"
+        },
+        {
+          "tags": [],
+          "url": "https://ics-cert.us-cert.gov/advisories/ICSMA-18-058-02"
+        },
+        {
+          "tags": [],
+          "url": "https://oval.cisecurity.org/repository/search/definition/oval%3Aorg.mitre.oval%3Adef%3A12441"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2005-1794",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Microsoft"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Terminal Server",
+            "version": "5.2"
+          }
+        ],
+        "description": "Microsoft Terminal Server using Remote Desktop Protocol (RDP) 5.2 stores an RSA private key in mstlsapi.dll and uses it to sign a certificate, which allows remote attackers to spoof public keys of legitimate servers and conduct man-in-the-middle attacks.",
+        "description_llm": "Microsoft Terminal Server using Remote Desktop Protocol (RDP) 5.2 stores an RSA private key in mstlsapi.dll and uses it to sign a certificate, which allows remote attackers to spoof public keys of legitimate servers and conduct man-in-the-middle attacks.",
+        "id": "CVE-2005-1794",
+        "known_exploited": false,
+        "last_modified": "2026-04-16T00:27:16.627000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2005-06-01T04:00:00+00:00",
+        "references_count": 10,
+        "score": {
+          "base": 6.4
+        },
+        "severity": null
+      }
+    },
+    {
+      "@timestamp": "2008-10-23T22:00:01.357000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Permissions Required"
+          ],
+          "url": "http://blogs.securiteam.com/index.php/archives/1150"
+        },
+        {
+          "tags": [
+            "Issue Tracking",
+            "Mailing List",
+            "Third Party Advisory"
+          ],
+          "url": "http://marc.info/?l=bugtraq&m=122703006921213&w=2"
+        },
+        {
+          "tags": [
+            "Patch",
+            "Vendor Advisory"
+          ],
+          "url": "http://secunia.com/advisories/32326"
+        },
+        {
+          "tags": [
+            "Third Party Advisory",
+            "US Government Resource"
+          ],
+          "url": "http://www.kb.cert.org/vuls/id/827267"
+        },
+        {
+          "tags": [
+            "Third Party Advisory",
+            "VDB Entry",
+            "Broken Link"
+          ],
+          "url": "http://www.securityfocus.com/archive/1/497808/100/0/threaded"
+        },
+        {
+          "tags": [
+            "Third Party Advisory",
+            "VDB Entry",
+            "Broken Link"
+          ],
+          "url": "http://www.securityfocus.com/archive/1/497816/100/0/threaded"
+        },
+        {
+          "tags": [
+            "Exploit",
+            "Patch",
+            "Third Party Advisory",
+            "VDB Entry",
+            "Broken Link"
+          ],
+          "url": "http://www.securityfocus.com/bid/31874"
+        },
+        {
+          "tags": [
+            "Third Party Advisory",
+            "VDB Entry",
+            "Broken Link"
+          ],
+          "url": "http://www.securitytracker.com/id?1021091"
+        },
+        {
+          "tags": [
+            "Third Party Advisory",
+            "US Government Resource",
+            "Broken Link"
+          ],
+          "url": "http://www.us-cert.gov/cas/techalerts/TA08-297A.html"
+        },
+        {
+          "tags": [
+            "Third Party Advisory",
+            "US Government Resource"
+          ],
+          "url": "http://www.us-cert.gov/cas/techalerts/TA09-088A.html"
+        },
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "http://www.vupen.com/english/advisories/2008/2902"
+        },
+        {
+          "tags": [
+            "Patch",
+            "Vendor Advisory"
+          ],
+          "url": "https://docs.microsoft.com/en-us/security-updates/securitybulletins/2008/ms08-067"
+        },
+        {
+          "tags": [
+            "Third Party Advisory",
+            "VDB Entry"
+          ],
+          "url": "https://exchange.xforce.ibmcloud.com/vulnerabilities/46040"
+        },
+        {
+          "tags": [
+            "Third Party Advisory",
+            "Broken Link"
+          ],
+          "url": "https://oval.cisecurity.org/repository/search/definition/oval%3Aorg.mitre.oval%3Adef%3A6093"
+        },
+        {
+          "tags": [
+            "Exploit",
+            "Third Party Advisory",
+            "VDB Entry"
+          ],
+          "url": "https://www.exploit-db.com/exploits/6824"
+        },
+        {
+          "tags": [
+            "Exploit",
+            "Third Party Advisory",
+            "VDB Entry"
+          ],
+          "url": "https://www.exploit-db.com/exploits/6841"
+        },
+        {
+          "tags": [
+            "Exploit",
+            "Third Party Advisory",
+            "VDB Entry"
+          ],
+          "url": "https://www.exploit-db.com/exploits/7104"
+        },
+        {
+          "tags": [
+            "Exploit",
+            "Third Party Advisory",
+            "VDB Entry"
+          ],
+          "url": "https://www.exploit-db.com/exploits/7132"
+        },
+        {
+          "tags": [
+            "Permissions Required"
+          ],
+          "url": "http://blogs.securiteam.com/index.php/archives/1150"
+        },
+        {
+          "tags": [
+            "Issue Tracking",
+            "Mailing List",
+            "Third Party Advisory"
+          ],
+          "url": "http://marc.info/?l=bugtraq&m=122703006921213&w=2"
+        },
+        {
+          "tags": [
+            "Patch",
+            "Vendor Advisory"
+          ],
+          "url": "http://secunia.com/advisories/32326"
+        },
+        {
+          "tags": [
+            "Third Party Advisory",
+            "US Government Resource"
+          ],
+          "url": "http://www.kb.cert.org/vuls/id/827267"
+        },
+        {
+          "tags": [
+            "Third Party Advisory",
+            "VDB Entry",
+            "Broken Link"
+          ],
+          "url": "http://www.securityfocus.com/archive/1/497808/100/0/threaded"
+        },
+        {
+          "tags": [
+            "Third Party Advisory",
+            "VDB Entry",
+            "Broken Link"
+          ],
+          "url": "http://www.securityfocus.com/archive/1/497816/100/0/threaded"
+        },
+        {
+          "tags": [
+            "Exploit",
+            "Patch",
+            "Third Party Advisory",
+            "VDB Entry",
+            "Broken Link"
+          ],
+          "url": "http://www.securityfocus.com/bid/31874"
+        },
+        {
+          "tags": [
+            "Third Party Advisory",
+            "VDB Entry",
+            "Broken Link"
+          ],
+          "url": "http://www.securitytracker.com/id?1021091"
+        },
+        {
+          "tags": [
+            "Third Party Advisory",
+            "US Government Resource",
+            "Broken Link"
+          ],
+          "url": "http://www.us-cert.gov/cas/techalerts/TA08-297A.html"
+        },
+        {
+          "tags": [
+            "Third Party Advisory",
+            "US Government Resource"
+          ],
+          "url": "http://www.us-cert.gov/cas/techalerts/TA09-088A.html"
+        },
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "http://www.vupen.com/english/advisories/2008/2902"
+        },
+        {
+          "tags": [
+            "Patch",
+            "Vendor Advisory"
+          ],
+          "url": "https://docs.microsoft.com/en-us/security-updates/securitybulletins/2008/ms08-067"
+        },
+        {
+          "tags": [
+            "Third Party Advisory",
+            "VDB Entry"
+          ],
+          "url": "https://exchange.xforce.ibmcloud.com/vulnerabilities/46040"
+        },
+        {
+          "tags": [
+            "Third Party Advisory",
+            "Broken Link"
+          ],
+          "url": "https://oval.cisecurity.org/repository/search/definition/oval%3Aorg.mitre.oval%3Adef%3A6093"
+        },
+        {
+          "tags": [
+            "Exploit",
+            "Third Party Advisory",
+            "VDB Entry"
+          ],
+          "url": "https://www.exploit-db.com/exploits/6824"
+        },
+        {
+          "tags": [
+            "Exploit",
+            "Third Party Advisory",
+            "VDB Entry"
+          ],
+          "url": "https://www.exploit-db.com/exploits/6841"
+        },
+        {
+          "tags": [
+            "Exploit",
+            "Third Party Advisory",
+            "VDB Entry"
+          ],
+          "url": "https://www.exploit-db.com/exploits/7104"
+        },
+        {
+          "tags": [
+            "Exploit",
+            "Third Party Advisory",
+            "VDB Entry"
+          ],
+          "url": "https://www.exploit-db.com/exploits/7132"
+        },
+        {
+          "tags": [
+            "US Government Resource"
+          ],
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2008-4250"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2008-4250",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Microsoft"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Windows 2000 SP4"
+          },
+          {
+            "product": "XP SP2"
+          },
+          {
+            "product": "XP SP3"
+          },
+          {
+            "product": "Server 2003 SP1"
+          },
+          {
+            "product": "Server 2003 SP2"
+          },
+          {
+            "product": "Vista Gold"
+          },
+          {
+            "product": "Vista SP1"
+          },
+          {
+            "product": "Server 2008"
+          },
+          {
+            "product": "7 Pre-Beta"
+          }
+        ],
+        "description": "The Server service in Microsoft Windows 2000 SP4, XP SP2 and SP3, Server 2003 SP1 and SP2, Vista Gold and SP1, Server 2008, and 7 Pre-Beta allows remote attackers to execute arbitrary code via a crafted RPC request that triggers the overflow during path canonicalization, as exploited in the wild by Gimmiv.A in October 2008, aka \"Server Service Vulnerability.\"",
+        "description_llm": "The Server service in Microsoft Windows allows remote attackers to execute arbitrary code via a crafted RPC request.",
+        "id": "CVE-2008-4250",
+        "known_exploited": true,
+        "last_modified": "2026-05-21T12:57:17.353000+00:00",
+        "poc_available": true,
+        "poc_references": [
+          "http://www.securityfocus.com/bid/31874",
+          "https://www.exploit-db.com/exploits/6824",
+          "https://www.exploit-db.com/exploits/6841",
+          "https://www.exploit-db.com/exploits/7104",
+          "https://www.exploit-db.com/exploits/7132",
+          "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2008-4250"
+        ],
+        "published": "2008-10-23T22:00:01.357000+00:00",
+        "references_count": 37,
+        "score": {
+          "base": 9.8
+        },
+        "severity": "CRITICAL"
+      }
+    },
+    {
+      "@timestamp": "2009-05-29T18:30:00.187000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "http://blogs.technet.com/msrc/archive/2009/05/28/microsoft-security-advisory-971778-vulnerability-in-microsoft-directshow-released.aspx"
+        },
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "http://blogs.technet.com/srd/archive/2009/05/28/new-vulnerability-in-quicktime-parsing.aspx"
+        },
+        {
+          "tags": [
+            "Not Applicable"
+          ],
+          "url": "http://isc.sans.org/diary.html?storyid=6481"
+        },
+        {
+          "tags": [
+            "Broken Link"
+          ],
+          "url": "http://osvdb.org/54797"
+        },
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "http://secunia.com/advisories/35268"
+        },
+        {
+          "tags": [
+            "Patch",
+            "Vendor Advisory"
+          ],
+          "url": "http://www.microsoft.com/technet/security/advisory/971778.mspx"
+        },
+        {
+          "tags": [
+            "Broken Link"
+          ],
+          "url": "http://www.securityfocus.com/bid/35139"
+        },
+        {
+          "tags": [
+            "Broken Link"
+          ],
+          "url": "http://www.securitytracker.com/id?1022299"
+        },
+        {
+          "tags": [
+            "US Government Resource"
+          ],
+          "url": "http://www.us-cert.gov/cas/techalerts/TA09-195A.html"
+        },
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "http://www.vupen.com/english/advisories/2009/1445"
+        },
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "http://www.vupen.com/english/advisories/2009/1886"
+        },
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://docs.microsoft.com/en-us/security-updates/securitybulletins/2009/ms09-028"
+        },
+        {
+          "tags": [
+            "Broken Link"
+          ],
+          "url": "https://oval.cisecurity.org/repository/search/definition/oval%3Aorg.mitre.oval%3Adef%3A6237"
+        },
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "http://blogs.technet.com/msrc/archive/2009/05/28/microsoft-security-advisory-971778-vulnerability-in-microsoft-directshow-released.aspx"
+        },
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "http://blogs.technet.com/srd/archive/2009/05/28/new-vulnerability-in-quicktime-parsing.aspx"
+        },
+        {
+          "tags": [
+            "Not Applicable"
+          ],
+          "url": "http://isc.sans.org/diary.html?storyid=6481"
+        },
+        {
+          "tags": [
+            "Broken Link"
+          ],
+          "url": "http://osvdb.org/54797"
+        },
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "http://secunia.com/advisories/35268"
+        },
+        {
+          "tags": [
+            "Patch",
+            "Vendor Advisory"
+          ],
+          "url": "http://www.microsoft.com/technet/security/advisory/971778.mspx"
+        },
+        {
+          "tags": [
+            "Broken Link"
+          ],
+          "url": "http://www.securityfocus.com/bid/35139"
+        },
+        {
+          "tags": [
+            "Broken Link"
+          ],
+          "url": "http://www.securitytracker.com/id?1022299"
+        },
+        {
+          "tags": [
+            "US Government Resource"
+          ],
+          "url": "http://www.us-cert.gov/cas/techalerts/TA09-195A.html"
+        },
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "http://www.vupen.com/english/advisories/2009/1445"
+        },
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "http://www.vupen.com/english/advisories/2009/1886"
+        },
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://docs.microsoft.com/en-us/security-updates/securitybulletins/2009/ms09-028"
+        },
+        {
+          "tags": [
+            "Broken Link"
+          ],
+          "url": "https://oval.cisecurity.org/repository/search/definition/oval%3Aorg.mitre.oval%3Adef%3A6237"
+        },
+        {
+          "tags": [
+            "US Government Resource"
+          ],
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2009-1537"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2009-1537",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Microsoft"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "DirectX",
+            "version": "7.0 through 9.0c"
+          }
+        ],
+        "description": "Unspecified vulnerability in the QuickTime Movie Parser Filter in quartz.dll in DirectShow in Microsoft DirectX 7.0 through 9.0c on Windows 2000 SP4, Windows XP SP2 and SP3, and Windows Server 2003 SP2 allows remote attackers to execute arbitrary code via a crafted QuickTime media file, as exploited in the wild in May 2009, aka \"DirectX NULL Byte Overwrite Vulnerability.\"",
+        "description_llm": "Unspecified vulnerability in the QuickTime Movie Parser Filter in quartz.dll in DirectShow in Microsoft DirectX 7.0 through 9.0c on Windows 2000 SP4, Windows XP SP2 and SP3, and Windows Server 2003 SP2 allows remote attackers to execute arbitrary code via a crafted QuickTime media file.",
+        "id": "CVE-2009-1537",
+        "known_exploited": true,
+        "last_modified": "2026-05-21T12:57:12.850000+00:00",
+        "poc_available": true,
+        "poc_references": [
+          "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2009-1537"
+        ],
+        "published": "2009-05-29T18:30:00.187000+00:00",
+        "references_count": 27,
+        "score": {
+          "base": 8.8
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2010-01-15T17:30:00.533000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Broken Link",
+            "Vendor Advisory"
+          ],
+          "url": "http://blogs.technet.com/msrc/archive/2010/01/14/security-advisory-979352.aspx"
+        },
+        {
+          "tags": [
+            "Broken Link"
+          ],
+          "url": "http://news.cnet.com/8301-27080_3-10435232-245.html"
+        },
+        {
+          "tags": [
+            "Broken Link"
+          ],
+          "url": "http://osvdb.org/61697"
+        },
+        {
+          "tags": [
+            "Broken Link",
+            "Third Party Advisory",
+            "VDB Entry"
+          ],
+          "url": "http://securitytracker.com/id?1023462"
+        },
+        {
+          "tags": [
+            "Patch",
+            "Vendor Advisory"
+          ],
+          "url": "http://support.microsoft.com/kb/979352"
+        },
+        {
+          "tags": [
+            "Exploit",
+            "Third Party Advisory",
+            "VDB Entry"
+          ],
+          "url": "http://www.exploit-db.com/exploits/11167"
+        },
+        {
+          "tags": [
+            "Third Party Advisory",
+            "US Government Resource"
+          ],
+          "url": "http://www.kb.cert.org/vuls/id/492515"
+        },
+        {
+          "tags": [
+            "Broken Link",
+            "Patch",
+            "Vendor Advisory"
+          ],
+          "url": "http://www.microsoft.com/technet/security/advisory/979352.mspx"
+        },
+        {
+          "tags": [
+            "Broken Link",
+            "Exploit",
+            "Third Party Advisory",
+            "VDB Entry"
+          ],
+          "url": "http://www.securityfocus.com/bid/37815"
+        },
+        {
+          "tags": [
+            "Broken Link",
+            "Third Party Advisory",
+            "US Government Resource"
+          ],
+          "url": "http://www.us-cert.gov/cas/techalerts/TA10-055A.html"
+        },
+        {
+          "tags": [
+            "Broken Link"
+          ],
+          "url": "http://www.vupen.com/english/advisories/2010/0135"
+        },
+        {
+          "tags": [
+            "Patch",
+            "Vendor Advisory"
+          ],
+          "url": "https://docs.microsoft.com/en-us/security-updates/securitybulletins/2010/ms10-002"
+        },
+        {
+          "tags": [
+            "Third Party Advisory",
+            "VDB Entry"
+          ],
+          "url": "https://exchange.xforce.ibmcloud.com/vulnerabilities/55642"
+        },
+        {
+          "tags": [
+            "Broken Link"
+          ],
+          "url": "https://oval.cisecurity.org/repository/search/definition/oval%3Aorg.mitre.oval%3Adef%3A6835"
+        },
+        {
+          "tags": [
+            "Broken Link",
+            "Vendor Advisory"
+          ],
+          "url": "http://blogs.technet.com/msrc/archive/2010/01/14/security-advisory-979352.aspx"
+        },
+        {
+          "tags": [
+            "Broken Link"
+          ],
+          "url": "http://news.cnet.com/8301-27080_3-10435232-245.html"
+        },
+        {
+          "tags": [
+            "Broken Link"
+          ],
+          "url": "http://osvdb.org/61697"
+        },
+        {
+          "tags": [
+            "Broken Link",
+            "Third Party Advisory",
+            "VDB Entry"
+          ],
+          "url": "http://securitytracker.com/id?1023462"
+        },
+        {
+          "tags": [
+            "Patch",
+            "Vendor Advisory"
+          ],
+          "url": "http://support.microsoft.com/kb/979352"
+        },
+        {
+          "tags": [
+            "Exploit",
+            "Third Party Advisory",
+            "VDB Entry"
+          ],
+          "url": "http://www.exploit-db.com/exploits/11167"
+        },
+        {
+          "tags": [
+            "Third Party Advisory",
+            "US Government Resource"
+          ],
+          "url": "http://www.kb.cert.org/vuls/id/492515"
+        },
+        {
+          "tags": [
+            "Broken Link",
+            "Patch",
+            "Vendor Advisory"
+          ],
+          "url": "http://www.microsoft.com/technet/security/advisory/979352.mspx"
+        },
+        {
+          "tags": [
+            "Broken Link",
+            "Exploit",
+            "Third Party Advisory",
+            "VDB Entry"
+          ],
+          "url": "http://www.securityfocus.com/bid/37815"
+        },
+        {
+          "tags": [
+            "Broken Link",
+            "Third Party Advisory",
+            "US Government Resource"
+          ],
+          "url": "http://www.us-cert.gov/cas/techalerts/TA10-055A.html"
+        },
+        {
+          "tags": [
+            "Broken Link"
+          ],
+          "url": "http://www.vupen.com/english/advisories/2010/0135"
+        },
+        {
+          "tags": [
+            "Patch",
+            "Vendor Advisory"
+          ],
+          "url": "https://docs.microsoft.com/en-us/security-updates/securitybulletins/2010/ms10-002"
+        },
+        {
+          "tags": [
+            "Third Party Advisory",
+            "VDB Entry"
+          ],
+          "url": "https://exchange.xforce.ibmcloud.com/vulnerabilities/55642"
+        },
+        {
+          "tags": [
+            "Broken Link"
+          ],
+          "url": "https://oval.cisecurity.org/repository/search/definition/oval%3Aorg.mitre.oval%3Adef%3A6835"
+        },
+        {
+          "tags": [
+            "US Government Resource"
+          ],
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2010-0249"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2010-0249",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Microsoft"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Internet Explorer",
+            "version": "6"
+          },
+          {
+            "product": "Internet Explorer",
+            "version": "7"
+          },
+          {
+            "product": "Internet Explorer",
+            "version": "8"
+          }
+        ],
+        "description": "Use-after-free vulnerability in Microsoft Internet Explorer 6, 6 SP1, 7, and 8 on Windows 2000 SP4; Windows XP SP2 and SP3; Windows Server 2003 SP2; Windows Vista Gold, SP1, and SP2; Windows Server 2008 Gold, SP2, and R2; and Windows 7 allows remote attackers to execute arbitrary code by accessing a pointer associated with a deleted object, related to incorrectly initialized memory and improper handling of objects in memory, as exploited in the wild in December 2009 and January 2010 during Operation Aurora, aka \"HTML Object Memory Corruption Vulnerability.\"",
+        "description_llm": "Use-after-free vulnerability in Microsoft Internet Explorer allows remote attackers to execute arbitrary code by accessing a pointer associated with a deleted object.",
+        "id": "CVE-2010-0249",
+        "known_exploited": true,
+        "last_modified": "2026-05-21T12:57:01.463000+00:00",
+        "poc_available": true,
+        "poc_references": [
+          "http://www.exploit-db.com/exploits/11167",
+          "http://www.securityfocus.com/bid/37815",
+          "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2010-0249"
+        ],
+        "published": "2010-01-15T17:30:00.533000+00:00",
+        "references_count": 29,
+        "score": {
+          "base": 8.8
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2010-03-10T22:30:01.323000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Broken Link"
+          ],
+          "url": "http://blogs.technet.com/msrc/archive/2010/03/09/security-advisory-981374-released.aspx"
+        },
+        {
+          "tags": [
+            "Broken Link"
+          ],
+          "url": "http://osvdb.org/62810"
+        },
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "http://secunia.com/advisories/38860"
+        },
+        {
+          "tags": [
+            "Patch",
+            "US Government Resource"
+          ],
+          "url": "http://www.kb.cert.org/vuls/id/744549"
+        },
+        {
+          "tags": [
+            "Patch",
+            "Vendor Advisory",
+            "Broken Link"
+          ],
+          "url": "http://www.microsoft.com/technet/security/advisory/981374.mspx"
+        },
+        {
+          "tags": [
+            "Broken Link"
+          ],
+          "url": "http://www.securityfocus.com/bid/38615"
+        },
+        {
+          "tags": [
+            "US Government Resource"
+          ],
+          "url": "http://www.us-cert.gov/cas/techalerts/TA10-068A.html"
+        },
+        {
+          "tags": [
+            "US Government Resource"
+          ],
+          "url": "http://www.us-cert.gov/cas/techalerts/TA10-089A.html"
+        },
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "http://www.vupen.com/english/advisories/2010/0567"
+        },
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "http://www.vupen.com/english/advisories/2010/0744"
+        },
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://docs.microsoft.com/en-us/security-updates/securitybulletins/2010/ms10-018"
+        },
+        {
+          "tags": [
+            "Third Party Advisory",
+            "VDB Entry"
+          ],
+          "url": "https://exchange.xforce.ibmcloud.com/vulnerabilities/56772"
+        },
+        {
+          "tags": [
+            "Broken Link"
+          ],
+          "url": "https://oval.cisecurity.org/repository/search/definition/oval%3Aorg.mitre.oval%3Adef%3A8446"
+        },
+        {
+          "tags": [
+            "Broken Link"
+          ],
+          "url": "http://blogs.technet.com/msrc/archive/2010/03/09/security-advisory-981374-released.aspx"
+        },
+        {
+          "tags": [
+            "Broken Link"
+          ],
+          "url": "http://osvdb.org/62810"
+        },
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "http://secunia.com/advisories/38860"
+        },
+        {
+          "tags": [
+            "Patch",
+            "US Government Resource"
+          ],
+          "url": "http://www.kb.cert.org/vuls/id/744549"
+        },
+        {
+          "tags": [
+            "Patch",
+            "Vendor Advisory",
+            "Broken Link"
+          ],
+          "url": "http://www.microsoft.com/technet/security/advisory/981374.mspx"
+        },
+        {
+          "tags": [
+            "Broken Link"
+          ],
+          "url": "http://www.securityfocus.com/bid/38615"
+        },
+        {
+          "tags": [
+            "US Government Resource"
+          ],
+          "url": "http://www.us-cert.gov/cas/techalerts/TA10-068A.html"
+        },
+        {
+          "tags": [
+            "US Government Resource"
+          ],
+          "url": "http://www.us-cert.gov/cas/techalerts/TA10-089A.html"
+        },
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "http://www.vupen.com/english/advisories/2010/0567"
+        },
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "http://www.vupen.com/english/advisories/2010/0744"
+        },
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://docs.microsoft.com/en-us/security-updates/securitybulletins/2010/ms10-018"
+        },
+        {
+          "tags": [
+            "Third Party Advisory",
+            "VDB Entry"
+          ],
+          "url": "https://exchange.xforce.ibmcloud.com/vulnerabilities/56772"
+        },
+        {
+          "tags": [
+            "Broken Link"
+          ],
+          "url": "https://oval.cisecurity.org/repository/search/definition/oval%3Aorg.mitre.oval%3Adef%3A8446"
+        },
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://learn.microsoft.com/en-us/security-updates/securitybulletins/2010/ms10-018"
+        },
+        {
+          "tags": [
+            "US Government Resource"
+          ],
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2010-0806"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2010-0806",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Microsoft"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Internet Explorer",
+            "version": "6"
+          },
+          {
+            "product": "Internet Explorer",
+            "version": "6 SP1"
+          },
+          {
+            "product": "Internet Explorer",
+            "version": "7"
+          }
+        ],
+        "description": "Use-after-free vulnerability in the Peer Objects component (aka iepeers.dll) in Microsoft Internet Explorer 6, 6 SP1, and 7 allows remote attackers to execute arbitrary code via vectors involving access to an invalid pointer after the deletion of an object, as exploited in the wild in March 2010, aka \"Uninitialized Memory Corruption Vulnerability.\"",
+        "description_llm": "Use-after-free vulnerability in the Peer Objects component (aka iepeers.dll) in Microsoft Internet Explorer 6, 6 SP1, and 7 allows remote attackers to execute arbitrary code via vectors involving access to an invalid pointer after the deletion of an object.",
+        "id": "CVE-2010-0806",
+        "known_exploited": true,
+        "last_modified": "2026-05-21T12:57:10.303000+00:00",
+        "poc_available": true,
+        "poc_references": [
+          "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2010-0806"
+        ],
+        "published": "2010-03-10T22:30:01.323000+00:00",
+        "references_count": 28,
+        "score": {
+          "base": 8.8
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2026-04-20T20:16:48.653000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Patch"
+          ],
+          "url": "https://github.com/reconurge/flowsint/commit/b52cbbb904c8013b74308d58af88bc7dbb1b055c"
+        },
+        {
+          "tags": [
+            "Exploit",
+            "Vendor Advisory"
+          ],
+          "url": "https://github.com/reconurge/flowsint/security/advisories/GHSA-9g44-8xv2-f2m9"
+        },
+        {
+          "tags": [
+            "Exploit",
+            "Vendor Advisory"
+          ],
+          "url": "https://github.com/reconurge/flowsint/security/advisories/GHSA-9g44-8xv2-f2m9"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-32311",
+        "verified": true
+      },
+      "vendor": {
+        "name": "docker"
+      },
+      "vulnerability": {
+        "description": "Flowsint is an open-source OSINT graph exploration tool designed for cybersecurity investigation, transparency, and verification. Flowsint allows a user to create investigations, which are used to manage sketches and analyses. Sketches have controllable graphs, which are comprised of nodes and relationships. The sketches contain information on an OSINT target (usernames, websites, etc) within these nodes and relationships. The nodes can have automated processes execute on them called 'transformers'. A remote attacker can create a sketch, then trigger the 'org_to_asn' transform on an organization node to execute arbitrary OS commands as root on the host machine via shell metacharacters and a docker container escape. Commit b52cbbb904c8013b74308d58af88bc7dbb1b055c appears to remove the code that causes this issue.",
+        "description_llm": "A remote attacker can create a sketch, then trigger the 'org_to_asn' transform on an organization node to execute arbitrary OS commands as root on the host machine via shell metacharacters and a docker container escape.",
+        "id": "CVE-2026-32311",
+        "known_exploited": false,
+        "last_modified": "2026-05-21T20:31:52.157000+00:00",
+        "poc_available": true,
+        "poc_references": [
+          "https://github.com/reconurge/flowsint/commit/b52cbbb904c8013b74308d58af88bc7dbb1b055c",
+          "https://github.com/reconurge/flowsint/security/advisories/GHSA-9g44-8xv2-f2m9"
+        ],
+        "published": "2026-04-20T20:16:48.653000+00:00",
+        "references_count": 3,
+        "score": {
+          "base": 9.8
+        },
+        "severity": "CRITICAL"
+      }
+    },
+    {
+      "@timestamp": "2026-05-08T15:17:00.687000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Patch"
+          ],
+          "url": "https://git.kernel.org/stable/c/57297736c08233987e5d29ce6584c6ca2a831b12"
+        },
+        {
+          "tags": [
+            "Patch"
+          ],
+          "url": "https://git.kernel.org/stable/c/91ab59f76d0866079420ebff1c7959fcd87a242e"
+        },
+        {
+          "tags": [
+            "Patch"
+          ],
+          "url": "https://git.kernel.org/stable/c/b82462af23e45e066dd56d2736ea70159a6ad647"
+        },
+        {
+          "tags": [
+            "Patch"
+          ],
+          "url": "https://git.kernel.org/stable/c/c2e73d8acd056347a70047e6be7cd98e0e811dfa"
+        },
+        {
+          "tags": [
+            "Patch"
+          ],
+          "url": "https://git.kernel.org/stable/c/c7984d196476adcbd51c0ce386d7e90277198d57"
+        },
+        {
+          "tags": [
+            "Patch"
+          ],
+          "url": "https://git.kernel.org/stable/c/cf00cb15f2515e38d3b7571bf6800b7c6ce70a84"
+        },
+        {
+          "tags": [
+            "Patch"
+          ],
+          "url": "https://git.kernel.org/stable/c/e7919a293f9b6101e38bde0d8613daea6c9955df"
+        },
+        {
+          "tags": [
+            "Patch"
+          ],
+          "url": "https://git.kernel.org/stable/c/f8db760f4f52a73a022a3d6c84c488ead952a9b5"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-43475",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Microsoft"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Linux kernel",
+            "version": "6.19.0-rc7"
+          }
+        ],
+        "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nscsi: storvsc: Fix scheduling while atomic on PREEMPT_RT\n\nThis resolves the follow splat and lock-up when running with PREEMPT_RT\nenabled on Hyper-V:\n\n[  415.140818] BUG: scheduling while atomic: stress-ng-iomix/1048/0x00000002\n[  415.140822] INFO: lockdep is turned off.\n[  415.140823] Modules linked in: intel_rapl_msr intel_rapl_common intel_uncore_frequency_common intel_pmc_core pmt_telemetry pmt_discovery pmt_class intel_pmc_ssram_telemetry intel_vsec ghash_clmulni_intel aesni_intel rapl binfmt_misc nls_ascii nls_cp437 vfat fat snd_pcm hyperv_drm snd_timer drm_client_lib drm_shmem_helper snd sg soundcore drm_kms_helper pcspkr hv_balloon hv_utils evdev joydev drm configfs efi_pstore nfnetlink vsock_loopback vmw_vsock_virtio_transport_common hv_sock vmw_vsock_vmci_transport vsock vmw_vmci efivarfs autofs4 ext4 crc16 mbcache jbd2 sr_mod sd_mod cdrom hv_storvsc serio_raw hid_generic scsi_transport_fc hid_hyperv scsi_mod hid hv_netvsc hyperv_keyboard scsi_common\n[  415.140846] Preemption disabled at:\n[  415.140847] [<ffffffffc0656171>] storvsc_queuecommand+0x2e1/0xbe0 [hv_storvsc]\n[  415.140854] CPU: 8 UID: 0 PID: 1048 Comm: stress-ng-iomix Not tainted 6.19.0-rc7 #30 PREEMPT_{RT,(full)}\n[  415.140856] Hardware name: Microsoft Corporation Virtual Machine/Virtual Machine, BIOS Hyper-V UEFI Release v4.1 09/04/2024\n[  415.140857] Call Trace:\n[  415.140861]  <TASK>\n[  415.140861]  ? storvsc_queuecommand+0x2e1/0xbe0 [hv_storvsc]\n[  415.140863]  dump_stack_lvl+0x91/0xb0\n[  415.140870]  __schedule_bug+0x9c/0xc0\n[  415.140875]  __schedule+0xdf6/0x1300\n[  415.140877]  ? rtlock_slowlock_locked+0x56c/0x1980\n[  415.140879]  ? rcu_is_watching+0x12/0x60\n[  415.140883]  schedule_rtlock+0x21/0x40\n[  415.140885]  rtlock_slowlock_locked+0x502/0x1980\n[  415.140891]  rt_spin_lock+0x89/0x1e0\n[  415.140893]  hv_ringbuffer_write+0x87/0x2a0\n[  415.140899]  vmbus_sendpacket_mpb_desc+0xb6/0xe0\n[  415.140900]  ? rcu_is_watching+0x12/0x60\n[  415.140902]  storvsc_queuecommand+0x669/0xbe0 [hv_storvsc]\n[  415.140904]  ? HARDIRQ_verbose+0x10/0x10\n[  415.140908]  ? __rq_qos_issue+0x28/0x40\n[  415.140911]  scsi_queue_rq+0x760/0xd80 [scsi_mod]\n[  415.140926]  __blk_mq_issue_directly+0x4a/0xc0\n[  415.140928]  blk_mq_issue_direct+0x87/0x2b0\n[  415.140931]  blk_mq_dispatch_queue_requests+0x120/0x440\n[  415.140933]  blk_mq_flush_plug_list+0x7a/0x1a0\n[  415.140935]  __blk_flush_plug+0xf4/0x150\n[  415.140940]  __submit_bio+0x2b2/0x5c0\n[  415.140944]  ? submit_bio_noacct_nocheck+0x272/0x360\n[  415.140946]  submit_bio_noacct_nocheck+0x272/0x360\n[  415.140951]  ext4_read_bh_lock+0x3e/0x60 [ext4]\n[  415.140995]  ext4_block_write_begin+0x396/0x650 [ext4]\n[  415.141018]  ? __pfx_ext4_da_get_block_prep+0x10/0x10 [ext4]\n[  415.141038]  ext4_da_write_begin+0x1c4/0x350 [ext4]\n[  415.141060]  generic_perform_write+0x14e/0x2c0\n[  415.141065]  ext4_buffered_write_iter+0x6b/0x120 [ext4]\n[  415.141083]  vfs_write+0x2ca/0x570\n[  415.141087]  ksys_write+0x76/0xf0\n[  415.141089]  do_syscall_64+0x99/0x1490\n[  415.141093]  ? rcu_is_watching+0x12/0x60\n[  415.141095]  ? finish_task_switch.isra.0+0xdf/0x3d0\n[  415.141097]  ? rcu_is_watching+0x12/0x60\n[  415.141098]  ? lock_release+0x1f0/0x2a0\n[  415.141100]  ? rcu_is_watching+0x12/0x60\n[  415.141101]  ? finish_task_switch.isra.0+0xe4/0x3d0\n[  415.141103]  ? rcu_is_watching+0x12/0x60\n[  415.141104]  ? __schedule+0xb34/0x1300\n[  415.141106]  ? hrtimer_try_to_cancel+0x1d/0x170\n[  415.141109]  ? do_nanosleep+0x8b/0x160\n[  415.141111]  ? hrtimer_nanosleep+0x89/0x100\n[  415.141114]  ? __pfx_hrtimer_wakeup+0x10/0x10\n[  415.141116]  ? xfd_validate_state+0x26/0x90\n[  415.141118]  ? rcu_is_watching+0x12/0x60\n[  415.141120]  ? do_syscall_64+0x1e0/0x1490\n[  415.141121]  ? do_syscall_64+0x1e0/0x1490\n[  415.141123]  ? rcu_is_watching+0x12/0x60\n[  415.141124]  ? do_syscall_64+0x1e0/0x1490\n[  415.141125]  ? do_syscall_64+0x1e0/0x1490\n[  415.141127]  ? irqentry_exit+0x140/0\n---truncated---",
+        "description_llm": "A vulnerability in the Linux kernel has been resolved, specifically a scheduling while atomic issue on PREEMPT_RT enabled on Hyper-V.",
+        "id": "CVE-2026-43475",
+        "known_exploited": false,
+        "last_modified": "2026-05-21T14:58:56.503000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-05-08T15:17:00.687000+00:00",
+        "references_count": 8,
+        "score": {
+          "base": 5.5
+        },
+        "severity": "MEDIUM"
+      }
+    },
+    {
+      "@timestamp": "2026-05-12T18:17:16.663000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-40379"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-40379",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Microsoft"
+      },
+      "vulnerability": {
+        "description": "Exposure of sensitive information to an unauthorized actor in Azure Entra ID allows an unauthorized attacker to perform spoofing over a network.",
+        "description_llm": "Exposure of sensitive information to an unauthorized actor in Azure Entra ID allows an unauthorized attacker to perform spoofing over a network.",
+        "id": "CVE-2026-40379",
+        "known_exploited": false,
+        "last_modified": "2026-05-21T18:48:48.500000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-05-12T18:17:16.663000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 9.3
+        },
+        "severity": "CRITICAL"
+      }
+    },
+    {
+      "@timestamp": "2026-05-18T18:17:34.500000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-42822"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-42822",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Microsoft"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Azure Local Disconnected Operations"
+          }
+        ],
+        "description": "Improper authentication in Azure Local Disconnected Operations allows an unauthorized attacker to elevate privileges over a network.",
+        "description_llm": "Improper authentication in Azure Local Disconnected Operations allows an unauthorized attacker to elevate privileges over a network.",
+        "id": "CVE-2026-42822",
+        "known_exploited": false,
+        "last_modified": "2026-05-21T23:45:12.540000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-05-18T18:17:34.500000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 10.0
+        },
+        "severity": "CRITICAL"
+      }
+    },
+    {
+      "@timestamp": "2026-05-20T14:16:38.763000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://talosintelligence.com/vulnerability_reports/TALOS-2026-2374"
+        },
+        {
+          "tags": [],
+          "url": "https://www.talosintelligence.com/vulnerability_reports/TALOS-2026-2374"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-22554",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Cisco"
+      },
+      "vulnerability": {
+        "description": "MediaArea MediaInfoLib Channel Splitting heap-based buffer overflow vulnerability",
+        "description_llm": "MediaArea MediaInfoLib Channel Splitting heap-based buffer overflow vulnerability",
+        "id": "CVE-2026-22554",
+        "known_exploited": false,
+        "last_modified": "2026-05-21T18:16:16.243000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-05-20T14:16:38.763000+00:00",
+        "references_count": 2,
+        "score": {
+          "base": 7.8
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2026-05-20T18:16:26.393000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://advisory.splunk.com/advisories/SVD-2026-0502"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-20238",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Cisco"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Splunk AI Toolkit",
+            "version": "<=5.7.3"
+          }
+        ],
+        "description": "In Splunk AI Toolkit versions below 5.7.3, a low-privileged user that does not hold the 'admin' or 'power' roles could access confidential data that was restricted through `srchFilter` configurations on custom roles.<br><br>The app contains an `authorize.conf` configuration file with a `srchFilter` entry that modifies the built-in \u2018user\u2019 role. Because the Splunk platform combines inherited search filters with the `OR` SPL operator, the injected filter overrides more restrictive filters on child roles.",
+        "description_llm": "Splunk AI Toolkit versions below 5.7.3 allow low-privileged users to access confidential data.",
+        "id": "CVE-2026-20238",
+        "known_exploited": false,
+        "last_modified": "2026-05-21T15:00:46.010000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-05-20T18:16:26.393000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 6.5
+        },
+        "severity": "MEDIUM"
+      }
+    },
+    {
+      "@timestamp": "2026-05-20T18:16:26.520000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://advisory.splunk.com/advisories/SVD-2026-0503"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-20239",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Cisco"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Splunk Enterprise",
+            "version": "<10.2.2"
+          },
+          {
+            "product": "Splunk Enterprise",
+            "version": "<10.0.5"
+          },
+          {
+            "product": "Splunk Cloud Platform",
+            "version": "<10.3.2512.8"
+          },
+          {
+            "product": "Splunk Cloud Platform",
+            "version": "<10.2.2510.11"
+          },
+          {
+            "product": "Splunk Cloud Platform",
+            "version": "<10.1.2507.21"
+          },
+          {
+            "product": "Splunk Cloud Platform",
+            "version": "<10.0.2503.13"
+          }
+        ],
+        "description": "In Splunk Enterprise versions below 10.2.2 and 10.0.5, and Splunk Cloud Platform versions below 10.3.2512.8, 10.2.2510.11, 10.1.2507.21, and 10.0.2503.13, a user with a role that has access to the `_internal` index could view session cookies and response bodies that contain sensitive data.",
+        "description_llm": "A vulnerability in Splunk Enterprise and Splunk Cloud Platform allows users with certain roles to view sensitive data.",
+        "id": "CVE-2026-20239",
+        "known_exploited": false,
+        "last_modified": "2026-05-21T19:42:21.353000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-05-20T18:16:26.520000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 7.5
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2026-05-20T18:16:26.637000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://advisory.splunk.com/advisories/SVD-2026-0504"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-20240",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Cisco"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Splunk Enterprise",
+            "version": "<10.2.2"
+          },
+          {
+            "product": "Splunk Enterprise",
+            "version": "<10.0.5"
+          },
+          {
+            "product": "Splunk Enterprise",
+            "version": "<9.4.11"
+          },
+          {
+            "product": "Splunk Enterprise",
+            "version": "<9.3.12"
+          },
+          {
+            "product": "Splunk Cloud Platform",
+            "version": "<10.4.2603.1"
+          },
+          {
+            "product": "Splunk Cloud Platform",
+            "version": "<10.3.2512.9"
+          },
+          {
+            "product": "Splunk Cloud Platform",
+            "version": "<10.2.2510.11"
+          },
+          {
+            "product": "Splunk Cloud Platform",
+            "version": "<10.1.2507.21"
+          },
+          {
+            "product": "Splunk Cloud Platform",
+            "version": "<10.0.2503.13"
+          },
+          {
+            "product": "Splunk Cloud Platform",
+            "version": "<9.3.2411.129"
+          }
+        ],
+        "description": "In Splunk Enterprise versions below 10.2.2, 10.0.5, 9.4.11, and 9.3.12, and Splunk Cloud Platform versions below 10.4.2603.1, 10.3.2512.9, 10.2.2510.11, 10.1.2507.21, 10.0.2503.13, and 9.3.2411.129, a low-privileged user that does not hold the \u2018admin\u2019 or \u2018power\u2019 Splunk roles could cause a Denial of Service by exploiting the `coldToFrozen.sh` script in the `splunk_archiver` app to rename critical Splunk directories, making the instance non-functional.<br><br>The Denial of Service is possible because of missing input validation in the `coldToFrozen.sh` script, which accepts arbitrary file paths and renames them without restricting operations to safe directories.",
+        "description_llm": "A low-privileged user can cause a Denial of Service by exploiting missing input validation in the `coldToFrozen.sh` script, which accepts arbitrary file paths and renames them without restricting operations to safe directories. This is possible in Splunk Enterprise versions below certain thresholds and Splunk Cloud Platform versions below other thresholds.",
+        "id": "CVE-2026-20240",
+        "known_exploited": false,
+        "last_modified": "2026-05-21T19:40:59.380000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-05-20T18:16:26.637000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 6.5
+        },
+        "severity": "MEDIUM"
+      }
+    },
+    {
+      "@timestamp": "2026-05-20T21:16:18.090000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://support.hp.com/us-en/document/ish_14942099-14942126-16/hpsbpi04118"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-8631",
+        "verified": true
+      },
+      "vendor": {
+        "name": "HP"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "HP Linux Imaging and Printing Software"
+          }
+        ],
+        "description": "A potential security vulnerability has been identified in the HP Linux Imaging and Printing Software. This potential vulnerability may allow escalation of privileges and/or arbitrary code execution via an integer overflow in the hpcups processing path when handling crafted print data.",
+        "description_llm": "A potential security vulnerability has been identified in the HP Linux Imaging and Printing Software. This may allow escalation of privileges and/or arbitrary code execution via an integer overflow.",
+        "id": "CVE-2026-8631",
+        "known_exploited": false,
+        "last_modified": "2026-05-21T18:58:41.297000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-05-20T21:16:18.090000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 9.8
+        },
+        "severity": "CRITICAL"
+      }
+    },
+    {
+      "@timestamp": "2026-05-20T21:16:18.233000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://support.hp.com/us-en/document/ish_14942099-14942126-16/hpsbpi04118"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-8632",
+        "verified": true
+      },
+      "vendor": {
+        "name": "HP"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "HP Linux Imaging and Printing Software"
+          }
+        ],
+        "description": "A potential security vulnerability has been identified in the HP Linux Imaging and Printing Software. This potential vulnerability may allow escalation of privileges and/or arbitrary code execution via operating system command injection.",
+        "description_llm": "A potential security vulnerability has been identified in the HP Linux Imaging and Printing Software, allowing escalation of privileges and/or arbitrary code execution via operating system command injection.",
+        "id": "CVE-2026-8632",
+        "known_exploited": false,
+        "last_modified": "2026-05-21T18:58:59.447000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-05-20T21:16:18.233000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 7.8
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2026-05-21T09:16:29.340000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://netatalk.io/security/CVE-2026-44071"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-44071",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Fortinet"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Netatalk",
+            "version": "3.1.2"
+          },
+          {
+            "product": "Netatalk",
+            "version": "4.4.2"
+          }
+        ],
+        "description": "Netatalk 3.1.2 through 4.4.2 is compiled without FORTIFY_SOURCE, which disables built-in buffer overflow detection at runtime, potentially allowing a remote attacker to cause a minor denial of service via memory errors that would otherwise be caught and safely terminated by runtime protection.",
+        "description_llm": "Netatalk is compiled without FORTIFY_SOURCE, potentially allowing a remote attacker to cause a minor denial of service via memory errors.",
+        "id": "CVE-2026-44071",
+        "known_exploited": false,
+        "last_modified": "2026-05-21T15:20:19.040000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-05-21T09:16:29.340000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 3.7
+        },
+        "severity": "LOW"
+      }
+    },
+    {
+      "@timestamp": "2026-05-21T10:16:25.090000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://talosintelligence.com/vulnerability_reports/TALOS-2026-2371"
+        },
+        {
+          "tags": [],
+          "url": "https://www.talosintelligence.com/vulnerability_reports/TALOS-2026-2371"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-28764",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Cisco"
+      },
+      "vulnerability": {
+        "description": "MediaArea MediaInfoLib LXF element parsing heap-based buffer overflow vulnerability",
+        "description_llm": "MediaArea MediaInfoLib has a heap-based buffer overflow vulnerability in its LXF element parsing.",
+        "id": "CVE-2026-28764",
+        "known_exploited": false,
+        "last_modified": "2026-05-21T19:16:52.123000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-05-21T10:16:25.090000+00:00",
+        "references_count": 2,
+        "score": {
+          "base": 7.8
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2026-05-20T13:16:36.780000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-45498"
+        },
+        {
+          "tags": [
+            "Third Party Advisory",
+            "US Government Resource"
+          ],
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-45498"
+        }
+      ],
+      "source": {
+        "discovery_url": "https://gbhackers.com/cisa-alert-on-exploited-microsoft-defender-zero-day/",
+        "type": "org_rss",
+        "url": "https://gbhackers.com/cisa-alert-on-exploited-microsoft-defender-zero-day/",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Microsoft"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Microsoft Defender"
+          }
+        ],
+        "description": "Microsoft Defender Denial of Service Vulnerability",
+        "description_llm": "Microsoft Defender Denial of Service Vulnerability",
+        "id": "CVE-2026-45498",
+        "known_exploited": true,
+        "last_modified": "2026-05-20T19:05:46.837000+00:00",
+        "poc_available": true,
+        "poc_references": [
+          "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-45498"
+        ],
+        "published": "2026-05-20T13:16:36.780000+00:00",
+        "references_count": 2,
+        "score": {
+          "base": 4.0
+        },
+        "severity": "MEDIUM"
+      }
+    },
+    {
+      "@timestamp": "2026-05-20T17:16:20.400000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-csw-pnbsa-g8WEnuy"
+        }
+      ],
+      "source": {
+        "discovery_url": "https://thehackernews.com/2026/05/cisco-patches-cvss-100-secure-workload.html",
+        "type": "org_rss",
+        "url": "https://thehackernews.com/2026/05/cisco-patches-cvss-100-secure-workload.html",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Cisco"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Cisco Secure Workload"
+          }
+        ],
+        "description": "A vulnerability in the&nbsp;access validation of internal REST APIs of Cisco Secure Workload could allow an unauthenticated, remote attacker to access site resources with the privileges of the&nbsp;Site Admin role.\r\n\r\nThis vulnerability is due to insufficient validation and authentication when accessing REST API endpoints. An attacker could exploit this vulnerability if they are able to send a crafted API request to an affected endpoint. A successful exploit could allow the attacker to read sensitive information and make configuration changes across tenant boundaries with the privileges of the&nbsp;Site Admin user.&nbsp;",
+        "description_llm": "A vulnerability in the access validation of internal REST APIs of Cisco Secure Workload could allow an unauthenticated, remote attacker to access site resources with the privileges of the Site Admin role. This vulnerability is due to insufficient validation and authentication when accessing REST API endpoints.",
+        "id": "CVE-2026-20223",
+        "known_exploited": false,
+        "last_modified": "2026-05-20T17:30:40.450000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-05-20T17:16:20.400000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 10.0
+        },
+        "severity": "CRITICAL"
+      }
+    },
+    {
+      "@timestamp": "2026-05-20T13:16:29.173000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-41091"
+        },
+        {
+          "tags": [
+            "US Government Resource",
+            "Third Party Advisory"
+          ],
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-41091"
+        }
+      ],
+      "source": {
+        "discovery_url": "https://thehackernews.com/2026/05/microsoft-warns-of-two-actively.html",
+        "type": "org_rss",
+        "url": "https://thehackernews.com/2026/05/microsoft-warns-of-two-actively.html",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Microsoft"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Microsoft Defender"
+          }
+        ],
+        "description": "Improper link resolution before file access ('link following') in Microsoft Defender allows an authorized attacker to elevate privileges locally.",
+        "description_llm": "Improper link resolution before file access ('link following') in Microsoft Defender allows an authorized attacker to elevate privileges locally.",
+        "id": "CVE-2026-41091",
+        "known_exploited": true,
+        "last_modified": "2026-05-20T19:06:36.850000+00:00",
+        "poc_available": true,
+        "poc_references": [
+          "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-41091"
+        ],
+        "published": "2026-05-20T13:16:29.173000+00:00",
+        "references_count": 2,
+        "score": {
+          "base": 7.8
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2026-05-20T00:16:44.380000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Vendor Advisory",
+            "Mitigation"
+          ],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-45585"
+        },
+        {
+          "tags": [
+            "Exploit",
+            "Third Party Advisory"
+          ],
+          "url": "https://github.com/Nightmare-Eclipse/YellowKey"
+        }
+      ],
+      "source": {
+        "discovery_url": "https://thehackernews.com/2026/05/microsoft-releases-mitigation-for.html",
+        "type": "org_rss",
+        "url": "https://thehackernews.com/2026/05/microsoft-releases-mitigation-for.html",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Microsoft"
+      },
+      "vulnerability": {
+        "description": "Microsoft is aware of a security feature bypass vulnerability in Windows publicly referred to as &quot;YellowKey&quot;. The proof of concept for this vulnerability has been made public violating coordinated vulnerability best practices.\nWe are issuing this CVE to provide mitigation guidance that can be implemented to protect against this vulnerability until the security update is made available.",
+        "description_llm": "A security feature bypass vulnerability in Windows, publicly referred to as 'YellowKey', has been made public.",
+        "id": "CVE-2026-45585",
+        "known_exploited": false,
+        "last_modified": "2026-05-20T16:42:42.177000+00:00",
+        "poc_available": true,
+        "poc_references": [
+          "https://github.com/Nightmare-Eclipse/YellowKey"
+        ],
+        "published": "2026-05-20T00:16:44.380000+00:00",
+        "references_count": 2,
+        "score": {
+          "base": 6.8
+        },
+        "severity": "MEDIUM"
+      }
+    }
+  ],
+  "sources": {
+    "cisa_kev_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+    "community_kev_url": "https://kevin.gtfkd.com/kev",
+    "network_enabled": true,
+    "nvd_api_base": "https://services.nvd.nist.gov/rest/json/cves/2.0",
+    "rss_feeds": [
+      "https://gbhackers.com/feed/",
+      "https://www.bleepingcomputer.com/feed/",
+      "https://thehackernews.com/feeds/posts/default",
+      "https://www.securityweek.com/feed",
+      "https://advisories.ncsc.nl/rss/advisories",
+      "https://filestore.fortinet.com/fortiguard/rss/ir.xml",
+      "https://www.exploit-db.com/rss.xml",
+      "https://www.zerodayinitiative.com/rss/upcoming/",
+      "https://www.zerodayinitiative.com/rss/published/"
+    ]
+  },
+  "summary": {
+    "excluded_software": 0,
+    "kev_hits": 6,
+    "modified": 21,
+    "new": 0,
+    "nvd_modified_total": 551,
+    "nvd_published_total": 157,
+    "rss_discovered": 4,
+    "rss_hits_total": 120,
+    "total_matches": 21,
+    "vendor_skipped": 697
+  },
+  "window": {
+    "end": "2026-05-22T12:35:46+00:00",
+    "hours": 24,
+    "start": "2026-05-21T12:35:46+00:00"
+  }
+}

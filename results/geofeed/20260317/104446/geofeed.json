@@ -1,0 +1,50 @@
+{
+  "category": "geofeed",
+  "comparison": {
+    "error": null,
+    "markdown": null,
+    "mode": "latest"
+  },
+  "generated_at": "2026-03-17T09:44:46+00:00",
+  "items": [
+    {
+      "decision": "Monitor",
+      "domain": "unknown",
+      "entry_id": "placeholder",
+      "event_type": "unspecified",
+      "llm": null,
+      "published": "2026-03-17T09:44:46+00:00",
+      "risk_level": "Low",
+      "score": 0.0,
+      "signals": [],
+      "source": "geofeed_stub",
+      "status": "new",
+      "summary": "Offline mode is enabled. Set geofeed.allow_network=true to fetch real feeds.",
+      "title": "Offline placeholder geofeed item",
+      "url": "https://example.invalid/geofeed-placeholder"
+    }
+  ],
+  "sources": {
+    "network_enabled": false,
+    "rss_feeds": [
+      "https://news.usni.org/feed",
+      "https://www.maritime-executive.com/rss",
+      "https://liveuamap.com/rss"
+    ]
+  },
+  "summary": {
+    "action_required": 0,
+    "changed": 1,
+    "comparison_available": false,
+    "comparison_enabled": false,
+    "elevated_risk": 0,
+    "high_risk": 0,
+    "llm_enriched": 0,
+    "records_checked": 1
+  },
+  "window": {
+    "end": "2026-03-17T09:44:46+00:00",
+    "hours": 24,
+    "start": "2026-03-16T09:44:46+00:00"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "category": "geofeed",
+  "generated_at": "2026-03-17T10:00:44",
+  "items": [
+    {
+      "asn": "AS64500",
+      "country": "NL",
+      "notes": "Placeholder geofeed comparison output.",
+      "prefix": "203.0.113.0/24",
+      "status": "unchanged"
+    }
+  ],
+  "summary": {
+    "changed": 0,
+    "records_checked": 1
+  }
+}

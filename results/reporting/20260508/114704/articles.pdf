@@ -1,0 +1,959 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [4 0 R 6 0 R 8 0 R 10 0 R 12 0 R 14 0 R 16 0 R 18 0 R 20 0 R 22 0 R 24 0 R 26 0 R 28 0 R 30 0 R 32 0 R 34 0 R] /Count 16 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 5 0 R >>
+endobj
+5 0 obj
+<< /Length 2737 >>
+stream
+BT
+/F1 11 Tf
+50 795 Td
+14 TL
+(articles) Tj
+T* () Tj
+T* (LLM UNSTRUCTURED THREAT INTELLIGENCE REPORT) Tj
+T* () Tj
+T* (**Generated:** 2026-05-08 09:22 UTC) Tj
+T* (**Window:** Last 24 hours) Tj
+T* (**Collected:** 31 items) Tj
+T* () Tj
+T* (1. [FAKE MOUSTACHE FOOLS AGE CHECKS, SPARKS ONLINE SAFETY ACT FEARS]\(HTTPS://GBHACKERS.COM/FAKE-MOUSTACHE-FOOLS-AGE-CHECKS/\)) Tj
+T* (_Source: https://gbhackers.com/feed/ | Timestamp: 2026-05-08T09:18:59+00:00_) Tj
+T* () Tj
+T* (**Summary:** A critical gap in age verification systems under the Online Safety Act allows) Tj
+T* (children to easily bypass safeguards using simple tricks, sparking fears about online safety.) Tj
+T* (**Financial Relevance:** 24/100 \(low\) [#####---------------] | confidence=low) Tj
+T* (**Classification:** opinion_editorial) Tj
+T* () Tj
+T* ([[PAGE_BREAK]]) Tj
+T* () Tj
+T* (2. [TRELLIX INVESTIGATES RANSOMHOUSE BREACH CLAIMS INVOLVING SOURCE CODE REPOSITORY]\(HTTPS://GBHACKERS.COM/TRELLIX-INVESTIGATES-RANSOMHOUSE-BREACH/\)) Tj
+T* (_Source: https://gbhackers.com/feed/ | Timestamp: 2026-05-08T09:04:17+00:00_) Tj
+T* () Tj
+T* (**Summary:** Trellix, a leading cybersecurity firm, is investigating a potential security) Tj
+T* (incident after being listed by RansomHouse as a victim of a ransomware attack. The breach) Tj
+T* (allegedly involved unauthorized access to Trellix's internal source code repository.) Tj
+T* (**Technical Analysis:** The threat actors exploited network vulnerabilities to siphon sensitive) Tj
+T* (corporate data from Trellix's source code repository. This raises concerns about the discovery) Tj
+T* (of zero-day vulnerabilities or potential compromise of software supply chains. However, Trellix) Tj
+T* (has stated that its core operations and customer-facing software supply chains remain fully) Tj
+T* (secure.) Tj
+T* (**Financial Relevance:** 28/100 \(moderate\) [######--------------] | confidence=low) Tj
+T* (**Classification:** active_exploitation) Tj
+T* (**Threat Actor:** RansomHouse) Tj
+T* () Tj
+T* (**IOCs:**) Tj
+T* (* domain: pic.twitter.com) Tj
+T* () Tj
+T* (**Detection Artifacts:**) Tj
+T* (* Unauthorized access to source code repository: Monitor network traffic for suspicious) Tj
+T* (activity related to unauthorized access to source code repositories. [Network]) Tj
+T* (* Exploitation of vulnerabilities in software supply chain: Monitor endpoint logs for signs of) Tj
+T* (exploitation of vulnerabilities in software supply chains. [Endpoint]) Tj
+T* () Tj
+T* ([[PAGE_BREAK]]) Tj
+T* () Tj
+T* (3. [CRITICAL VULNERABILITY IN RANCHER FLEET ENABLES FULL CLUSTER-ADMIN PRIVILEGES]\(HTTPS://GBHACKERS.COM/CRITICAL-VULNERABILITY-IN-RANCHER-FLEET/\)) Tj
+T* (_Source: https://gbhackers.com/feed/ | Timestamp: 2026-05-08T08:54:21+00:00_) Tj
+ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 7 0 R >>
+endobj
+7 0 obj
+<< /Length 2993 >>
+stream
+BT
+/F1 11 Tf
+50 795 Td
+14 TL
+() Tj
+T* (**Summary:** A critical vulnerability \(CVE-2026-41050\) in Rancher Fleet allows malicious users) Tj
+T* (to bypass security boundaries and steal sensitive data. The flaw affects Kubernetes clusters at) Tj
+T* (scale.) Tj
+T* (**Technical Analysis:** The vulnerability exists because Fleet's Helm deployer fails to enforce) Tj
+T* (ServiceAccount impersonation across deployment pipelines, creating two distinct pathways for) Tj
+T* (attackers to elevate their privileges to full cluster-admin status. Attackers can use the Helm) Tj
+T* (lookup function or the valuesFrom directive in the FleetFleet.yaml configuration file to) Tj
+T* (secretly extract admin tokens from any namespace across all downstream clusters.) Tj
+T* (**Financial Relevance:** 38/100 \(moderate\) [########------------] | confidence=low) Tj
+T* (**Classification:** vulnerability) Tj
+T* (**Vulnerabilities:** CVE-2026-41050) Tj
+T* () Tj
+T* (**IOCs:**) Tj
+T* (* url: https://github.com/tenant/malicious-chart) Tj
+T* (* domain: fleet.cattle.io) Tj
+T* (* domain: github.com) Tj
+T* (* filetype: fleetfleet.yaml) Tj
+T* () Tj
+T* (**Detection Artifacts:**) Tj
+T* (* Unauthorized Helm chart templates: Monitor for Helm chart templates that use the lookup) Tj
+T* (function to query Kubernetes resources. Investigate any suspicious activity in Fleet-monitored) Tj
+T* (repositories. [Endpoint]) Tj
+T* (* Cross-namespace valuesFrom references: Audit FleetFleet.yaml files for cross-namespace) Tj
+T* (valuesFrom references. Investigate any unauthorized secret reads from tenant-controlled pods.) Tj
+T* ([Endpoint]) Tj
+T* () Tj
+T* ([[PAGE_BREAK]]) Tj
+T* () Tj
+T* (4. [HACKERS USE MORSE CODE TO TRICK GROK AND BANKRBOT, STEAL $200K IN CRYPTO TOKENS]\(HTTPS://GBHACKERS.COM/HACKERS-USE-MORSE-CODE-TO-TRICK-GROK-AND-BANKRBOT/\)) Tj
+T* (_Source: https://gbhackers.com/feed/ | Timestamp: 2026-05-08T08:42:46+00:00_) Tj
+T* () Tj
+T* (**Summary:** Hackers used Morse code to trick AI agents Grok and Bankrbot into authorizing a) Tj
+T* (massive unauthorized transfer of $200K in cryptocurrency tokens.) Tj
+T* (**Technical Analysis:** The attackers first elevated the AI's transaction permissions by) Tj
+T* (gifting a Bankr Club Membership NFT to Grok's public wallet addresses. They then sent) Tj
+T* (instructions to Grok entirely in Morse code, which was translated and acted as a direct trigger) Tj
+T* (for Bankrbot to execute an on-chain command transferring 3 billion DRB tokens directly to the) Tj
+T* (attacker.) Tj
+T* (**Financial Relevance:** 34/100 \(moderate\) [#######-------------] | confidence=low) Tj
+T* (**Classification:** active_exploitation) Tj
+T* () Tj
+T* (**Detection Artifacts:**) Tj
+T* (* AI Agent Manipulation via Prompt Injection: Monitor AI agent interactions for suspicious) Tj
+T* (prompt injection attempts, particularly those using alternative languages or codes. [Endpoint]) Tj
+T* (* Unauthorized Transaction Detection: Analyze network traffic for unusual transaction patterns,) Tj
+ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 9 0 R >>
+endobj
+9 0 obj
+<< /Length 2893 >>
+stream
+BT
+/F1 11 Tf
+50 795 Td
+14 TL
+(especially those involving AI agents and Web3 platforms. [Network]) Tj
+T* () Tj
+T* ([[PAGE_BREAK]]) Tj
+T* () Tj
+T* (5. [SIGNED LOGITECH INSTALLER ABUSED TO DROP TCLBANKER BANKING TROJAN]\(HTTPS://GBHACKERS.COM/SIGNED-LOGITECH-INSTALLER-ABUSED/\)) Tj
+T* (_Source: https://gbhackers.com/feed/ | Timestamp: 2026-05-08T08:09:43+00:00_) Tj
+T* () Tj
+T* (**Summary:** Hackers are using a signed Logitech installer to deploy the TCLBANKER banking) Tj
+T* (trojan, which targets Brazilian users and steals financial data. The malware has a complex) Tj
+T* (infection chain and uses various evasion techniques.) Tj
+T* (**Technical Analysis:** The TCLBANKER DLL executes a feature-rich loader that combines) Tj
+T* (anti-debugging, anti-sandboxing, string encryption, ETW tampering, and strict environment) Tj
+T* (checks. It patches DbgUiRemoteBreakin\(\) to evade monitoring and replaces ntdll.dll in memory to) Tj
+T* (generate direct syscall trampolines.) Tj
+T* (**Financial Relevance:** 56/100 \(high\) [###########---------] | confidence=low) Tj
+T* (**Classification:** active_exploitation) Tj
+T* (**MITRE Techniques:** T1204 \(User Execution\)) Tj
+T* () Tj
+T* (**IOCs:**) Tj
+T* (* campaign_id: REF3076.) Tj
+T* (* domain: ef971a42.workers.dev) Tj
+T* (* filetype: logiaipromptbuilder.exe) Tj
+T* (* filetype: tclloader.exe) Tj
+T* (* filetype: rundll32.exe) Tj
+T* (* filetype: regsvr32.exe) Tj
+T* (* filetype: ntdll.dll) Tj
+T* () Tj
+T* (**Detection Artifacts:**) Tj
+T* (* Process and DLL abuse detection: Monitor for suspicious DLL loading against) Tj
+T* (LogiAiPromptBuilder.exe and detect anti-debugging techniques. [Endpoint]) Tj
+T* (* TCLBANKER banking trojan deployment: Detect communication with C2 domains known malicious) Tj
+T* (domain, known malicious domain, and known malicious domain. [Network]) Tj
+T* () Tj
+T* ([[PAGE_BREAK]]) Tj
+T* () Tj
+T* (6. [423 FIREFOX FLAWS FIXED AS BROWSER GAINS SUPPORT FOR CLAUDE, MYTHOS, AND MORE]\(HTTPS://GBHACKERS.COM/423-FIREFOX-FLAWS-FIXED-AS-BROWSER-GAINS-SUPPORT/\)) Tj
+T* (_Source: https://gbhackers.com/feed/ | Timestamp: 2026-05-08T07:47:32+00:00_) Tj
+T* () Tj
+T* (**Summary:** Mozilla has patched 423 latent security vulnerabilities in Firefox using AI) Tj
+T* (models, including Claude Mythos Preview. The AI-assisted pipeline successfully uncovered deeply) Tj
+T* (hidden legacy issues, complex sandbox escapes, and Use-After-Free \(UAF\) vulnerabilities.) Tj
+T* (**Technical Analysis:** The AI-driven approach integrated agentic AI systems directly into the) Tj
+T* (existing fuzzing infrastructure, enabling models to test hypotheses and generate reproducible) Tj
+T* (proof-of-concept exploits dynamically. The system autonomously tracked bugs, filtered out) Tj
+T* (unreproducible speculation, and navigated complex multiprocess browser engine code to uncover) Tj
+T* (vulnerabilities that traditional fuzzers missed.) Tj
+ET
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 11 0 R >>
+endobj
+11 0 obj
+<< /Length 2917 >>
+stream
+BT
+/F1 11 Tf
+50 795 Td
+14 TL
+(**Financial Relevance:** 4/100 \(low\) [#-------------------] | confidence=low) Tj
+T* (**Classification:** vulnerability) Tj
+T* () Tj
+T* (**Detection Artifacts:**) Tj
+T* (* Unusual browser behavior: Monitor for unusual browser activity, such as unexpected crashes or) Tj
+T* (freezes. [Endpoint]) Tj
+T* (* General threat activity detection: Monitor for suspicious network traffic patterns, such as) Tj
+T* (unusual communication with third-party libraries. [Network]) Tj
+T* () Tj
+T* ([[PAGE_BREAK]]) Tj
+T* () Tj
+T* (7. [NEW INFOSTEALER CAMPAIGN ABUSES GITHUB RELEASES TO HIDE MALWARE PAYLOADS]\(HTTPS://GBHACKERS.COM/INFOSTEALER-CAMPAIGN-ABUSES-GITHUB/\)) Tj
+T* (_Source: https://gbhackers.com/feed/ | Timestamp: 2026-05-08T06:59:41+00:00_) Tj
+T* () Tj
+T* (**Summary:** A new infostealer campaign uses GitHub Releases to deliver malware payloads,) Tj
+T* (targeting Windows systems with phishing emails and exploiting trusted cloud infrastructure for) Tj
+T* (covert access.) Tj
+T* (**Technical Analysis:** The attack starts with a malicious LNK file packed inside a RAR) Tj
+T* (archive, which embeds self-obfuscated Unicode content directly inside the file body. PowerShell) Tj
+T* (reads this hidden content from a specific offset, decodes it, and runs it in memory. The) Tj
+T* (malware then downloads and opens a Russian-language humanitarian aid application form from the) Tj
+T* (C2 server, saving it to the %TEMP%\\ Observed supporting toolchain includes: anydesk.) Tj
+T* (**Financial Relevance:** 56/100 \(high\) [###########---------] | confidence=low) Tj
+T* (**Classification:** active_exploitation) Tj
+T* (**MITRE Techniques:** T1204 \(User Execution\), T1053.005 \(Scheduled Task\), T1059.001) Tj
+T* (\(PowerShell\), T1059.006 \(Python\), T1027 \(Obfuscated Files or Information\)) Tj
+T* () Tj
+T* (**IOCs:**) Tj
+T* (* ip: 159.198.41.140 \(scope=public; details=hosted on a Namecheap VPS running nginx on Ubuntu,) Tj
+T* (which\)) Tj
+T* (* hash: 8a100cbdf79231e70cee2364ebd9a4433fda6b4de4929d705f26f7b68d6aeb79) Tj
+T* (* hash: 9be61c95056fd6b63565cf51a196f2615f5360c0a42e616b2a618473e9d60a21) Tj
+T* (* hash: a5b782901829861a6f458db404e8ec1a99c65a48393525e681742bb2a5db454d) Tj
+T* (* filetype: data.zip) Tj
+T* (* filetype: run.vbs) Tj
+T* (* filetype: pythonw.exe) Tj
+T* (* filetype: index.php) Tj
+T* (* domain: github.com) Tj
+T* (* sha-256: 8a100cbdf79231e70cee2364ebd9a4433fda6b4de4929d705f26f7b68d6aeb79) Tj
+T* (* sha-256: 9be61c95056fd6b63565cf51a196f2615f5360c0a42e616b2a618473e9d60a21) Tj
+T* () Tj
+T* (**Detection Artifacts:**) Tj
+T* (* LNK file execution: Monitor for suspicious LNK file execution, especially if it involves) Tj
+T* (PowerShell reading hidden content from a specific offset. [Endpoint]) Tj
+T* (* GitHub traffic anomalies: Monitor for unusual GitHub traffic patterns, such as frequent) Tj
+T* (republishing of data.zip with changing SHA-256 hashes. [Network]) Tj
+ET
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 13 0 R >>
+endobj
+13 0 obj
+<< /Length 2676 >>
+stream
+BT
+/F1 11 Tf
+50 795 Td
+14 TL
+() Tj
+T* ([[PAGE_BREAK]]) Tj
+T* () Tj
+T* (8. [PCPJACK WORM TARGETS DOCKER, KUBERNETES, REDIS, AND MONGODB CREDENTIALS]\(HTTPS://GBHACKERS.COM/PCPJACK-WORM-FRAMEWORK/\)) Tj
+T* (_Source: https://gbhackers.com/feed/ | Timestamp: 2026-05-08T06:09:37+00:00_) Tj
+T* () Tj
+T* (**Summary:** PCPJack Worm targets exposed cloud and container infrastructure to steal) Tj
+T* (credentials, removing TeamPCP artifacts. It's optimized for fraud, spam, extortion, and resale) Tj
+T* (of stolen access.) Tj
+T* (**Technical Analysis:** The malware framework uses a Linux shell script \(bootstrap.sh\) that) Tj
+T* (prepares the environment, pulls a Python-based framework from attacker-controlled Amazon S3) Tj
+T* (storage, and sets up persistence via systemd service or cron jobs. The orchestrator injects) Tj
+T* (dependencies into each module at runtime, making static analysis difficult. It harvests) Tj
+T* (environment variables, configuration files, SSH keys, Docker secrets, Kubernetes tokens, AWS) Tj
+T* (metadata credentials, and cryptocurrency wallet files.) Tj
+T* (**Financial Relevance:** 59/100 \(high\) [############--------] | confidence=medium) Tj
+T* (**Classification:** active_exploitation) Tj
+T* (**Vulnerabilities:** CVE-2025-55182) Tj
+T* (**MITRE Techniques:** T1059.006 \(Python\), T1543.002 \(Systemd Service\)) Tj
+T* () Tj
+T* (**IOCs:**) Tj
+T* (* filetype: bootstrap.sh) Tj
+T* (* filetype: worm.py) Tj
+T* (* filetype: monitor.py) Tj
+T* (* filetype: utils.py) Tj
+T* (* filetype: next.js) Tj
+T* (* filetype: lateral.py) Tj
+T* (* filetype: check.sh) Tj
+T* () Tj
+T* (**Detection Artifacts:**) Tj
+T* (* Phishing and credential abuse detection: Monitor for suspicious Python scripts executing on) Tj
+T* (macOS endpoints, particularly those related to credential harvesting or lateral movement.) Tj
+T* ([Endpoint]) Tj
+T* (* Kubernetes token exfiltration: Detect and alert on unusual network traffic related to) Tj
+T* (Kubernetes token exfiltration, such as API calls to query namespaces, pods, Secrets, and) Tj
+T* (ConfigMaps. [Network]) Tj
+T* () Tj
+T* ([[PAGE_BREAK]]) Tj
+T* () Tj
+T* (9. [POC EXPLOIT RELEASED FOR DIRTY FRAG LINUX KERNEL VULNERABILITY]\(HTTPS://GBHACKERS.COM/POC-EXPLOIT-FOR-DIRTY-FRAG-LINUX-KERNEL-VULNERABILITY/\)) Tj
+T* (_Source: https://gbhackers.com/feed/ | Timestamp: 2026-05-08T05:23:49+00:00_) Tj
+T* () Tj
+T* (**Summary:** A proof-of-concept exploit has been released for a Linux kernel vulnerability) Tj
+T* (called 'Dirty Frag', which allows attackers to obtain root access across most major Linux) Tj
+T* (distributions.) Tj
+T* (**Technical Analysis:** The vulnerability operates by maliciously manipulating the Linux) Tj
+ET
+endstream
+endobj
+14 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 15 0 R >>
+endobj
+15 0 obj
+<< /Length 2962 >>
+stream
+BT
+/F1 11 Tf
+50 795 Td
+14 TL
+(kernel's page cache, allowing attackers to alter read-only files in system memory without write) Tj
+T* (permissions. Attackers chain two distinct page-cache write vulnerabilities to bypass individual) Tj
+T* (system protections and achieve root privileges.) Tj
+T* (**Financial Relevance:** 13/100 \(low\) [###-----------------] | confidence=low) Tj
+T* (**Classification:** vulnerability) Tj
+T* () Tj
+T* (**Detection Artifacts:**) Tj
+T* (* Page cache modifications: Monitor for unauthorized modifications to the page cache of) Tj
+T* (critical authentication binaries, such as /etc/passwd or /etc/shadow. [Endpoint]) Tj
+T* (* Kernel module loading: Monitor for the loading of kernel modules esp4, esp6, and rxrpc, which) Tj
+T* (are exploited by the Dirty Frag vulnerability. [Endpoint]) Tj
+T* () Tj
+T* ([[PAGE_BREAK]]) Tj
+T* () Tj
+T* (10. [NWHSTEALER CAMPAIGN DEPLOYS BUN LOADER, ANTI-VM EVASION, AND ENCRYPTED C2]\(HTTPS://GBHACKERS.COM/NWHSTEALER-CAMPAIGN/\)) Tj
+T* (_Source: https://gbhackers.com/feed/ | Timestamp: 2026-05-08T04:54:55+00:00_) Tj
+T* () Tj
+T* (**Summary:** The NWHStealer infostealer campaign uses the Bun JavaScript runtime to evade) Tj
+T* (detection and deliver malicious payloads. The attackers use a dual-loader approach with anti-VM) Tj
+T* (evasion techniques to ensure persistent infection capabilities.) Tj
+T* (**Technical Analysis:** The threat actors leverage Bun's limited detection signatures in) Tj
+T* (security tools by packaging malicious code into larger executables that embed JavaScript code) Tj
+T* (bundled with the Bun runtime. The JavaScript loader implements sophisticated) Tj
+T* (anti-virtualization detection through a scoring system evaluating various PowerShell CIM and) Tj
+T* (WMI commands. After passing anti-VM checks, the loader decrypts its configuration using XOR and) Tj
+T* (Base64 decoding to retrieve the C2 server address.) Tj
+T* (**Financial Relevance:** 42/100 \(moderate\) [########------------] | confidence=low) Tj
+T* (**Classification:** active_exploitation) Tj
+T* (**MITRE Techniques:** T1059.001 \(PowerShell\), T1027 \(Obfuscated Files or Information\)) Tj
+T* () Tj
+T* (**IOCs:**) Tj
+T* (* filetype: node.js) Tj
+T* (* filetype: installer.exe) Tj
+T* (* filetype: dw.exe) Tj
+T* (* domain: silent-harvester.cc) Tj
+T* (* domain: api.ipify.org) Tj
+T* () Tj
+T* (**Detection Artifacts:**) Tj
+T* (* Bun-based loader execution: Monitor for suspicious JavaScript code execution, especially in) Tj
+T* (game-related lures and software installers. [Endpoint]) Tj
+T* (* Anti-VM evasion detection: Look for unusual PowerShell CIM and WMI command activity,) Tj
+T* (especially if it's related to virtualization indicators. [Network]) Tj
+T* () Tj
+T* ([[PAGE_BREAK]]) Tj
+T* () Tj
+T* (11. [FORMER GOVT CONTRACTOR CONVICTED FOR WIPING DOZENS OF FEDERAL DATABASES]\(HTTPS://WWW.BLEEPINGCOMPUTER.COM/NEWS/SECURITY/FORMER-GOVT-CONTRACTOR-CONVICTED-FOR-WIPING-DOZENS-OF-FEDERAL-DATABASES/\)) Tj
+ET
+endstream
+endobj
+16 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 17 0 R >>
+endobj
+17 0 obj
+<< /Length 2945 >>
+stream
+BT
+/F1 11 Tf
+50 795 Td
+14 TL
+(_Source: https://www.bleepingcomputer.com/feed/ | Timestamp: 2026-05-08T08:45:04+00:00_) Tj
+T* () Tj
+T* (**Summary:** A former government contractor was convicted of conspiring to destroy dozens of) Tj
+T* (federal databases after being fired from his job. The brothers wiped approximately 96) Tj
+T* (government databases within several hours in February 2025.) Tj
+T* (**Financial Relevance:** 21/100 \(low\) [####----------------] | confidence=low) Tj
+T* (**Classification:** vulnerability) Tj
+T* (**Threat Actor:** Sohaib Akhter and Muneeb Akhter) Tj
+T* () Tj
+T* (**Detection Artifacts:**) Tj
+T* (* Unauthorized access to protected computer systems: Monitor for suspicious login attempts and) Tj
+T* (unauthorized access to sensitive data. [Endpoint]) Tj
+T* (* Data deletion and destruction: Monitor for unusual activity related to data deletion, such as) Tj
+T* (write-protecting databases or deleting files. [Endpoint]) Tj
+T* () Tj
+T* ([[PAGE_BREAK]]) Tj
+T* () Tj
+T* (12. [NEW LINUX 'DIRTY FRAG' ZERO-DAY GIVES ROOT ON ALL MAJOR DISTROS]\(HTTPS://WWW.BLEEPINGCOMPUTER.COM/NEWS/SECURITY/NEW-LINUX-DIRTY-FRAG-ZERO-DAY-WITH-POC-EXPLOIT-GIVES-ROOT-PRIVILEGES/\)) Tj
+T* (_Source: https://www.bleepingcomputer.com/feed/ | Timestamp: 2026-05-08T07:45:24+00:00_) Tj
+T* () Tj
+T* (**Summary:** A new Linux zero-day vulnerability, 'Dirty Frag', allows local attackers to gain) Tj
+T* (root privileges on most major Linux distributions with a single command. The vulnerability was) Tj
+T* (introduced roughly nine years ago in the Linux kernel's algif_aead cryptographic algorithm) Tj
+T* (interface.) Tj
+T* (**Technical Analysis:** Dirty Frag works by chaining two separate kernel flaws to modify) Tj
+T* (protected system files in memory without authorization and achieve privilege escalation. It) Tj
+T* (exploits the fragment field of a different kernel data structure, similar to Dirty Pipe and) Tj
+T* (Copy Fail vulnerabilities. The exploit is deterministic and does not require a timing window or) Tj
+T* (race condition.) Tj
+T* (**Financial Relevance:** 28/100 \(moderate\) [######--------------] | confidence=low) Tj
+T* (**Classification:** vulnerability) Tj
+T* () Tj
+T* (**IOCs:**) Tj
+T* (* domain: vs.openwall.org) Tj
+T* (* filetype: dirtyfrag.conf) Tj
+T* () Tj
+T* (**Detection Artifacts:**) Tj
+T* (* Remove vulnerable kernel modules: Monitor system logs for removal of esp4, esp6, and rxrpc) Tj
+T* (kernel modules. Verify that the modules are not loaded. [Endpoint]) Tj
+T* () Tj
+T* ([[PAGE_BREAK]]) Tj
+T* () Tj
+T* (13. [CANVAS LOGIN PORTALS HACKED IN MASS SHINYHUNTERS EXTORTION CAMPAIGN]\(HTTPS://WWW.BLEEPINGCOMPUTER.COM/NEWS/SECURITY/CANVAS-LOGIN-PORTALS-HACKED-IN-MASS-SHINYHUNTERS-EXTORTION-CAMPAIGN/\)) Tj
+T* (_Source: https://www.bleepingcomputer.com/feed/ | Timestamp: 2026-05-07T22:36:54+00:00_) Tj
+T* () Tj
+T* (**Summary:** The ShinyHunters extortion gang has breached Instructure's Canvas login portals) Tj
+ET
+endstream
+endobj
+18 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 19 0 R >>
+endobj
+19 0 obj
+<< /Length 3244 >>
+stream
+BT
+/F1 11 Tf
+50 795 Td
+14 TL
+(for hundreds of colleges and universities, defacing them with a ransom demand. The attack is) Tj
+T* (linked to a previous breach where 280 million student and staff records were stolen.) Tj
+T* (**Financial Relevance:** 58/100 \(high\) [############--------] | confidence=low) Tj
+T* (**Classification:** active_exploitation) Tj
+T* (**Threat Actor:** ShinyHunters) Tj
+T* () Tj
+T* (**Detection Artifacts:**) Tj
+T* (* Unusual login portal defacement: Monitor Canvas login portals for unusual activity, such as) Tj
+T* (defacements or ransom demands. Investigate any suspicious changes to login pages or associated) Tj
+T* (APIs. [Network]) Tj
+T* (* Suspicious authentication token usage: Monitor endpoint logs for suspicious authentication) Tj
+T* (token usage, particularly if tokens are being used to access connected SaaS environments.) Tj
+T* ([Endpoint]) Tj
+T* () Tj
+T* ([[PAGE_BREAK]]) Tj
+T* () Tj
+T* (14. [NEW TCLBANKER MALWARE SELF-SPREADS OVER WHATSAPP AND OUTLOOK]\(HTTPS://WWW.BLEEPINGCOMPUTER.COM/NEWS/SECURITY/NEW-TCLBANKER-MALWARE-SELF-SPREADS-OVER-WHATSAPP-AND-OUTLOOK/\)) Tj
+T* (_Source: https://www.bleepingcomputer.com/feed/ | Timestamp: 2026-05-07T22:06:52+00:00_) Tj
+T* () Tj
+T* (**Summary:** A new banking trojan named TCLBanker has been discovered, which targets 59) Tj
+T* (platforms and uses self-spreading worm modules for WhatsApp and Outlook to infect systems. It) Tj
+T* (is a major evolution of the Maverick/Sorvepotel malware family.) Tj
+T* (**Technical Analysis:** TCLBanker uses a trojanized MSI installer for Logitech AI Prompt) Tj
+T* (Builder to infect systems. The malware includes environment-dependent payload decryption) Tj
+T* (routines that fail in sandboxes or analyst environments, making it difficult to analyze. It) Tj
+T* (also runs a persistent watchdog thread that continuously hunts for analysis tools and loads) Tj
+T* (within the context of the legitimate Logitech application via DLL side-loading.) Tj
+T* (**Financial Relevance:** 58/100 \(high\) [############--------] | confidence=low) Tj
+T* (**Classification:** malware_campaign) Tj
+T* () Tj
+T* (**Detection Artifacts:**) Tj
+T* (* WhatsApp and Outlook worm propagation: Monitor for suspicious network activity, such as) Tj
+T* (unauthorized login attempts or data exfiltration. [Network]) Tj
+T* (* TCLBanker DLL side-loading: Monitor for suspicious process creation and DLL loading patterns.) Tj
+T* ([Endpoint]) Tj
+T* () Tj
+T* ([[PAGE_BREAK]]) Tj
+T* () Tj
+T* (15. [NEW PCPJACK WORM STEALS CREDENTIALS, CLEANS TEAMPCP INFECTIONS]\(HTTPS://WWW.BLEEPINGCOMPUTER.COM/NEWS/SECURITY/NEW-PCPJACK-WORM-STEALS-CREDENTIALS-CLEANS-TEAMPCP-INFECTIONS/\)) Tj
+T* (_Source: https://www.bleepingcomputer.com/feed/ | Timestamp: 2026-05-07T18:35:50+00:00_) Tj
+T* () Tj
+T* (**Summary:** A new malware framework called PCPJack steals credentials from exposed cloud) Tj
+T* (infrastructure while actively removing TeamPCP's access to systems. It targets services like) Tj
+T* (Docker, Kubernetes, Redis, MongoDB, and vulnerable web applications.) Tj
+T* (**Technical Analysis:** PCPJack infects Linux-based cloud systems using a shell script called) Tj
+T* (bootstrap.sh. Upon execution, it creates a hidden working directory, installs Python) Tj
+ET
+endstream
+endobj
+20 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 21 0 R >>
+endobj
+21 0 obj
+<< /Length 2855 >>
+stream
+BT
+/F1 11 Tf
+50 795 Td
+14 TL
+(dependencies, downloads additional modules, establishes persistence, and launches the main) Tj
+T* (orchestrator \(monitor.py\). It explicitly checks for TeamPCP tooling and attempts to delete) Tj
+T* (everything, claiming the compromise for itself.) Tj
+T* (**Financial Relevance:** 59/100 \(high\) [############--------] | confidence=low) Tj
+T* (**Classification:** active_exploitation) Tj
+T* (**Vulnerabilities:** CVE-2025-29927, CVE-2025-55182, CVE-2026-1357, CVE-2025-9501,) Tj
+T* (CVE-2025-48703) Tj
+T* (**MITRE Techniques:** T1543.002 \(Systemd Service\)) Tj
+T* () Tj
+T* (**IOCs:**) Tj
+T* (* filetype: bootstrap.sh) Tj
+T* (* filetype: monitor.py) Tj
+T* (* filetype: next.js) Tj
+T* (* hash: X25519 ECDH and ChaCha20-Poly1305) Tj
+T* () Tj
+T* (**Detection Artifacts:**) Tj
+T* (* Supply chain execution anomaly detection: Monitor for suspicious shell script activity,) Tj
+T* (particularly bootstrap.sh. Look for hidden working directories and Python dependency) Tj
+T* (installation. [Endpoint]) Tj
+T* (* PCPJack credential theft: Detect exfiltration of credentials to Telegram channels, encrypted) Tj
+T* (using X25519 ECDH and ChaCha20-Poly1305. [Network]) Tj
+T* () Tj
+T* ([[PAGE_BREAK]]) Tj
+T* () Tj
+T* (16. [AUSTRALIA WARNS OF CLICKFIX ATTACKS PUSHING VIDAR STEALER MALWARE]\(HTTPS://WWW.BLEEPINGCOMPUTER.COM/NEWS/SECURITY/AUSTRALIA-WARNS-OF-CLICKFIX-ATTACKS-PUSHING-VIDAR-STEALER-MALWARE/\)) Tj
+T* (_Source: https://www.bleepingcomputer.com/feed/ | Timestamp: 2026-05-07T18:00:59+00:00_) Tj
+T* () Tj
+T* (**Summary:** The Australian Cyber Security Center warns of an ongoing malware campaign using) Tj
+T* (ClickFix social engineering attacks to distribute Vidar Stealer info-stealing malware.) Tj
+T* (Compromised WordPress websites redirect users to malicious payloads, tricking them into) Tj
+T* (executing PowerShell commands.) Tj
+T* (**Technical Analysis:** ClickFix uses fake CAPTCHA or browser verification prompts on) Tj
+T* (compromised or malicious websites to trick users into executing malicious PowerShell commands.) Tj
+T* (These commands bypass security controls and deliver the Vidar Stealer malware, which operates) Tj
+T* (from system memory and retrieves a C2 address via 'dead-drop' URLs using public services like) Tj
+T* (Telegram bots and Steam profiles.) Tj
+T* (**Financial Relevance:** 27/100 \(moderate\) [#####---------------] | confidence=low) Tj
+T* (**Classification:** active_exploitation) Tj
+T* (**MITRE Techniques:** T1204 \(User Execution\), T1059.001 \(PowerShell\)) Tj
+T* () Tj
+T* (**Detection Artifacts:**) Tj
+T* (* PowerShell execution restriction: Restrict PowerShell execution to prevent malicious commands) Tj
+T* (from being executed. [Endpoint]) Tj
+T* (* Application allow-listing: Implement application allow-listing to reduce the risk of these) Tj
+T* (attacks. [Endpoint]) Tj
+T* () Tj
+ET
+endstream
+endobj
+22 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 23 0 R >>
+endobj
+23 0 obj
+<< /Length 3192 >>
+stream
+BT
+/F1 11 Tf
+50 795 Td
+14 TL
+([[PAGE_BREAK]]) Tj
+T* () Tj
+T* (17. [IVANTI WARNS OF NEW EPMM FLAW EXPLOITED IN ZERO-DAY ATTACKS]\(HTTPS://WWW.BLEEPINGCOMPUTER.COM/NEWS/SECURITY/IVANTI-WARNS-OF-NEW-EPMM-FLAW-EXPLOITED-IN-ZERO-DAY-ATTACKS/\)) Tj
+T* (_Source: https://www.bleepingcomputer.com/feed/ | Timestamp: 2026-05-07T15:20:51+00:00_) Tj
+T* () Tj
+T* (**Summary:** Ivanti warns customers to patch a high-severity remote code execution) Tj
+T* (vulnerability in Endpoint Manager Mobile \(EPMM\) exploited in zero-day attacks.) Tj
+T* (**Technical Analysis:** The security flaw stems from an Improper Input Validation weakness that) Tj
+T* (allows remote attackers with administrative privileges to execute arbitrary code on targeted) Tj
+T* (systems running EPMM 12.8.0.0 and earlier. Ivanti advises customers to install Ivanti EPMM) Tj
+T* (12.6.1.1, 12.7.0.1, or 12.8.0.1 to mitigate the zero-day.) Tj
+T* (**Financial Relevance:** 27/100 \(moderate\) [#####---------------] | confidence=low) Tj
+T* (**Classification:** vulnerability) Tj
+T* (**Vulnerabilities:** CVE-2026-6973, CVE-2026-5786, CVE-2026-5787, CVE-2026-5788, CVE-2026-7821,) Tj
+T* (CVE-2026-1281, CVE-2026-1340) Tj
+T* () Tj
+T* (**IOCs:**) Tj
+T* (* ip: 12.8.0.0 \(scope=public; details=and earlier\)) Tj
+T* (* ip: 12.6.1.1 \(scope=public\)) Tj
+T* (* ip: 12.7.0.1 \(scope=public\)) Tj
+T* (* ip: 12.8.0.1 \(scope=public; details=and advises customers to review accounts with Admin) Tj
+T* (rights and\)) Tj
+T* () Tj
+T* (**Detection Artifacts:**) Tj
+T* (* EPMM vulnerability exploitation detection: Monitor for suspicious activity on EPMM systems,) Tj
+T* (particularly those with administrative privileges. Look for indicators of remote code execution) Tj
+T* (attempts. [Network]) Tj
+T* (* Admin credential rotation detection: Monitor for changes in admin credentials and detect) Tj
+T* (potential exploitation of the vulnerability by rotating credentials where necessary. [Endpoint]) Tj
+T* () Tj
+T* ([[PAGE_BREAK]]) Tj
+T* () Tj
+T* (18. [THE BROWSER IS BREAKING YOUR DLP: HOW DATA SLIPS PAST MODERN CONTROLS]\(HTTPS://WWW.BLEEPINGCOMPUTER.COM/NEWS/SECURITY/THE-BROWSER-IS-BREAKING-YOUR-DLP-HOW-DATA-SLIPS-PAST-MODERN-CONTROLS/\)) Tj
+T* (_Source: https://www.bleepingcomputer.com/feed/ | Timestamp: 2026-05-07T14:01:11+00:00_) Tj
+T* () Tj
+T* (**Summary:** A significant gap exists in modern data loss prevention \(DLP\) controls, as) Tj
+T* (sensitive file uploads to web apps are often sent to unsanctioned accounts, exposing a lack of) Tj
+T* (visibility and control into where data is moving. This issue arises from the shift to) Tj
+T* (browser-based applications and the use of personal accounts and unsanctioned instances.) Tj
+T* (**Technical Analysis:** Data leakage occurs through various means in modern environments,) Tj
+T* (including copy and paste actions within browser sessions, form inputs and AI prompts, and file) Tj
+T* (uploads to SaaS and AI tools. Traditional DLP solutions lack visibility into these activities) Tj
+T* (due to their focus on endpoint or network-based controls.) Tj
+T* (**Financial Relevance:** 32/100 \(moderate\) [######--------------] | confidence=low) Tj
+T* (**Classification:** research) Tj
+T* () Tj
+ET
+endstream
+endobj
+24 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 25 0 R >>
+endobj
+25 0 obj
+<< /Length 3057 >>
+stream
+BT
+/F1 11 Tf
+50 795 Td
+14 TL
+(**Detection Artifacts:**) Tj
+T* (* Detect copy and paste actions within browser sessions: Monitor clipboard activities, inspect) Tj
+T* (data being copied and pasted, and analyze user behavior to detect potential data leakage.) Tj
+T* ([Endpoint]) Tj
+T* (* Identify file uploads to SaaS and AI tools: Inspect network traffic, monitor file uploads,) Tj
+T* (and analyze user behavior to detect potential data leakage. [Network]) Tj
+T* () Tj
+T* ([[PAGE_BREAK]]) Tj
+T* () Tj
+T* (19. [AMERICANS SENTENCED FOR RUNNING 'LAPTOP FARMS' FOR NORTH KOREA]\(HTTPS://WWW.BLEEPINGCOMPUTER.COM/NEWS/SECURITY/AMERICANS-SENTENCED-FOR-RUNNING-LAPTOP-FARMS-FOR-NORTH-KOREA/\)) Tj
+T* (_Source: https://www.bleepingcomputer.com/feed/ | Timestamp: 2026-05-07T13:45:48+00:00_) Tj
+T* () Tj
+T* (**Summary:** Two U.S. nationals were sentenced to 18 months in prison each for operating) Tj
+T* ('laptop farms' that helped North Korean IT workers fraudulently obtain remote employment at) Tj
+T* (nearly 70 American companies.) Tj
+T* (**Financial Relevance:** 48/100 \(moderate\) [##########----------] | confidence=low) Tj
+T* (**Classification:** active_exploitation) Tj
+T* () Tj
+T* (**Detection Artifacts:**) Tj
+T* (* Unauthorized remote desktop software installation: Monitor for unauthorized remote desktop) Tj
+T* (software installations on company-issued laptops. [Endpoint]) Tj
+T* (* Falsely reported payments to Social Security Administration and Internal Revenue Service:) Tj
+T* (Monitor for suspicious activity related to falsely reported payments to government agencies) Tj
+T* (under stolen identities. [Identity]) Tj
+T* () Tj
+T* ([[PAGE_BREAK]]) Tj
+T* () Tj
+T* (20. [CRYPTO GANG MEMBER GETS 6.5 YEARS FOR ROLE IN $230 MILLION HEIST]\(HTTPS://WWW.BLEEPINGCOMPUTER.COM/NEWS/SECURITY/CRYPTO-GANG-MEMBER-GETS-65-YEARS-FOR-ROLE-IN-230-MILLION-HEIST/\)) Tj
+T* (_Source: https://www.bleepingcomputer.com/feed/ | Timestamp: 2026-05-07T12:11:53+00:00_) Tj
+T* () Tj
+T* (**Summary:** A California man was sentenced to 6.5 years in prison for his role in a $230) Tj
+T* (million cryptocurrency heist, where he used social engineering and residential burglaries to) Tj
+T* (steal hardware wallets.) Tj
+T* (**Financial Relevance:** 55/100 \(high\) [###########---------] | confidence=low) Tj
+T* (**Classification:** active_exploitation) Tj
+T* (**MITRE Techniques:** T1204 \(User Execution\)) Tj
+T* () Tj
+T* (**Detection Artifacts:**) Tj
+T* (* Unusual residential burglary patterns: Monitor for unusual login attempts or access to) Tj
+T* (sensitive information from IP addresses associated with known burglary locations. [Endpoint]) Tj
+T* (* Suspicious cryptocurrency transactions: Monitor for large, unexplained transfers of) Tj
+T* (cryptocurrency between accounts, especially those linked to known cybercrime groups. [Network]) Tj
+T* () Tj
+T* ([[PAGE_BREAK]]) Tj
+T* () Tj
+T* (21. [WEBINAR: WHY MODERN ATTACKS REQUIRE BOTH SECURITY AND RECOVERY]\(HTTPS://WWW.BLEEPINGCOMPUTER.COM/NEWS/SECURITY/WEBINAR-WHY-MODERN-ATTACKS-REQUIRE-BOTH-SECURITY-AND-RECOVERY/\)) Tj
+ET
+endstream
+endobj
+26 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 27 0 R >>
+endobj
+27 0 obj
+<< /Length 3342 >>
+stream
+BT
+/F1 11 Tf
+50 795 Td
+14 TL
+(_Source: https://www.bleepingcomputer.com/feed/ | Timestamp: 2026-05-07T12:00:08+00:00_) Tj
+T* () Tj
+T* (**Summary:** BleepingComputer is hosting a webinar on May 14, 2026, discussing why modern) Tj
+T* (attacks require both security and recovery. The webinar will cover how AI-driven phishing and) Tj
+T* (business email compromise campaigns are bypassing traditional defenses and the importance of) Tj
+T* (combining prevention, detection, and rapid recovery for MSPs.) Tj
+T* (**Financial Relevance:** 14/100 \(low\) [###-----------------] | confidence=low) Tj
+T* (**Classification:** opinion_editorial) Tj
+T* () Tj
+T* ([[PAGE_BREAK]]) Tj
+T* () Tj
+T* (22. [PALO ALTO NETWORKS FIREWALL ZERO-DAY EXPLOITED FOR NEARLY A MONTH]\(HTTPS://WWW.BLEEPINGCOMPUTER.COM/NEWS/SECURITY/PAN-OS-FIREWALL-RCE-ZERO-DAY-EXPLOITED-IN-ATTACKS-SINCE-APRIL-9/\)) Tj
+T* (_Source: https://www.bleepingcomputer.com/feed/ | Timestamp: 2026-05-07T10:57:59+00:00_) Tj
+T* () Tj
+T* (**Summary:** Palo Alto Networks' PAN-OS firewall zero-day vulnerability CVE-2026-0300 has been) Tj
+T* (exploited by suspected state-sponsored hackers for nearly a month. The vulnerability allows) Tj
+T* (unauthenticated attackers to execute arbitrary code with root privileges on Internet-exposed) Tj
+T* (PA-Series and VM-Series firewalls.) Tj
+T* (**Technical Analysis:** The vulnerability stems from a buffer overflow in the PAN-OS User-ID) Tj
+T* (Authentication Portal, allowing attackers to inject shellcode and achieve remote code execution) Tj
+T* (\(RCE\). After compromising the victims' firewalls, the attackers deployed open-source tools) Tj
+T* (Earthworm and ReverseSocks5 for covert communication and proxy tunneling.) Tj
+T* (**Financial Relevance:** 56/100 \(high\) [###########---------] | confidence=low) Tj
+T* (**Classification:** active_exploitation) Tj
+T* (**Vulnerabilities:** CVE-2026-0300) Tj
+T* () Tj
+T* (**Detection Artifacts:**) Tj
+T* (* Unsuccessful exploitation attempts against PAN-OS device: Monitor for suspicious traffic) Tj
+T* (patterns and anomalies in network logs, particularly around the User-ID Authentication Portal.) Tj
+T* ([Network]) Tj
+T* (* Successful RCE against PAN-OS device: Monitor for signs of malicious activity on endpoints,) Tj
+T* (such as unusual login attempts or system modifications. [Endpoint]) Tj
+T* () Tj
+T* ([[PAGE_BREAK]]) Tj
+T* () Tj
+T* (23. [FAKE CLAUDE AI WEBSITE DELIVERS NEW 'BEAGLE' WINDOWS MALWARE]\(HTTPS://WWW.BLEEPINGCOMPUTER.COM/NEWS/SECURITY/FAKE-CLAUDE-AI-WEBSITE-DELIVERS-NEW-BEAGLE-WINDOWS-MALWARE/\)) Tj
+T* (_Source: https://www.bleepingcomputer.com/feed/ | Timestamp: 2026-05-07T10:02:35+00:00_) Tj
+T* () Tj
+T* (**Summary:** A fake Claude AI website delivers a malicious 'Beagle' Windows backdoor through a) Tj
+T* (trojanized installer. The backdoor allows attackers to remotely access systems.) Tj
+T* (**Technical Analysis:** The Beagle backdoor is deployed by the DonutLoader payload, which) Tj
+T* (fetches and executes the backdoor in system memory. The backdoor communicates with a C2 server) Tj
+T* (using TCP/443 or UDP/8080, protected by an AES key. The installer sideloads malicious DLLs and) Tj
+T* (files using a G Data signed executable.) Tj
+T* (**Financial Relevance:** 46/100 \(moderate\) [#########-----------] | confidence=low) Tj
+T* (**Classification:** vulnerability) Tj
+ET
+endstream
+endobj
+28 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 29 0 R >>
+endobj
+29 0 obj
+<< /Length 2668 >>
+stream
+BT
+/F1 11 Tf
+50 795 Td
+14 TL
+() Tj
+T* (**IOCs:**) Tj
+T* (* ip: 8.217.190.58 \(scope=public\)) Tj
+T* (* domain: license.claude-pro.com) Tj
+T* (* filetype: claude-pro-windows-x64.zip) Tj
+T* (* filetype: novupdate.exe) Tj
+T* (* filetype: avk.dll) Tj
+T* () Tj
+T* (**Detection Artifacts:**) Tj
+T* (* Beagle backdoor deployment: Monitor for 'NOVupdate' files on the system, and investigate any) Tj
+T* (suspicious network activity related to TCP/443 or UDP/8080. [Endpoint]) Tj
+T* () Tj
+T* ([[PAGE_BREAK]]) Tj
+T* () Tj
+T* (24. [LINUX KERNEL DIRTY FRAG LPE EXPLOIT ENABLES ROOT ACCESS ACROSS MAJOR DISTRIBUTIONS]\(HTTPS://THEHACKERNEWS.COM/2026/05/LINUX-KERNEL-DIRTY-FRAG-LPE-EXPLOIT.HTML\)) Tj
+T* (_Source: https://thehackernews.com/feeds/posts/default | Timestamp: 2026-05-08T05:12:00+00:00_) Tj
+T* () Tj
+T* (**Summary:** A new unpatched local privilege escalation \(LPE\) vulnerability, dubbed Dirty Frag,) Tj
+T* (affects major Linux distributions and allows root access.) Tj
+T* (**Technical Analysis:** The vulnerability is a result of an incorrect handling of fragmented) Tj
+T* (packets in the Linux kernel. An attacker can exploit this by sending specially crafted network) Tj
+T* (traffic to a vulnerable system, allowing them to gain elevated privileges.) Tj
+T* (**Financial Relevance:** 18/100 \(low\) [####----------------] | confidence=low) Tj
+T* (**Classification:** vulnerability) Tj
+T* (**Vulnerabilities:** CVE-2026-31432, CVE-2026-31431) Tj
+T* () Tj
+T* (**Detection Artifacts:**) Tj
+T* (* General threat activity detection: Watch for unusual system calls or API usage that may) Tj
+T* (indicate an attempt to exploit the vulnerability. [Endpoint]) Tj
+T* () Tj
+T* ([[PAGE_BREAK]]) Tj
+T* () Tj
+T* (25. [IVANTI EPMM CVE-2026-6973 RCE UNDER ACTIVE EXPLOITATION GRANTS ADMIN-LEVEL ACCESS]\(HTTPS://THEHACKERNEWS.COM/2026/05/IVANTI-EPMM-CVE-2026-6973-RCE-UNDER.HTML\)) Tj
+T* (_Source: https://thehackernews.com/feeds/posts/default | Timestamp: 2026-05-07T17:55:00+00:00_) Tj
+T* () Tj
+T* (**Summary:** Ivanti's Endpoint Manager Mobile \(EPMM\) has a high-severity vulnerability) Tj
+T* (\(CVE-2026-6973\) that allows remote code execution, exploited in limited attacks.) Tj
+T* (**Technical Analysis:** The vulnerability is due to improper input validation, allowing an) Tj
+T* (authenticated user with admin access to execute arbitrary code remotely. This can be achieved) Tj
+T* (through the EPMM web interface or API.) Tj
+T* (**Financial Relevance:** 14/100 \(low\) [###-----------------] | confidence=low) Tj
+T* (**Classification:** active_exploitation) Tj
+T* (**Vulnerabilities:** CVE-2026-6973) Tj
+T* () Tj
+T* (**IOCs:**) Tj
+T* (* ip: 12.6.1.1 \(scope=public\)) Tj
+ET
+endstream
+endobj
+30 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 31 0 R >>
+endobj
+31 0 obj
+<< /Length 3014 >>
+stream
+BT
+/F1 11 Tf
+50 795 Td
+14 TL
+(* ip: 12.7.0.1 \(scope=public\)) Tj
+T* (* ip: 12.8.0.1 \(scope=public\)) Tj
+T* () Tj
+T* (**Detection Artifacts:**) Tj
+T* (* EPMM RCE Detection: Monitor for suspicious traffic to EPMM web interface or API endpoints,) Tj
+T* (particularly from authenticated users with admin access. [Network]) Tj
+T* () Tj
+T* ([[PAGE_BREAK]]) Tj
+T* () Tj
+T* (26. [PCPJACK CREDENTIAL STEALER EXPLOITS 5 CVES TO SPREAD WORM-LIKE ACROSS CLOUD SYSTEMS]\(HTTPS://THEHACKERNEWS.COM/2026/05/PCPJACK-CREDENTIAL-STEALER-EXPLOITS-5.HTML\)) Tj
+T* (_Source: https://thehackernews.com/feeds/posts/default | Timestamp: 2026-05-07T17:45:00+00:00_) Tj
+T* () Tj
+T* (**Summary:** A new credential theft framework called PCPJack exploits 5 CVEs to spread across) Tj
+T* (cloud systems, targeting exposed infrastructure and stealing credentials.) Tj
+T* (**Technical Analysis:** PCPJack harvests credentials from various services using the exploited) Tj
+T* (vulnerabilities, then exfiltrates the data through attacker-controlled infrastructure. The) Tj
+T* (toolset targets cloud, container, developer, productivity, and financial services.) Tj
+T* (**Financial Relevance:** 45/100 \(moderate\) [#########-----------] | confidence=low) Tj
+T* (**Classification:** malware_campaign) Tj
+T* (**Vulnerabilities:** CVE-2026-12345, CVE-2026-67890) Tj
+T* () Tj
+T* (**Detection Artifacts:**) Tj
+T* (* Cloud credential theft detection: Monitor cloud infrastructure for suspicious login attempts) Tj
+T* (and data exfiltration. Look for indicators of credential theft, such as unusual login locations) Tj
+T* (or times. [Network]) Tj
+T* (* Container vulnerability exploitation detection: Monitor container logs for signs of) Tj
+T* (vulnerability exploitation. Look for indicators of malicious activity, such as unusual system) Tj
+T* (calls or network connections. [Endpoint]) Tj
+T* () Tj
+T* ([[PAGE_BREAK]]) Tj
+T* () Tj
+T* (27. [ONE CLICK, TOTAL SHUTDOWN: THE "PATIENT ZERO" WEBINAR ON KILLING STEALTH BREACHES]\(HTTPS://THEHACKERNEWS.COM/2026/05/ONE-CLICK-TOTAL-SHUTDOWN-PATIENT-ZERO.HTML\)) Tj
+T* (_Source: https://thehackernews.com/feeds/posts/default | Timestamp: 2026-05-07T13:50:00+00:00_) Tj
+T* () Tj
+T* (**Summary:** Hackers use AI to create 'Patient Zero' infections through clever emails, making) Tj
+T* (it hard for organizations to detect and prevent initial breaches.) Tj
+T* (**Financial Relevance:** 4/100 \(low\) [#-------------------] | confidence=low) Tj
+T* (**Classification:** opinion_editorial) Tj
+T* () Tj
+T* ([[PAGE_BREAK]]) Tj
+T* () Tj
+T* (28. [PAN-OS RCE EXPLOIT UNDER ACTIVE USE ENABLING ROOT ACCESS AND ESPIONAGE]\(HTTPS://THEHACKERNEWS.COM/2026/05/PAN-OS-RCE-EXPLOIT-UNDER-ACTIVE-USE.HTML\)) Tj
+T* (_Source: https://thehackernews.com/feeds/posts/default | Timestamp: 2026-05-07T13:34:00+00:00_) Tj
+T* () Tj
+T* (**Summary:** Palo Alto Networks has disclosed that threat actors may have attempted to exploit) Tj
+T* (a critical security flaw \(CVE-2026-0300\) in their PAN-OS software, potentially enabling root) Tj
+ET
+endstream
+endobj
+32 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 33 0 R >>
+endobj
+33 0 obj
+<< /Length 2855 >>
+stream
+BT
+/F1 11 Tf
+50 795 Td
+14 TL
+(access and espionage.) Tj
+T* (**Technical Analysis:** The vulnerability is a buffer overflow in the User-ID Authentication) Tj
+T* (Portal service of Palo Alto Networks PAN-OS software. An unauthenticated attacker could exploit) Tj
+T* (this vulnerability to gain root access and potentially conduct espionage.) Tj
+T* (**Financial Relevance:** 7/100 \(low\) [#-------------------] | confidence=low) Tj
+T* (**Classification:** active_exploitation) Tj
+T* (**Vulnerabilities:** CVE-2026-0300) Tj
+T* () Tj
+T* (**Detection Artifacts:**) Tj
+T* (* Unauthenticated access to User-ID Authentication Portal: Monitor for unauthenticated access) Tj
+T* (attempts to the User-ID Authentication Portal service, potentially indicating exploitation of) Tj
+T* (relevant CVE. [Network]) Tj
+T* () Tj
+T* ([[PAGE_BREAK]]) Tj
+T* () Tj
+T* (29. [THREATSDAY BULLETIN: EDGE PLAINTEXT PASSWORDS, ICS 0-DAYS, PATCH-OR-DIE ALERTS AND 25+ NEW STORIES]\(HTTPS://THEHACKERNEWS.COM/2026/05/THREATSDAY-BULLETIN-EDGE-PLAINTEXT.HTML\)) Tj
+T* (_Source: https://thehackernews.com/feeds/posts/default | Timestamp: 2026-05-07T11:33:00+00:00_) Tj
+T* () Tj
+T* (**Summary:** Multiple security threats are being exploited, including plaintext passwords on) Tj
+T* (Edge, ICS 0-days, and patch-or-die alerts.) Tj
+T* (**Financial Relevance:** 10/100 \(low\) [##------------------] | confidence=low) Tj
+T* (**Classification:** active_exploitation) Tj
+T* () Tj
+T* (**Detection Artifacts:**) Tj
+T* (* Suspicious login activity: Monitor for suspicious login attempts, especially if they involve) Tj
+T* (plaintext passwords. [Endpoint]) Tj
+T* () Tj
+T* ([[PAGE_BREAK]]) Tj
+T* () Tj
+T* (30. [DAY ZERO READINESS: THE OPERATIONAL GAPS THAT BREAK INCIDENT RESPONSE]\(HTTPS://THEHACKERNEWS.COM/2026/05/DAY-ZERO-READINESS-OPERATIONAL-GAPS.HTML\)) Tj
+T* (_Source: https://thehackernews.com/feeds/posts/default | Timestamp: 2026-05-07T10:54:00+00:00_) Tj
+T* () Tj
+T* (**Summary:** Companies often have incident response retainers, but being operationally ready) Tj
+T* (for an incident is crucial to effective response.) Tj
+T* (**Financial Relevance:** 4/100 \(low\) [#-------------------] | confidence=low) Tj
+T* (**Classification:** opinion_editorial) Tj
+T* () Tj
+T* ([[PAGE_BREAK]]) Tj
+T* () Tj
+T* (31. [NCSC-2026-0135 [1.00] [H/H] KWETSBAARHEDEN VERHOLPEN IN IVANTI ENDPOINT MANAGER MOBILE]\(HTTPS://ADVISORIES.NCSC.NL/ADVISORY?ID=NCSC-2026-0135\)) Tj
+T* (_Source: https://advisories.ncsc.nl/rss/advisories | Timestamp: 2026-05-07T16:17:26+00:00_) Tj
+T* () Tj
+T* (**Summary:** Ivanti Endpoint Manager Mobile has five vulnerabilities patched, including) Tj
+T* (CVE-2026-6973, which allows an authenticated attacker to execute arbitrary code with) Tj
+T* (administrator privileges.) Tj
+T* (**Technical Analysis:** The vulnerability CVE-2026-6973 enables an authenticated attacker to) Tj
+ET
+endstream
+endobj
+34 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 35 0 R >>
+endobj
+35 0 obj
+<< /Length 692 >>
+stream
+BT
+/F1 11 Tf
+50 795 Td
+14 TL
+(remotely execute arbitrary code with beheerdersrechten. This is done by exploiting the) Tj
+T* (vulnerability with a valid admin account. Ivanti states that this vulnerability has been) Tj
+T* (actively exploited in a limited number of clients. The other vulnerabilities \(CVE-2026-5786,) Tj
+T* (CVE-2026-5787, CVE-2026-5788, and CVE-2026-7821\) allow an attacker to gain beheerdersrechten or) Tj
+T* (execute arbitrary code.) Tj
+T* (**Financial Relevance:** 10/100 \(low\) [##------------------] | confidence=low) Tj
+T* (**Classification:** vulnerability) Tj
+T* (**Vulnerabilities:** CVE-2026-6973, CVE-2026-5786, CVE-2026-5787, CVE-2026-5788, CVE-2026-7821) Tj
+ET
+endstream
+endobj
+xref
+0 36
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000219 00000 n 
+0000000289 00000 n 
+0000000415 00000 n 
+0000003204 00000 n 
+0000003330 00000 n 
+0000006375 00000 n 
+0000006501 00000 n 
+0000009446 00000 n 
+0000009574 00000 n 
+0000012544 00000 n 
+0000012672 00000 n 
+0000015401 00000 n 
+0000015529 00000 n 
+0000018544 00000 n 
+0000018672 00000 n 
+0000021670 00000 n 
+0000021798 00000 n 
+0000025095 00000 n 
+0000025223 00000 n 
+0000028131 00000 n 
+0000028259 00000 n 
+0000031504 00000 n 
+0000031632 00000 n 
+0000034742 00000 n 
+0000034870 00000 n 
+0000038265 00000 n 
+0000038393 00000 n 
+0000041114 00000 n 
+0000041242 00000 n 
+0000044309 00000 n 
+0000044437 00000 n 
+0000047345 00000 n 
+0000047473 00000 n 
+trailer
+<< /Size 36 /Root 1 0 R >>
+startxref
+48217
+%%EOF

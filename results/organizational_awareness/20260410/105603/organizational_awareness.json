@@ -1,0 +1,855 @@
+{
+  "category": "organizational_awareness",
+  "generated_at": "2026-04-10T08:56:03+00:00",
+  "items": [
+    {
+      "@timestamp": "2026-04-09T10:16:21.653000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://github.com/canonical/lxd/pull/17909"
+        },
+        {
+          "tags": [],
+          "url": "https://github.com/canonical/lxd/security/advisories/GHSA-fm2x-c5qw-4h6f"
+        },
+        {
+          "tags": [],
+          "url": "https://github.com/canonical/lxd/security/advisories/GHSA-fm2x-c5qw-4h6f"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_published",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-34177",
+        "verified": true
+      },
+      "vendor": {
+        "name": "canonical"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "LXD",
+            "version": "4.12 through 6.7"
+          }
+        ],
+        "description": "Canonical LXD versions 4.12 through 6.7 contain an incomplete denylist in isVMLowLevelOptionForbidden (lxd/project/limits/permissions.go), which omits raw.apparmor and raw.qemu.conf from the set of keys blocked under the restricted.virtual-machines.lowlevel=block project restriction. A remote attacker with can_edit permission on a VM instance in a restricted project can inject an AppArmor rule and a QEMU chardev configuration that bridges the LXD Unix socket into the guest VM, enabling privilege escalation to LXD cluster administrator and subsequently to host root.",
+        "description_llm": "Canonical LXD versions 4.12 through 6.7 contain an incomplete denylist in isVMLowLevelOptionForbidden (lxd/project/limits/permissions.go), which omits raw.apparmor and raw.qemu.conf from the set of keys blocked under the restricted.virtual-machines.lowlevel=block project restriction.",
+        "id": "CVE-2026-34177",
+        "known_exploited": false,
+        "last_modified": "2026-04-09T13:16:43.840000+00:00",
+        "poc_available": true,
+        "poc_references": [
+          "https://github.com/canonical/lxd/pull/17909",
+          "https://github.com/canonical/lxd/security/advisories/GHSA-fm2x-c5qw-4h6f"
+        ],
+        "published": "2026-04-09T10:16:21.653000+00:00",
+        "references_count": 3,
+        "score": {
+          "base": 9.1
+        },
+        "severity": "CRITICAL"
+      }
+    },
+    {
+      "@timestamp": "2026-04-09T10:16:21.820000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://github.com/canonical/lxd/pull/17921"
+        },
+        {
+          "tags": [],
+          "url": "https://github.com/canonical/lxd/security/advisories/GHSA-q96j-3fmm-7fv4"
+        },
+        {
+          "tags": [],
+          "url": "https://github.com/canonical/lxd/security/advisories/GHSA-q96j-3fmm-7fv4"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_published",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-34178",
+        "verified": true
+      },
+      "vendor": {
+        "name": "canonical"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "LXD",
+            "version": "before 6.8"
+          }
+        ],
+        "description": "In Canonical LXD before 6.8, the backup import path validates project restrictions against backup/index.yaml in the supplied tar archive but creates the instance from backup/container/backup.yaml, a separate file in the same archive that is never checked against project restrictions. An authenticated remote attacker with instance-creation permission in a restricted project can craft a backup archive where backup.yaml carries restricted settings such as security.privileged=true or raw.lxc directives, bypassing all project restriction enforcement and allowing full host compromise.",
+        "description_llm": "Canonical LXD before 6.8 allows an authenticated remote attacker to craft a backup archive with restricted settings, bypassing project restrictions.",
+        "id": "CVE-2026-34178",
+        "known_exploited": false,
+        "last_modified": "2026-04-09T12:16:18.410000+00:00",
+        "poc_available": true,
+        "poc_references": [
+          "https://github.com/canonical/lxd/pull/17921",
+          "https://github.com/canonical/lxd/security/advisories/GHSA-q96j-3fmm-7fv4"
+        ],
+        "published": "2026-04-09T10:16:21.820000+00:00",
+        "references_count": 3,
+        "score": {
+          "base": 9.1
+        },
+        "severity": "CRITICAL"
+      }
+    },
+    {
+      "@timestamp": "2026-04-09T10:16:21.963000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://github.com/canonical/lxd/pull/17936"
+        },
+        {
+          "tags": [],
+          "url": "https://github.com/canonical/lxd/security/advisories/GHSA-c3h3-89qf-jqm5"
+        },
+        {
+          "tags": [],
+          "url": "https://github.com/canonical/lxd/security/advisories/GHSA-c3h3-89qf-jqm5"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_published",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-34179",
+        "verified": true
+      },
+      "vendor": {
+        "name": "canonical"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "LXD",
+            "version": "4.12"
+          },
+          {
+            "product": "LXD",
+            "version": "6.7"
+          }
+        ],
+        "description": "In Canonical LXD versions 4.12 through 6.7, the doCertificateUpdate function in lxd/certificates.go does not validate the Type field when handling PUT/PATCH requests to /1.0/certificates/{fingerprint} for restricted TLS certificate users, allowing a remote authenticated attacker to escalate privileges to cluster admin.",
+        "description_llm": "Canonical LXD versions 4.12 through 6.7 do not validate the Type field when handling PUT/PATCH requests to /1.0/certificates/{fingerprint} for restricted TLS certificate users, allowing a remote authenticated attacker to escalate privileges to cluster admin.",
+        "id": "CVE-2026-34179",
+        "known_exploited": false,
+        "last_modified": "2026-04-09T12:16:18.557000+00:00",
+        "poc_available": true,
+        "poc_references": [
+          "https://github.com/canonical/lxd/pull/17936",
+          "https://github.com/canonical/lxd/security/advisories/GHSA-c3h3-89qf-jqm5"
+        ],
+        "published": "2026-04-09T10:16:21.963000+00:00",
+        "references_count": 3,
+        "score": {
+          "base": 9.1
+        },
+        "severity": "CRITICAL"
+      }
+    },
+    {
+      "@timestamp": "2026-04-09T20:16:27.743000+00:00",
+      "modified_only": false,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://github.com/sonicverse-eu/audiostreaming-stack/security/advisories/GHSA-8vvj-7f7r-7v48"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_published",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-40089",
+        "verified": true
+      },
+      "vendor": {
+        "name": "docker"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Sonicverse"
+          }
+        ],
+        "description": "Sonicverse is a Self-hosted Docker Compose stack for live radio streaming. The Sonicverse Radio Audio Streaming Stack dashboard contains a Server-Side Request Forgery (SSRF) vulnerability in its API client (apps/dashboard/lib/api.ts). Installations created using the provided install.sh script (including the one\u2011liner bash <(curl -fsSL https://sonicverse.short.gy/install-audiostack)) are affected. In these deployments, the dashboard accepts user-controlled URLs and passes them directly to a server-side HTTP client without sufficient validation. An authenticated operator can abuse this to make arbitrary HTTP requests from the dashboard backend to internal or external systems. This vulnerability is fixed with commit cb1ddbacafcb441549fe87d3eeabdb6a085325e4.",
+        "description_llm": "Sonicverse Radio Audio Streaming Stack dashboard contains a Server-Side Request Forgery (SSRF) vulnerability in its API client.",
+        "id": "CVE-2026-40089",
+        "known_exploited": false,
+        "last_modified": "2026-04-09T20:16:27.743000+00:00",
+        "poc_available": true,
+        "poc_references": [
+          "https://github.com/sonicverse-eu/audiostreaming-stack/security/advisories/GHSA-8vvj-7f7r-7v48"
+        ],
+        "published": "2026-04-09T20:16:27.743000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 9.9
+        },
+        "severity": "CRITICAL"
+      }
+    },
+    {
+      "@timestamp": "2026-04-09T22:16:32.750000+00:00",
+      "modified_only": false,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://github.com/openclaw/openclaw/commit/d9810811b6c3c9266d7580f00574e5e02f7663de"
+        },
+        {
+          "tags": [],
+          "url": "https://github.com/openclaw/openclaw/security/advisories/GHSA-q2qc-744p-66r2"
+        },
+        {
+          "tags": [],
+          "url": "https://www.vulncheck.com/advisories/openclaw-session-isolation-bypass-via-sessionid-resolution"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_published",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-35636",
+        "verified": true
+      },
+      "vendor": {
+        "name": "canonical"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "OpenClaw",
+            "version": "2026.3.11"
+          },
+          {
+            "product": "OpenClaw",
+            "version": "2026.3.24"
+          }
+        ],
+        "description": "OpenClaw versions 2026.3.11 through 2026.3.24 contain a session isolation bypass vulnerability where session_status resolves sessionId to canonical session keys before enforcing visibility checks. Sandboxed child sessions can exploit this to access parent or sibling sessions that should be blocked by explicit sessionKey restrictions.",
+        "description_llm": "OpenClaw versions 2026.3.11 through 2026.3.24 contain a session isolation bypass vulnerability where session_status resolves sessionId to canonical session keys before enforcing visibility checks.",
+        "id": "CVE-2026-35636",
+        "known_exploited": false,
+        "last_modified": "2026-04-09T22:16:32.750000+00:00",
+        "poc_available": true,
+        "poc_references": [
+          "https://github.com/openclaw/openclaw/commit/d9810811b6c3c9266d7580f00574e5e02f7663de",
+          "https://github.com/openclaw/openclaw/security/advisories/GHSA-q2qc-744p-66r2"
+        ],
+        "published": "2026-04-09T22:16:32.750000+00:00",
+        "references_count": 3,
+        "score": {
+          "base": 6.5
+        },
+        "severity": "MEDIUM"
+      }
+    },
+    {
+      "@timestamp": "2026-04-09T22:16:34.407000+00:00",
+      "modified_only": false,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://github.com/10ij/dockyard/security/advisories/GHSA-jrf6-3j4j-q36g"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_published",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-39848",
+        "verified": true
+      },
+      "vendor": {
+        "name": "docker"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Docker",
+            "version": "<1.1.0"
+          }
+        ],
+        "description": "Dockyard is a Docker container management app. Prior to 1.1.0, Docker container start and stop operations are performed through GET requests without CSRF protection. A remote attacker can cause a logged-in administrator's browser to request /apps/action.php?action=stop&name=<container> or /apps/action.php?action=start&name=<container>, which starts or stops the target container. This vulnerability is fixed in 1.1.0.",
+        "description_llm": "A remote attacker can cause a logged-in administrator's browser to request /apps/action.php?action=stop&name=<container> or /apps/action.php?action=start&name=<container>, which starts or stops the target container.",
+        "id": "CVE-2026-39848",
+        "known_exploited": false,
+        "last_modified": "2026-04-09T22:16:34.407000+00:00",
+        "poc_available": true,
+        "poc_references": [
+          "https://github.com/10ij/dockyard/security/advisories/GHSA-jrf6-3j4j-q36g"
+        ],
+        "published": "2026-04-09T22:16:34.407000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 6.5
+        },
+        "severity": "MEDIUM"
+      }
+    },
+    {
+      "@timestamp": "2026-04-10T08:16:24.787000+00:00",
+      "modified_only": false,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://spring.io/security/cve-2026-22750"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_published",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-22750",
+        "verified": true
+      },
+      "vendor": {
+        "name": "VMware"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Spring Cloud Gateway",
+            "version": "4.2.0"
+          },
+          {
+            "product": "Spring Cloud Gateway",
+            "version": "5.0.2"
+          },
+          {
+            "product": "Spring Cloud Gateway",
+            "version": "5.1.1"
+          }
+        ],
+        "description": "When configuring SSL bundles in Spring Cloud Gateway by using the configuration property\u00a0spring.ssl.bundle, the configuration was silently ignored and the default SSL configuration was used instead.\nNote: The\u00a04.2.x\u00a0branch is no longer under open source support. If you are using Spring Cloud Gateway\u00a04.2.0\u00a0and are not an enterprise customer, you can upgrade to any Spring Cloud Gateway\u00a04.2.x\u00a0release newer than\u00a04.2.0\u00a0 available on Maven Centeral https://repo1.maven.org/maven2/org/springframework/cloud/spring-cloud-gateway/ . Ideally if you are not an enterprise customer, you should be upgrading to\u00a05.0.2\u00a0or\u00a05.1.1\u00a0which are the current supported open source releases.",
+        "description_llm": "When configuring SSL bundles in Spring Cloud Gateway by using the configuration property spring.ssl.bundle, the configuration was silently ignored and the default SSL configuration was used instead. Note: The 4.2.x branch is no longer under open source support.",
+        "id": "CVE-2026-22750",
+        "known_exploited": false,
+        "last_modified": "2026-04-10T08:16:24.787000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-04-10T08:16:24.787000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 7.5
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2026-03-10T18:17:58.200000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://fortiguard.fortinet.com/psirt/FG-IR-26-084"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-54659",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Fortinet"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "FortiSOAR Agent Communication Bridge",
+            "version": "1.1.0"
+          },
+          {
+            "product": "FortiSOAR Agent Communication Bridge",
+            "version": "all versions"
+          }
+        ],
+        "description": "An Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal') vulnerability [CWE-22] vulnerability in Fortinet FortiSOAR Agent Communication Bridge 1.1.0, FortiSOAR Agent Communication Bridge 1.0 all versions may allow an unauthenticated attacker to read files accessible to the fortisoar user on a system where the agent is deployed, via sending a crafted request to the agent port.",
+        "description_llm": "An Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal') vulnerability in Fortinet FortiSOAR Agent Communication Bridge may allow an unauthenticated attacker to read files accessible to the fortisoar user.",
+        "id": "CVE-2025-54659",
+        "known_exploited": false,
+        "last_modified": "2026-04-09T20:56:21.100000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-03-10T18:17:58.200000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 5.8
+        },
+        "severity": "MEDIUM"
+      }
+    },
+    {
+      "@timestamp": "2026-03-10T18:18:12.570000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://fortiguard.fortinet.com/psirt/FG-IR-26-086"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-22627",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Fortinet"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "FortiSwitchAXFixed",
+            "version": "1.0.0"
+          },
+          {
+            "product": "FortiSwitchAXFixed",
+            "version": "1.0.1"
+          }
+        ],
+        "description": "A buffer copy without checking size of input ('classic buffer overflow') vulnerability in Fortinet FortiSwitchAXFixed 1.0.0 through 1.0.1 may allow an unauthenticated attacker within the same adjacent network to execute unauthorized code or commands on the device via sending a crafted LLDP packet.",
+        "description_llm": "A buffer copy without checking size of input ('classic buffer overflow') vulnerability in Fortinet FortiSwitchAXFixed may allow an unauthenticated attacker to execute unauthorized code or commands on the device.",
+        "id": "CVE-2026-22627",
+        "known_exploited": false,
+        "last_modified": "2026-04-09T20:54:45.860000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-03-10T18:18:12.570000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 8.8
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2026-03-10T18:18:12.720000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://fortiguard.fortinet.com/psirt/FG-IR-26-085"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-22628",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Fortinet"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "FortiSwitchAXFixed",
+            "version": "1.0.0"
+          },
+          {
+            "product": "FortiSwitchAXFixed",
+            "version": "1.0.1"
+          }
+        ],
+        "description": "An improper access control vulnerability in Fortinet FortiSwitchAXFixed 1.0.0 through 1.0.1 may allow an authenticated admin to execute system commands via a specifically crafted SSH config file.",
+        "description_llm": "An improper access control vulnerability in Fortinet FortiSwitchAXFixed may allow an authenticated admin to execute system commands.",
+        "id": "CVE-2026-22628",
+        "known_exploited": false,
+        "last_modified": "2026-04-09T20:53:56.180000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-03-10T18:18:12.720000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 5.3
+        },
+        "severity": "MEDIUM"
+      }
+    },
+    {
+      "@timestamp": "2026-03-16T14:18:26.337000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-26133"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-26133",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Microsoft"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "M365 Copilot"
+          }
+        ],
+        "description": "AI command injection in M365 Copilot allows an unauthorized attacker to disclose information over a network.",
+        "description_llm": "AI command injection in M365 Copilot allows an unauthorized attacker to disclose information over a network.",
+        "id": "CVE-2026-26133",
+        "known_exploited": false,
+        "last_modified": "2026-04-09T18:16:57.460000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-03-16T14:18:26.337000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 7.1
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2026-04-07T16:16:29.213000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://github.com/ChurchCRM/CRM/security/advisories/GHSA-pqp6-54p2-m66f"
+        },
+        {
+          "tags": [],
+          "url": "https://github.com/ChurchCRM/CRM/security/advisories/GHSA-pqp6-54p2-m66f"
+        }
+      ],
+      "source": {
+        "discovery_url": null,
+        "type": "nvd_modified",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-35534",
+        "verified": true
+      },
+      "vendor": {
+        "name": "facebook"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "ChurchCRM",
+            "version": "<=7.1.0"
+          }
+        ],
+        "description": "ChurchCRM is an open-source church management system. Prior to 7.1.0, a stored cross-site scripting vulnerability exists in PersonView.php due to incorrect use of sanitizeText() as an output sanitizer for HTML attribute context. The function only strips HTML tags, it does not escape quote characters allowing an attacker to break out of the href attribute and inject arbitrary JavaScript event handlers. Any authenticated user with the EditRecords role can store the payload in a person's Facebook field. The XSS fires against any user who views that person's profile page, including administrators, enabling session hijacking and full account takeover. This vulnerability is fixed in 7.1.0.",
+        "description_llm": "A stored cross-site scripting vulnerability exists in PersonView.php due to incorrect use of sanitizeText() as an output sanitizer for HTML attribute context.",
+        "id": "CVE-2026-35534",
+        "known_exploited": false,
+        "last_modified": "2026-04-09T17:16:25.890000+00:00",
+        "poc_available": true,
+        "poc_references": [
+          "https://github.com/ChurchCRM/CRM/security/advisories/GHSA-pqp6-54p2-m66f"
+        ],
+        "published": "2026-04-07T16:16:29.213000+00:00",
+        "references_count": 2,
+        "score": {
+          "base": 7.6
+        },
+        "severity": "HIGH"
+      }
+    },
+    {
+      "@timestamp": "2024-07-24T17:15:11.053000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [],
+          "url": "https://github.com/moby/moby/commit/411e817ddf710ff8e08fa193da80cb78af708191"
+        },
+        {
+          "tags": [],
+          "url": "https://github.com/moby/moby/commit/42f40b1d6dd7562342f832b9cd2adf9e668eeb76"
+        },
+        {
+          "tags": [],
+          "url": "https://github.com/moby/moby/commit/65cc597cea28cdc25bea3b8a86384b4251872919"
+        },
+        {
+          "tags": [],
+          "url": "https://github.com/moby/moby/commit/852759a7df454cbf88db4e954c919becd48faa9b"
+        },
+        {
+          "tags": [],
+          "url": "https://github.com/moby/moby/commit/a31260625655cff9ae226b51757915e275e304b0"
+        },
+        {
+          "tags": [],
+          "url": "https://github.com/moby/moby/commit/a79fabbfe84117696a19671f4aa88b82d0f64fc1"
+        },
+        {
+          "tags": [],
+          "url": "https://github.com/moby/moby/commit/ae160b4edddb72ef4bd71f66b975a1a1cc434f00"
+        },
+        {
+          "tags": [],
+          "url": "https://github.com/moby/moby/commit/ae2b3666c517c96cbc2adf1af5591a6b00d4ec0f"
+        },
+        {
+          "tags": [],
+          "url": "https://github.com/moby/moby/commit/cc13f952511154a2866bddbb7dddebfe9e83b801"
+        },
+        {
+          "tags": [],
+          "url": "https://github.com/moby/moby/commit/fc274cd2ff4cf3b48c91697fb327dd1fb95588fb"
+        },
+        {
+          "tags": [],
+          "url": "https://github.com/moby/moby/security/advisories/GHSA-v23v-6jw2-98fq"
+        },
+        {
+          "tags": [],
+          "url": "https://www.docker.com/blog/docker-security-advisory-docker-engine-authz-plugin"
+        },
+        {
+          "tags": [],
+          "url": "https://github.com/moby/moby/commit/411e817ddf710ff8e08fa193da80cb78af708191"
+        },
+        {
+          "tags": [],
+          "url": "https://github.com/moby/moby/commit/42f40b1d6dd7562342f832b9cd2adf9e668eeb76"
+        },
+        {
+          "tags": [],
+          "url": "https://github.com/moby/moby/commit/65cc597cea28cdc25bea3b8a86384b4251872919"
+        },
+        {
+          "tags": [],
+          "url": "https://github.com/moby/moby/commit/852759a7df454cbf88db4e954c919becd48faa9b"
+        },
+        {
+          "tags": [],
+          "url": "https://github.com/moby/moby/commit/a31260625655cff9ae226b51757915e275e304b0"
+        },
+        {
+          "tags": [],
+          "url": "https://github.com/moby/moby/commit/a79fabbfe84117696a19671f4aa88b82d0f64fc1"
+        },
+        {
+          "tags": [],
+          "url": "https://github.com/moby/moby/commit/ae160b4edddb72ef4bd71f66b975a1a1cc434f00"
+        },
+        {
+          "tags": [],
+          "url": "https://github.com/moby/moby/commit/ae2b3666c517c96cbc2adf1af5591a6b00d4ec0f"
+        },
+        {
+          "tags": [],
+          "url": "https://github.com/moby/moby/commit/cc13f952511154a2866bddbb7dddebfe9e83b801"
+        },
+        {
+          "tags": [],
+          "url": "https://github.com/moby/moby/commit/fc274cd2ff4cf3b48c91697fb327dd1fb95588fb"
+        },
+        {
+          "tags": [],
+          "url": "https://github.com/moby/moby/security/advisories/GHSA-v23v-6jw2-98fq"
+        },
+        {
+          "tags": [],
+          "url": "https://lists.debian.org/debian-lts-announce/2024/10/msg00009.html"
+        },
+        {
+          "tags": [],
+          "url": "https://security.netapp.com/advisory/ntap-20240802-0001/"
+        },
+        {
+          "tags": [],
+          "url": "https://www.docker.com/blog/docker-security-advisory-docker-engine-authz-plugin"
+        }
+      ],
+      "source": {
+        "discovery_url": "https://thehackernews.com/2026/04/docker-cve-2026-34040-lets-attackers.html",
+        "type": "org_rss",
+        "url": "https://thehackernews.com/2026/04/docker-cve-2026-34040-lets-attackers.html",
+        "verified": true
+      },
+      "vendor": {
+        "name": "docker"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "Docker Engine",
+            "version": "v18.09.1"
+          },
+          {
+            "product": "docker-ce",
+            "version": "v27.1.1"
+          }
+        ],
+        "description": "Moby is an open-source project created by Docker for software containerization. A security vulnerability has been detected in certain versions of Docker Engine, which could allow an attacker to bypass authorization plugins (AuthZ) under specific circumstances. The base likelihood of this being exploited is low.\n\nUsing a specially-crafted API request, an Engine API client could make the daemon forward the request or response to an authorization plugin without the body. In certain circumstances, the authorization plugin may allow a request which it would have otherwise denied if the body had been forwarded to it.\n\nA security issue was discovered In 2018, where an attacker could bypass AuthZ plugins using a specially crafted API request. This could lead to unauthorized actions, including privilege escalation. Although this issue was fixed in Docker Engine v18.09.1 in January 2019, the fix was not carried forward to later major versions, resulting in a regression. Anyone who depends on authorization plugins that introspect the request and/or response body to make access control decisions is potentially impacted.\n\nDocker EE v19.03.x and all versions of Mirantis Container Runtime are not vulnerable.\n\ndocker-ce v27.1.1 containes patches to fix the vulnerability. Patches have also been merged into the master, 19.03, 20.0, 23.0, 24.0, 25.0, 26.0, and 26.1 release branches. If one is unable to upgrade immediately, avoid using AuthZ plugins and/or restrict access to the Docker API to trusted parties, following the principle of least privilege.",
+        "description_llm": "A security vulnerability has been detected in certain versions of Docker Engine, which could allow an attacker to bypass authorization plugins (AuthZ) under specific circumstances.",
+        "id": "CVE-2024-41110",
+        "known_exploited": false,
+        "last_modified": "2024-11-21T09:32:15.160000+00:00",
+        "poc_available": true,
+        "poc_references": [
+          "https://github.com/moby/moby/commit/411e817ddf710ff8e08fa193da80cb78af708191",
+          "https://github.com/moby/moby/commit/42f40b1d6dd7562342f832b9cd2adf9e668eeb76",
+          "https://github.com/moby/moby/commit/65cc597cea28cdc25bea3b8a86384b4251872919",
+          "https://github.com/moby/moby/commit/852759a7df454cbf88db4e954c919becd48faa9b",
+          "https://github.com/moby/moby/commit/a31260625655cff9ae226b51757915e275e304b0",
+          "https://github.com/moby/moby/commit/a79fabbfe84117696a19671f4aa88b82d0f64fc1",
+          "https://github.com/moby/moby/commit/ae160b4edddb72ef4bd71f66b975a1a1cc434f00",
+          "https://github.com/moby/moby/commit/ae2b3666c517c96cbc2adf1af5591a6b00d4ec0f",
+          "https://github.com/moby/moby/commit/cc13f952511154a2866bddbb7dddebfe9e83b801",
+          "https://github.com/moby/moby/commit/fc274cd2ff4cf3b48c91697fb327dd1fb95588fb",
+          "https://github.com/moby/moby/security/advisories/GHSA-v23v-6jw2-98fq"
+        ],
+        "published": "2024-07-24T17:15:11.053000+00:00",
+        "references_count": 26,
+        "score": {
+          "base": 9.9
+        },
+        "severity": "CRITICAL"
+      }
+    },
+    {
+      "@timestamp": "2026-04-04T01:16:39.720000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Vendor Advisory",
+            "Patch"
+          ],
+          "url": "https://fortiguard.fortinet.com/psirt/FG-IR-26-099"
+        },
+        {
+          "tags": [
+            "US Government Resource"
+          ],
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-35616"
+        }
+      ],
+      "source": {
+        "discovery_url": "https://thehackernews.com/2026/04/fortinet-patches-actively-exploited-cve.html",
+        "type": "org_rss",
+        "url": "https://thehackernews.com/2026/04/fortinet-patches-actively-exploited-cve.html",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Fortinet"
+      },
+      "vulnerability": {
+        "affected_software": [
+          {
+            "product": "FortiClientEMS",
+            "version": "7.4.5"
+          },
+          {
+            "product": "FortiClientEMS",
+            "version": "7.4.6"
+          }
+        ],
+        "description": "A improper access control vulnerability in Fortinet FortiClientEMS 7.4.5 through 7.4.6 may allow an unauthenticated attacker to execute unauthorized code or commands via crafted requests.",
+        "description_llm": "A improper access control vulnerability in Fortinet FortiClientEMS 7.4.5 through 7.4.6 may allow an unauthenticated attacker to execute unauthorized code or commands via crafted requests.",
+        "id": "CVE-2026-35616",
+        "known_exploited": true,
+        "last_modified": "2026-04-06T18:12:57.863000+00:00",
+        "poc_available": true,
+        "poc_references": [
+          "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-35616"
+        ],
+        "published": "2026-04-04T01:16:39.720000+00:00",
+        "references_count": 2,
+        "score": {
+          "base": 9.8
+        },
+        "severity": "CRITICAL"
+      }
+    },
+    {
+      "@timestamp": "2026-02-10T18:16:26.500000+00:00",
+      "modified_only": true,
+      "references": [
+        {
+          "tags": [
+            "Vendor Advisory"
+          ],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-21249"
+        }
+      ],
+      "source": {
+        "discovery_url": "http://www.zerodayinitiative.com/advisories/ZDI-26-083/",
+        "type": "org_rss",
+        "url": "http://www.zerodayinitiative.com/advisories/ZDI-26-083/",
+        "verified": true
+      },
+      "vendor": {
+        "name": "Microsoft"
+      },
+      "vulnerability": {
+        "description": "External control of file name or path in Windows NTLM allows an unauthorized attacker to perform spoofing locally.",
+        "description_llm": "An attacker can perform spoofing locally by controlling a file name or path in Windows NTLM.",
+        "id": "CVE-2026-21249",
+        "known_exploited": false,
+        "last_modified": "2026-02-11T19:53:01.787000+00:00",
+        "poc_available": false,
+        "poc_references": [],
+        "published": "2026-02-10T18:16:26.500000+00:00",
+        "references_count": 1,
+        "score": {
+          "base": 3.3
+        },
+        "severity": "LOW"
+      }
+    }
+  ],
+  "sources": {
+    "cisa_kev_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+    "community_kev_url": "https://kevin.gtfkd.com/kev",
+    "network_enabled": true,
+    "nvd_api_base": "https://services.nvd.nist.gov/rest/json/cves/2.0",
+    "rss_feeds": [
+      "https://gbhackers.com/feed/",
+      "https://www.bleepingcomputer.com/feed/",
+      "https://thehackernews.com/feeds/posts/default",
+      "https://www.securityweek.com/feed",
+      "https://advisories.ncsc.nl/rss/advisories",
+      "https://filestore.fortinet.com/fortiguard/rss/ir.xml",
+      "https://www.exploit-db.com/rss.xml",
+      "https://www.zerodayinitiative.com/rss/upcoming/",
+      "https://www.zerodayinitiative.com/rss/published/"
+    ]
+  },
+  "summary": {
+    "excluded_software": 0,
+    "kev_hits": 1,
+    "modified": 11,
+    "new": 4,
+    "nvd_modified_total": 564,
+    "nvd_published_total": 298,
+    "rss_discovered": 3,
+    "rss_hits_total": 233,
+    "total_matches": 15,
+    "vendor_skipped": 860
+  },
+  "window": {
+    "end": "2026-04-10T08:56:03+00:00",
+    "hours": 24,
+    "start": "2026-04-09T08:56:03+00:00"
+  }
+}
